@@ -13,7 +13,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Ter — Cardedeu",
@@ -32,7 +42,17 @@
     "location_status": "Public location reference",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "Reference retained; exact anchor not independently checked in this update"
+    "location_source_note": "Reference retained; exact anchor not independently checked in this update",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Llobregat — Abrera",
@@ -48,7 +68,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Llobregat desalination",
@@ -67,7 +97,17 @@
     "location_status": "Existing model anchor; verify independently",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "Reference retained; exact anchor not independently checked in this update"
+    "location_source_note": "Reference retained; exact anchor not independently checked in this update",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Estrella 2",
@@ -83,7 +123,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Besòs drinking water plant",
@@ -99,7 +149,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "La Llagosta",
@@ -115,7 +175,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Besòs",
@@ -123,7 +193,7 @@
     "year": 2025,
     "volume_hm3": 128.853443,
     "barcelona_only_hm3": 83.3,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": [
@@ -134,7 +204,17 @@
     "location_status": "Existing model anchor; verify independently",
     "barcelona_only_source_url": "https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/146440/1/Consum%20Aigua%202025-ES_DEF.pdf#page=40",
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "Reference retained; exact anchor not independently checked in this update"
+    "location_source_note": "Reference retained; exact anchor not independently checked in this update",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Baix Llobregat",
@@ -142,7 +222,7 @@
     "year": 2025,
     "volume_hm3": 72.919698,
     "barcelona_only_hm3": 25.5,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": [
@@ -153,7 +233,17 @@
     "location_status": "Existing model anchor; verify independently",
     "barcelona_only_source_url": "https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/146440/1/Consum%20Aigua%202025-ES_DEF.pdf#page=40",
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "Reference retained; exact anchor not independently checked in this update"
+    "location_source_note": "Reference retained; exact anchor not independently checked in this update",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Montcada i Reixac",
@@ -161,7 +251,7 @@
     "year": 2025,
     "volume_hm3": 19.543243,
     "barcelona_only_hm3": null,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": null,
@@ -169,7 +259,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Sant Feliu de Llobregat",
@@ -177,7 +277,7 @@
     "year": 2025,
     "volume_hm3": 17.146079,
     "barcelona_only_hm3": null,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": null,
@@ -185,7 +285,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Gavà-Viladecans",
@@ -193,7 +303,7 @@
     "year": 2025,
     "volume_hm3": 14.817937,
     "barcelona_only_hm3": null,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": null,
@@ -201,7 +311,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Begues",
@@ -209,7 +329,7 @@
     "year": 2025,
     "volume_hm3": 0.402764,
     "barcelona_only_hm3": null,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": null,
@@ -217,7 +337,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Vallvidrera",
@@ -225,7 +355,7 @@
     "year": 2025,
     "volume_hm3": 0.293927,
     "barcelona_only_hm3": null,
-    "role": "Treats collected wastewater before discharge or further regeneration.",
+    "role": "Treats collected urban wastewater before discharge or further regeneration; includes domestic, commercial, industrial, healthcare and public uses.",
     "scope": "Entire facility service area",
     "source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50",
     "coordinates": null,
@@ -233,7 +363,17 @@
     "location_status": "Exact map position pending",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Annual production/treatment; full service area",
-    "location_source_note": "No location source established"
+    "location_source_note": "No location source established",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
   },
   {
     "name": "Fontsanta",
@@ -252,7 +392,17 @@
     "location_status": "Existing model anchor; verify independently",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Facility description only; throughput unknown",
-    "location_source_note": "Reference retained; exact anchor not independently checked in this update"
+    "location_source_note": "Reference retained; exact anchor not independently checked in this update",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": 3.3,
+    "pumping_to_trinitat_m3_s": 4,
+    "storage_capacity_m3": 116000,
+    "interconnection_tunnel_km": 12,
+    "technical_source_url": "https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537",
+    "technical_reference_date": "2025-01-21",
+    "technical_note": "Published technical specifications, not measured 2025 annual throughput; Barcelona-specific allocation unknown.",
+    "wastewater_scope_source_url": null
   },
   {
     "name": "Trinitat",
@@ -271,6 +421,16 @@
     "location_status": "Public location reference",
     "barcelona_only_source_url": null,
     "volume_source_reference": "Facility description only; throughput unknown",
-    "location_source_note": "Reference retained; exact anchor not independently checked in this update"
+    "location_source_note": "Reference retained; exact anchor not independently checked in this update",
+    "distribution_flow_m3_s": 6.5,
+    "max_distribution_capacity_m3_s": 11,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498",
+    "technical_reference_date": "2025-01-21",
+    "technical_note": "Published technical specifications, not measured 2025 annual throughput; Barcelona-specific allocation unknown.",
+    "wastewater_scope_source_url": null
   }
 ]
