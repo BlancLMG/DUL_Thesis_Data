@@ -86,29 +86,39 @@ inputs.forEach(e=>e.onchange=update);document.getElementById('allwater').onclick
 function project(p){return map.project(p)}
 // Native geographic line geometry, draped by MapLibre with the terrain.
 // Segment positions are fixed in geographic coordinates; only width changes.
-const pipeFeatures=[];
+const pipeFeatures=[],pipeLines=[];
 function metric(a,b){return Math.hypot((b[0]-a[0])*83500,(b[1]-a[1])*111200)}
 function buildPipe(r){
-  const total=r.coords.slice(1).reduce((sum,b,i)=>sum+metric(r.coords[i],b),0);
-  let travelled=0;
-  for(let i=1;i<r.coords.length;i++){
-    const a=r.coords[i-1],b=r.coords[i],len=metric(a,b);if(len<.01)continue;
-    const count=Math.max(1,Math.ceil(len/95));
-    for(let j=0;j<count;j++){
-      const pos=f=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
-      const d=travelled+len*(j+.5)/count;
-      const fade=Math.min(1,r.fadeStart?d/Math.min(1400,total*.3):1,r.fadeEnd?(total-d)/Math.min(1400,total*.3):1);
-      pipeFeatures.push({type:'Feature',properties:{key:r.key,district:r.district??-1,distance:d,color:routeColor(r),opacity:(r.pale?.55:.88)*Math.max(0,fade)},geometry:{type:'LineString',coordinates:[pos(j/count),pos((j+1)/count)]}});
-    }travelled+=len;
-  }
+  const cum=[0];for(let i=1;i<r.coords.length;i++)cum.push(cum[i-1]+metric(r.coords[i-1],r.coords[i]));
+  const total=cum[cum.length-1],fadeLen=Math.min(1400,total*.3),chunk=(r.fadeStart||r.fadeEnd)?120:Infinity,color=routeColor(r);
+  let cur=[r.coords[0]],startD=0,curLen=0,prevD=0;
+  const push=endD=>{if(cur.length<2)return;const d=(startD+endD)/2,fade=Math.min(1,r.fadeStart?d/fadeLen:1,r.fadeEnd?(total-d)/fadeLen:1);
+    pipeFeatures.push({type:'Feature',properties:{key:r.key,district:r.district??-1,distance:startD,color,opacity:(r.pale?.55:.88)*Math.max(0,fade)},geometry:{type:'LineString',coordinates:cur}})};
+  for(let i=1;i<r.coords.length;i++){const b=r.coords[i],len=cum[i]-cum[i-1];if(len<.01)continue;cur.push(b);curLen+=len;
+    if(curLen>=chunk){push(cum[i]);cur=[b];startD=cum[i];curLen=0}}
+  push(total);
+  pipeLines.push({key:r.key,district:r.district??-1,coords:r.coords,cum,total,color,pale:!!r.pale});
 }
 for(const r of routes.filter(r=>r.marine))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
-// A travelling smooth double bulge, with a quiet interval between beats.
-function pipeWidth(t){
- const phase=['%', ['+', ['-', (t*.55)%1500, ['%', ['get','distance'],1500]],1500],1500];
- const pulse=['interpolate',['linear'],phase,0,1,80,1.08,160,1.28,240,1.08,320,1,405,1.13,490,1,1500,1];
- return ['interpolate',['exponential',1.45],['zoom'],10.8,['*',1.4,pulse],13.6,['*',4.4,pulse],17.5,['*',12,pulse]];
+// Pipe widths are now static (cheap for the GPU). The travelling double bulge is drawn on the canvas, only for active routes.
+function pipeWidth(t){return['interpolate',['exponential',1.45],['zoom'],10.8,1.4,13.6,4.4,17.5,12]}
+const PIPE_PULSE=[[0,1],[80,1.08],[160,1.28],[240,1.08],[320,1],[405,1.13],[490,1]];
+function pipePx(z){const S=[[10.8,1.4],[13.6,4.4],[17.5,12]];if(z<=S[0][0])return S[0][1];if(z>=S[2][0])return S[2][1];const i=z<S[1][0]?0:1,a=S[i][0],b=S[i+1][0],f=(Math.pow(1.45,z-a)-1)/(Math.pow(1.45,b-a)-1);return S[i][1]+(S[i+1][1]-S[i][1])*f}
+function pulseAt(p){for(let i=1;i<PIPE_PULSE.length;i++)if(p<=PIPE_PULSE[i][0]){const a=PIPE_PULSE[i-1],b=PIPE_PULSE[i];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0])}return 1}
+function pipeAt(l,d){let lo=1,hi=l.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(l.cum[m]<d)lo=m+1;else hi=m}const a=l.coords[lo-1],b=l.coords[lo],seg=l.cum[lo]-l.cum[lo-1],f=seg>0?(d-l.cum[lo-1])/seg:0;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function pipePulse(t,W,H){
+  if(NV.q>=2)return;
+  const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));if(!lines.length)return;
+  const z=map.getZoom(),pw=pipePx(z),T=(t*.55)%1500,step=NV.q>=1?80:40;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(const l of lines){ctx.strokeStyle=l.color;ctx.globalAlpha=l.pale?.32:.5;
+    for(let base=T;base-490<l.total;base+=1500){let prev=null;
+      for(let p=0;p<=490;p+=step){const d=base-p;if(d<0||d>l.total){prev=null;continue}
+        const q=map.project(pipeAt(l,d));if(!Number.isFinite(q.x)||!Number.isFinite(q.y)){prev=null;continue}
+        if(prev&&q.x>-40&&q.y>-40&&q.x<W+40&&q.y<H+40){ctx.lineWidth=pw*pulseAt(p-step/2);ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+        prev=q}}}
+  ctx.globalAlpha=1;
 }
 map.addLayer({id:'water-pipes-layer',type:'line',source:'water-pipes',layout:{'line-cap':'round','line-join':'round'},filter:['==',['get','key'],'__none__'],paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
 function updatePipes(){const keys=routes.filter(r=>active(r.key)).map(r=>r.key);map.setFilter('water-pipes-layer',['all',['in',['get','key'],['literal',[...new Set(keys)]]],...(selection==='all'?[]:[['any',['==',['get','district'],-1],['==',['get','district'],+selection]]])]);}
@@ -120,7 +130,25 @@ async function roadGeometry(r){
  const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),16000);
  try{const response=await fetch(url,{signal:ctl.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();const coords=data.routes?.[0]?.geometry?.coordinates;if(data.code!=='Ok'||!Array.isArray(coords)||coords.length<2)throw Error('No road geometry');return coords;}finally{clearTimeout(timeout);}
 }
-async function loadRoads(){if(routingBusy)return;routingBusy=true;try{while(true){const r=routes.find(r=>!completed.has(r)&&!failed.has(r)&&active(r.key)&&(r.district==null||selection==='all'||r.district===+selection));if(!r)break;routeStatus.textContent='Loading mapped streets…';try{const coords=await roadGeometry(r);buildPipe({...r,coords});completed.add(r);map.getSource('water-pipes').setData(fc(pipeFeatures));}catch(e){failed.add(r);console.warn('Street route unavailable',r.key,e);}await new Promise(resolve=>setTimeout(resolve,1100));}}finally{routingBusy=false;const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected pipes follow mapped roads.';retryRoads.hidden=!n;}}
+const RCACHE='dul-road-routes-v2';let rcache={};try{rcache=JSON.parse(localStorage.getItem(RCACHE)||'{}')||{}}catch(e){rcache={}}
+const rid=r=>r.coords.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(';');
+fetch('routes_baked.json').then(x=>x.ok?x.json():null).then(j=>{if(j&&typeof j==='object')for(const k in j)if(!rcache[k])rcache[k]=j[k]}).catch(()=>{});
+let rcDirty=false,rcTimer=0;function rcSave(){if(!rcDirty||rcTimer)return;rcTimer=setTimeout(()=>{rcTimer=0;rcDirty=false;try{localStorage.setItem(RCACHE,JSON.stringify(rcache))}catch(e){}},800)}
+const PIPE_REVEAL_MS=6000;let pipeTimer=0,revealAt=0;function flushPipes(now){const go=()=>{pipeTimer=0;map.getSource('water-pipes').setData(fc(pipeFeatures))};if(now){clearTimeout(pipeTimer);go();return}if(!pipeTimer)pipeTimer=setTimeout(go,Math.max(150,revealAt-Date.now()))}
+const inflight=new Set();
+async function loadRoads(){
+  if(routingBusy)return;routingBusy=true;revealAt=Date.now()+PIPE_REVEAL_MS;
+  const eligible=r=>!completed.has(r)&&!failed.has(r)&&!inflight.has(r)&&active(r.key)&&(r.district==null||selection==='all'||r.district===+selection);
+  let done=0;const total=routes.filter(eligible).length;
+  const worker=async()=>{for(;;){const r=routes.find(eligible);if(!r)return;inflight.add(r);
+    try{const id=rid(r);let coords=rcache[id];if(!coords){coords=await roadGeometry(r);rcache[id]=coords.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]);rcDirty=true;rcSave()}
+      buildPipe({...r,coords});completed.add(r);flushPipes()}
+    catch(e){failed.add(r);console.warn('Street route unavailable',r.key,e)}
+    finally{inflight.delete(r);done++;routeStatus.textContent='Loading mapped streets… '+Math.min(done,total)+'/'+total}}};
+  try{routeStatus.textContent='Loading mapped streets…';await Promise.all([worker(),worker(),worker(),worker()])}
+  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected pipes follow mapped roads.';retryRoads.hidden=!n;
+    if(routes.some(eligible))loadRoads()}
+}
 const retryRoads=document.createElement('button');retryRoads.textContent='Retry road routes';retryRoads.hidden=true;routeStatus.after(retryRoads);retryRoads.onclick=()=>{failed.clear();loadRoads()};
 // Replace handlers only after the native pipe layer exists.
 inputs.forEach(e=>e.onchange=()=>{update();updatePipes();loadRoads()});
@@ -130,7 +158,7 @@ updatePipes();
 let seed=2025;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}const particles=[];for(let i=0;i<950;i++){let p=[2.052+rand()*.176,41.317+rand()*.152];if(inside(p))particles.push({p,phase:rand(),size:rand()})}
 function selectedPoint(p){if(selection==='all')return true;const g=districts[+selection].geometry;return (g.type==='Polygon'?[g.coordinates]:g.coordinates).some(r=>insideRing(p,r[0])&&!r.slice(1).some(h=>insideRing(p,h)))}
 /* ===== v2 natural-cycle visuals: thin water film, rain, evaporation, runoff, infiltration, street-following capillaries ===== */
-const NV={ready:false,pts:null,sprite:null,xs:null,xc:null,err:false};
+const NV={ready:false,pts:null,sprite:null,xs:null,xc:null,err:false,q:0,pt:0,lo:{},ema:0,gema:0,n:0,lc:0,fc:null,fx:null,fk:''};
 const CAPCLS={major:['motorway','trunk','primary'],mid:['secondary','tertiary'],minor:['minor','service']};
 function nvH(ix,iy,s){let h=Math.imul(ix,374761393)^Math.imul(iy,668265263)^Math.imul(s,1274126177);h=Math.imul(h^(h>>>13),1103515245);return((h^(h>>>16))>>>0)/4294967296}
 function nvN(x,y,s){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=nvH(ix,iy,s),b=nvH(ix+1,iy,s),c=nvH(ix,iy+1,s),d=nvH(ix+1,iy+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
@@ -138,6 +166,16 @@ function nvF(x,y){return nvN(x,y,3)*.58+nvN(x*2.1,y*2.1,11)*.3+nvN(x*4.3,y*4.3,2
 const nvSm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function nvWet(u){if(u<.10)return 1;if(u<.60)return 1-nvSm((u-.10)/.5);if(u<.80)return 0;return nvSm((u-.80)/.2)}
 function nvSoak(u){const x=(u-.08)/.84;return(x<=0||x>=1)?0:Math.pow(Math.sin(Math.PI*x),1.1)}
+
+// simplified outlines for the 'within' street filters (the full city polygon has thousands of vertices)
+function nvSimp(g,tol){const dp=pts=>{if(pts.length<5)return pts;const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;const st=[[0,pts.length-1]];while(st.length){const [a,b]=st.pop();let md=0,mi=-1;const A=pts[a],B=pts[b],dx=(B[0]-A[0])*.75,dy=B[1]-A[1],L2=dx*dx+dy*dy;for(let i=a+1;i<b;i++){const P=pts[i],px=(P[0]-A[0])*.75,py=P[1]-A[1];const t=L2?Math.max(0,Math.min(1,(px*dx+py*dy)/L2)):0,ex=px-t*dx,ey=py-t*dy,d=Math.sqrt(ex*ex+ey*ey);if(d>md){md=d;mi=i}}if(md>tol&&mi>0){keep[mi]=1;st.push([a,mi],[mi,b])}}return pts.filter((_,i)=>keep[i])};
+  const ring=r=>{const o=dp(r);return o.length>=4?o:null},poly=p=>{const o=p.map(ring).filter(Boolean);return o.length?o:null};
+  if(g.type==='Polygon'){const p=poly(g.coordinates);return p?{type:'Polygon',coordinates:p}:g}
+  const m=g.coordinates.map(poly).filter(Boolean);return m.length?{type:'MultiPolygon',coordinates:m}:g}
+const NV_SIMP={};function nvGeom(sel){const k=String(sel);return NV_SIMP[k]||(NV_SIMP[k]=nvSimp(sel==='all'?city:districts[+sel].geometry,sel==='all'?.0005:.0003))}
+// automatic quality control: if the page is struggling, step down animation detail (never back up in a session)
+function nvPerf(ms,gap,thr,t){const k=.15;NV.ema=NV.ema*(1-k)+ms*k;NV.gema=NV.gema*(1-k)+Math.min(gap,500)*k;if(++NV.n<20)return;
+  if((NV.ema>16||NV.gema>thr*2.2)&&NV.q<2&&t-NV.lc>3000){NV.q++;NV.lc=t;NV.n=0;NV.fk='';console.info('Water layers: reducing animation detail (level '+NV.q+')')}}
 // soft organic film cells (a smooth noise field over the city), built once on first use
 function nvInit(){
   if(NV.pts)return;const pts=[];
@@ -164,7 +202,7 @@ function nvLayers(){
   line('water-cap-major',CAPCLS.major,{'line-color':'#1056dd','line-opacity':.82,'line-width':W(1.5,3.4,8.5)},12);
   try{map.addLayer({id:'water-bld',type:'fill',source:'osm','source-layer':'building',minzoom:14.5,layout:{visibility:'none'},paint:{'fill-color':'#6ea8f9','fill-opacity':['interpolate',['linear'],['zoom'],14.5,0,16,.3]}},map.getLayer('building-edges')?'building-edges':undefined)}catch(e){console.warn('layer bld',e)}
   const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];
-  line('water-runoff',all,{'line-color':'#a5cdf4','line-opacity':.45,'line-width':['interpolate',['exponential',1.5],['zoom'],11,.25,14,.9,17.5,2.4]},11);
+  line('water-runoff',all,{'line-color':'#a5cdf4','line-opacity':.45,'line-width':['interpolate',['exponential',1.5],['zoom'],11,.25,14,.9,17.5,2.4]},12);
   const pat=[[1.5,7],[0,2.1,1.5,4.9],[0,4.2,1.5,2.8],[0,6.3,1.5,.7]];
   pat.forEach((d,k)=>line('water-runoff-d'+k,all,{'line-color':'#4f97e3','line-opacity':0,'line-dasharray':d,'line-width':['interpolate',['exponential',1.5],['zoom'],13,.6,15,1.2,17.5,2.6]},13,{'line-cap':'butt'}));
 }
@@ -174,7 +212,7 @@ function natureUpdate(){
     const dom=active('domestic'),run=active('runoff'),inf=active('infiltration');
     if(dom||run)nvLayers();
     if(NV.ready){
-      const w=['within',selection==='all'?city:districts[+selection].geometry];
+      const w=['within',nvGeom(selection)];
       const setF=(id,cl)=>{if(map.getLayer(id))map.setFilter(id,['all',['in',['get','class'],['literal',cl]],w])};
       setF('water-cap-minor',CAPCLS.minor);setF('water-cap-mid',CAPCLS.mid);setF('water-cap-major',CAPCLS.major);
       const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];NV_RUN.forEach(id=>setF(id,all));
@@ -210,10 +248,10 @@ function nvXsDraw(u){
 }
 function natureDraw(t,W,H){
   const rain=active('rain'),mist=active('mist'),inf=active('infiltration'),sub=active('subrun'),run=active('runoff'),dom=active('domestic');
-  const setO=(id,o)=>{if(map.getLayer(id))map.setPaintProperty(id,'line-opacity',o)};
-  if(NV.ready){
+  const setO=(id,o)=>{o=Math.round(o*50)/50;if(NV.lo[id]===o)return;NV.lo[id]=o;if(map.getLayer(id))map.setPaintProperty(id,'line-opacity',o)};
+  if(NV.ready&&t-NV.pt>=(NV.q>=2?560:280)){NV.pt=t;
     if(dom){const q=t*.0017;setO('water-cap-major',.82+.14*Math.sin(q));setO('water-cap-mid',.7+.16*Math.sin(q-1));setO('water-cap-minor',.62+.2*Math.sin(q-2))}
-    if(run){const ph=Math.floor(t/140)%4;for(let k=0;k<4;k++)setO('water-runoff-d'+k,k===ph?.85:0);setO('water-runoff',.42+.08*Math.sin(t*.0012))}
+    if(run){const ph=Math.floor(t/280)%4;for(let k=0;k<4;k++)setO('water-runoff-d'+k,NV.q>=2?0:(k===ph?.85:0));setO('water-runoff',.42+.08*Math.sin(t*.0012))}
   }
   const u=(t%8000)/8000;if(inf&&NV.xc)nvXsDraw(u);
   if(!(rain||mist||inf||sub||run))return;
@@ -223,15 +261,26 @@ function natureDraw(t,W,H){
   let fa=0;if(rain)fa=Math.max(fa,.95+.05*Math.sin(t*.0007));if(run)fa=Math.max(fa,.6);if(mist)fa=Math.max(fa,.38*(.7+.3*Math.cos(t*.0006)));if(inf)fa=Math.max(fa,nvWet(u));
   const shrink=inf&&!rain&&!run&&!mist;
   if(fa>.02&&NV.sprite){
-    const b=map.getBounds(),w0=b.getWest()-.004,e0=b.getEast()+.004,s0=b.getSouth()-.004,n0=b.getNorth()+.004,mpp=117400/Math.pow(2,z),step=z<12.4?3:(z<13.2?2:1),dia=Math.max(5,Math.min(700,136/mpp*2.7))*Math.sqrt(step);
-    for(let i=0;i<NV.pts.length;i+=step){const q=NV.pts[i];if(q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;if(selection!=='all'&&!selectedPoint(q))continue;
-      let w=q[2];w=shrink?Math.max(0,(w-(1-fa)*.7)/(1-(1-fa)*.7)):w*fa;if(w<.03)continue;
-      const p=project(q);if(!ok(p))continue;const d=dia*(pitch>10?.45+1.1*(p.y/H):1);
-      ctx.globalAlpha=Math.min(.5,.13*w*(step>1?step*.9:1));ctx.drawImage(NV.sprite,p.x-d/2,p.y-d*flat/2,d,d*flat)}
-    ctx.globalAlpha=1;
+    const sc=NV.q>=2?.34:.5,fw=Math.max(2,Math.round(W*sc)),fh=Math.max(2,Math.round(H*sc));
+    if(!NV.fc){NV.fc=document.createElement('canvas');NV.fx=NV.fc.getContext('2d')}
+    if(NV.fc.width!==fw||NV.fc.height!==fh){NV.fc.width=fw;NV.fc.height=fh;NV.fk=''}
+    const cc=map.getCenter(),fk=cc.lng.toFixed(5)+','+cc.lat.toFixed(5)+','+z.toFixed(3)+','+pitch.toFixed(1)+','+map.getBearing().toFixed(1)+','+W+','+H+'|'+selection+'|'+Math.round(fa*25)+'|'+(shrink?1:0)+'|'+NV.q;
+    if(fk!==NV.fk){NV.fk=fk;
+      const g=NV.fx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,fw,fh);g.setTransform(sc,0,0,sc,0,0);
+      const b=map.getBounds(),w0=b.getWest()-.004,e0=b.getEast()+.004,s0=b.getSouth()-.004,n0=b.getNorth()+.004,mpp=117400/Math.pow(2,z),vis=[];
+      for(let i=0;i<NV.pts.length;i++){const q=NV.pts[i];if(q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;
+        if(selection!=='all'){if(q.sk!==selection){q.sk=selection;q.sv=selectedPoint(q)}if(!q.sv)continue}vis.push(q)}
+      const step=Math.max(1,Math.ceil(vis.length/(NV.q>=1?1400:2400))),dia=Math.max(5,Math.min(700,136/mpp*2.7))*Math.sqrt(step);
+      for(let i=0;i<vis.length;i+=step){const q=vis[i];
+        let w=q[2];w=shrink?Math.max(0,(w-(1-fa)*.7)/(1-(1-fa)*.7)):w*fa;if(w<.03)continue;
+        const p=project(q);if(!ok(p))continue;const d=dia*(pitch>10?.45+1.1*(p.y/H):1);
+        g.globalAlpha=Math.min(.5,.13*w*(step>1?step*.9:1));g.drawImage(NV.sprite,p.x-d/2,p.y-d*flat/2,d,d*flat)}
+      g.globalAlpha=1;
+    }
+    ctx.drawImage(NV.fc,0,0,W,H);
   }
   // 2 · particles of each layer
-  for(const q of particles){if(!selectedPoint(q.p))continue;const p=project(q.p);if(!ok(p))continue;
+  for(let pi=0;pi<particles.length;pi+=NV.q+1){const q=particles[pi];if(selection!=='all'){if(q.sk!==selection){q.sk=selection;q.sv=selectedPoint(q.p)}if(!q.sv)continue}const p=project(q.p);if(!ok(p))continue;
     if(rain){const ph=(q.phase+t*.00032)%1;
       if(ph<.8){const f=ph/.8,y=p.y-130*(1-f),dx=9*(1-f);ctx.strokeStyle=`rgba(43,140,222,${.18+.5*Math.sin(f*Math.PI)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.x-dx-4,y-20);ctx.lineTo(p.x-dx,y);ctx.stroke()}
       else{const f=(ph-.8)/.2,r=2+11*f;ctx.strokeStyle=`rgba(43,140,222,${.55*(1-f)})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*flat,0,0,7);ctx.stroke();ctx.beginPath();ctx.ellipse(p.x,p.y,r*.5,r*.5*flat,0,0,7);ctx.stroke()}}
@@ -242,12 +291,11 @@ function natureDraw(t,W,H){
     if(sub){const f=(q.phase+t*.00019)%1;ctx.beginPath();ctx.moveTo(p.x-12+f*18,p.y+5);ctx.lineTo(p.x-5+f*18,p.y+8);ctx.strokeStyle=`rgba(95,164,203,${.18+.45*Math.sin(f*Math.PI)})`;ctx.lineWidth=1.7;ctx.stroke()}}
   // 3 · infiltration: saturated-soil stipple that fades in as the film sinks away
   if(inf){const sa=nvSoak(u);if(sa>.03){const b=map.getBounds(),w0=b.getWest(),e0=b.getEast(),s0=b.getSouth(),n0=b.getNorth(),rad=.9+Math.max(0,z-11)*.2;
-    for(let i=0;i<NV.pts.length;i+=2){const q=NV.pts[i];if(q[2]<.35||q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;if(selection!=='all'&&!selectedPoint(q))continue;const p=project(q);if(!ok(p))continue;
+    for(let i=0;i<NV.pts.length;i+=2*(NV.q+1)){const q=NV.pts[i];if(q[2]<.35||q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;if(selection!=='all'){if(q.sk!==selection){q.sk=selection;q.sv=selectedPoint(q)}if(!q.sv)continue}const p=project(q);if(!ok(p))continue;
       ctx.fillStyle=`rgba(50,112,205,${sa*(.25+.6*((q[3]+sa*.5)%1))})`;ctx.beginPath();ctx.arc(p.x,p.y,rad*(1-.3*(1-sa)),0,7);ctx.fill()}}}
 }
-let last=0;let wasActive=false;function frame(t){requestAnimationFrame(frame);if(t-last<65)return;last=t;const enabled=inputs.some(e=>e.checked && e.dataset.key!=='district');if(!enabled&&!wasActive)return;wasActive=enabled;const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,ratio=1; if(!W||!H)return;if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);if(!enabled)return;
-if(routes.some(r=>active(r.key)))map.setPaintProperty('water-pipes-layer','line-width',pipeWidth(t));
-try{natureDraw(t,W,H)}catch(e){if(!NV.err){NV.err=true;console.warn('natureDraw',e)}}}
+let last=0;let wasActive=false;function frame(t){requestAnimationFrame(frame);const thr=NV.q>=2?130:(NV.q>=1?100:65),gap=t-last;if(gap<thr)return;last=t;const enabled=inputs.some(e=>e.checked && e.dataset.key!=='district');if(!enabled&&!wasActive)return;wasActive=enabled;const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,ratio=1; if(!W||!H)return;if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);if(!enabled)return;
+const t0=performance.now();try{natureDraw(t,W,H)}catch(e){if(!NV.err){NV.err=true;console.warn('natureDraw',e)}}try{pipePulse(t,W,H)}catch(e){if(!NV.perr){NV.perr=true;console.warn('pipePulse',e)}}nvPerf(performance.now()-t0,gap,thr,t)}
 requestAnimationFrame(frame);
 }
 
