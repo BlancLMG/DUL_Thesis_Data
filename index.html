@@ -79,9 +79,9 @@ add('reuse',[prat,[2.025,41.379]],26.9,{fadeEnd:true});
 // Marine outfalls are deliberately not snapped to land roads.
 add('discharge',[besos,[2.263,41.392]],128,{fadeEnd:true,marine:true});
 add('discharge',[prat,[2.164,41.284]],46,{fadeEnd:true,marine:true});
-const fc=features=>({type:'FeatureCollection',features});map.addSource('water-districts',{type:'geojson',data:fc([])});map.addLayer({id:'water-district-outline',type:'line',source:'water-districts',paint:{'line-color':'#358ec1','line-width':1.2,'line-opacity':.65}});map.addLayer({id:'water-road-sheen',type:'line',source:'osm','source-layer':'transportation',filter:['!',['in',['get','class'],['literal',['rail','ferry','aerialway']]]],paint:{'line-color':'#62c5ef','line-width':['interpolate',['linear'],['zoom'],10,0.2,14,1.3,17,3.5],'line-opacity':0}},'buildings');
-map.addLayer({id:'water-infiltration',type:'line',source:'osm','source-layer':'transportation',filter:['!',['in',['get','class'],['literal',['rail','ferry','aerialway']]]],paint:{'line-color':'#369bcf','line-width':['interpolate',['linear'],['zoom'],10,0.5,14,2,17,4],'line-opacity':0}},'buildings');
-function update(){map.getSource('water-districts').setData(fc(active('district')?chosen().map(d=>({type:'Feature',properties:{},geometry:d.geometry})):[]));map.setPaintProperty('water-road-sheen','line-opacity',active('runoff')?.42:0);map.setPaintProperty('water-infiltration','line-opacity',active('infiltration')?.55:0)}
+const fc=features=>({type:'FeatureCollection',features});map.addSource('water-districts',{type:'geojson',data:fc([])});map.addLayer({id:'water-district-outline',type:'line',source:'water-districts',paint:{'line-color':'#358ec1','line-width':1.2,'line-opacity':.65}});
+
+function update(){map.getSource('water-districts').setData(fc(active('district')?chosen().map(d=>({type:'Feature',properties:{},geometry:d.geometry})):[]));natureUpdate()}
 inputs.forEach(e=>e.onchange=update);document.getElementById('allwater').onclick=()=>{inputs.forEach(e=>e.checked=true);update()};document.getElementById('nowater').onclick=()=>{inputs.forEach(e=>e.checked=false);update()};update();
 function project(p){return map.project(p)}
 // Native geographic line geometry, draped by MapLibre with the terrain.
@@ -129,9 +129,125 @@ for(const id of ['allwater','nowater']){const el=document.getElementById(id),old
 updatePipes();
 let seed=2025;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}const particles=[];for(let i=0;i<950;i++){let p=[2.052+rand()*.176,41.317+rand()*.152];if(inside(p))particles.push({p,phase:rand(),size:rand()})}
 function selectedPoint(p){if(selection==='all')return true;const g=districts[+selection].geometry;return (g.type==='Polygon'?[g.coordinates]:g.coordinates).some(r=>insideRing(p,r[0])&&!r.slice(1).some(h=>insideRing(p,h)))}
-let last=0;let wasActive=false;function frame(t){requestAnimationFrame(frame);if(t-last<65)return;last=t;const enabled=inputs.some(e=>e.checked && e.dataset.key!=='district' && e.dataset.key!=='runoff');if(!enabled&&!wasActive)return;wasActive=enabled;const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,ratio=1; if(!W||!H)return;if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);if(!enabled)return;
+/* ===== v2 natural-cycle visuals: thin water film, rain, evaporation, runoff, infiltration, street-following capillaries ===== */
+const NV={ready:false,pts:null,sprite:null,xs:null,xc:null,err:false};
+const CAPCLS={major:['motorway','trunk','primary'],mid:['secondary','tertiary'],minor:['minor','service']};
+function nvH(ix,iy,s){let h=Math.imul(ix,374761393)^Math.imul(iy,668265263)^Math.imul(s,1274126177);h=Math.imul(h^(h>>>13),1103515245);return((h^(h>>>16))>>>0)/4294967296}
+function nvN(x,y,s){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=nvH(ix,iy,s),b=nvH(ix+1,iy,s),c=nvH(ix,iy+1,s),d=nvH(ix+1,iy+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function nvF(x,y){return nvN(x,y,3)*.58+nvN(x*2.1,y*2.1,11)*.3+nvN(x*4.3,y*4.3,23)*.12}
+const nvSm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function nvWet(u){if(u<.10)return 1;if(u<.60)return 1-nvSm((u-.10)/.5);if(u<.80)return 0;return nvSm((u-.80)/.2)}
+function nvSoak(u){const x=(u-.08)/.84;return(x<=0||x>=1)?0:Math.pow(Math.sin(Math.PI*x),1.1)}
+// soft organic film cells (a smooth noise field over the city), built once on first use
+function nvInit(){
+  if(NV.pts)return;const pts=[];
+  for(let lon=2.052;lon<2.228;lon+=.0016)for(let lat=41.317;lat<41.469;lat+=.0012){
+    const k1=Math.round(lon*1e4),k2=Math.round(lat*1e4);
+    const p=[lon+(nvH(k1,k2,5)-.5)*.0010,lat+(nvH(k2,k1,9)-.5)*.0008];
+    if(!inside(p))continue;
+    const n=nvF(lon*70,lat*85),w=Math.max(0,Math.min(1,(n-.36)/.30));
+    if(w>.02)pts.push([p[0],p[1],w*w*(3-2*w),nvH(k1,k2,1)]);
+  }
+  NV.pts=pts;
+  const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(120,178,240,1)');gr.addColorStop(.5,'rgba(130,185,240,.55)');gr.addColorStop(1,'rgba(140,190,242,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);NV.sprite=s;
+}
+// native street layers (follow OpenStreetMap streets, width by street class, draped on the terrain)
+function nvLayers(){
+  if(NV.ready)return;NV.ready=true;
+  const before=map.getLayer('water-pipes-layer')?'water-pipes-layer':undefined;
+  const cls=['match',['get','class'],'service',.6,1];
+  const W=(a,b,c)=>['interpolate',['exponential',1.5],['zoom'],13,['*',cls,a],15,['*',cls,b],17.5,['*',cls,c]];
+  const line=(id,cl,paint,minzoom,layout={})=>{try{map.addLayer({id,type:'line',source:'osm','source-layer':'transportation',minzoom,filter:['in',['get','class'],['literal',cl]],layout:{'line-cap':'round','line-join':'round',visibility:'none',...layout},paint},before)}catch(e){console.warn('layer',id,e)}};
+  line('water-cap-minor',CAPCLS.minor,{'line-color':'#6ea8f9','line-opacity':.6,'line-width':W(.5,1.4,3.6)},13.5);
+  line('water-cap-mid',CAPCLS.mid,{'line-color':'#3e84f0','line-opacity':.7,'line-width':W(.9,2.3,6)},12.5);
+  line('water-cap-major',CAPCLS.major,{'line-color':'#1056dd','line-opacity':.82,'line-width':W(1.5,3.4,8.5)},12);
+  try{map.addLayer({id:'water-bld',type:'fill',source:'osm','source-layer':'building',minzoom:14.5,layout:{visibility:'none'},paint:{'fill-color':'#6ea8f9','fill-opacity':['interpolate',['linear'],['zoom'],14.5,0,16,.3]}},map.getLayer('building-edges')?'building-edges':undefined)}catch(e){console.warn('layer bld',e)}
+  const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];
+  line('water-runoff',all,{'line-color':'#a5cdf4','line-opacity':.45,'line-width':['interpolate',['exponential',1.5],['zoom'],11,.25,14,.9,17.5,2.4]},11);
+  const pat=[[1.5,7],[0,2.1,1.5,4.9],[0,4.2,1.5,2.8],[0,6.3,1.5,.7]];
+  pat.forEach((d,k)=>line('water-runoff-d'+k,all,{'line-color':'#4f97e3','line-opacity':0,'line-dasharray':d,'line-width':['interpolate',['exponential',1.5],['zoom'],13,.6,15,1.2,17.5,2.6]},13,{'line-cap':'butt'}));
+}
+const NV_RUN=['water-runoff','water-runoff-d0','water-runoff-d1','water-runoff-d2','water-runoff-d3'],NV_CAP=['water-cap-minor','water-cap-mid','water-cap-major','water-bld'];
+function natureUpdate(){
+  try{
+    const dom=active('domestic'),run=active('runoff'),inf=active('infiltration');
+    if(dom||run)nvLayers();
+    if(NV.ready){
+      const w=['within',selection==='all'?city:districts[+selection].geometry];
+      const setF=(id,cl)=>{if(map.getLayer(id))map.setFilter(id,['all',['in',['get','class'],['literal',cl]],w])};
+      setF('water-cap-minor',CAPCLS.minor);setF('water-cap-mid',CAPCLS.mid);setF('water-cap-major',CAPCLS.major);
+      const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];NV_RUN.forEach(id=>setF(id,all));
+      const vis=(id,on)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')};
+      NV_CAP.forEach(id=>vis(id,dom));NV_RUN.forEach(id=>vis(id,run));
+    }
+    if(inf&&!NV.xs)nvXs();if(NV.xs)NV.xs.style.display=inf?'block':'none';
+  }catch(e){console.warn('natureUpdate',e)}
+}
+// cross-section card: surface water sinking into the soil and the aquifer
+function nvXs(){
+  const st=document.createElement('style');st.textContent='#xsec{position:absolute;left:18px;bottom:40px;z-index:5;width:464px;background:rgba(255,255,255,.97);border:1px solid #dce5eb;border-radius:12px;padding:12px 12px 10px;box-shadow:0 6px 30px #23374b18;font:12px Arial,sans-serif;color:#202b36;pointer-events:none}#xsec b{font-size:13px}#xsec small{display:block;color:#647583;margin:2px 0 8px}#xsec canvas{display:block;border-radius:8px}@media(max-height:760px){#xsec{display:none!important}}';document.head.append(st);
+  const d=document.createElement('div');d.id='xsec';d.innerHTML='<b>Cross-section · illustrative</b><small>Surface water soaks through the soil into the aquifer</small><canvas width="440" height="236"></canvas>';document.body.append(d);
+  NV.xs=d;NV.xc=d.querySelector('canvas').getContext('2d');
+}
+function nvXsDraw(u){
+  const c=NV.xc;if(!c)return;const w=440,h=236,ys0=78,wt=nvWet(u),sa=nvSoak(u),lvl=.5+.5*Math.sin(2*Math.PI*(u-.3)),sf=x=>ys0+2.4*Math.sin(x/26),aq=172-8*lvl;
+  c.clearRect(0,0,w,h);
+  c.beginPath();c.moveTo(0,sf(0));for(let x=0;x<=w;x+=8)c.lineTo(x,sf(x));c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fillStyle='#eeece8';c.fill();
+  c.fillStyle='rgba(176,166,150,.8)';for(let i=0;i<220;i++){const x=6+nvH(i,1,2)*(w-12),y=ys0+10+nvH(i,2,2)*(aq-ys0-16);c.beginPath();c.arc(x,y,.7+nvH(i,3,2)*1.1,0,7);c.fill()}
+  c.strokeStyle='rgba(196,188,174,.7)';c.lineWidth=.8;[112,142].forEach(y=>{c.beginPath();for(let x=0;x<=w;x+=10)c.lineTo(x,y+2.4*Math.sin(x/40+y));c.stroke()});
+  c.beginPath();c.moveTo(0,aq);for(let x=0;x<=w;x+=6)c.lineTo(x,aq+1.4*Math.sin(x/18+u*Math.PI*4));c.lineTo(w,206);c.lineTo(0,206);c.closePath();c.fillStyle='rgba(150,198,244,.55)';c.fill();
+  c.strokeStyle='#4686dc';c.lineWidth=1.3;c.beginPath();for(let x=0;x<=w;x+=6)c.lineTo(x,aq+1.4*Math.sin(x/18+u*Math.PI*4));c.stroke();
+  c.strokeStyle='#788090';c.lineWidth=1.5;c.beginPath();c.moveTo(0,208);c.lineTo(w,208);c.stroke();c.lineWidth=.8;for(let x=0;x<w;x+=10){c.beginPath();c.moveTo(x,208);c.lineTo(x-5,216);c.stroke()}
+  if(wt>.02){c.beginPath();c.moveTo(0,sf(0));for(let x=0;x<=w;x+=5)c.lineTo(x,sf(x)-3*wt-1*wt*Math.sin(x/8-u*Math.PI*6));for(let x=w;x>=0;x-=8)c.lineTo(x,sf(x));c.closePath();c.fillStyle=`rgba(150,198,244,${.8*wt})`;c.fill();
+    c.strokeStyle=`rgba(70,134,220,${.9*wt})`;c.lineWidth=1.2;c.beginPath();for(let x=0;x<=w;x+=5)c.lineTo(x,sf(x)-3*wt-1*wt*Math.sin(x/8-u*Math.PI*6));c.stroke()}
+  const n=26;for(let i=0;i<n;i++){const ph=(i*.6180339)%1,q=(u*2+ph)%1,x=16+(i+.5)*(w-110)/n+5*Math.sin(q*9+i),top=sf(x),y=top+q*(aq-top-2),al=nvSm(q/.08)*(1-nvSm((q-.9)/.1))*(.3+.7*sa+.3*wt),r=2.6-1.1*q;
+    c.fillStyle=`rgba(64,128,216,${Math.min(1,al)})`;c.beginPath();c.moveTo(x,y-r*2);c.quadraticCurveTo(x+r*1.1,y-r*.4,x+r,y);c.quadraticCurveTo(x,y+r*1.3,x-r,y);c.quadraticCurveTo(x-r*1.1,y-r*.4,x,y-r*2);c.fill();
+    if(q>.93){const e=(q-.93)/.07;c.strokeStyle=`rgba(64,128,216,${.7*(1-e)})`;c.lineWidth=1;c.beginPath();c.ellipse(x,aq,6*e,1.5*e,0,0,7);c.stroke()}}
+  const wx=w-46;c.strokeStyle='#788090';c.lineWidth=1.5;c.beginPath();c.moveTo(wx-6,ys0-26);c.lineTo(wx-6,206);c.moveTo(wx+6,ys0-26);c.lineTo(wx+6,206);c.stroke();
+  c.fillStyle='rgba(110,165,230,.55)';c.fillRect(wx-5,aq+2,10,206-aq-2);c.fillStyle='#3c4862';c.fillRect(wx-8,ys0-34,16,8);c.strokeStyle='#1056dd';c.lineWidth=1.6;c.beginPath();c.arc(wx,ys0-40,4.5,0,7);c.stroke();
+  c.font='bold 11px Arial';c.fillStyle='#1056dd';c.fillText('Well',wx-12,ys0-50);c.fillStyle='#4f8fe0';c.fillText('Surface water',10,ys0-20);c.fillStyle='#8a806c';c.fillText('Soil',10,ys0+62);c.fillStyle='#2f6fc4';c.fillText('Aquifer',10,aq+30);
+}
+function natureDraw(t,W,H){
+  const rain=active('rain'),mist=active('mist'),inf=active('infiltration'),sub=active('subrun'),run=active('runoff'),dom=active('domestic');
+  const setO=(id,o)=>{if(map.getLayer(id))map.setPaintProperty(id,'line-opacity',o)};
+  if(NV.ready){
+    if(dom){const q=t*.0017;setO('water-cap-major',.82+.14*Math.sin(q));setO('water-cap-mid',.7+.16*Math.sin(q-1));setO('water-cap-minor',.62+.2*Math.sin(q-2))}
+    if(run){const ph=Math.floor(t/140)%4;for(let k=0;k<4;k++)setO('water-runoff-d'+k,k===ph?.85:0);setO('water-runoff',.42+.08*Math.sin(t*.0012))}
+  }
+  const u=(t%8000)/8000;if(inf&&NV.xc)nvXsDraw(u);
+  if(!(rain||mist||inf||sub||run))return;
+  nvInit();
+  const z=map.getZoom(),pitch=map.getPitch(),flat=.35+.65*(1-pitch/70),ok=p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>-20&&p.y>-20&&p.x<W+20&&p.y<H+20;
+  // 1 · the thin film of water on the ground (shared by every natural-cycle layer)
+  let fa=0;if(rain)fa=Math.max(fa,.95+.05*Math.sin(t*.0007));if(run)fa=Math.max(fa,.6);if(mist)fa=Math.max(fa,.38*(.7+.3*Math.cos(t*.0006)));if(inf)fa=Math.max(fa,nvWet(u));
+  const shrink=inf&&!rain&&!run&&!mist;
+  if(fa>.02&&NV.sprite){
+    const b=map.getBounds(),w0=b.getWest()-.004,e0=b.getEast()+.004,s0=b.getSouth()-.004,n0=b.getNorth()+.004,mpp=117400/Math.pow(2,z),step=z<12.4?3:(z<13.2?2:1),dia=Math.max(5,Math.min(700,136/mpp*2.7))*Math.sqrt(step);
+    for(let i=0;i<NV.pts.length;i+=step){const q=NV.pts[i];if(q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;if(selection!=='all'&&!selectedPoint(q))continue;
+      let w=q[2];w=shrink?Math.max(0,(w-(1-fa)*.7)/(1-(1-fa)*.7)):w*fa;if(w<.03)continue;
+      const p=project(q);if(!ok(p))continue;const d=dia*(pitch>10?.45+1.1*(p.y/H):1);
+      ctx.globalAlpha=Math.min(.5,.13*w*(step>1?step*.9:1));ctx.drawImage(NV.sprite,p.x-d/2,p.y-d*flat/2,d,d*flat)}
+    ctx.globalAlpha=1;
+  }
+  // 2 · particles of each layer
+  for(const q of particles){if(!selectedPoint(q.p))continue;const p=project(q.p);if(!ok(p))continue;
+    if(rain){const ph=(q.phase+t*.00032)%1;
+      if(ph<.8){const f=ph/.8,y=p.y-130*(1-f),dx=9*(1-f);ctx.strokeStyle=`rgba(43,140,222,${.18+.5*Math.sin(f*Math.PI)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.x-dx-4,y-20);ctx.lineTo(p.x-dx,y);ctx.stroke()}
+      else{const f=(ph-.8)/.2,r=2+11*f;ctx.strokeStyle=`rgba(43,140,222,${.55*(1-f)})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*flat,0,0,7);ctx.stroke();ctx.beginPath();ctx.ellipse(p.x,p.y,r*.5,r*.5*flat,0,0,7);ctx.stroke()}}
+    if(mist&&q.size>.45){const f=(q.phase+t*.00009)%1,x0=p.x,y0=p.y-f*70;ctx.strokeStyle=`rgba(96,165,235,${Math.sin(f*Math.PI)*.5})`;ctx.lineWidth=1.1;ctx.beginPath();for(let k=0;k<=6;k++){const xx=x0+5*Math.sin(k*.9+q.phase*20+t*.0013),yy=y0-k*9;k?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.stroke();
+      ctx.beginPath();ctx.arc(x0+3,y0-60*f-6,1.3+q.size*1.4,0,7);ctx.stroke()}
+    if(inf){const wt=nvWet(u),sa=nvSoak(u),f=(q.phase*3+u*2)%1,r=9*(1-f);ctx.strokeStyle=`rgba(40,115,210,${Math.sin(f*Math.PI)*.55*(.3+.7*wt+.3*sa)})`;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(p.x,p.y,r,r*flat*.9,0,0,7);ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,1.4*(1-f),0,7);ctx.fillStyle=ctx.strokeStyle;ctx.fill()}
+    if(run&&q.size<.55){const f=(q.phase+t*.00005)%1,x=p.x-34*f,y=p.y-10*f;ctx.strokeStyle=`rgba(110,170,236,${Math.sin(f*Math.PI)*.55})`;ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(x-4,y);ctx.quadraticCurveTo(x-2,y-1.8,x,y);ctx.quadraticCurveTo(x+2,y+1.8,x+4,y);ctx.stroke()}
+    if(sub){const f=(q.phase+t*.00019)%1;ctx.beginPath();ctx.moveTo(p.x-12+f*18,p.y+5);ctx.lineTo(p.x-5+f*18,p.y+8);ctx.strokeStyle=`rgba(95,164,203,${.18+.45*Math.sin(f*Math.PI)})`;ctx.lineWidth=1.7;ctx.stroke()}}
+  // 3 · infiltration: saturated-soil stipple that fades in as the film sinks away
+  if(inf){const sa=nvSoak(u);if(sa>.03){const b=map.getBounds(),w0=b.getWest(),e0=b.getEast(),s0=b.getSouth(),n0=b.getNorth(),rad=.9+Math.max(0,z-11)*.2;
+    for(let i=0;i<NV.pts.length;i+=2){const q=NV.pts[i];if(q[2]<.35||q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;if(selection!=='all'&&!selectedPoint(q))continue;const p=project(q);if(!ok(p))continue;
+      ctx.fillStyle=`rgba(50,112,205,${sa*(.25+.6*((q[3]+sa*.5)%1))})`;ctx.beginPath();ctx.arc(p.x,p.y,rad*(1-.3*(1-sa)),0,7);ctx.fill()}}}
+}
+let last=0;let wasActive=false;function frame(t){requestAnimationFrame(frame);if(t-last<65)return;last=t;const enabled=inputs.some(e=>e.checked && e.dataset.key!=='district');if(!enabled&&!wasActive)return;wasActive=enabled;const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,ratio=1; if(!W||!H)return;if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);if(!enabled)return;
 if(routes.some(r=>active(r.key)))map.setPaintProperty('water-pipes-layer','line-width',pipeWidth(t));
-const rain=active('rain'),mist=active('mist'),inf=active('infiltration'),sub=active('subrun');if(inf){const f=(t%2400)/2400;map.setPaintProperty('water-infiltration','line-opacity',.62*Math.pow(1-f,1.4));}if(!rain&&!mist&&!inf&&!sub)return;for(const q of particles){if(!selectedPoint(q.p))continue;let p=project(q.p);if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.y<0||p.x>W||p.y>H)continue;let phase=(q.phase+t*.00032)%1;if(rain){let y=p.y-120*(1-phase);ctx.strokeStyle=`rgba(43,151,213,${.23+.53*Math.sin(phase*Math.PI)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.x-4,y-19);ctx.lineTo(p.x,y);ctx.stroke()}if(mist){let f=(q.phase+t*.000075)%1,r=15+q.size*25+f*14;let g=ctx.createRadialGradient(p.x,p.y-f*49,0,p.x,p.y-f*49,r);g.addColorStop(0,`rgba(96,173,210,${.31*Math.sin(f*Math.PI)})`);g.addColorStop(1,'rgba(96,173,210,0)');ctx.fillStyle=g;ctx.fillRect(p.x-r,p.y-f*49-r,r*2,r*2)}if(inf){let f=(t%2400)/2400;ctx.beginPath();ctx.ellipse(p.x,p.y+f*9,3+f*2,1.6,0,0,Math.PI*2);ctx.fillStyle=`rgba(49,151,214,${.35*(1-f)})`;ctx.fill();}if(sub){let f=(q.phase+t*.00019)%1;ctx.beginPath();ctx.moveTo(p.x-12+f*18,p.y+5);ctx.lineTo(p.x-5+f*18,p.y+8);ctx.strokeStyle=`rgba(95,164,203,${.18+.45*Math.sin(f*Math.PI)})`;ctx.lineWidth=1.7;ctx.stroke();}}}
+try{natureDraw(t,W,H)}catch(e){if(!NV.err){NV.err=true;console.warn('natureDraw',e)}}}
 requestAnimationFrame(frame);
 }
 
