@@ -102,9 +102,10 @@ function buildPipe(r){
 for(const r of routes.filter(r=>r.marine))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
 // Pipe widths are now static (cheap for the GPU). The travelling double bulge is drawn on the canvas, only for active routes.
-function pipeWidth(t){return['interpolate',['exponential',1.45],['zoom'],10.8,1.4,13.6,4.4,17.5,12]}
+const PIPE_STOPS=[[10.8,4],[13.6,7],[15.5,10],[17.5,15]];
+function pipeWidth(t){return['interpolate',['linear'],['zoom'],...PIPE_STOPS.flat()]}
 const PIPE_PULSE=[[0,1],[80,1.08],[160,1.28],[240,1.08],[320,1],[405,1.13],[490,1]];
-function pipePx(z){const S=[[10.8,1.4],[13.6,4.4],[17.5,12]];if(z<=S[0][0])return S[0][1];if(z>=S[2][0])return S[2][1];const i=z<S[1][0]?0:1,a=S[i][0],b=S[i+1][0],f=(Math.pow(1.45,z-a)-1)/(Math.pow(1.45,b-a)-1);return S[i][1]+(S[i+1][1]-S[i][1])*f}
+function pipePx(z){const S=PIPE_STOPS;if(z<=S[0][0])return S[0][1];for(let i=1;i<S.length;i++)if(z<=S[i][0]){const a=S[i-1],b=S[i];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return S[S.length-1][1]}
 function pulseAt(p){for(let i=1;i<PIPE_PULSE.length;i++)if(p<=PIPE_PULSE[i][0]){const a=PIPE_PULSE[i-1],b=PIPE_PULSE[i];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0])}return 1}
 function pipeAt(l,d){let lo=1,hi=l.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(l.cum[m]<d)lo=m+1;else hi=m}const a=l.coords[lo-1],b=l.coords[lo],seg=l.cum[lo]-l.cum[lo-1],f=seg>0?(d-l.cum[lo-1])/seg:0;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function pipePulse(t,W,H){
@@ -194,12 +195,11 @@ function nvInit(){
 function nvLayers(){
   if(NV.ready)return;NV.ready=true;
   const before=map.getLayer('water-pipes-layer')?'water-pipes-layer':undefined;
-  const cls=['match',['get','class'],'service',.6,1];
-  const W=(a,b,c)=>['interpolate',['exponential',1.5],['zoom'],13,['*',cls,a],15,['*',cls,b],17.5,['*',cls,c]];
+  const W=(a,b,c,d)=>['interpolate',['linear'],['zoom'],11,a,13.6,b,15.5,c,17.5,d];
   const line=(id,cl,paint,minzoom,layout={})=>{try{map.addLayer({id,type:'line',source:'osm','source-layer':'transportation',minzoom,filter:['in',['get','class'],['literal',cl]],layout:{'line-cap':'round','line-join':'round',visibility:'none',...layout},paint},before)}catch(e){console.warn('layer',id,e)}};
-  line('water-cap-minor',CAPCLS.minor,{'line-color':'#6ea8f9','line-opacity':.6,'line-width':W(.5,1.4,3.6)},13.5);
-  line('water-cap-mid',CAPCLS.mid,{'line-color':'#3e84f0','line-opacity':.7,'line-width':W(.9,2.3,6)},12.5);
-  line('water-cap-major',CAPCLS.major,{'line-color':'#1056dd','line-opacity':.82,'line-width':W(1.5,3.4,8.5)},12);
+  line('water-cap-minor',CAPCLS.minor,{'line-color':'#6ea8f9','line-opacity':.85,'line-width':W(2,2.6,3.6,5.5)},11);
+  line('water-cap-mid',CAPCLS.mid,{'line-color':'#3e84f0','line-opacity':.9,'line-width':W(3,4.2,6,9)},10.8);
+  line('water-cap-major',CAPCLS.major,{'line-color':'#1056dd','line-opacity':.92,'line-width':W(3,4.2,6,9)},10.8);
   try{map.addLayer({id:'water-bld',type:'fill',source:'osm','source-layer':'building',minzoom:14.5,layout:{visibility:'none'},paint:{'fill-color':'#6ea8f9','fill-opacity':['interpolate',['linear'],['zoom'],14.5,0,16,.3]}},map.getLayer('building-edges')?'building-edges':undefined)}catch(e){console.warn('layer bld',e)}
   const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];
   line('water-runoff',all,{'line-color':'#a5cdf4','line-opacity':.45,'line-width':['interpolate',['exponential',1.5],['zoom'],11,.25,14,.9,17.5,2.4]},12);
@@ -250,7 +250,7 @@ function natureDraw(t,W,H){
   const rain=active('rain'),mist=active('mist'),inf=active('infiltration'),sub=active('subrun'),run=active('runoff'),dom=active('domestic');
   const setO=(id,o)=>{o=Math.round(o*50)/50;if(NV.lo[id]===o)return;NV.lo[id]=o;if(map.getLayer(id))map.setPaintProperty(id,'line-opacity',o)};
   if(NV.ready&&t-NV.pt>=(NV.q>=2?560:280)){NV.pt=t;
-    if(dom){const q=t*.0017;setO('water-cap-major',.82+.14*Math.sin(q));setO('water-cap-mid',.7+.16*Math.sin(q-1));setO('water-cap-minor',.62+.2*Math.sin(q-2))}
+    if(dom){const q=t*.0017;setO('water-cap-major',.9+.08*Math.sin(q));setO('water-cap-mid',.86+.1*Math.sin(q-1));setO('water-cap-minor',.8+.12*Math.sin(q-2))}
     if(run){const ph=Math.floor(t/280)%4;for(let k=0;k<4;k++)setO('water-runoff-d'+k,NV.q>=2?0:(k===ph?.85:0));setO('water-runoff',.42+.08*Math.sin(t*.0012))}
   }
   const u=(t%8000)/8000;if(inf&&NV.xc)nvXsDraw(u);
