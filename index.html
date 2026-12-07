@@ -286,8 +286,8 @@ function fvSchedule(){
   const S=FV.S;if(!S)return;const sel=selection==='all'?-1:+selection,dom=active('domestic'),n=S.n,t=new Float32Array(n),off=Math.max(0,(FV.readyAt-FV.A)/1000);
   // colour code: each district keeps its flow-intensity colour (lighter on the secondary streets)
   const vals=districts.map(d=>d.values[3]),vmin=Math.min(...vals),vmax=Math.max(...vals);
-  const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return l?l.color:interpPalette(.1+.9*(vals[i]-vmin)/((vmax-vmin)||1))});
-  FV.qcol=[];for(let q=0;q<districts.length*2;q++){const c=dcol[q>>1];FV.qcol.push(q&1?mixColor(c,'#ffffff',.22):c)}
+  const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return interpPalette(.5+.5*(vals[i]-vmin)/((vmax-vmin)||1))});
+  FV.qcol=[];for(let q=0;q<districts.length*2;q++){const c=dcol[q>>1];FV.qcol.push(c)}
   FV.colFn=q=>FV.qcol[q];
   // the water fans out from the two distribution hubs across every street, nearest streets first
   const tri=facilityData.find(f=>f.name==='Trinitat'&&f.coordinates),hubs=[fontsanta,tri?tri.coordinates:fontsanta].map(c=>map.project(c));
@@ -328,14 +328,14 @@ function fvFrame(ts){
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
   if(FV.order){
     const raw=Math.floor(now/.04)+1,b=Math.min(FV.nb,raw),cl=v=>Math.max(0,Math.min(FV.nb,v));
-    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,2.4,1.5,FV.colFn);FV.bp=b}
+    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,2.8,2,FV.colFn);FV.bp=b}
     if(raw<FV.nb+10){
-      fvRange(fctx,cl(raw-10),cl(raw-4),4.8,3.8,'rgba(150,205,255,.35)');
-      fvRange(fctx,cl(raw-4),b,4.2,3.2,'rgba(225,242,255,.8)')}
+      fvRange(fctx,cl(raw-10),cl(raw-4),5,4,'rgba(60,130,255,.35)');
+      fvRange(fctx,cl(raw-4),b,3.6,2.8,'rgba(120,175,255,.9)')}
   }
   fctx.lineCap=fctx.lineJoin='round';
   for(const p of lines){
-    if(p.key==='domestic'&&p.district>=0)continue;
+    if(p.district>=0&&FV.order)continue;
     fvPx(p);const dur=trunkDur(p.total),start=Math.max(0,((p.born||0)-FV.A)/1000),u=Math.max(0,Math.min(1,(now-start)/dur));
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
@@ -598,6 +598,7 @@ function getBadge(i){
 }
 function zoomCluster(b){
   const i=b._z;if(!i)return;close();const cz=window.__cityZoom&&window.__cityZoom();
+  if((b._items||[]).length>=8&&window.__goCity&&window.__goCity())return;
   const dz=Math.max(.8,Math.min(6,Math.log2(62/Math.max(i.md,.5)))),target=Math.min(cz||14.7,i.z+dz);
   if(window.__zoomTo)window.__zoomTo(i.c,target);else map.flyTo({center:i.c,zoom:target,duration:1800,essential:true});
 }
@@ -697,6 +698,7 @@ function flyTo(map,t){
   map.flyTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,duration:2200,curve:1.6,essential:true});
 }
 window.__cityZoom=()=>{if(!lastMap)return null;const t=viewTarget(lastMap,'city');return t?t.zoom:null};
+window.__goCity=()=>{if(!lastMap)return false;activeMapView='city';animNext=true;fitCurrentView(lastMap);return true};
 window.__zoomTo=(c,z,cb)=>{if(lastMap){chipView=null;syncChips();flyTo(lastMap,{center:{lng:c[0],lat:c[1]},zoom:z,cb})}};
 let chipView=null;window.__isCityView=()=>chipView==='city';
 const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:5'],['city','City','City scale · Barcelona and its districts','city']];
