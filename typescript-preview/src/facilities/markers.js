@@ -67,7 +67,7 @@ function applySize(sz){if(sz===curSize)return;curSize=sz;for(const x of entries)
 function relax(P,s){const Q=P.map(p=>[p[0],p[1]]),m=s+4;for(let it=0;it<80;it++){for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){let dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1],dd=Math.hypot(dx,dy);if(dd<1e-6){dx=Math.cos(i*2.4+j);dy=Math.sin(i*2.4+j);dd=1}if(dd<m){const k=(m-dd)/2/dd;Q[i][0]-=dx*k;Q[i][1]-=dy*k;Q[j][0]+=dx*k;Q[j][1]+=dy*k}}for(let i=0;i<Q.length;i++){Q[i][0]+=(P[i][0]-Q[i][0])*.03;Q[i][1]+=(P[i][1]-Q[i][1])*.03}}return Q}
 const SPREAD_Z=11;
 function clusterPass(){
-  const shifts=[],zoomNow=map.getZoom(),sz=Math.round(Math.max(26,Math.min(44,44-18*(zoomNow-9.5)/1.5))),spreadMode=zoomNow>=SPREAD_Z||(zoomNow>=10.4&&!!window.__isCityView&&window.__isCityView());
+  const shifts=[],zoomNow=map.getZoom(),sv=!!window.__isSpreadView&&window.__isSpreadView(),sz=sv?26:Math.round(Math.max(26,Math.min(44,44-18*(zoomNow-9.5)/1.5))),spreadMode=sv||zoomNow>=SPREAD_Z;
   CL_THR=sz+2;CL_LO=Math.round(sz*.6);applySize(sz);
   const vis=entries.filter(x=>x.e.style.display!=='none'),n=vis.length;
   const P=vis.map(x=>{const p=map.project(x.f.coordinates);return[p.x,p.y]});

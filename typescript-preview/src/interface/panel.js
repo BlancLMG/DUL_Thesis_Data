@@ -43,6 +43,8 @@ window.__cityZoom=()=>{if(!lastMap)return null;const t=viewTarget(lastMap,'city'
 window.__goCity=()=>{if(!lastMap)return false;cameraState.view='city';animNext=true;fitCurrentView(lastMap);return true};
 window.__zoomTo=(c,z,cb)=>{if(lastMap){chipView=null;syncChips();flyTo(lastMap,{center:{lng:c[0],lat:c[1]},zoom:z,cb})}};
 let chipView=null;window.__isCityView=()=>chipView==='city';
+// scales 2, 3 and 4 (production/desalination, city, wastewater): every facility in view is shown as a small icon, never as a cluster counter
+window.__isSpreadView=()=>{const v=cameraState.view;return v==='stage:2'||v==='city'||v==='stage:4'};
 const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:5'],['city','City','City scale · Barcelona and its districts','city']];
 const chipBox=document.createElement('div');chipBox.id='scale-chips';chipBox.setAttribute('role','group');chipBox.setAttribute('aria-label','Map scale');
 chipBox.innerHTML='<span class="sc-lbl">Scale</span>'+CHIPS.map(c=>'<button type="button" data-chip="'+c[0]+'" title="'+c[2]+'" aria-pressed="false">'+c[1]+'</button>').join('');
