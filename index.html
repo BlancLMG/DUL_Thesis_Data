@@ -169,6 +169,30 @@ function pipePulse(t,W,H){
   ctx.globalAlpha=1;
 }
 map.addLayer({id:'water-pipes-layer',type:'line',source:'water-pipes',layout:{'line-cap':'round','line-join':'round'},filter:['==',['get','key'],'__none__'],paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
+/* ===== gradual pipe reveal: connection pipes grow from their source, in step with the flow animation ===== */
+map.addSource('water-pipes-rv',{type:'geojson',data:fc([]),tolerance:0});
+map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
+const PR={hold:false,done:new Set(),sig:null,had:false};
+window.__pipeHold=v=>{PR.hold=!!v};
+function pipeReveal(now,lines){
+  const sch=lines.filter(p=>p.schematic),act=new Set(sch.map(p=>p.key));
+  for(const k of [...PR.done])if(!act.has(k))PR.done.delete(k);
+  const feats=[],allDone=new Map();
+  for(const p of sch){
+    let u=1;
+    if(!PR.done.has(p.key)){u=PR.hold?0:Math.max(0,Math.min(1,(now-Math.max(0,((p.born||0)-FV.A)/1000))/trunkDur(p.total)))}
+    if(u<1)allDone.set(p.key,false);else if(!allDone.has(p.key))allDone.set(p.key,true);
+    if(u<=0||PR.done.has(p.key))continue;
+    const e=u>=1?1:1-Math.pow(1-u,1.35),d=e*p.total,c=[p.coords[0]];
+    for(let i=1;i<p.cum.length;i++){if(p.cum[i]<=d)c.push(p.coords[i]);else{c.push(pipeAt(p,d));break}}
+    if(c.length>1)feats.push({type:'Feature',properties:{key:p.key,color:p.color,opacity:.9},geometry:{type:'LineString',coordinates:c}});
+  }
+  for(const [k,v] of allDone)if(v&&!PR.hold)PR.done.add(k);
+  const sig=[...PR.done].sort().join(',');
+  if(sig!==PR.sig){PR.sig=sig;map.setFilter('water-pipes-layer',['all',['in',['get','key'],['literal',[...PR.done]]],['==',['get','schematic'],true]])}
+  if(feats.length||PR.had){map.getSource('water-pipes-rv').setData(fc(feats));PR.had=feats.length>0}
+}
+
 /* ===== v3 fixed-view flow animation: set sequence, drawn on two cheap canvases ===== */
 const FV={dpr:1,W:0,H:0,ver:0,A:performance.now(),key:null,last:0,blank:true,started:false,building:false,polys:null,S:null,order:null,start:null,nb:0,bp:0,readyAt:0,dc:[],tm:0};
 const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1,minor:2},FV_DELAY=[0,.25,.5];
@@ -234,6 +258,7 @@ function fvPath(p,head){
 function fvFrame(ts){
   requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;
   const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));
+  pipeReveal((performance.now()-FV.A)/1000,lines);
   if(!lines.length&&!FV.order){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
   FV.blank=false;fvSize();const now=(performance.now()-FV.A)/1000;
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
@@ -277,7 +302,7 @@ function flowSync(){
 window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
 requestAnimationFrame(fvFrame);
 
-function updatePipes(){const keys=[...new Set(routes.filter(r=>active(r.key)).map(r=>r.key))];map.setFilter('water-pipes-layer',['all',['in',['get','key'],['literal',keys]],['==',['get','schematic'],true]]);flowSync()}
+function updatePipes(){flowSync()}
 const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='18 source-reported schematic connections are available. Supply and wastewater links are enabled by default.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
@@ -503,9 +528,11 @@ function viewTarget(map,view){
 function overlays(on){for(const id of ['flowlayer','flowfx']){const e=document.getElementById(id);if(e){e.style.transition='opacity .35s';e.style.opacity=on?'1':'0'}}}
 function flyTo(map,t){
   const c=map.getCenter(),dz=Math.abs(map.getZoom()-t.zoom),dd=Math.hypot(c.lng-t.center.lng,c.lat-t.center.lat);
-  if(dz<.02&&dd<1e-4){if(window.__flowRefit)window.__flowRefit();return}
+  const release=()=>Promise.resolve(window.__flowRefit&&window.__flowRefit()).then(()=>{if(window.__pipeHold)window.__pipeHold(false)});
+  if(dz<.02&&dd<1e-4){release();return}
   const my=++animTok;overlays(false);
-  const done=()=>{if(my!==animTok)return;overlays(true);if(window.__flowRefit)window.__flowRefit()};
+  const done=()=>{if(my!==animTok)return;overlays(true);release()};
+  setTimeout(()=>{if(my===animTok)done()},5200);
   map.once('moveend',done);
   map.flyTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,duration:2200,curve:1.6,essential:true});
 }
@@ -518,7 +545,7 @@ fitCurrentView=function(map){
 };
 function setScale(n){
   activeMapView=n===3?'city':(n===0||n===1)?'territory':'stage:'+n;
-  if(lastMap){animNext=true;fitCurrentView(lastMap)}
+  if(lastMap){animNext=true;fitCurrentView(lastMap)}else if(window.__pipeHold)window.__pipeHold(false)
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
@@ -623,7 +650,7 @@ for(const [n,t,sc,desc,sum] of STAGES){
   const st=$('<section class="stage" data-stage="'+n+'"><div class="rail"><div class="num">'+n+'</div>'+(n<5?'<div class="rline"></div>':'')+'</div><div class="sbody"><div class="shead" role="button" tabindex="0" aria-expanded="false"><div class="stitle">'+t+'</div><span class="stag">'+sc+'</span><span class="schev">⌄</span></div><div class="sdesc">'+desc+'</div><div class="ssum">'+sum+'</div><div class="sinner"><div class="sdet" hidden></div></div></div></section>');
   st.querySelector('.sinner').append(S[n]);
   const h=st.querySelector('.shead');
-  const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}applyLayers(open?n:0);setScale(open?n:0)};
+  const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}if(window.__pipeHold)window.__pipeHold(true);applyLayers(open?n:0);setScale(open?n:0)};
   h.onclick=toggle;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
   st._open=toggle;stEls.push(st);wrap.append(st);
 }
@@ -654,6 +681,7 @@ const go=()=>{if(done||h0.querySelectorAll('input[data-key]').length<15)return;d
 const mo=new MutationObserver(go);mo.observe(h0,{childList:true,subtree:true});go();
 })();
 </script>
+
 
 
 </body></html>
