@@ -243,7 +243,7 @@ function pipeReveal(now,lines){
 
 /* ===== v3 fixed-view flow animation: set sequence, drawn on two cheap canvases ===== */
 const FV={dpr:1,W:0,H:0,ver:0,A:performance.now(),key:null,last:0,blank:true,started:false,building:false,polys:null,S:null,order:null,start:null,nb:0,bp:0,readyAt:0,dc:[],tm:0};
-const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1,minor:2},FV_DELAY=[0,.25,.5];
+const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1},FV_DELAY=[0,.25,.5];
 const fvMk=id=>{const c=document.createElement('canvas');c.id=id;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1';return c};
 const fvLayer=fvMk('flowlayer'),fvFx=fvMk('flowfx');canvas.after(fvLayer,fvFx);
 const lctx=fvLayer.getContext('2d'),fctx=fvFx.getContext('2d');
@@ -284,20 +284,36 @@ async function fvProject(){
 }
 function fvSchedule(){
   const S=FV.S;if(!S)return;const sel=selection==='all'?-1:+selection,dom=active('domestic'),n=S.n,t=new Float32Array(n),off=Math.max(0,(FV.readyAt-FV.A)/1000);
-  const t0=districts.map((d,i)=>Math.max(off,.78*trunkDur(trunkLen(i))));let mx=0,kept=0;
-  for(let i=0;i<n;i++){const d=S.sd[i];if(!dom||(sel>=0&&d!==sel)){t[i]=-1;continue}const v=t0[d]+4*Math.pow(S.sn[i],.85)+FV_DELAY[S.tr[i]];t[i]=v;kept++;if(v>mx)mx=v}
-  const nb=Math.ceil(mx/.04)+2,cnt=new Uint32Array(nb+2);for(let i=0;i<n;i++)if(t[i]>=0)cnt[Math.floor(t[i]/.04)+1]++;
+  // colour code: each district keeps its flow-intensity colour (lighter on the secondary streets)
+  const vals=districts.map(d=>d.values[3]),vmin=Math.min(...vals),vmax=Math.max(...vals);
+  const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return l?l.color:interpPalette(.1+.9*(vals[i]-vmin)/((vmax-vmin)||1))});
+  FV.qcol=[];for(let q=0;q<districts.length*2;q++){const c=dcol[q>>1];FV.qcol.push(q&1?mixColor(c,'#ffffff',.22):c)}
+  FV.colFn=q=>FV.qcol[q];
+  // the water fans out from the two distribution hubs across every street, nearest streets first
+  const tri=facilityData.find(f=>f.name==='Trinitat'&&f.coordinates),hubs=[fontsanta,tri?tri.coordinates:fontsanta].map(c=>map.project(c));
+  const dh=new Float32Array(n);let dmax=1;
+  for(let i=0;i<n;i++){const mx=(S.x1[i]+S.x2[i])/2,my=(S.y1[i]+S.y2[i])/2;let m=1e9;for(const h of hubs){const d=Math.hypot(mx-h.x,my-h.y);if(d<m)m=d}dh[i]=m;if(m>dmax)dmax=m}
+  const start0=Math.max(off,.35);let mxT=0,kept=0;
+  for(let i=0;i<n;i++){const d=S.sd[i];if(!dom||(sel>=0&&d!==sel)){t[i]=-1;continue}const v=start0+6.4*Math.pow(dh[i]/dmax,.8)+FV_DELAY[S.tr[i]];t[i]=v;kept++;if(v>mxT)mxT=v}
+  const nb=Math.ceil(mxT/.04)+2,cnt=new Uint32Array(nb+2);for(let i=0;i<n;i++)if(t[i]>=0)cnt[Math.floor(t[i]/.04)+1]++;
   for(let b=1;b<=nb+1;b++)cnt[b]+=cnt[b-1];
   const start=cnt.slice(),order=new Uint32Array(kept),pos=cnt.slice();for(let i=0;i<n;i++)if(t[i]>=0)order[pos[Math.floor(t[i]/.04)]++]=i;
   FV.order=order;FV.start=start;FV.nb=nb;FV.bp=0;
   fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
 }
-function fvRange(ctx,from,to,wAv,wSm,colAv,colSm){
+function fvRange(ctx,from,to,wA,wB,col){
   const S=FV.S,o=FV.order,st=FV.start;if(to<=from)return;ctx.lineCap='round';ctx.lineJoin='round';
-  for(const small of [true,false]){ctx.beginPath();for(let k=st[from];k<st[to];k++){const i=o[k];if((S.tr[i]===2)!==small)continue;ctx.moveTo(S.x1[i],S.y1[i]);ctx.lineTo(S.x2[i],S.y2[i])}
-    ctx.lineWidth=small?wSm:wAv;ctx.strokeStyle=small?colSm:colAv;ctx.stroke()}
+  const paths=new Array(districts.length*2).fill(null);
+  for(let k=st[from];k<st[to];k++){const i=o[k],q=S.sd[i]*2+(S.tr[i]===0?0:1),p=paths[q]||(paths[q]=new Path2D());p.moveTo(S.x1[i],S.y1[i]);p.lineTo(S.x2[i],S.y2[i])}
+  for(let q=0;q<paths.length;q++){if(!paths[q])continue;ctx.lineWidth=q&1?wB:wA;ctx.strokeStyle=typeof col==='function'?col(q):col;ctx.stroke(paths[q])}
 }
-function fvPx(p){if(p.pv===FV.ver)return;const n=p.coords.length,xy=new Float32Array(n*2);for(let i=0;i<n;i++){const q=map.project(p.coords[i]);xy[2*i]=q.x;xy[2*i+1]=q.y}p.xy=xy;p.pv=FV.ver;p.full=null}
+function fvPx(p){if(p.pv===FV.ver)return;const n=p.coords.length,xy=new Float32Array(n*2);for(let i=0;i<n;i++){const q=map.project(p.coords[i]);xy[2*i]=q.x;xy[2*i+1]=q.y}p.xy=xy;p.pv=FV.ver;p.full=null;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(xy[2*i]-xy[2*i-2],xy[2*i+1]-xy[2*i-1]);p.pxlen=L;p.mpp=p.total/(L||1)}
+function fvSeg(p,d0,d1){
+  const xy=p.xy,cum=p.cum,n=cum.length;d0=Math.max(0,d0);d1=Math.min(p.total,d1);if(d1<=d0||n<2)return null;
+  const at=d=>{let lo=1,hi=n-1;while(lo<hi){const m=(lo+hi)>>1;if(cum[m]<d)lo=m+1;else hi=m}const seg=cum[lo]-cum[lo-1]||1,f=Math.max(0,Math.min(1,(d-cum[lo-1])/seg));return[xy[2*lo-2]+(xy[2*lo]-xy[2*lo-2])*f,xy[2*lo-1]+(xy[2*lo+1]-xy[2*lo-1])*f,lo]};
+  const a=at(d0),b=at(d1),path=new Path2D();path.moveTo(a[0],a[1]);for(let i=a[2];i<b[2];i++)path.lineTo(xy[2*i],xy[2*i+1]);path.lineTo(b[0],b[1]);return path;
+}
+function fvGlow(path,w1,a1,w2,a2){if(!path)return;fctx.setLineDash([]);fctx.lineCap='round';fctx.strokeStyle='rgba(150,205,255,'+a1+')';fctx.lineWidth=w1;fctx.stroke(path);fctx.strokeStyle='rgba(235,246,255,'+a2+')';fctx.lineWidth=w2;fctx.stroke(path)}
 function fvPath(p,head){
   const xy=p.xy,cum=p.cum,n=cum.length,path=new Path2D();path.moveTo(xy[0],xy[1]);let hx=xy[0],hy=xy[1];
   for(let i=1;i<n;i++){if(cum[i]<=head){hx=xy[2*i];hy=xy[2*i+1];path.lineTo(hx,hy)}else{const f=(head-cum[i-1])/((cum[i]-cum[i-1])||1);hx=xy[2*i-2]+(xy[2*i]-xy[2*i-2])*f;hy=xy[2*i-1]+(xy[2*i+1]-xy[2*i-1])*f;path.lineTo(hx,hy);break}}
@@ -312,13 +328,14 @@ function fvFrame(ts){
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
   if(FV.order){
     const raw=Math.floor(now/.04)+1,b=Math.min(FV.nb,raw),cl=v=>Math.max(0,Math.min(FV.nb,v));
-    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,3.4,2.1,'#2262de','#5e98f0');FV.bp=b}
+    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,2.4,1.5,FV.colFn);FV.bp=b}
     if(raw<FV.nb+10){
-      fvRange(fctx,cl(raw-10),cl(raw-4),6.2,4.6,'rgba(150,205,255,.35)','rgba(150,205,255,.35)');
-      fvRange(fctx,cl(raw-4),b,7.4,5.6,'rgba(225,242,255,.8)','rgba(225,242,255,.8)')}
+      fvRange(fctx,cl(raw-10),cl(raw-4),4.8,3.8,'rgba(150,205,255,.35)');
+      fvRange(fctx,cl(raw-4),b,4.2,3.2,'rgba(225,242,255,.8)')}
   }
   fctx.lineCap=fctx.lineJoin='round';
   for(const p of lines){
+    if(p.key==='domestic'&&p.district>=0)continue;
     fvPx(p);const dur=trunkDur(p.total),start=Math.max(0,((p.born||0)-FV.A)/1000),u=Math.max(0,Math.min(1,(now-start)/dur));
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
@@ -326,6 +343,14 @@ function fvFrame(ts){
     if(!p.schematic){fctx.strokeStyle='rgba(120,175,250,.16)';fctx.lineWidth=13;fctx.stroke(r.path);}
     if(!p.schematic){fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=6.4;fctx.stroke(r.path);fctx.globalAlpha=1;}
     fctx.setLineDash([3,24]);fctx.lineDashOffset=-ts*.045;fctx.strokeStyle=p.schematic?'rgba(255,255,255,.9)':'rgba(255,255,255,.55)';fctx.lineWidth=1.6;fctx.stroke(r.path);fctx.setLineDash([]);
+    if(p.schematic){
+      const L=96*p.mpp;
+      if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),9,.30,3.2,.9)}
+      else{
+        const np=Math.max(1,Math.round(p.pxlen/230)),sp=p.total/np,ph=(ts/1000*72*p.mpp)%sp;
+        for(let k=0;k<np;k++){const hd=ph+k*sp;fvGlow(fvSeg(p,hd-L*.8,hd),7,.22,2.6,.8)}
+      }
+    }
     if(u<1)fctx.drawImage(fvSprite,r.hx-20,r.hy-20,40,40);
     else if(p.key==='domestic'&&p.district>=0){const age=now-start-dur;if(age<1.5){const k=p.xy.length,x=p.xy[k-2],y=p.xy[k-1];fctx.strokeStyle=`rgba(62,132,240,${.65*(1-age/1.5)})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(x,y,6+age*26,0,7);fctx.stroke()}}
   }
@@ -544,7 +569,7 @@ function facilityZoom(f){
   const c=f.coordinates;let best=1e9;
   for(const k of siteGroups.keys()){const [x,y]=k.split(',').map(Number);if(x===c[0]&&y===c[1])continue;const d=Math.hypot((x-c[0])*83500,(y-c[1])*111200);if(d<best)best=d}
   const z=Math.log2(156543.03*Math.cos(c[1]*Math.PI/180)*62/Math.max(best,30));
-  return Math.max(10.5,Math.min(14.5,z));
+  const cz=window.__cityZoom&&window.__cityZoom();return Math.max(10.5,Math.min(cz?cz+1:12.5,z));
 }
 function flyToFacility(f){
   close();const z=facilityZoom(f);
@@ -572,8 +597,8 @@ function getBadge(i){
   clusterLayer.append(b);badgePool[i]=b;return b;
 }
 function zoomCluster(b){
-  const i=b._z;if(!i)return;close();
-  const dz=Math.max(.8,Math.min(6,Math.log2(62/Math.max(i.md,.5)))),target=Math.min(14.7,i.z+dz);
+  const i=b._z;if(!i)return;close();const cz=window.__cityZoom&&window.__cityZoom();
+  const dz=Math.max(.8,Math.min(6,Math.log2(62/Math.max(i.md,.5)))),target=Math.min(cz||14.7,i.z+dz);
   if(window.__zoomTo)window.__zoomTo(i.c,target);else map.flyTo({center:i.c,zoom:target,duration:1800,essential:true});
 }
 function showCluster(b){
@@ -671,6 +696,7 @@ function flyTo(map,t){
   map.once('moveend',done);
   map.flyTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,duration:2200,curve:1.6,essential:true});
 }
+window.__cityZoom=()=>{if(!lastMap)return null;const t=viewTarget(lastMap,'city');return t?t.zoom:null};
 window.__zoomTo=(c,z,cb)=>{if(lastMap){chipView=null;syncChips();flyTo(lastMap,{center:{lng:c[0],lat:c[1]},zoom:z,cb})}};
 let chipView=null;window.__isCityView=()=>chipView==='city';
 const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:5'],['city','City','City scale · Barcelona and its districts','city']];
