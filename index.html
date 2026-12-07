@@ -263,25 +263,25 @@ async function fvCollect(){
       const p=f.properties||{};if(p.brunnel==='tunnel')continue;const tier=FV_TIER[p.class];if(tier==null)continue;
       const g=f.geometry,lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:null;if(!lines)continue;
       for(const L of lines){if(L.length<2)continue;const a=L[0],b=L[L.length-1],k=tier+':'+a[0].toFixed(5)+','+a[1].toFixed(5)+';'+b[0].toFixed(5)+','+b[1].toFixed(5)+';'+L.length;if(seen.has(k))continue;seen.add(k);
-        let run=[],rd=[];const flush=()=>{if(run.length>1)polys.push({L:run,d:rd[rd.length>>1],tier});run=[];rd=[]};
-        for(const q of L){const d=distOf(q[0],q[1]);if(d<0)flush();else{run.push(q);rd.push(d)}}flush()}
+        let run=[],rd=[],rin=null;const flush=()=>{if(run.length>1)polys.push({L:run,d:rin?rd[rd.length>>1]:-1,tier});run=[];rd=[]};
+        for(const q of L){const d=distOf(q[0],q[1]),inn=d>=0;if(rin!==null&&inn!==rin){const lastq=run[run.length-1];flush();run=[lastq];rd=[d]}rin=inn;run.push(q);rd.push(d)}flush()}
     }
   }
   return polys;
 }
 async function fvProject(){
-  const X1=[],Y1=[],X2=[],Y2=[],SD=[],TR=[],DS=[];FV.dc=districts.map(d=>{const p=map.project(d.center);return[p.x,p.y]});const rmax=new Float32Array(districts.length).fill(1);
+  const X1=[],Y1=[],X2=[],Y2=[],SD=[],TR=[],DS=[],OT=[];FV.dc=districts.map(d=>{const p=map.project(d.center);return[p.x,p.y]});const rmax=new Float32Array(districts.length).fill(1);
   const polys=FV.polys;
   for(let i=0;i<polys.length;i++){
-    const{L,d,tier}=polys[i],dc=FV.dc[d];let pa=map.project(L[0]);
+    const{L,d:d0,tier}=polys[i],d=d0<0?0:d0,dc=FV.dc[d],OUT=d0<0?1:0;let pa=map.project(L[0]);
     for(let j=1;j<L.length;j++){const pb=map.project(L[j]),dx=pb.x-pa.x,dy=pb.y-pa.y,len=Math.hypot(dx,dy),k=Math.max(1,Math.ceil(len/10));
       for(let s=0;s<k;s++){const u0=s/k,u1=(s+1)/k,x1=pa.x+dx*u0,y1=pa.y+dy*u0,x2=pa.x+dx*u1,y2=pa.y+dy*u1,ds=Math.hypot((x1+x2)/2-dc[0],(y1+y2)/2-dc[1]);
-        X1.push(x1);Y1.push(y1);X2.push(x2);Y2.push(y2);SD.push(d);TR.push(tier);DS.push(ds);if(ds>rmax[d])rmax[d]=ds}
+        X1.push(x1);Y1.push(y1);X2.push(x2);Y2.push(y2);SD.push(d);TR.push(tier);OT.push(OUT);DS.push(ds);if(!OUT&&ds>rmax[d])rmax[d]=ds}
       pa=pb}
     if(i%2500===2499)await tick();
   }
   const n=X1.length,sn=new Float32Array(n);for(let i=0;i<n;i++)sn[i]=DS[i]/rmax[SD[i]];
-  FV.S={n,x1:Float32Array.from(X1),y1:Float32Array.from(Y1),x2:Float32Array.from(X2),y2:Float32Array.from(Y2),sd:Uint8Array.from(SD),tr:Uint8Array.from(TR),sn};
+  FV.S={n,x1:Float32Array.from(X1),y1:Float32Array.from(Y1),x2:Float32Array.from(X2),y2:Float32Array.from(Y2),sd:Uint8Array.from(SD),tr:Uint8Array.from(TR),out:Uint8Array.from(OT),sn};
 }
 function fvSchedule(){
   const S=FV.S;if(!S)return;const sel=selection==='all'?-1:+selection,dom=active('domestic'),n=S.n,t=new Float32Array(n),off=Math.max(0,(FV.readyAt-FV.A)/1000);
@@ -300,14 +300,25 @@ function fvSchedule(){
   for(let i=0;i<n;i++){na[i]=node(S.x1[i],S.y1[i]);nbv[i]=node(S.x2[i],S.y2[i])}
   const deg=new Int32Array(nn+1);for(let i=0;i<n;i++){deg[na[i]+1]++;deg[nbv[i]+1]++}for(let v=0;v<nn;v++)deg[v+1]+=deg[v];
   const adj=new Int32Array(2*n),fill=deg.slice();for(let i=0;i<n;i++){adj[fill[na[i]]++]=i;adj[fill[nbv[i]]++]=i}
-  const dist=new Float64Array(nn).fill(Infinity),heap=[];
-  const push=(d,v)=>{heap.push([d,v]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p}};
-  const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;for(;;){let l=2*i+1,r=l+1,m=i;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return top};
-  for(const h of hubs){let bv=-1,bd=1e18;for(let v=0;v<nn;v++){const d=(nx[v]-h.x)**2+(ny[v]-h.y)**2;if(d<bd){bd=d;bv=v}}if(bv>=0){const d0=Math.sqrt(bd);if(d0<dist[bv]){dist[bv]=d0;push(d0,bv)}}}
-  while(heap.length){const[d,v]=pop();if(d>dist[v])continue;for(let k=deg[v];k<deg[v+1];k++){const i=adj[k],w=na[i]===v?nbv[i]:na[i],l=Math.hypot(S.x2[i]-S.x1[i],S.y2[i]-S.y1[i]),nd=d+l;if(nd<dist[w]){dist[w]=nd;push(nd,w)}}}
-  let dmax=1;for(let v=0;v<nn;v++)if(isFinite(dist[v])&&dist[v]>dmax)dmax=dist[v];
+  const dj=(srcs,wantPred)=>{
+    const dist=new Float64Array(nn).fill(Infinity),pred=wantPred?new Int32Array(nn).fill(-1):null,heap=[];
+    const push=(d,v)=>{heap.push([d,v]);let i=heap.length-1;while(i>0){const p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;[heap[p],heap[i]]=[heap[i],heap[p]];i=p}};
+    const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;for(;;){let l=2*i+1,r=l+1,m=i;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return top};
+    for(const[v,d0]of srcs)if(d0<dist[v]){dist[v]=d0;push(d0,v)}
+    while(heap.length){const[d,v]=pop();if(d>dist[v])continue;for(let k=deg[v];k<deg[v+1];k++){const i=adj[k],w=na[i]===v?nbv[i]:na[i],l=Math.hypot(S.x2[i]-S.x1[i],S.y2[i]-S.y1[i]),nd=d+l;if(nd<dist[w]){dist[w]=nd;if(pred)pred[w]=i;push(nd,w)}}}
+    return{dist,pred};
+  };
+  const src=hubs.map(h=>{let bv=-1,bd=1e18;for(let v=0;v<nn;v++){const d=(nx[v]-h.x)**2+(ny[v]-h.y)**2;if(d<bd){bd=d;bv=v}}return bv>=0?[bv,Math.sqrt(bd)]:null}).filter(Boolean);
+  const{dist}=dj(src,false);
+  // the stem: from each station along the street network to the first street inside the city
+  const inNode=new Uint8Array(nn);for(let i=0;i<n;i++)if(!S.out[i]){inNode[na[i]]=1;inNode[nbv[i]]=1}
+  const feeder=new Uint8Array(n);
+  for(const sc of src){const R=dj([sc],true);let best=-1,bd=Infinity;for(let v=0;v<nn;v++)if(inNode[v]&&R.dist[v]<bd){bd=R.dist[v];best=v}
+    let v=best;while(v>=0&&R.pred[v]>=0){const i=R.pred[v];feeder[i]=1;v=na[i]===v?nbv[i]:na[i]}}
+  const show=i=>!S.out[i]||feeder[i];
+  let dmax=1;for(let i=0;i<n;i++)if(show(i)){const dd=(dist[na[i]]+dist[nbv[i]])/2;if(isFinite(dd)&&dd>dmax)dmax=dd}
   const start0=Math.max(off,.35);let mxT=0,kept=0;
-  for(let i=0;i<n;i++){const d=S.sd[i],dd=(dist[na[i]]+dist[nbv[i]])/2;if(!dom||(sel>=0&&d!==sel)||!isFinite(dd)){t[i]=-1;continue}const v=start0+7*Math.pow(dd/dmax,.85);t[i]=v;kept++;if(v>mxT)mxT=v}
+  for(let i=0;i<n;i++){const d=S.sd[i],dd=(dist[na[i]]+dist[nbv[i]])/2;if(!dom||!show(i)||(sel>=0&&!S.out[i]&&d!==sel)||!isFinite(dd)){t[i]=-1;continue}const v=start0+7*Math.pow(dd/dmax,.85);t[i]=v;kept++;if(v>mxT)mxT=v}
   const nb=Math.ceil(mxT/.04)+2,cnt=new Uint32Array(nb+2);for(let i=0;i<n;i++)if(t[i]>=0)cnt[Math.floor(t[i]/.04)+1]++;
   for(let b=1;b<=nb+1;b++)cnt[b]+=cnt[b-1];
   const start=cnt.slice(),order=new Uint32Array(kept),pos=cnt.slice();for(let i=0;i<n;i++)if(t[i]>=0)order[pos[Math.floor(t[i]/.04)]++]=i;
