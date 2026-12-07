@@ -335,7 +335,7 @@ function fvFrame(ts){
   }
   fctx.lineCap=fctx.lineJoin='round';
   for(const p of lines){
-    if(p.district>=0&&FV.order)continue;
+    if(p.key==='domestic'&&p.district>=0)continue;
     fvPx(p);const dur=trunkDur(p.total),start=Math.max(0,((p.born||0)-FV.A)/1000),u=Math.max(0,Math.min(1,(now-start)/dur));
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
@@ -364,7 +364,7 @@ function fvEnsure(){
 }
 async function fvBuild(){
   if(FV.building||FV.S)return;if(!map.isSourceLoaded('osm-detail'))return;FV.building=true;
-  try{FV.polys=await fvCollect();await fvProject();FV.readyAt=performance.now();if(active('domestic'))fvSchedule()}
+  try{FV.polys=await fvCollect();FV.collZ=map.getZoom();await fvProject();FV.readyAt=performance.now();if(active('domestic'))fvSchedule()}
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
@@ -372,7 +372,16 @@ function flowSync(){
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
   if(active('domestic')){fvEnsure();if(FV.S){FV.readyAt=0;fvSchedule()}}
 }
-window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
+window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
+  for(let k=0;k<60&&FV.building;k++)await new Promise(r=>setTimeout(r,100));
+  const cityNow=window.__isCityView&&window.__isCityView();
+  // the street network must be read at the city zoom: at wider zooms the tiles only hold the main roads
+  if(FV.started&&!FV.building&&cityNow&&Math.abs(map.getZoom()-(FV.collZ||0))>.8){
+    FV.building=true;
+    try{await new Promise(r=>{let d=false;const f=()=>{if(!d){d=true;r()}};map.once('idle',f);setTimeout(f,4000)});
+      FV.polys=await fvCollect();FV.collZ=map.getZoom();FV.S=null;await fvProject();FV.readyAt=performance.now()}catch(e){console.error(e)}
+    FV.building=false}
+  else if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
 requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}
