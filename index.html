@@ -148,11 +148,11 @@ function buildPipe(r){
   const total=cum[cum.length-1],fadeLen=Math.min(1400,total*.3),chunk=(r.fadeStart||r.fadeEnd)?120:Infinity,color=routeColor(r);
   let cur=[r.coords[0]],startD=0,curLen=0,prevD=0;
   const push=endD=>{if(cur.length<2)return;const d=(startD+endD)/2,fade=Math.min(1,r.fadeStart?d/fadeLen:1,r.fadeEnd?(total-d)/fadeLen:1);
-    pipeFeatures.push({type:'Feature',properties:{key:r.key,district:r.district??-1,distance:startD,color,schematic:!!r.schematic,reversible:!!r.reversible,opacity:(r.schematic?.9:r.pale?.55:.88)*Math.max(0,fade)},geometry:{type:'LineString',coordinates:cur}})};
+    pipeFeatures.push({type:'Feature',properties:{rid:pipeLines.length,key:r.key,district:r.district??-1,distance:startD,color,schematic:!!r.schematic,reversible:!!r.reversible,opacity:(r.schematic?.9:r.pale?.55:.88)*Math.max(0,fade)},geometry:{type:'LineString',coordinates:cur}})};
   for(let i=1;i<r.coords.length;i++){const b=r.coords[i],len=cum[i]-cum[i-1];if(len<.01)continue;cur.push(b);curLen+=len;
     if(curLen>=chunk){push(cum[i]);cur=[b];startD=cum[i];curLen=0}}
   push(total);
-  pipeLines.push({key:r.key,district:r.district??-1,coords:r.coords,cum,total,color,pale:!!r.pale,schematic:!!r.schematic,reversible:!!r.reversible,born:performance.now()});
+  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,reversible:!!r.reversible,born:performance.now()});
 }
 for(const r of routes.filter(r=>r.marine||r.schematic))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
@@ -180,8 +180,22 @@ map.addLayer({id:'water-pipes-layer',type:'line',source:'water-pipes',layout:{'l
 /* ===== gradual pipe reveal: connection pipes grow from their source, in step with the flow animation ===== */
 map.addSource('water-pipes-rv',{type:'geojson',data:fc([]),tolerance:0});
 map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
-const PR={hold:false,done:new Set(),sig:null,had:false};
+const PR={hold:false,done:new Set(),sig:null,had:false,shifted:new Set()};
 window.__pipeHold=v=>{PR.hold=!!v};
+/* pipe endpoints follow the facility icon: while a facility is folded into a cluster counter, its pipes end at the counter */
+const SITE_TOL=.004,siteAt=c=>{const f=facilityData.find(f=>f.coordinates&&Math.hypot((f.coordinates[0]-c[0])*.75,f.coordinates[1]-c[1])<SITE_TOL);return f?f.coordinates.join(','):null};
+window.__setSiteShifts=function(list){
+  const M=new Map(list.map(x=>[x.k,x.d])),sh=new Set();
+  for(const p of pipeLines){
+    if(!p.sb){const n=p.coords.length;p.o0=p.coords[0].slice();p.o1=p.coords[n-1].slice();p.sb=[siteAt(p.o0),siteAt(p.o1)]}
+    const n=p.coords.length,w0=p.sb[0]&&M.get(p.sb[0]),w1=p.sb[1]&&M.get(p.sb[1]),a=w0||p.o0,b=w1||p.o1;
+    if(w0||w1)sh.add(p.rid);
+    if(p.coords[0][0]!==a[0]||p.coords[0][1]!==a[1]){p.coords[0]=a.slice();p.pv=-1;p.full=null}
+    if(p.coords[n-1][0]!==b[0]||p.coords[n-1][1]!==b[1]){p.coords[n-1]=b.slice();p.pv=-1;p.full=null}
+  }
+  const a=[...sh].sort((x,y)=>x-y).join(','),b=[...PR.shifted].sort((x,y)=>x-y).join(',');
+  if(a!==b){PR.shifted=sh;PR.sig=null}
+};
 function pipeReveal(now,lines){
   const sch=lines.filter(p=>p.schematic),act=new Set(sch.map(p=>p.key));
   for(const k of [...PR.done])if(!act.has(k))PR.done.delete(k);
@@ -190,14 +204,15 @@ function pipeReveal(now,lines){
     let u=1;
     if(!PR.done.has(p.key)){u=PR.hold?0:Math.max(0,Math.min(1,(now-Math.max(0,((p.born||0)-FV.A)/1000))/trunkDur(p.total)))}
     if(u<1)allDone.set(p.key,false);else if(!allDone.has(p.key))allDone.set(p.key,true);
-    if(u<=0||PR.done.has(p.key))continue;
+    if(PR.done.has(p.key)){if(PR.shifted.has(p.rid))feats.push({type:'Feature',properties:{key:p.key,color:p.color,opacity:.9},geometry:{type:'LineString',coordinates:p.coords}});continue}
+    if(u<=0)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35),d=e*p.total,c=[p.coords[0]];
     for(let i=1;i<p.cum.length;i++){if(p.cum[i]<=d)c.push(p.coords[i]);else{c.push(pipeAt(p,d));break}}
     if(c.length>1)feats.push({type:'Feature',properties:{key:p.key,color:p.color,opacity:.9},geometry:{type:'LineString',coordinates:c}});
   }
   for(const [k,v] of allDone)if(v&&!PR.hold)PR.done.add(k);
-  const sig=[...PR.done].sort().join(',');
-  if(sig!==PR.sig){PR.sig=sig;map.setFilter('water-pipes-layer',['all',['in',['get','key'],['literal',[...PR.done]]],['==',['get','schematic'],true]])}
+  const sig=[...PR.done].sort().join(',')+'|'+[...PR.shifted].join(',');
+  if(sig!==PR.sig){PR.sig=sig;map.setFilter('water-pipes-layer',['all',['in',['get','key'],['literal',[...PR.done]]],['==',['get','schematic'],true],['!',['in',['get','rid'],['literal',[...PR.shifted]]]]])}
   if(feats.length||PR.had){map.getSource('water-pipes-rv').setData(fc(feats));PR.had=feats.length>0}
 }
 
@@ -517,8 +532,13 @@ const badgePool=[];
 function getBadge(i){
   if(badgePool[i])return badgePool[i];
   const b=document.createElement('button');b.type='button';b.className='fc-badge';b.innerHTML='<span class="fc-halo"></span><span class="fc-n"></span><span class="fc-pips"></span>';
-  b.addEventListener('click',e=>{e.stopPropagation();showCluster(b)});
+  b.addEventListener('click',e=>{e.stopPropagation();zoomCluster(b)});
   clusterLayer.append(b);badgePool[i]=b;return b;
+}
+function zoomCluster(b){
+  const i=b._z;if(!i)return;close();
+  const dz=Math.max(.8,Math.min(6,Math.log2(62/Math.max(i.md,.5)))),target=Math.min(14.7,i.z+dz);
+  if(window.__zoomTo)window.__zoomTo(i.c,target);else map.flyTo({center:i.c,zoom:target,duration:1800,essential:true});
 }
 function showCluster(b){
   const items=b._items||[];clearTimeout(timer);
@@ -530,10 +550,11 @@ function showCluster(b){
   popup.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+'px';popup.style.top=Math.max(12,Math.min(innerHeight-h-12,r.top+r.height/2-h/2))+'px';
 }
 function clusterPass(){
+  const shifts=[];
   const vis=entries.filter(x=>x.e.style.display!=='none'),n=vis.length;
   const P=vis.map(x=>{const p=map.project(x.f.coordinates);return[p.x,p.y]});
-  const par=vis.map((_,i)=>i),find=i=>par[i]===i?i:(par[i]=find(par[i])),nn=new Array(n).fill(1e9);
-  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<nn[i])nn[i]=d;if(d<nn[j])nn[j]=d;if(d<CL_THR)par[find(i)]=find(j)}
+  const thr=map.getZoom()>=14.5?0:CL_THR,par=vis.map((_,i)=>i),find=i=>par[i]===i?i:(par[i]=find(par[i])),nn=new Array(n).fill(1e9);
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<nn[i])nn[i]=d;if(d<nn[j])nn[j]=d;if(d<thr)par[find(i)]=find(j)}
   const groups=new Map();for(let i=0;i<n;i++){const r=find(i);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(i)}
   let bi=0;
   for(const idx of groups.values()){
@@ -543,19 +564,23 @@ function clusterPass(){
     for(const i of idx){
       const x=vis[i],m=Math.max(0,Math.min(1,(nn[i]-CL_LO)/(CL_THR-CL_LO))),e=m*m*(3-2*m);msum+=e;
       const img=x.e.querySelector('img'),dx=(cx-P[i][0])*(1-e),dy=(cy-P[i][1])*(1-e);
+      if(Math.hypot(dx,dy)>.3){const q=map.unproject([P[i][0]+dx,P[i][1]+dy]);shifts.push({k:x.f.coordinates.join(','),d:[q.lng,q.lat]})}
       img.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+(.4+.6*e).toFixed(3)+')';img.style.opacity=Math.max(0,Math.min(1,(e-.05)/.85)).toFixed(2);
       x.e.style.pointerEvents=e<.55?'none':'';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity=Math.max(0,(e-.6)/.4).toFixed(2);
       for(const r of (siteGroups.get(x.f.coordinates.join(','))||[x.f])){items.push(r);kinds.add(r.kind)}
     }
+    let md=1e9;for(let a=0;a<idx.length;a++)for(let c=a+1;c<idx.length;c++)md=Math.min(md,Math.hypot(P[idx[a]][0]-P[idx[c]][0],P[idx[a]][1]-P[idx[c]][1]));
+    const lc=idx.reduce((a,i)=>[a[0]+vis[i].f.coordinates[0]/idx.length,a[1]+vis[i].f.coordinates[1]/idx.length],[0,0]);
     const ea=msum/idx.length,op=1-ea;
     if(op<.02)continue;
-    const b=getBadge(bi++),size=36;b._items=items;b.style.display='';
+    const b=getBadge(bi++),size=36;b._items=items;b._z={md,z:map.getZoom(),c:lc};b.title=items.length+' facilities · click to zoom in';b.style.display='';
     b.style.transform='translate('+(cx-size/2).toFixed(1)+'px,'+(cy-size/2).toFixed(1)+'px) scale('+(.72+.28*op).toFixed(3)+')';b.style.opacity=op.toFixed(2);b.style.pointerEvents=op<.4?'none':'auto';
     b.querySelector('.fc-n').textContent=items.length;
     const sig=[...kinds].sort().join('|');if(b._sig!==sig){b._sig=sig;const ks=[...kinds].sort(),pips=b.querySelector('.fc-pips');pips.innerHTML=ks.map((k,i)=>{const a=2*Math.PI*i/ks.length-Math.PI/2;return '<i style="left:'+(18+22*Math.cos(a)-3.5).toFixed(1)+'px;top:'+(18+22*Math.sin(a)-3.5).toFixed(1)+'px;background:'+colorOf(k)+'"></i>'}).join('')}
     b.setAttribute('aria-label',items.length+' facilities close together: '+items.map(r=>r.name).join(', '));
   }
   for(let k=bi;k<badgePool.length;k++){badgePool[k].style.display='none'}
+  if(window.__setSiteShifts)window.__setSiteShifts(shifts);
 }
 function refresh(){refreshBase();clusterPass()}
 toggle.onchange=()=>{close();refresh()};map.on('move',refresh);map.on('resize',refresh);document.getElementById('hidewater').addEventListener('click',refresh);document.getElementById('wateropen').addEventListener('click',refresh);refresh();
@@ -594,6 +619,7 @@ function flyTo(map,t){
   map.once('moveend',done);
   map.flyTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,duration:2200,curve:1.6,essential:true});
 }
+window.__zoomTo=(c,z)=>{if(lastMap)flyTo(lastMap,{center:{lng:c[0],lat:c[1]},zoom:z})};
 fitCurrentView=function(map){
   lastMap=map;
   const v=typeof activeMapView==='string'?activeMapView:'territory';
