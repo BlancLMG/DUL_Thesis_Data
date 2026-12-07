@@ -1,0 +1,11 @@
+id,facility,registration,latitude,longitude,subtype,note,source,annual_quantity_hm3
+D01,Begues,CA-A-0007879,41.336819,1.892302,Directe a Riu,Riera de Begues,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D02,Vallvidrera,CA-A-0008240,41.42815,2.089274,Directe a Riu,Riera de Vallvidrera,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D03,Montcada i Reixac,CA-A-0004166,41.475666,2.19046,Directe a Riu,Besòs basin,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D04,Sant Feliu de Llobregat,CA-A-0004169,41.377739,2.034488,Directe a Riu,Llobregat basin,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D05,Gavà-Viladecans,CA-A-0003862,41.275929,2.039908,Directe a Mar,Marine registration; offshore endpoint unconfirmed,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D06,Besòs,CA-A-0004083,41.409913,2.222384,Directe a Mar,Marine registration; offshore endpoint unconfirmed,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D07,Baix Llobregat,CA-A-0008241,41.283354,2.149444,Directe a Mar,Marine registered point,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D08,Baix Llobregat,CA-A-0008241,41.312703,2.116245,Directe a Riu,Llobregat basin,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D09,Baix Llobregat,CA-A-0008241,41.312753,2.116865,Directe a Riu,Llobregat basin,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
+D10,Baix Llobregat,CA-A-0005962,41.411708,2.00904,Directe a Riu,Upstream record; association with Molins de Rei regeneration outlet not confirmed,"Cens d’abocaments autoritzats a Catalunya, export 2026-12-07",
