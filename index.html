@@ -480,8 +480,8 @@ toggle.onchange=()=>{close();refresh()};map.on('move',refresh);map.on('resize',r
 (()=>{const list=document.getElementById('facility-list'),detail=document.getElementById('facility-detail');document.querySelectorAll('[data-icon-kind]').forEach(el=>{const span=document.createElement('span');span.style.cssText='display:inline-block;width:20px;height:20px;flex:none';span.innerHTML=facilityIcon({kind:el.dataset.iconKind});span.firstElementChild.setAttribute('width','20');span.firstElementChild.setAttribute('height','20');el.prepend(span)});for(const f of facilityData){const b=document.createElement('button');b.type='button';b.textContent=f.name+(f.coordinates?'':' · location pending');b.onclick=()=>{detail.hidden=false;detail.innerHTML=facilityContent(f)+connectionInfo(f)};list.append(b)}})();</script><script id="scale-panel">
 (()=>{
 
-// ---- scale -> camera: each stage frames the area its facilities occupy ----
-let lastMap=null;
+// ---- scale -> camera: each stage frames the area its facilities occupy, reached by an animated zoom ----
+let lastMap=null,animNext=false,animTok=0;
 const STAGE_KINDS={2:['Drinking water production','Desalination','Distribution'],4:['Wastewater treatment','Water regeneration'],5:['Water regeneration','Registered discharge']};
 const _fit=fitCurrentView;
 function stageBounds(n){
@@ -489,21 +489,40 @@ function stageBounds(n){
   for(const f of facilityData)if(STAGE_KINDS[n].includes(f.kind)&&f.coordinates)pts.push(f.coordinates);
   return [[Math.min(...pts.map(q=>q[0])),Math.min(...pts.map(q=>q[1]))],[Math.max(...pts.map(q=>q[0])),Math.max(...pts.map(q=>q[1]))]];
 }
-function fitStage(map,n){
-  const z0={left:0,right:0,top:0,bottom:0};
-  map.jumpTo({padding:z0,bearing:0,pitch:0});
-  const cam=map.cameraForBounds(stageBounds(n),{padding:TERRITORY_PAD(),bearing:0});
-  if(cam&&Number.isFinite(cam.zoom))map.jumpTo({center:cam.center,zoom:Math.min(cam.zoom,11),bearing:0,pitch:0,padding:z0});
+const Z0={left:0,right:0,top:0,bottom:0};
+function viewTarget(map,view){
+  let b,pad,cap=Infinity;
+  if(view==='city'){b=CITY_BOUNDS;pad=FIT_PAD()}
+  else if(view==='territory'){b=TERRITORY_BOUNDS;pad=TERRITORY_PAD();cap=8.5}
+  else{b=stageBounds(+view.slice(6));pad=TERRITORY_PAD();cap=11}
+  map.jumpTo({padding:Z0});
+  const cam=map.cameraForBounds(b,{padding:pad,bearing:0});
+  return cam&&Number.isFinite(cam.zoom)?{center:cam.center,zoom:Math.min(cam.zoom,cap)}:null;
+}
+// the street/pipe overlay canvases are drawn for one fixed frame, so they fade out while the camera moves
+function overlays(on){for(const id of ['flowlayer','flowfx']){const e=document.getElementById(id);if(e){e.style.transition='opacity .35s';e.style.opacity=on?'1':'0'}}}
+function flyTo(map,t){
+  const c=map.getCenter(),dz=Math.abs(map.getZoom()-t.zoom),dd=Math.hypot(c.lng-t.center.lng,c.lat-t.center.lat);
+  if(dz<.02&&dd<1e-4){if(window.__flowRefit)window.__flowRefit();return}
+  const my=++animTok;overlays(false);
+  const done=()=>{if(my!==animTok)return;overlays(true);if(window.__flowRefit)window.__flowRefit()};
+  map.once('moveend',done);
+  map.flyTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,duration:2200,curve:1.6,essential:true});
 }
 fitCurrentView=function(map){
   lastMap=map;
-  if(typeof activeMapView==='string'&&activeMapView.startsWith('stage:')){fitStage(map,+activeMapView.slice(6));return}
+  const v=typeof activeMapView==='string'?activeMapView:'territory';
+  if(animNext){animNext=false;const t=viewTarget(map,v);if(t){flyTo(map,t);return}}
+  if(v.startsWith('stage:')){const t=viewTarget(map,v);if(t)map.jumpTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,padding:Z0});return}
   return _fit.apply(this,arguments);
 };
 function setScale(n){
   activeMapView=n===3?'city':(n===0||n===1)?'territory':'stage:'+n;
-  if(lastMap){fitCurrentView(lastMap);if(window.__flowRefit)window.__flowRefit()}
+  if(lastMap){animNext=true;fitCurrentView(lastMap)}
 }
+// the three view buttons also zoom smoothly instead of jumping
+['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
+const STAGE_LAYERS={1:['surface','wellSupply'],2:['desal','supply'],3:['supply','domestic'],4:['waste'],5:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
@@ -596,11 +615,15 @@ const host=document.getElementById('watergroups');
 const wrap=document.createElement('div');wrap.id='scale-stages';
 wrap.append($('<div class="sc-intro">Following the water, scale by scale</div>'));
 const stEls=[];
+function applyLayers(n){
+  const clr=document.getElementById('nowater');if(clr)clr.click();
+  for(const k of (STAGE_LAYERS[n]||[])){const i=board.querySelector('input[data-key="'+k+'"]');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}
+}
 for(const [n,t,sc,desc,sum] of STAGES){
   const st=$('<section class="stage" data-stage="'+n+'"><div class="rail"><div class="num">'+n+'</div>'+(n<5?'<div class="rline"></div>':'')+'</div><div class="sbody"><div class="shead" role="button" tabindex="0" aria-expanded="false"><div class="stitle">'+t+'</div><span class="stag">'+sc+'</span><span class="schev">⌄</span></div><div class="sdesc">'+desc+'</div><div class="ssum">'+sum+'</div><div class="sinner"><div class="sdet" hidden></div></div></div></section>');
   st.querySelector('.sinner').append(S[n]);
   const h=st.querySelector('.shead');
-  const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}setScale(open?n:0)};
+  const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}applyLayers(open?n:0);setScale(open?n:0)};
   h.onclick=toggle;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
   st._open=toggle;stEls.push(st);wrap.append(st);
 }
@@ -631,5 +654,6 @@ const go=()=>{if(done||h0.querySelectorAll('input[data-key]').length<15)return;d
 const mo=new MutationObserver(go);mo.observe(h0,{childList:true,subtree:true});go();
 })();
 </script>
+
 
 </body></html>
