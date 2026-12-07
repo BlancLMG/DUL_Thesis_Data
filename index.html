@@ -168,7 +168,9 @@ function project(p){return map.project(p)}
 // Segment positions are fixed in geographic coordinates; only width changes.
 const pipeFeatures=[],pipeLines=[];
 function metric(a,b){return Math.hypot((b[0]-a[0])*83500,(b[1]-a[1])*111200)}
+const OLD_CITY=new Set(['domestic','loss','leak']);
 function buildPipe(r){
+  if(!r.schematic&&OLD_CITY.has(r.key))return; // city water is drawn on the street network instead
   const cum=[0];for(let i=1;i<r.coords.length;i++)cum.push(cum[i-1]+metric(r.coords[i-1],r.coords[i]));
   const total=cum[cum.length-1],fadeLen=Math.min(1400,total*.3),chunk=(r.fadeStart||r.fadeEnd)?120:Infinity,color=routeColor(r);
   let cur=[r.coords[0]],startD=0,curLen=0,prevD=0;
@@ -256,8 +258,12 @@ const trunkLen=i=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i)
 const trunkDur=len=>Math.min(4.2,Math.max(1.2,len/2400));
 async function fvCollect(){
   const flt=['in',['get','class'],['literal',Object.keys(FV_TIER)]],seen=new Set(),polys=[];let n=0;
+  // one source only: mixing the coarse and the detailed tiles draws the same street twice, once as a simplified chord
+  let used=false;
   for(const src of ['osm-detail','osm']){
+    if(used)break;
     let fs=[];try{fs=map.querySourceFeatures(src,{sourceLayer:'transportation',filter:flt})}catch(e){console.warn('streets',src,e)}
+    if(fs.length)used=true;
     for(const f of fs){
       if(++n%3000===0)await tick();
       const p=f.properties||{};if(p.brunnel==='tunnel')continue;const tier=FV_TIER[p.class];if(tier==null)continue;
