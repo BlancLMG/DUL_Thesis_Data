@@ -1,8 +1,8 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261207';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261207';
 export function installWater(map){
  document.getElementById('hydrocanvas').style.visibility='visible';
 const hub=[2.068649,41.3707374], besos=[2.2222904,41.4095042], prat=[2.1262935,41.3124769], desal=[2.1342235,41.306637];
