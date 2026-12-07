@@ -98,3 +98,9 @@
 #waterboard .nr1 b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 #waterboard .nr2{font-size:11px;line-height:1.45;color:#647583;margin-top:2px}
 #waterboard .nsrc{font-size:10.5px;line-height:1.5;color:#8a98a4;margin:6px 0 0}
+
+/* off-screen facility bubble shows the facility's own icon, with a small pointer toward it */
+.facility-edge-arrow{width:42px;height:42px}
+.facility-edge-arrow img{width:34px;height:34px;pointer-events:none;display:block}
+.facility-edge-arrow .dir{position:absolute;inset:-5px;pointer-events:none}
+.facility-edge-arrow .dir i{position:absolute;right:-3px;top:50%;margin-top:-5px;border-left:8px solid #1056dd;border-top:5px solid transparent;border-bottom:5px solid transparent}

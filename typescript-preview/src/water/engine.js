@@ -113,6 +113,7 @@ map.addLayer({id:'water-pipes-layer',type:'line',source:'water-pipes',layout:{'l
 /* ===== gradual pipe reveal: connection pipes grow from their source, in step with the flow animation ===== */
 map.addSource('water-pipes-rv',{type:'geojson',data:fc([]),tolerance:0});
 map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
+map.setPaintProperty('water-pipes-layer','line-opacity',0);map.setPaintProperty('water-pipes-rv-layer','line-opacity',0); // every pipe is drawn by the flow canvas
 const PR={hold:false,done:new Set(),sig:null,had:false,shifted:new Set()};
 window.__pipeHold=v=>{PR.hold=!!v};
 /* pipe endpoints follow the facility icon: while a facility is folded into a cluster counter, its pipes end at the counter */
@@ -151,7 +152,7 @@ function pipeReveal(now,lines){
 
 /* ===== v3 fixed-view flow animation: set sequence, drawn on two cheap canvases ===== */
 const FV={dpr:1,W:0,H:0,ver:0,A:performance.now(),key:null,last:0,blank:true,started:false,building:false,polys:null,S:null,order:null,start:null,nb:0,bp:0,readyAt:0,dc:[],tm:0};
-const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1,minor:2,residential:2,unclassified:2},FV_DELAY=[0,.25,.5];
+const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1,minor:2,residential:2,unclassified:2,service:3,living_street:2,pedestrian:3},FV_DELAY=[0,.25,.5];
 const fvMk=id=>{const c=document.createElement('canvas');c.id=id;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1';return c};
 const fvLayer=fvMk('flowlayer'),fvFx=fvMk('flowfx');canvas.after(fvLayer,fvFx);
 const lctx=fvLayer.getContext('2d'),fctx=fvFx.getContext('2d');
@@ -200,7 +201,7 @@ function fvSchedule(){
   // colour code: each district keeps its flow-intensity colour (lighter on the secondary streets)
   const vals=districts.map(d=>d.values[3]),vmin=Math.min(...vals),vmax=Math.max(...vals);
   const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return interpPalette(.5+.5*(vals[i]-vmin)/((vmax-vmin)||1))});
-  FV.qcol=[];for(let q=0;q<districts.length*3;q++){FV.qcol.push(dcol[Math.floor(q/3)])}
+  FV.qcol=[];for(let q=0;q<districts.length*4;q++){FV.qcol.push(dcol[Math.floor(q/4)])}
   FV.colFn=q=>FV.qcol[q];
   // the water fans out from the two distribution hubs across every street, nearest streets first
   const tri=facilityData.find(f=>f.name==='Trinitat'&&f.coordinates),hubs=[fontsanta,tri?tri.coordinates:fontsanta].map(c=>map.project(c));
@@ -239,9 +240,9 @@ function fvSchedule(){
 }
 function fvRange(ctx,from,to,wA,wB,col){
   const S=FV.S,o=FV.order,st=FV.start;if(to<=from)return;ctx.lineCap='round';ctx.lineJoin='round';
-  const paths=new Array(districts.length*3).fill(null);
-  for(let k=st[from];k<st[to];k++){const i=o[k],q=S.sd[i]*3+S.tr[i],p=paths[q]||(paths[q]=new Path2D());p.moveTo(S.x1[i],S.y1[i]);p.lineTo(S.x2[i],S.y2[i])}
-  for(let q=0;q<paths.length;q++){if(!paths[q])continue;ctx.lineWidth=[wA,wB,wB*.8][q%3];ctx.strokeStyle=typeof col==='function'?col(q):col;ctx.stroke(paths[q])}
+  const paths=new Array(districts.length*4).fill(null);
+  for(let k=st[from];k<st[to];k++){const i=o[k],q=S.sd[i]*4+S.tr[i],p=paths[q]||(paths[q]=new Path2D());p.moveTo(S.x1[i],S.y1[i]);p.lineTo(S.x2[i],S.y2[i])}
+  for(let q=0;q<paths.length;q++){if(!paths[q])continue;ctx.lineWidth=[wA,wB,wB*.8,wB*.65][Math.min(3,Math.floor(q%4))];ctx.strokeStyle=typeof col==='function'?col(q):col;ctx.stroke(paths[q])}
 }
 function fvPx(p){if(p.pv===FV.ver)return;const n=p.coords.length,xy=new Float32Array(n*2);for(let i=0;i<n;i++){const q=map.project(p.coords[i]);xy[2*i]=q.x;xy[2*i+1]=q.y}p.xy=xy;p.pv=FV.ver;p.full=null;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(xy[2*i]-xy[2*i-2],xy[2*i+1]-xy[2*i-1]);p.pxlen=L;p.mpp=p.total/(L||1)}
 function fvSeg(p,d0,d1){
@@ -268,6 +269,10 @@ function fvFrame(ts){
     if(raw<FV.nb+10){
       fvRange(fctx,cl(raw-10),cl(raw-4),3.2,2.6,'rgba(60,130,255,.35)');
       fvRange(fctx,cl(raw-4),b,2.4,1.9,'rgba(120,175,255,.9)')}
+    // living water: bright pulses keep travelling outward through the revealed network
+    if(FV.nb>8){const P=FV.nb+34,np=Math.max(2,Math.min(4,Math.round(FV.nb/60)));
+      for(let k=0;k<np;k++){const q=(now*16+k*P/np)%P,hi=Math.min(b,cl(Math.floor(q))),lo=cl(Math.floor(q)-16);
+        if(hi>lo){fvRange(fctx,lo,hi,3.6,2.8,'rgba(110,170,255,.22)');fvRange(fctx,Math.max(lo,hi-6),hi,2.3,1.8,'rgba(225,240,255,.8)')}}}
   }
   fctx.lineCap=fctx.lineJoin='round';
   for(const p of lines){
@@ -276,10 +281,9 @@ function fvFrame(ts){
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
     if(e>=1){r=p.full||(p.full=fvPath(p,p.total))}else r=fvPath(p,e*p.total);
-    if(!p.schematic){fctx.strokeStyle='rgba(120,175,250,.16)';fctx.lineWidth=13;fctx.stroke(r.path);}
-    if(!p.schematic){fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=6.4;fctx.stroke(r.path);fctx.globalAlpha=1;}
-    fctx.setLineDash([3,24]);fctx.lineDashOffset=-ts*.045;fctx.strokeStyle=p.schematic?'rgba(255,255,255,.9)':'rgba(255,255,255,.55)';fctx.lineWidth=1.6;fctx.stroke(r.path);fctx.setLineDash([]);
-    if(p.schematic){
+    fctx.setLineDash([]);fctx.strokeStyle='rgba(120,175,250,.2)';fctx.lineWidth=7;fctx.stroke(r.path);
+    fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=3;fctx.stroke(r.path);fctx.globalAlpha=1;
+    {
       const L=96*p.mpp;
       if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),9,.30,3.2,.9)}
       else{
@@ -293,10 +297,15 @@ function fvFrame(ts){
 }
 function fvEnsure(){
   if(FV.S||FV.started)return;FV.started=true;
-  try{map.addSource('osm-detail',{type:'vector',url:'https://tiles.openfreemap.org/planet',tileSize:128});
+  try{map.addSource('osm-detail',{type:'vector',url:'https://tiles.openfreemap.org/planet',tileSize:64});
     map.addLayer({id:'osm-detail-load',type:'line',source:'osm-detail','source-layer':'transportation',filter:['==',['get','class'],'__none__'],paint:{'line-opacity':.01}})}catch(e){console.warn('detail source',e)}
   const go=()=>{if(FV.S||FV.building)return;clearTimeout(FV.tm);FV.tm=setTimeout(fvBuild,450)};
   map.on('sourcedata',e=>{if(e.sourceId==='osm-detail'&&map.isSourceLoaded('osm-detail'))go()});map.on('idle',go);go();
+}
+async function fvTilesReady(){
+  // wait (up to ~9 s) until the detailed street tiles of the current view have finished loading
+  await new Promise(r=>{let d=false;const f=()=>{if(!d){d=true;r()}};map.once('idle',f);setTimeout(f,2500)});
+  for(let k=0;k<20&&!map.isSourceLoaded('osm-detail');k++)await new Promise(r=>setTimeout(r,350));
 }
 async function fvBuild(){
   if(FV.building||FV.S)return;if(!map.isSourceLoaded('osm-detail'))return;FV.building=true;
@@ -314,7 +323,7 @@ window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
   // the street network must be read at the city zoom: at wider zooms the tiles only hold the main roads
   if(FV.started&&!FV.building&&cityNow&&Math.abs(map.getZoom()-(FV.collZ||0))>.8){
     FV.building=true;
-    try{await new Promise(r=>{let d=false;const f=()=>{if(!d){d=true;r()}};map.once('idle',f);setTimeout(f,4000)});
+    try{await fvTilesReady();
       FV.polys=await fvCollect();FV.collZ=map.getZoom();FV.S=null;await fvProject();FV.readyAt=performance.now()}catch(e){console.error(e)}
     FV.building=false}
   else if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
