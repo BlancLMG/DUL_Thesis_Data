@@ -1,8 +1,11 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261207';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261207';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261208';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261208';
+// Barcelona street graph (Ajuntament de Barcelona, Graf viari)
+const STREETS=await fetch(new URL('../data/streets.json?v=20261208',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
+const SAVE=new Set(['Avinguda','Passeig','Gran Via','Ronda','Rambla','Via','Carretera','Travessera']);
 export function installWater(map){
  document.getElementById('hydrocanvas').style.visibility='visible';
 const hub=[2.068649,41.3707374], besos=[2.2222904,41.4095042], prat=[2.1262935,41.3124769], desal=[2.1342235,41.306637];
@@ -65,7 +68,16 @@ add('wells',[[2.172,41.385],[2.183,41.396]],.4,{pale:true});
 add('munwell',[[2.134,41.394],[2.141,41.402]],.899,{pale:true});
 add('metro',[[2.148,41.377],junction.tetuan,[2.186,41.401]],5.9,{pale:true});
 add('temporary',[[2.205,41.423],[2.196,41.415]],2.2,{pale:true});
-const fc=features=>({type:'FeatureCollection',features});map.addSource('water-districts',{type:'geojson',data:fc([])});map.addLayer({id:'water-district-outline',type:'line',source:'water-districts',paint:{'line-color':'#358ec1','line-width':1.2,'line-opacity':.65}});
+const fc=features=>({type:'FeatureCollection',features});map.addSource('water-districts',{type:'geojson',data:fc([])});
+// Barcelona street graph (Ajuntament de Barcelona, Graf viari): drawn as quiet line art, and the water follows these streets
+if(STREETS){
+  const grp={main:[],street:[]};for(const o of STREETS){(SAVE.has(o.t)?grp.main:grp.street).push(o.p)}
+  map.addSource('bcn-streets',{type:'geojson',data:{type:'FeatureCollection',features:[{type:'Feature',properties:{k:'street'},geometry:{type:'MultiLineString',coordinates:grp.street}},{type:'Feature',properties:{k:'main'},geometry:{type:'MultiLineString',coordinates:grp.main}}]},tolerance:.1});
+  const SW=(a,b,c,d)=>['interpolate',['linear'],['zoom'],9,a,12,b,15,c,17.5,d];
+  map.addLayer({id:'bcn-streets-street',type:'line',source:'bcn-streets',filter:['==',['get','k'],'street'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#cdd2d7','line-opacity':.85,'line-width':SW(.12,.3,.6,1.1)}});
+  map.addLayer({id:'bcn-streets-main',type:'line',source:'bcn-streets',filter:['==',['get','k'],'main'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#b9c0c6','line-opacity':.9,'line-width':SW(.2,.55,1,1.7)}});
+}
+map.addLayer({id:'water-district-outline',type:'line',source:'water-districts',paint:{'line-color':'#358ec1','line-width':1.2,'line-opacity':.65}});
 
 function update(){map.getSource('water-districts').setData(fc(active('district')?chosen().map(d=>({type:'Feature',properties:{},geometry:d.geometry})):[]));natureUpdate()}
 inputs.forEach(e=>e.onchange=update);document.getElementById('allwater').onclick=()=>{inputs.forEach(e=>e.checked=true);update()};document.getElementById('nowater').onclick=()=>{inputs.forEach(e=>e.checked=false);update()};update();
@@ -166,6 +178,14 @@ const trunkDur=len=>Math.min(4.2,Math.max(1.2,len/2400));
 async function fvCollect(){
   const flt=['in',['get','class'],['literal',Object.keys(FV_TIER)]],seen=new Set(),polys=[];let n=0;
   // one source only: mixing the coarse and the detailed tiles draws the same street twice, once as a simplified chord
+  if(STREETS){
+    for(const o of STREETS){
+      if(++n%3000===0)await tick();
+      const L=o.p;if(L.length<2)continue;const tier=SAVE.has(o.t)?1:(o.t==='Camí'||o.t==='Passatge')?3:2;
+      let run=[],rd=[],rin=null;const flush=()=>{if(run.length>1)polys.push({L:run,d:rin?rd[rd.length>>1]:-1,tier});run=[];rd=[]};
+      for(const q of L){const d=distOf(q[0],q[1]),inn=d>=0;if(rin!==null&&inn!==rin){const lastq=run[run.length-1];flush();run=[lastq];rd=[d]}rin=inn;run.push(q);rd.push(d)}flush()}
+    return polys;
+  }
   let used=false;
   for(const src of ['osm-detail','osm']){
     if(used)break;
@@ -258,6 +278,7 @@ function fvPath(p,head){
 }
 function fvFrame(ts){
   requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;
+  if(FV.order&&!FV.S)return;
   const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));
   pipeReveal((performance.now()-FV.A)/1000,lines);
   if(!lines.length&&!FV.order){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
@@ -265,14 +286,14 @@ function fvFrame(ts){
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
   if(FV.order){
     const raw=Math.floor(now/.04)+1,b=Math.min(FV.nb,raw),cl=v=>Math.max(0,Math.min(FV.nb,v));
-    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,1.9,1.4,FV.colFn);FV.bp=b}
+    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,1.5,1.1,FV.colFn);FV.bp=b}
     if(raw<FV.nb+10){
-      fvRange(fctx,cl(raw-10),cl(raw-4),3.2,2.6,'rgba(60,130,255,.35)');
-      fvRange(fctx,cl(raw-4),b,2.4,1.9,'rgba(120,175,255,.9)')}
+      fvRange(fctx,cl(raw-10),cl(raw-4),2.6,2.0,'rgba(60,130,255,.3)');
+      fvRange(fctx,cl(raw-4),b,1.9,1.5,'rgba(120,175,255,.9)')}
     // living water: bright pulses keep travelling outward through the revealed network
     if(FV.nb>8){const P=FV.nb+34,np=Math.max(2,Math.min(4,Math.round(FV.nb/60)));
       for(let k=0;k<np;k++){const q=(now*16+k*P/np)%P,hi=Math.min(b,cl(Math.floor(q))),lo=cl(Math.floor(q)-16);
-        if(hi>lo){fvRange(fctx,lo,hi,3.6,2.8,'rgba(110,170,255,.22)');fvRange(fctx,Math.max(lo,hi-6),hi,2.3,1.8,'rgba(225,240,255,.8)')}}}
+        if(hi>lo){fvRange(fctx,lo,hi,2.8,2.2,'rgba(110,170,255,.2)');fvRange(fctx,Math.max(lo,hi-6),hi,1.8,1.4,'rgba(225,240,255,.8)')}}}
   }
   fctx.lineCap=fctx.lineJoin='round';
   for(const p of lines){
@@ -297,18 +318,20 @@ function fvFrame(ts){
 }
 function fvEnsure(){
   if(FV.S||FV.started)return;FV.started=true;
+  if(STREETS){fvBuild();return}
   try{map.addSource('osm-detail',{type:'vector',url:'https://tiles.openfreemap.org/planet',tileSize:64});
     map.addLayer({id:'osm-detail-load',type:'line',source:'osm-detail','source-layer':'transportation',filter:['==',['get','class'],'__none__'],paint:{'line-opacity':.01}})}catch(e){console.warn('detail source',e)}
   const go=()=>{if(FV.S||FV.building)return;clearTimeout(FV.tm);FV.tm=setTimeout(fvBuild,450)};
   map.on('sourcedata',e=>{if(e.sourceId==='osm-detail'&&map.isSourceLoaded('osm-detail'))go()});map.on('idle',go);go();
 }
 async function fvTilesReady(){
+  if(STREETS)return;
   // wait (up to ~9 s) until the detailed street tiles of the current view have finished loading
   await new Promise(r=>{let d=false;const f=()=>{if(!d){d=true;r()}};map.once('idle',f);setTimeout(f,2500)});
   for(let k=0;k<20&&!map.isSourceLoaded('osm-detail');k++)await new Promise(r=>setTimeout(r,350));
 }
 async function fvBuild(){
-  if(FV.building||FV.S)return;if(!map.isSourceLoaded('osm-detail'))return;FV.building=true;
+  if(FV.building||FV.S)return;if(!STREETS&&!map.isSourceLoaded('osm-detail'))return;FV.building=true;
   try{FV.polys=await fvCollect();FV.collZ=map.getZoom();await fvProject();FV.readyAt=performance.now();if(active('domestic'))fvSchedule()}
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
