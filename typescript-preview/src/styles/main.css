@@ -104,3 +104,37 @@
 .facility-edge-arrow img{width:34px;height:34px;pointer-events:none;display:block}
 .facility-edge-arrow .dir{position:absolute;inset:-5px;pointer-events:none}
 .facility-edge-arrow .dir i{position:absolute;right:-3px;top:50%;margin-top:-5px;border-left:8px solid #1056dd;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+/* ===== circular scale menu + information window (left column, separate from the map) ===== */
+#waterboard{display:flex!important;flex-direction:column;overflow:hidden!important;padding:0!important}
+#scale-ring{position:relative;flex:none;width:calc(100% - 20px);max-width:300px;aspect-ratio:300/262;margin:8px auto 2px}
+#scale-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#scale-ring .rc{fill:none;stroke:#cfe0fb;stroke-width:2.2}
+#scale-ring .rarr{fill:none;stroke:#6ea8f9;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#scale-ring .rdot{fill:#1056dd;opacity:.55}
+#scale-ring .rmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;text-align:center;pointer-events:none}
+#scale-ring .rmid b{display:block;font-size:12px;line-height:1.2;color:#1d2b36}
+#scale-ring .rmid small{display:block;margin-top:3px;font-size:10px;color:#647583}
+#scale-ring .rn{position:absolute;transform:translate(-50%,-50%);width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;font:inherit}
+#scale-ring .rn i{position:absolute;inset:0;border-radius:50%;background:#fff;border:2px solid #1056dd;box-shadow:0 0 0 4px #fff}
+#scale-ring .rn:hover i,#scale-ring .rn:focus-visible i{background:#e8f0fd}
+#scale-ring .rn.on i{background:#1056dd;box-shadow:0 0 0 4px #fff,0 0 0 6px #cfe0fb}
+#scale-ring .rn span{position:absolute;font-size:11.5px;line-height:1.25;color:#35434d;font-weight:600;white-space:normal;pointer-events:none}
+#scale-ring .rn.on span{color:#1056dd}
+#scale-ring .rn0 span{bottom:100%;left:50%;transform:translate(-50%,-7px);width:150px;text-align:center}
+#scale-ring .rn1 span{left:100%;margin-left:9px;top:50%;transform:translateY(-50%);width:80px;text-align:left}
+#scale-ring .rn2 span{top:100%;margin-top:8px;left:-4px;width:112px;text-align:left}
+#scale-ring .rn3 span{top:100%;margin-top:8px;right:-4px;width:100px;text-align:right}
+#scale-ring .rn4 span{right:100%;margin-right:9px;top:50%;transform:translateY(-50%);width:76px;text-align:right}
+#scale-info{flex:1;min-height:0;overflow:auto;margin:6px 12px 12px;padding:12px 14px 16px;border:1px solid #dce5eb;border-radius:12px;background:#fff;box-shadow:0 6px 24px #23374b14}
+#scale-detail .dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#scale-detail h3{margin:0;font-size:15px;color:#1d2b36;font-weight:600;letter-spacing:-.2px}
+#scale-detail .stag{font-size:9.5px;border-radius:9px;padding:2px 7px;background:#e8f0fd;color:#1056dd;white-space:nowrap}
+#scale-detail .ddesc{margin:4px 0 8px;font-size:11.5px;color:#647583}
+#scale-detail .sinner{display:block!important;border-top:1px solid #e6ebef;padding-top:6px}
+#waterboard.has-stage #scale-intro{display:none}
+#scale-stages>.stage,#scale-stages>.sc-intro{display:none}
+.facility-doodle-marker{transition:opacity .25s,filter .25s}
+.facility-doodle-marker.fac-faded{opacity:.32;filter:grayscale(.85)}
+.facility-edge-arrow.fac-faded{opacity:.4;filter:grayscale(.85)}
+#facility-cluster-layer .fc-badge.fac-faded{opacity:.4;filter:grayscale(.85)}

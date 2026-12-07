@@ -1,11 +1,26 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261208';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261208';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261209';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
-const STREETS=await fetch(new URL('../data/streets.json?v=20261208',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
+const STREETS=await fetch(new URL('../data/streets.json?v=20261209',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
 const SAVE=new Set(['Avinguda','Passeig','Gran Via','Ronda','Rambla','Via','Carretera','Travessera']);
+
+// shortest path along the Barcelona street graph (used for the two wastewater collectors)
+const SG=(()=>{if(!STREETS)return null;const id=new Map,N=[],adj=[];
+  const nid=p=>{const k=p[0].toFixed(5)+','+p[1].toFixed(5);let i=id.get(k);if(i===undefined){i=N.length;id.set(k,i);N.push(p);adj.push([])}return i};
+  for(const o of STREETS){if(o.t==='Camí')continue;const f=SAVE.has(o.t)?.7:1;for(let i=0;i<o.p.length-1;i++){const a=nid(o.p[i]),b=nid(o.p[i+1]);if(a===b)continue;const d=Math.hypot((o.p[i][0]-o.p[i+1][0])*83500,(o.p[i][1]-o.p[i+1][1])*111200)*f;adj[a].push([b,d]);adj[b].push([a,d])}}
+  return{N,adj}})();
+function streetRoute(coords){
+  const{N,adj}=SG,near=p=>{let b=0,bd=1e18;for(let i=0;i<N.length;i++){const d=((N[i][0]-p[0])*.75)**2+(N[i][1]-p[1])**2;if(d<bd){bd=d;b=i}}return b};
+  const s=near(coords[0]),t=near(coords[coords.length-1]),dist=new Float64Array(N.length).fill(1e18),prev=new Int32Array(N.length).fill(-1),h=[[0,s]];dist[s]=0;
+  const push=e=>{h.push(e);let i=h.length-1;while(i>0){const q=(i-1)>>1;if(h[q][0]<=h[i][0])break;[h[q],h[i]]=[h[i],h[q]];i=q}};
+  const pop=()=>{const top=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){const a=2*i+1,b=a+1;let m=i;if(a<h.length&&h[a][0]<h[m][0])m=a;if(b<h.length&&h[b][0]<h[m][0])m=b;if(m===i)break;[h[m],h[i]]=[h[i],h[m]];i=m}}return top};
+  while(h.length){const[d,u]=pop();if(u===t)break;if(d>dist[u])continue;for(const[v,w]of adj[u]){if(d+w<dist[v]){dist[v]=d+w;prev[v]=u;push([dist[v],v])}}}
+  if(dist[t]>1e17)return coords;const path=[];for(let v=t;v>=0;v=prev[v])path.push(N[v]);path.reverse();
+  return [coords[0],...path,coords[coords.length-1]];
+}
 export function installWater(map){
  document.getElementById('hydrocanvas').style.visibility='visible';
 const hub=[2.068649,41.3707374], besos=[2.2222904,41.4095042], prat=[2.1262935,41.3124769], desal=[2.1342235,41.306637];
@@ -61,7 +76,7 @@ for(let i=0;i<districts.length;i++){let d=districts[i];add('domestic',districtRo
 // Regional source corridors: known source locations, but paths are visualised rather than surveyed.
 // Source-reported connectivity links, schematic only; no physical alignment inferred.
 
-for(const r of connectionRoutes){if(r.id==='C020'||r.id==='C022'||r.id==='C023')continue;add(r.key,r.coords,r.amount,{schematic:true,connectionId:r.id,reversible:r.reversible});}
+for(const r of connectionRoutes){if(r.id==='C020'||r.id==='C022'||r.id==='C023')continue;add(r.key,(r.key==='waste'&&SG)?streetRoute(r.coords):r.coords,r.amount,{schematic:true,connectionId:r.id,reversible:r.reversible});}
 add('loss',[junction.espanya,[2.185,41.378]],14.3,{pale:true,symbol:true});
 add('leak',[junction.macia,[2.177,41.393]],6.4,{pale:true});
 add('wells',[[2.172,41.385],[2.183,41.396]],.4,{pale:true});
@@ -184,6 +199,11 @@ async function fvCollect(){
       const L=o.p;if(L.length<2)continue;const tier=SAVE.has(o.t)?1:(o.t==='Camí'||o.t==='Passatge')?3:2;
       let run=[],rd=[],rin=null;const flush=()=>{if(run.length>1)polys.push({L:run,d:rin?rd[rd.length>>1]:-1,tier});run=[];rd=[]};
       for(const q of L){const d=distOf(q[0],q[1]),inn=d>=0;if(rin!==null&&inn!==rin){const lastq=run[run.length-1];flush();run=[lastq];rd=[d]}rin=inn;run.push(q);rd.push(d)}flush()}
+    // the distribution hubs: a pipe from each station to the nearest street of the network (Fontsanta lies outside the city boundary but supplies it)
+    const tri=facilityData.find(f=>f.name==='Trinitat'&&f.coordinates);
+    for(const h of [fontsanta,tri?tri.coordinates:null]){if(!h)continue;let best=null,bd=1e18;
+      for(const o of STREETS)for(const q of o.p){const d=((q[0]-h[0])*.75)**2+(q[1]-h[1])**2;if(d<bd){bd=d;best=q}}
+      if(best&&bd>1.6e-9)polys.push({L:[h,best],d:-1,tier:0})}
     return polys;
   }
   let used=false;
@@ -302,17 +322,17 @@ function fvFrame(ts){
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
     if(e>=1){r=p.full||(p.full=fvPath(p,p.total))}else r=fvPath(p,e*p.total);
-    fctx.setLineDash([]);fctx.strokeStyle='rgba(120,175,250,.2)';fctx.lineWidth=7;fctx.stroke(r.path);
-    fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=3;fctx.stroke(r.path);fctx.globalAlpha=1;
+    fctx.setLineDash([]);fctx.strokeStyle='rgba(120,175,250,.1)';fctx.lineWidth=4;fctx.stroke(r.path);
+    fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
     {
-      const L=96*p.mpp;
-      if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),9,.30,3.2,.9)}
+      const L=70*p.mpp;
+      if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),5,.2,2.2,.85)}
       else{
         const np=Math.max(1,Math.round(p.pxlen/230)),sp=p.total/np,ph=(ts/1000*72*p.mpp)%sp;
-        for(let k=0;k<np;k++){const hd=ph+k*sp;fvGlow(fvSeg(p,hd-L*.8,hd),7,.22,2.6,.8)}
+        for(let k=0;k<np;k++){const hd=ph+k*sp;fvGlow(fvSeg(p,hd-L*.8,hd),4.5,.14,1.9,.75)}
       }
     }
-    if(u<1)fctx.drawImage(fvSprite,r.hx-20,r.hy-20,40,40);
+    if(u<1)fctx.drawImage(fvSprite,r.hx-13,r.hy-13,26,26);
     else if(p.key==='domestic'&&p.district>=0){const age=now-start-dur;if(age<1.5){const k=p.xy.length,x=p.xy[k-2],y=p.xy[k-1];fctx.strokeStyle=`rgba(62,132,240,${.65*(1-age/1.5)})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(x,y,6+age*26,0,7);fctx.stroke()}}
   }
 }
