@@ -243,7 +243,7 @@ function pipeReveal(now,lines){
 
 /* ===== v3 fixed-view flow animation: set sequence, drawn on two cheap canvases ===== */
 const FV={dpr:1,W:0,H:0,ver:0,A:performance.now(),key:null,last:0,blank:true,started:false,building:false,polys:null,S:null,order:null,start:null,nb:0,bp:0,readyAt:0,dc:[],tm:0};
-const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1},FV_DELAY=[0,.25,.5];
+const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1,minor:2,residential:2,unclassified:2},FV_DELAY=[0,.25,.5];
 const fvMk=id=>{const c=document.createElement('canvas');c.id=id;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1';return c};
 const fvLayer=fvMk('flowlayer'),fvFx=fvMk('flowfx');canvas.after(fvLayer,fvFx);
 const lctx=fvLayer.getContext('2d'),fctx=fvFx.getContext('2d');
@@ -263,7 +263,7 @@ async function fvCollect(){
       const p=f.properties||{};if(p.brunnel==='tunnel')continue;const tier=FV_TIER[p.class];if(tier==null)continue;
       const g=f.geometry,lines=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:null;if(!lines)continue;
       for(const L of lines){if(L.length<2)continue;const a=L[0],b=L[L.length-1],k=tier+':'+a[0].toFixed(5)+','+a[1].toFixed(5)+';'+b[0].toFixed(5)+','+b[1].toFixed(5)+';'+L.length;if(seen.has(k))continue;seen.add(k);
-        const m=L[L.length>>1],d=distOf(m[0],m[1]);if(d<0)continue;polys.push({L,d,tier})}
+        const m=L[L.length>>1];let d=distOf(m[0],m[1]);if(d<0){let bd=1e9;districts.forEach((q,j)=>{const c=q.center,e=(c[0]-m[0])*(c[0]-m[0])+(c[1]-m[1])*(c[1]-m[1]);if(e<bd){bd=e;d=j}})}polys.push({L,d,tier})}
     }
   }
   return polys;
@@ -287,7 +287,7 @@ function fvSchedule(){
   // colour code: each district keeps its flow-intensity colour (lighter on the secondary streets)
   const vals=districts.map(d=>d.values[3]),vmin=Math.min(...vals),vmax=Math.max(...vals);
   const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return interpPalette(.5+.5*(vals[i]-vmin)/((vmax-vmin)||1))});
-  FV.qcol=[];for(let q=0;q<districts.length*2;q++){const c=dcol[q>>1];FV.qcol.push(c)}
+  FV.qcol=[];for(let q=0;q<districts.length*3;q++){FV.qcol.push(dcol[Math.floor(q/3)])}
   FV.colFn=q=>FV.qcol[q];
   // the water fans out from the two distribution hubs across every street, nearest streets first
   const tri=facilityData.find(f=>f.name==='Trinitat'&&f.coordinates),hubs=[fontsanta,tri?tri.coordinates:fontsanta].map(c=>map.project(c));
@@ -303,9 +303,9 @@ function fvSchedule(){
 }
 function fvRange(ctx,from,to,wA,wB,col){
   const S=FV.S,o=FV.order,st=FV.start;if(to<=from)return;ctx.lineCap='round';ctx.lineJoin='round';
-  const paths=new Array(districts.length*2).fill(null);
-  for(let k=st[from];k<st[to];k++){const i=o[k],q=S.sd[i]*2+(S.tr[i]===0?0:1),p=paths[q]||(paths[q]=new Path2D());p.moveTo(S.x1[i],S.y1[i]);p.lineTo(S.x2[i],S.y2[i])}
-  for(let q=0;q<paths.length;q++){if(!paths[q])continue;ctx.lineWidth=q&1?wB:wA;ctx.strokeStyle=typeof col==='function'?col(q):col;ctx.stroke(paths[q])}
+  const paths=new Array(districts.length*3).fill(null);
+  for(let k=st[from];k<st[to];k++){const i=o[k],q=S.sd[i]*3+S.tr[i],p=paths[q]||(paths[q]=new Path2D());p.moveTo(S.x1[i],S.y1[i]);p.lineTo(S.x2[i],S.y2[i])}
+  for(let q=0;q<paths.length;q++){if(!paths[q])continue;ctx.lineWidth=[wA,wB,wB*.8][q%3];ctx.strokeStyle=typeof col==='function'?col(q):col;ctx.stroke(paths[q])}
 }
 function fvPx(p){if(p.pv===FV.ver)return;const n=p.coords.length,xy=new Float32Array(n*2);for(let i=0;i<n;i++){const q=map.project(p.coords[i]);xy[2*i]=q.x;xy[2*i+1]=q.y}p.xy=xy;p.pv=FV.ver;p.full=null;let L=0;for(let i=1;i<n;i++)L+=Math.hypot(xy[2*i]-xy[2*i-2],xy[2*i+1]-xy[2*i-1]);p.pxlen=L;p.mpp=p.total/(L||1)}
 function fvSeg(p,d0,d1){
@@ -328,10 +328,10 @@ function fvFrame(ts){
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
   if(FV.order){
     const raw=Math.floor(now/.04)+1,b=Math.min(FV.nb,raw),cl=v=>Math.max(0,Math.min(FV.nb,v));
-    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,2.8,2,FV.colFn);FV.bp=b}
+    if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,1.9,1.4,FV.colFn);FV.bp=b}
     if(raw<FV.nb+10){
-      fvRange(fctx,cl(raw-10),cl(raw-4),5,4,'rgba(60,130,255,.35)');
-      fvRange(fctx,cl(raw-4),b,3.6,2.8,'rgba(120,175,255,.9)')}
+      fvRange(fctx,cl(raw-10),cl(raw-4),3.2,2.6,'rgba(60,130,255,.35)');
+      fvRange(fctx,cl(raw-4),b,2.4,1.9,'rgba(120,175,255,.9)')}
   }
   fctx.lineCap=fctx.lineJoin='round';
   for(const p of lines){
