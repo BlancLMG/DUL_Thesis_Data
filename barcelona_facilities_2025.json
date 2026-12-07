@@ -26,7 +26,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Ter — Cardedeu",
@@ -55,7 +59,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Llobregat — Abrera",
@@ -84,7 +92,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Llobregat desalination",
@@ -113,7 +125,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "ETAP Estrella",
@@ -142,7 +158,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Besòs drinking water plant",
@@ -171,7 +191,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "La Llagosta",
@@ -200,7 +224,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Besòs",
@@ -229,7 +257,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Baix Llobregat",
@@ -258,7 +290,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Montcada i Reixac",
@@ -287,7 +323,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Sant Feliu de Llobregat",
@@ -316,7 +356,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Gavà-Viladecans",
@@ -345,7 +389,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Begues",
@@ -374,7 +422,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Vallvidrera",
@@ -403,7 +455,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html"
+    "wastewater_scope_source_url": "https://www.amb.cat/s/web/territori/infraestructures-metropolitanes/sobre-les-infraestructures/aigua.html",
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Fontsanta",
@@ -432,7 +488,11 @@
     "technical_source_url": "https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537",
     "technical_reference_date": "2025-01-21",
     "technical_note": "Published technical specifications, not measured 2025 annual throughput; Barcelona-specific allocation unknown.",
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Trinitat",
@@ -461,7 +521,11 @@
     "technical_source_url": "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498",
     "technical_reference_date": "2025-01-21",
     "technical_note": "Published technical specifications, not measured 2025 annual throughput; Barcelona-specific allocation unknown.",
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "Tordera desalination",
@@ -490,7 +554,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "ERA Baix Llobregat",
@@ -519,7 +587,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "ERA Gavà-Viladecans",
@@ -548,7 +620,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "ERA Sant Feliu de Llobregat",
@@ -577,7 +653,11 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
   },
   {
     "name": "ERA Montcada i Reixac",
@@ -606,6 +686,208 @@
     "technical_source_url": null,
     "technical_reference_date": null,
     "technical_note": null,
-    "wastewater_scope_source_url": null
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": null,
+    "downstream_connection": null
+  },
+  {
+    "name": "Pantà de Sau",
+    "kind": "Reservoir",
+    "year": null,
+    "volume_hm3": null,
+    "barcelona_only_hm3": null,
+    "role": "Upper Ter basin surface water storage dam",
+    "scope": "Regional water resource; Barcelona-specific allocation unknown",
+    "source": "https://info.aca.gencat.cat/",
+    "coordinates": [
+      2.3989,
+      41.9708
+    ],
+    "location_source": null,
+    "location_status": "User-supplied CSV coordinates; pending independent verification",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "Annual release / production not supplied",
+    "location_source_note": "barcelona_water_supply_facilities(1).csv; organisation-level reference only, not a surveyed location.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": 165.81,
+    "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
+    "municipality": "Vilanova de Sau (Osona)",
+    "downstream_connection": "Pantà de Susqueda (immediately downstream on the Ter River)"
+  },
+  {
+    "name": "Pantà de Susqueda",
+    "kind": "Reservoir",
+    "year": null,
+    "volume_hm3": null,
+    "barcelona_only_hm3": null,
+    "role": "Largest Ter basin surface water storage dam & hydroelectric regulation",
+    "scope": "Regional water resource; Barcelona-specific allocation unknown",
+    "source": "https://info.aca.gencat.cat/",
+    "coordinates": [
+      2.5275,
+      41.9781
+    ],
+    "location_source": null,
+    "location_status": "User-supplied CSV coordinates; pending independent verification",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "Annual release / production not supplied",
+    "location_source_note": "barcelona_water_supply_facilities(1).csv; organisation-level reference only, not a surveyed location.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": 223.58,
+    "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
+    "municipality": "Osor (La Selva)",
+    "downstream_connection": "Pantà del Pasteral (downstream intake dam on the Ter River)"
+  },
+  {
+    "name": "Pantà del Pasteral",
+    "kind": "Reservoir",
+    "year": null,
+    "volume_hm3": null,
+    "barcelona_only_hm3": null,
+    "role": "Regulating dam & diversion intake transferring Ter River water to Barcelona",
+    "scope": "Regional water resource; Barcelona-specific allocation unknown",
+    "source": "https://www.atl.cat/",
+    "coordinates": [
+      2.6022,
+      41.9686
+    ],
+    "location_source": null,
+    "location_status": "User-supplied CSV coordinates; pending independent verification",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "Annual release / production not supplied",
+    "location_source_note": "barcelona_water_supply_facilities(1).csv; organisation-level reference only, not a surveyed location.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": 2,
+    "capacity_note": "Approximate storage capacity from supplied CSV; not current stored volume.",
+    "municipality": "La Cellera de Ter (La Selva)",
+    "downstream_connection": "ETAP del Ter via the Ter-Barcelona aqueduct"
+  },
+  {
+    "name": "Pantà de la Baells",
+    "kind": "Reservoir",
+    "year": null,
+    "volume_hm3": null,
+    "barcelona_only_hm3": null,
+    "role": "Upper Llobregat River surface water storage dam",
+    "scope": "Regional water resource; Barcelona-specific allocation unknown",
+    "source": "https://info.aca.gencat.cat/",
+    "coordinates": [
+      1.8744,
+      42.1264
+    ],
+    "location_source": null,
+    "location_status": "User-supplied CSV coordinates; pending independent verification",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "Annual release / production not supplied",
+    "location_source_note": "barcelona_water_supply_facilities(1).csv; organisation-level reference only, not a surveyed location.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": 108.71,
+    "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
+    "municipality": "Cercs (Berguedà)",
+    "downstream_connection": "Released down the Llobregat riverbed toward ETAP Abrera and ETAP Sant Joan Despí"
+  },
+  {
+    "name": "Pantà de la Llosa del Cavall",
+    "kind": "Reservoir",
+    "year": null,
+    "volume_hm3": null,
+    "barcelona_only_hm3": null,
+    "role": "Upper Cardener River (Llobregat tributary) surface water storage dam",
+    "scope": "Regional water resource; Barcelona-specific allocation unknown",
+    "source": "https://info.aca.gencat.cat/",
+    "coordinates": [
+      1.5844,
+      42.0992
+    ],
+    "location_source": null,
+    "location_status": "User-supplied CSV coordinates; pending independent verification",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "Annual release / production not supplied",
+    "location_source_note": "barcelona_water_supply_facilities(1).csv; organisation-level reference only, not a surveyed location.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": 71.56,
+    "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
+    "municipality": "Navès (Solsonès)",
+    "downstream_connection": "Pantà de Sant Ponç (downstream on the Cardener River)"
+  },
+  {
+    "name": "Pantà de Sant Ponç",
+    "kind": "Reservoir",
+    "year": null,
+    "volume_hm3": null,
+    "barcelona_only_hm3": null,
+    "role": "Lower Cardener River (Llobregat tributary) surface water storage dam",
+    "scope": "Regional water resource; Barcelona-specific allocation unknown",
+    "source": "https://info.aca.gencat.cat/",
+    "coordinates": [
+      1.6056,
+      41.9631
+    ],
+    "location_source": null,
+    "location_status": "User-supplied CSV coordinates; pending independent verification",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "Annual release / production not supplied",
+    "location_source_note": "barcelona_water_supply_facilities(1).csv; organisation-level reference only, not a surveyed location.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": null,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": null,
+    "technical_reference_date": null,
+    "technical_note": null,
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": 24.41,
+    "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
+    "municipality": "Clariana de Cardener (Solsonès)",
+    "downstream_connection": "Cardener River into Llobregat River toward ETAP Abrera and ETAP Sant Joan Despí"
   }
 ]
