@@ -21,8 +21,6 @@ function streetRoute(coords){
   if(dist[t]>1e17)return coords;const path=[];for(let v=t;v>=0;v=prev[v])path.push(N[v]);path.reverse();
   return [coords[0],...path,coords[coords.length-1]];
 }
-const TERRITORIAL_CONNECTIONS=await fetch(new URL('../../../barcelona_water_connections.geojson?v=1',import.meta.url)).then(r=>{if(!r.ok)throw Error('Connection GeoJSON '+r.status);return r.json()}).catch(e=>{console.warn(e);return null});
-window.__territorialGeo=TERRITORIAL_CONNECTIONS;
 export function installWater(map){
  document.getElementById('hydrocanvas').style.visibility='visible';
 const hub=[2.068649,41.3707374], besos=[2.2222904,41.4095042], prat=[2.1262935,41.3124769], desal=[2.1342235,41.306637];
@@ -40,7 +38,6 @@ for(const [title,items] of groups){
  if(title==='Groundwater circulation'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Groundwater supply refers to water entering the drinking water network; groundwater circulation describes the broader interaction between underground water and urban infrastructure.</p>');}
  groupsEl.append(el);
 }
-const territorialToggle=document.createElement('label');territorialToggle.style.cssText='display:flex;align-items:center;gap:6px;margin:9px 0;font-size:12px';territorialToggle.innerHTML='<input type="checkbox" checked id="all-territorial-links"> Show all reported connections';groupsEl.before(territorialToggle);const territorialOn=()=>territorialToggle.firstElementChild.checked;const territorialNote=document.createElement('small');territorialNote.style.cssText='display:block;color:#546575;margin-bottom:8px';territorialNote.textContent='White: unknown annual quantity. Blue: known quantity. Dotted branches: missing endpoint, diagram only. Curved routes are schematic, not surveyed pipes. Zero and unknown quantities have no flow pulse.';territorialToggle.after(territorialNote);const geoDetails=document.createElement('details');geoDetails.style.cssText='font-size:11px;margin:6px 0 10px';const geoSummary=document.createElement('summary');geoSummary.textContent='Connection geometry & missing endpoints';geoDetails.append(geoSummary);const geoDownload=document.createElement('a');geoDownload.href='../barcelona_water_connections.geojson';geoDownload.textContent='Download connection GeoJSON';geoDownload.target='_blank';geoDetails.append(geoDownload);for(const f of TERRITORIAL_CONNECTIONS?.features||[]){if(f.geometry?.type==='LineString')continue;const p=document.createElement('p');p.style.margin='4px 0';p.textContent=f.id+' · '+f.properties.origin+' → '+(f.properties.destination||'Destination unknown')+' · '+(f.properties.annual_quantity_hm3==null?'Quantity unknown':f.properties.annual_quantity_hm3+' hm³/year')+' · '+(f.geometry?.type==='Point'?'Diagram branch (missing endpoint)':f.properties.geometry_status==='unlocated_both_endpoints'?'Both endpoints unlocated':'Excluded: unconfirmed, missing destination or superseded');geoDetails.append(p)}territorialNote.after(geoDetails);
 const inputs=[...board.querySelectorAll('input[data-key]')], active=k=>inputs.some(e=>e.dataset.key===k&&e.checked);const defaultConnections=new Set(['surface','supply','desal','wellSupply','waste']);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=true});let selection='all';
 function chosen(){return selection==='all'?districts:[districts[+selection]]}
 function info(){let x=selection==='all'?null:districts[+selection];document.getElementById('districtstats').innerHTML=x?`<b>${x.name}</b><br>Population ${x.values[4].toLocaleString()} residents<br>Rain ${x.values[0]} hm³/yr<br>ET ${x.values[1]} hm³/yr<br>Runoff ${x.values[2]} hm³/yr<br>Domestic ${x.values[3]} hm³/yr · ${x.values[5]} L/person/day`:'Select a district to inspect domestic consumption and local natural water data, and isolate its domestic pipe and local weather effects.';}
@@ -59,7 +56,7 @@ function amountNorm(amount,key){
   const max=174,min=.4;
   return Math.max(0,Math.min(1,(Math.log(amount+1)-Math.log(min+1))/(Math.log(max+1)-Math.log(min+1))));
 }
-function routeColor(r){let c=r.amount==null?'#ffffff':interpPalette(amountNorm(r.amount,r.key)); return r.pale?mixColor(c,'#ffffff',.58):c}
+function routeColor(r){let c=r.amount==null?'#7295b9':interpPalette(amountNorm(r.amount,r.key)); return r.pale?mixColor(c,'#ffffff',.58):c}
 // Real facilities used as geographic anchors; avenue-following paths remain diagrammatic.
 const fontsanta=hub, westGate=[2.055,41.362], southGate=[2.107,41.336], northGate=[2.204,41.451], eastGate=[2.232,41.406];
 const AV={
@@ -79,10 +76,7 @@ for(let i=0;i<districts.length;i++){let d=districts[i];add('domestic',districtRo
 // Regional source corridors: known source locations, but paths are visualised rather than surveyed.
 // Source-reported connectivity links, schematic only; no physical alignment inferred.
 
-const networkFeatures=TERRITORIAL_CONNECTIONS?.features||[];
-const branchFeatures=networkFeatures.filter(f=>f.geometry?.type==='Point');
-const geoRoutes=networkFeatures.filter(f=>f.geometry?.type==='LineString').map(f=>({id:f.id,key:f.properties.layer,coords:f.geometry.coordinates,amount:f.properties.annual_quantity_hm3,reversible:f.properties.directionality==='reversible'}));
-for(const r of TERRITORIAL_CONNECTIONS?geoRoutes:connectionRoutes){add(r.key,(r.key==='waste'&&SG)?streetRoute(r.coords):r.coords,r.amount,{schematic:true,connectionId:r.id,reversible:r.reversible});}
+for(const r of connectionRoutes){if(r.id==='C020'||r.id==='C022'||r.id==='C023')continue;add(r.key,(r.key==='waste'&&SG)?streetRoute(r.coords):r.coords,r.amount,{schematic:true,connectionId:r.id,reversible:r.reversible});}
 add('loss',[junction.espanya,[2.185,41.378]],14.3,{pale:true,symbol:true});
 add('leak',[junction.macia,[2.177,41.393]],6.4,{pale:true});
 add('wells',[[2.172,41.385],[2.183,41.396]],.4,{pale:true});
@@ -118,7 +112,7 @@ function buildPipe(r){
   for(let i=1;i<r.coords.length;i++){const b=r.coords[i],len=cum[i]-cum[i-1];if(len<.01)continue;cur.push(b);curLen+=len;
     if(curLen>=chunk){push(cum[i]);cur=[b];startD=cum[i];curLen=0}}
   push(total);
-  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,reversible:!!r.reversible,connectionId:r.connectionId,unknown:r.amount==null,zero:r.amount===0,born:performance.now()});
+  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,reversible:!!r.reversible,born:performance.now()});
 }
 for(const r of routes.filter(r=>r.marine||r.schematic))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
@@ -131,7 +125,7 @@ function pulseAt(p){for(let i=1;i<PIPE_PULSE.length;i++)if(p<=PIPE_PULSE[i][0]){
 function pipeAt(l,d){let lo=1,hi=l.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(l.cum[m]<d)lo=m+1;else hi=m}const a=l.coords[lo-1],b=l.coords[lo],seg=l.cum[lo]-l.cum[lo-1],f=seg>0?(d-l.cum[lo-1])/seg:0;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function pipePulse(t,W,H){
   if(NV.q>=2)return;
-  const lines=pipeLines.filter(l=>(active(l.key)||(l.connectionId&&territorialOn()))&&(l.district<0||selection==='all'||l.district===+selection));if(!lines.length)return;
+  const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));if(!lines.length)return;
   const z=map.getZoom(),pw=pipePx(z),T=(t*.55)%1500,step=NV.q>=1?80:40;
   ctx.lineCap='round';ctx.lineJoin='round';
   for(const l of lines){if(l.reversible)continue;ctx.strokeStyle=l.color;ctx.globalAlpha=l.pale?.32:.5;
@@ -304,13 +298,13 @@ function fvPath(p,head){
 }
 function fvFrame(ts){
   requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;
-  if(FV.order&&!FV.S&&!territorialOn())return;
-  const lines=pipeLines.filter(l=>(active(l.key)||(l.connectionId&&territorialOn()))&&(l.district<0||selection==='all'||l.district===+selection));
+  if(FV.order&&!FV.S)return;
+  const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));
   pipeReveal((performance.now()-FV.A)/1000,lines);
-  if(!lines.length&&!FV.order&&!territorialOn()){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
+  if(!lines.length&&!FV.order){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
   FV.blank=false;fvSize();const now=(performance.now()-FV.A)/1000;
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
-  if(FV.order&&FV.S){
+  if(FV.order){
     const raw=Math.floor(now/.04)+1,b=Math.min(FV.nb,raw),cl=v=>Math.max(0,Math.min(FV.nb,v));
     if(b>FV.bp){lctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fvRange(lctx,FV.bp,b,1.5,1.1,FV.colFn);FV.bp=b}
     if(raw<FV.nb+10){
@@ -328,9 +322,8 @@ function fvFrame(ts){
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
     if(e>=1){r=p.full||(p.full=fvPath(p,p.total))}else r=fvPath(p,e*p.total);
-    fctx.setLineDash([]);fctx.strokeStyle=p.unknown?'rgba(75,95,115,.75)':'rgba(120,175,250,.1)';fctx.lineWidth=p.unknown?3.4:4;fctx.stroke(r.path);
-    fctx.globalAlpha=p.pale?.6:1;fctx.strokeStyle=p.color;fctx.lineWidth=p.unknown?2.1:1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
-    if(p.unknown||p.zero||p.reversible)continue;
+    fctx.setLineDash([]);fctx.strokeStyle='rgba(120,175,250,.1)';fctx.lineWidth=4;fctx.stroke(r.path);
+    fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
     {
       const L=70*p.mpp;
       if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),5,.2,2.2,.85)}
@@ -342,10 +335,6 @@ function fvFrame(ts){
     if(u<1)fctx.drawImage(fvSprite,r.hx-13,r.hy-13,26,26);
     else if(p.key==='domestic'&&p.district>=0){const age=now-start-dur;if(age<1.5){const k=p.xy.length,x=p.xy[k-2],y=p.xy[k-1];fctx.strokeStyle=`rgba(62,132,240,${.65*(1-age/1.5)})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(x,y,6+age*26,0,7);fctx.stroke()}}
   }
-  // Missing endpoints are explicitly screen-space diagram branches, not geographic positions.
-  const groups=new Map();
-  for(const f of branchFeatures){if(!territorialOn()&&!active(f.properties.layer))continue;const k=f.geometry.coordinates.join(',');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(f)}
-  for(const list of groups.values()){const q=map.project(list[0].geometry.coordinates);if(q.x<-90||q.x>FV.W+90||q.y<-90||q.y>FV.H+90)continue;const n=list.length;for(let i=0;i<n;i++){const f=list[i],a=2*Math.PI*i/n-.7,dx=Math.cos(a),dy=Math.sin(a),len=35+6*(i%3);const path=new Path2D();path.moveTo(q.x+dx*12,q.y+dy*12);path.quadraticCurveTo(q.x+dx*25-dy*7,q.y+dy*25+dx*7,q.x+dx*len,q.y+dy*len);fctx.setLineDash([3,3]);fctx.strokeStyle='#68798a';fctx.lineWidth=3.5;fctx.stroke(path);fctx.strokeStyle=routeColor({amount:f.properties.annual_quantity_hm3,key:f.properties.layer});fctx.lineWidth=2;fctx.stroke(path);fctx.setLineDash([]);fctx.beginPath();fctx.arc(q.x+dx*len,q.y+dy*len,2.4,0,Math.PI*2);fctx.fillStyle='#fff';fctx.fill();fctx.strokeStyle='#68798a';fctx.lineWidth=1;fctx.stroke()}}
 }
 function fvEnsure(){
   if(FV.S||FV.started)return;FV.started=true;
@@ -384,8 +373,7 @@ window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
 requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}
-territorialToggle.firstElementChild.addEventListener('change',()=>{FV.key=null;flowSync()});map.on('move',()=>{FV.ver++});
-const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='Territorial connections use the GeoJSON inventory; unknown quantities are white.';groupsEl.before(routeStatus);
+const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='18 source-reported schematic connections are available. Supply and wastewater links are enabled by default.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
  const way=r.coords.map(p=>p.map(x=>x.toFixed(6)).join(',')).join(';');
@@ -409,7 +397,7 @@ async function loadRoads(){
     catch(e){failed.add(r);console.warn('Street route unavailable',r.key,e)}
     finally{inflight.delete(r);done++;routeStatus.textContent='Loading mapped streets… '+Math.min(done,total)+'/'+total}}};
   try{routeStatus.textContent='Loading mapped streets…';await Promise.all([worker(),worker(),worker(),worker()])}
-  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected links: schematic routes; dotted branches have an unlocated endpoint.';retryRoads.hidden=!n;
+  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected links: source-reported schematic connections; local illustrative routes may follow mapped roads.';retryRoads.hidden=!n;
     if(routes.some(eligible))loadRoads()}
 }
 const retryRoads=document.createElement('button');retryRoads.textContent='Retry road routes';retryRoads.hidden=true;routeStatus.after(retryRoads);retryRoads.onclick=()=>{failed.clear();loadRoads()};
