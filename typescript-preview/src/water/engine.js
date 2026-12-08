@@ -36,7 +36,7 @@ for(const [title,items] of groups){
  const el=document.createElement('details');
  el.innerHTML='<summary>'+title+'</summary><p class="category-definition">'+categoryDefinitions[title]+'</p>'+items.map(([k,n,v])=>`<label><input type="checkbox" data-key="${k}">${n}<span>${v} hm³/yr</span></label>${itemDefinitions[k]?'<p class="item-definition">'+itemDefinitions[k]+'</p>':''}`).join('');
  if(title==='Human water consumption'){el.append(document.getElementById('district-section'));el.insertAdjacentHTML('beforeend',`<div class="city-consumption"><strong>Additional city-wide consumption · 2025</strong><div class="city-stat"><span>Commercial and industrial</span><b>25.348 hm³/yr</b></div><p class="scope-note">Drinking water used by businesses and industry.</p><div class="city-stat"><span>Municipal drinking water</span><b>4.445 hm³/yr</b></div><p class="scope-note">Drinking water used by municipal services and facilities.</p><p class="scope-note">City-wide recorded volumes only; no district allocation or pipe animation is assigned. Source: BCASA, <em>El consumo de agua en Barcelona 2025</em>, pp. 35–36, figures 15–16.</p></div>`);}
- if(title==='Water supply and distribution'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Surface supply, desalination and groundwater supply refer to the shared metropolitan network, not exclusively Barcelona. Regional connections follow OpenStreetMap roads (OSRM), not surveyed water pipes. City reference points, aqueduct and tunnel routes are illustrative proxies. White denotes unknown annual quantity. Animated pulses are illustrative, not measured flow speed or direction. Reversible links represent available hydraulic connectivity. Rivers, discharges and links without suitable geometry are not drawn as regional lines. No facility production or reservoir capacity is used as a link quantity. Their combined volume therefore exceeds the city’s drinking water supply.</p>');}
+ if(title==='Water supply and distribution'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Surface supply, desalination and groundwater supply refer to the shared metropolitan network, not exclusively Barcelona. Regional connections follow OpenStreetMap roads (OSRM), not surveyed water pipes. City reference points, aqueduct and tunnel routes are illustrative proxies. White denotes unknown annual quantity. Animated pulses are illustrative, not measured flow speed or direction. Reversible links represent available hydraulic connectivity. Named ICGC rivers are highlighted only when the basin surface-water layer is enabled; river highlight is geographical, not measured discharge. Discharges and links without suitable geometry are not drawn as regional lines. No facility production or reservoir capacity is used as a link quantity. Their combined volume therefore exceeds the city’s drinking water supply.</p>');}
  if(title==='Groundwater circulation'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Groundwater supply refers to water entering the drinking water network; groundwater circulation describes the broader interaction between underground water and urban infrastructure.</p>');}
  groupsEl.append(el);
 }
@@ -45,6 +45,11 @@ function chosen(){return selection==='all'?districts:[districts[+selection]]}
 function info(){let x=selection==='all'?null:districts[+selection];document.getElementById('districtstats').innerHTML=x?`<b>${x.name}</b><br>Population ${x.values[4].toLocaleString()} residents<br>Rain ${x.values[0]} hm³/yr<br>ET ${x.values[1]} hm³/yr<br>Runoff ${x.values[2]} hm³/yr<br>Domestic ${x.values[3]} hm³/yr · ${x.values[5]} L/person/day`:'Select a district to inspect domestic consumption and local natural water data, and isolate its domestic pipe and local weather effects.';}
 pick.onchange=()=>{selection=pick.value;info();update()};info();
 document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.getElementById('wateropen').hidden=false};document.getElementById('wateropen').onclick=()=>{board.hidden=false;document.getElementById('wateropen').hidden=true};
+// The layer key describes water type, not the cycle stage. Classify by documented connection.
+const CONNECTION_STAGE={C003:1,C009:2,C011:2,C013:2,C014:2,C017:2,C054:2,C020:3,C022:3,C023:3,C045:4,C046:4};
+const waterStage=()=>window.__waterView||1;
+const stageAllows=r=>!r.connectionId||CONNECTION_STAGE[r.connectionId]===waterStage();
+const routeVisible=r=>stageAllows(r)&&active(r.key);
 const routes=[];function add(key,coords,amount,opts={}){routes.push({key,coords,amount,...opts})}
 const flowPalette=['#6ea8f9','#3e84f0','#1056dd','#0429c0','#010b9a'];
 function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
@@ -114,7 +119,7 @@ function buildPipe(r){
   for(let i=1;i<r.coords.length;i++){const b=r.coords[i],len=cum[i]-cum[i-1];if(len<.01)continue;cur.push(b);curLen+=len;
     if(curLen>=chunk){push(cum[i]);cur=[b];startD=cum[i];curLen=0}}
   push(total);
-  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,roadProxy:!!r.roadProxy,unknown:r.amount==null,reversible:!!r.reversible,born:performance.now()});
+  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,roadProxy:!!r.roadProxy,connectionId:r.connectionId,unknown:r.amount==null,reversible:!!r.reversible,born:performance.now()});
 }
 for(const r of routes.filter(r=>r.marine||r.schematic))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
@@ -127,7 +132,7 @@ function pulseAt(p){for(let i=1;i<PIPE_PULSE.length;i++)if(p<=PIPE_PULSE[i][0]){
 function pipeAt(l,d){let lo=1,hi=l.cum.length-1;while(lo<hi){const m=(lo+hi)>>1;if(l.cum[m]<d)lo=m+1;else hi=m}const a=l.coords[lo-1],b=l.coords[lo],seg=l.cum[lo]-l.cum[lo-1],f=seg>0?(d-l.cum[lo-1])/seg:0;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function pipePulse(t,W,H){
   if(NV.q>=2)return;
-  const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));if(!lines.length)return;
+  const lines=pipeLines.filter(l=>routeVisible(l)&&(l.district<0||selection==='all'||l.district===+selection));if(!lines.length)return;
   const z=map.getZoom(),pw=pipePx(z),T=(t*.55)%1500,step=NV.q>=1?80:40;
   ctx.lineCap='round';ctx.lineJoin='round';
   for(const l of lines){if(l.reversible)continue;ctx.strokeStyle=l.color;ctx.globalAlpha=l.pale?.32:.5;
@@ -301,7 +306,7 @@ function fvPath(p,head){
 function fvFrame(ts){
   requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;
   if(FV.order&&!FV.S)return;
-  const lines=pipeLines.filter(l=>active(l.key)&&(l.district<0||selection==='all'||l.district===+selection));
+  const lines=pipeLines.filter(l=>routeVisible(l)&&(l.district<0||selection==='all'||l.district===+selection));
   pipeReveal((performance.now()-FV.A)/1000,lines);
   if(!lines.length&&!FV.order){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
   FV.blank=false;fvSize();const now=(performance.now()-FV.A)/1000;
@@ -358,7 +363,7 @@ async function fvBuild(){
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
-  const keys=[...new Set(routes.filter(r=>active(r.key)).map(r=>r.key))].sort().join(','),k=keys+'|'+selection;if(k===FV.key)return;FV.key=k;
+  const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
   if(active('domestic')){fvEnsure();if(FV.S){FV.readyAt=0;fvSchedule()}}
 }
@@ -374,7 +379,8 @@ window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
   else if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
 requestAnimationFrame(fvFrame);
 
-function updatePipes(){flowSync()}
+function updatePipes(){if(map.getLayer('regional-rivers-blue'))map.setLayoutProperty('regional-rivers-blue','visibility',waterStage()===1&&active('surface')?'visible':'none');flowSync()}
+window.__waterViewChanged=updatePipes;
 const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent=''+OSRM_ROUTES.size+' precomputed road-based indicative connections. White = unknown annual quantity. OpenStreetMap contributors / OSRM; not actual pipes.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
