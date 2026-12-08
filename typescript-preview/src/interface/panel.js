@@ -56,6 +56,7 @@ cameraState.override=function(map){
   lastMap=map;
   const v=typeof cameraState.view==='string'?cameraState.view:'territory';
   chipView=viewToChip(v);syncChips();
+  window.__waterView=v==='territory'?1:v==='city'?3:v.startsWith('stage:')?+v.slice(6):1;if(window.__waterViewChanged)window.__waterViewChanged();
   if(animNext){animNext=false;const t=viewTarget(map,v);if(t){flyTo(map,t);return}}
   if(v.startsWith('stage:')){const t=viewTarget(map,v);if(t)map.jumpTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,padding:Z0});return}
   return _fit.apply(this,arguments);
@@ -66,7 +67,7 @@ function setScale(n){
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
-const STAGE_LAYERS={1:['surface','wellSupply'],2:['desal','supply'],3:['supply','loss','domestic'],4:['waste'],5:['reuse','discharge']};
+const STAGE_LAYERS={1:['surface'],2:['surface','wellSupply','desal','supply'],3:['supply','loss','domestic'],4:['waste'],5:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
@@ -113,14 +114,14 @@ S[1]=document.createElement('div');
 S[1].append(head('Reservoirs <em>storage capacity, not annual flow</em>'),facFrag(facList('Reservoir',{value:f=>f.reservoir_capacity_hm3,fmt:capFmt,bars:true,color:'#6ea8f9'})));
 function facFrag(x){return x}
 S[1].append(head('Water taken from the basins'));
-addNodes(S[1],[...layerNodes('surface'),...layerNodes('wellSupply')]);
+addNodes(S[1],layerNodes('surface'));
 if(supplyNote)S[1].append(supplyNote);
 // 2
 S[2]=document.createElement('div');
 S[2].append(head('Drinking water production <em>hm³/yr</em>'),facList('Drinking water production',{bars:true}));
 const same=head('Desalination <em>same scale as production</em>');same.classList.add('same');
 S[2].append(same,facList('Desalination',{bars:true}));
-addNodes(S[2],layerNodes('desal'));
+addNodes(S[2],[...layerNodes('wellSupply'),...layerNodes('desal')]);
 // 3
 S[3]=document.createElement('div');
 S[3].append(head('Distribution hubs'),facList('Distribution',{value:()=>null}));
@@ -173,6 +174,7 @@ const wrap=document.createElement('div');wrap.id='scale-stages';
 wrap.append($('<div class="sc-intro">Following the water, scale by scale</div>'));
 const stEls=[];
 function applyLayers(n){
+  window.__waterView=n||1;
   const clr=document.getElementById('nowater');if(clr)clr.click();
   for(const k of (STAGE_LAYERS[n]||[])){const i=board.querySelector('input[data-key="'+k+'"]');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}
 }
