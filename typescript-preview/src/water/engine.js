@@ -4,6 +4,8 @@ const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261209';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
+// Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
+const OSRM_ROUTES=await fetch(new URL('../data/water_osrm_routes.geojson?v=20261208-osrm',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='LineString'&&f.geometry.coordinates.length>1).map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('regional route geometry unavailable',e);return new Map()});
 const STREETS=await fetch(new URL('../data/streets.json?v=20261209',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
 const SAVE=new Set(['Avinguda','Passeig','Gran Via','Ronda','Rambla','Via','Carretera','Travessera']);
 
@@ -34,7 +36,7 @@ for(const [title,items] of groups){
  const el=document.createElement('details');
  el.innerHTML='<summary>'+title+'</summary><p class="category-definition">'+categoryDefinitions[title]+'</p>'+items.map(([k,n,v])=>`<label><input type="checkbox" data-key="${k}">${n}<span>${v} hm³/yr</span></label>${itemDefinitions[k]?'<p class="item-definition">'+itemDefinitions[k]+'</p>':''}`).join('');
  if(title==='Human water consumption'){el.append(document.getElementById('district-section'));el.insertAdjacentHTML('beforeend',`<div class="city-consumption"><strong>Additional city-wide consumption · 2025</strong><div class="city-stat"><span>Commercial and industrial</span><b>25.348 hm³/yr</b></div><p class="scope-note">Drinking water used by businesses and industry.</p><div class="city-stat"><span>Municipal drinking water</span><b>4.445 hm³/yr</b></div><p class="scope-note">Drinking water used by municipal services and facilities.</p><p class="scope-note">City-wide recorded volumes only; no district allocation or pipe animation is assigned. Source: BCASA, <em>El consumo de agua en Barcelona 2025</em>, pp. 35–36, figures 15–16.</p></div>`);}
- if(title==='Water supply and distribution'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Surface supply, desalination and groundwater supply refer to the shared metropolitan network, not exclusively Barcelona. Source-reported connections are schematic straight lines, not surveyed alignments. Reversible links represent available hydraulic connectivity, not a measured operating direction. Unknown link quantities are shown in neutral blue-grey; no facility production or reservoir capacity is used as a link quantity. Their combined volume therefore exceeds the city’s drinking water supply.</p>');}
+ if(title==='Water supply and distribution'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Surface supply, desalination and groundwater supply refer to the shared metropolitan network, not exclusively Barcelona. Regional connections follow OpenStreetMap roads (OSRM), not surveyed water pipes. City reference points, aqueduct and tunnel routes are illustrative proxies. White denotes unknown annual quantity. Animated pulses are illustrative, not measured flow speed or direction. Reversible links represent available hydraulic connectivity. Rivers, discharges and links without suitable geometry are not drawn as regional lines. No facility production or reservoir capacity is used as a link quantity. Their combined volume therefore exceeds the city’s drinking water supply.</p>');}
  if(title==='Groundwater circulation'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Groundwater supply refers to water entering the drinking water network; groundwater circulation describes the broader interaction between underground water and urban infrastructure.</p>');}
  groupsEl.append(el);
 }
@@ -56,7 +58,7 @@ function amountNorm(amount,key){
   const max=174,min=.4;
   return Math.max(0,Math.min(1,(Math.log(amount+1)-Math.log(min+1))/(Math.log(max+1)-Math.log(min+1))));
 }
-function routeColor(r){let c=r.amount==null?'#7295b9':interpPalette(amountNorm(r.amount,r.key)); return r.pale?mixColor(c,'#ffffff',.58):c}
+function routeColor(r){let c=r.amount==null?'#ffffff':interpPalette(amountNorm(r.amount,r.key)); return r.pale?mixColor(c,'#ffffff',.58):c}
 // Real facilities used as geographic anchors; avenue-following paths remain diagrammatic.
 const fontsanta=hub, westGate=[2.055,41.362], southGate=[2.107,41.336], northGate=[2.204,41.451], eastGate=[2.232,41.406];
 const AV={
@@ -76,7 +78,7 @@ for(let i=0;i<districts.length;i++){let d=districts[i];add('domestic',districtRo
 // Regional source corridors: known source locations, but paths are visualised rather than surveyed.
 // Source-reported connectivity links, schematic only; no physical alignment inferred.
 
-for(const r of connectionRoutes){if(r.id==='C020'||r.id==='C022'||r.id==='C023')continue;add(r.key,(r.key==='waste'&&SG)?streetRoute(r.coords):r.coords,r.amount,{schematic:true,connectionId:r.id,reversible:r.reversible});}
+for(const r of connectionRoutes){const coords=OSRM_ROUTES.get(r.id);if(!coords)continue;add(r.key,coords,r.amount,{schematic:true,roadProxy:true,connectionId:r.id,reversible:r.reversible});}
 add('loss',[junction.espanya,[2.185,41.378]],14.3,{pale:true,symbol:true});
 add('leak',[junction.macia,[2.177,41.393]],6.4,{pale:true});
 add('wells',[[2.172,41.385],[2.183,41.396]],.4,{pale:true});
@@ -112,7 +114,7 @@ function buildPipe(r){
   for(let i=1;i<r.coords.length;i++){const b=r.coords[i],len=cum[i]-cum[i-1];if(len<.01)continue;cur.push(b);curLen+=len;
     if(curLen>=chunk){push(cum[i]);cur=[b];startD=cum[i];curLen=0}}
   push(total);
-  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,reversible:!!r.reversible,born:performance.now()});
+  pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,roadProxy:!!r.roadProxy,unknown:r.amount==null,reversible:!!r.reversible,born:performance.now()});
 }
 for(const r of routes.filter(r=>r.marine||r.schematic))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
@@ -322,14 +324,14 @@ function fvFrame(ts){
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
     if(e>=1){r=p.full||(p.full=fvPath(p,p.total))}else r=fvPath(p,e*p.total);
-    fctx.setLineDash([]);fctx.strokeStyle='rgba(120,175,250,.1)';fctx.lineWidth=4;fctx.stroke(r.path);
-    fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
+    fctx.setLineDash([]);fctx.strokeStyle=p.unknown?'rgba(35,52,68,.38)':'rgba(120,175,250,.1)';fctx.lineWidth=p.roadProxy?3:4;fctx.stroke(r.path);
+    fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=p.roadProxy?1.5:1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
     {
       const L=70*p.mpp;
-      if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),5,.2,2.2,.85)}
+      if(u<1){const h=e*p.total;fvGlow(fvSeg(p,h-L,h),p.roadProxy?2.6:5,.2,p.roadProxy?1.9:2.2,.85)}
       else{
         const np=Math.max(1,Math.round(p.pxlen/230)),sp=p.total/np,ph=(ts/1000*72*p.mpp)%sp;
-        for(let k=0;k<np;k++){const hd=ph+k*sp;fvGlow(fvSeg(p,hd-L*.8,hd),4.5,.14,1.9,.75)}
+        for(let k=0;k<np;k++){const hd=ph+k*sp;fvGlow(fvSeg(p,hd-L*.8,hd),p.roadProxy?2.8:4.5,.14,p.roadProxy?1.8:1.9,.75)}
       }
     }
     if(u<1)fctx.drawImage(fvSprite,r.hx-13,r.hy-13,26,26);
@@ -373,7 +375,7 @@ window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
 requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}
-const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='18 source-reported schematic connections are available. Supply and wastewater links are enabled by default.';groupsEl.before(routeStatus);
+const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent=''+OSRM_ROUTES.size+' precomputed road-based indicative connections. White = unknown annual quantity. OpenStreetMap contributors / OSRM; not actual pipes.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
  const way=r.coords.map(p=>p.map(x=>x.toFixed(6)).join(',')).join(';');
@@ -397,7 +399,7 @@ async function loadRoads(){
     catch(e){failed.add(r);console.warn('Street route unavailable',r.key,e)}
     finally{inflight.delete(r);done++;routeStatus.textContent='Loading mapped streets… '+Math.min(done,total)+'/'+total}}};
   try{routeStatus.textContent='Loading mapped streets…';await Promise.all([worker(),worker(),worker(),worker()])}
-  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected links: source-reported schematic connections; local illustrative routes may follow mapped roads.';retryRoads.hidden=!n;
+  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected links: precomputed OSM road proxies; white = unknown annual quantity. Animation is illustrative, not measured hydraulic flow.';retryRoads.hidden=!n;
     if(routes.some(eligible))loadRoads()}
 }
 const retryRoads=document.createElement('button');retryRoads.textContent='Retry road routes';retryRoads.hidden=true;routeStatus.after(retryRoads);retryRoads.onclick=()=>{failed.clear();loadRoads()};
