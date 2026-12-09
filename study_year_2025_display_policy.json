@@ -1,6 +1,6 @@
 {
   "study_year": 2025,
-  "scope": "Display policy only; raw data preserved. Operational evidence is independent of quantity reference year.",
+  "scope": "Display policy only; raw data preserved. Operational evidence is independent of quantity reference year. User-reported discharge activity is retained as context pending permit-level verification; conflicting point assignments are not promoted.",
   "classes": {
     "2025 reference": "Included in primary display; does not independently verify every value",
     "2023 reference": "Historical context until 2025 continuity is established",
@@ -201,5 +201,104 @@
       "note": "July 2025 municipal protection plan identifies supply system; operator maintenance inventory corroborates existing assets; individual chamber activity unknown.",
       "quantity_status": "unknown"
     }
-  }
+  },
+  "reported_discharge_activity_2025": {
+    "D06": {
+      "aca_authorization_id": "CA-A-0004083",
+      "facility_name": "EDAR / ERA del Besòs",
+      "municipality": "Sant Adrià de Besòs / Barcelona (Fòrum)",
+      "operator": "AMB / Aigües de Barcelona (ABEMCIA)",
+      "reported_coordinates": [
+        2.22865,
+        41.41442
+      ],
+      "receiving_water_body": "Mediterranean Sea (3 km submarine outfall)",
+      "active_in_2025": true,
+      "operational_evidence": "Continuously active throughout 2025 as the largest wastewater treatment plant in the Besòs basin, processing 51% of all AMB metropolitan wastewater.",
+      "sources": [
+        "https://amb.cat"
+      ],
+      "reconciliation_note": "Treatment plant activity is not proof of permit validity; marine classification agrees with registry.",
+      "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
+      "annual_quantity_hm3": null
+    },
+    "D07": {
+      "aca_authorization_id": "CA-A-0008241",
+      "facility_name": "EDAR / ERA del Baix Llobregat (Discharge Point 1 of 3 under primary permit)",
+      "municipality": "El Prat de Llobregat",
+      "operator": "AMB / Aigües de Barcelona (ABEMCIA)",
+      "reported_coordinates": [
+        2.12648,
+        41.30754
+      ],
+      "receiving_water_body": "Riu Llobregat / Upstream Ecological Flow & Aquifer Recharge Transfer (Molins de Rei)",
+      "active_in_2025": true,
+      "operational_evidence": "Reported active in AMB's 2024–2028 Water Cycle Investment & Post-Fire Restitution Plan and 2025 sanitation monitoring (~71.46 hm³/year treated; ~51.74 hm³/year regenerated).",
+      "sources": [
+        "https://amb.cat"
+      ],
+      "reconciliation_note": "Conflict: registry D07 is marine; supplied destination is river. Plant-level figures differ from existing dated facility volumes and are not adopted.",
+      "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
+      "annual_quantity_hm3": null
+    },
+    "D08": {
+      "aca_authorization_id": "CA-A-0008241",
+      "facility_name": "EDAR / ERA del Baix Llobregat (Discharge Point 2 of 3 under primary permit)",
+      "municipality": "El Prat de Llobregat",
+      "operator": "AMB / Aigües de Barcelona (ABEMCIA)",
+      "reported_coordinates": [
+        2.12648,
+        41.30754
+      ],
+      "receiving_water_body": "Mediterranean Sea (Submarine Outfall)",
+      "active_in_2025": true,
+      "operational_evidence": "Reported active marine outfall discharge line governed under primary ACA authorization CA-A-0008241 throughout 2025.",
+      "sources": [
+        "https://amb.cat"
+      ],
+      "reconciliation_note": "Conflict: registry D08 is river; supplied destination is marine. Point assignment requires reconciliation.",
+      "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
+      "annual_quantity_hm3": null
+    },
+    "D09": {
+      "aca_authorization_id": "CA-A-0008241",
+      "facility_name": "EDAR / ERA del Baix Llobregat (Discharge Point 3 of 3 under primary permit)",
+      "municipality": "El Prat de Llobregat",
+      "operator": "AMB / Aigües de Barcelona (ABEMCIA)",
+      "reported_coordinates": [
+        2.12648,
+        41.30754
+      ],
+      "receiving_water_body": "Llobregat Delta Wetlands & Seawater-Intrusion Hydraulic Barrier",
+      "active_in_2025": true,
+      "operational_evidence": "Reported active environmental and hydraulic-barrier return line governed under primary ACA authorization CA-A-0008241 throughout 2025.",
+      "sources": [
+        "https://amb.cat"
+      ],
+      "reconciliation_note": "Registry describes river discharge; specific wetland/barrier association is not established.",
+      "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
+      "annual_quantity_hm3": null
+    },
+    "D10": {
+      "aca_authorization_id": "CA-A-0005962",
+      "facility_name": "EDAR / ERA del Baix Llobregat (Auxiliary / Secondary Permit Point)",
+      "municipality": "El Prat de Llobregat",
+      "operator": "AMB / Aigües de Barcelona (ABEMCIA)",
+      "reported_coordinates": [
+        2.12648,
+        41.30754
+      ],
+      "receiving_water_body": "Llobregat Estuary / Canal de la Bunyola / Delta Perimeter",
+      "active_in_2025": true,
+      "operational_evidence": "Reported active auxiliary registered discharge/return point linked to the El Prat treatment and Canal de la Bunyola discharge system under separate ACA authorization CA-A-0005962.",
+      "sources": [
+        "https://amb.cat",
+        "https://gencat.cat"
+      ],
+      "reconciliation_note": "Registry coordinate is upstream, not El Prat; association remains unresolved.",
+      "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
+      "annual_quantity_hm3": null
+    }
+  },
+  "reported_activity_context_count": 5
 }

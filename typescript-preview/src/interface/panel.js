@@ -1,8 +1,8 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-profiles';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-dischargeclaims';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261209';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-profiles';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-dischargeclaims';
 export function installScalePanel(){
 
 (()=>{
@@ -163,7 +163,7 @@ addNodes(S[6],layerNodes('waste'));S[6].append(head('Wastewater treatment plants
 const br=document.createElement('div');br.className='branch';
 const rv=document.createElement('div');rv.append(head('Regeneration and environmental return'));addNodes(rv,layerNodes('reuse'));rv.append(table(['Facility','2025 hm³'],byKind('Water regeneration'),f=>[f.name,number(f.volume_hm3,2)]));
 const sea=document.createElement('div');sea.className='sea';sea.append(head('Marine discharge'));addNodes(sea,layerNodes('discharge'));
-const dis=mini('2026 discharge register · reference only',byKind('Registered discharge').length+'');dis.classList.add('study-context');dis.append(note('2025 authorisation and operational status have not been established. Excluded from the 2025 network.'),table(['Facility'],byKind('Registered discharge'),f=>[f.name]));sea.append(dis);
+const dis=mini('2026 discharge register · reference only',byKind('Registered discharge').length+'');dis.classList.add('study-context');dis.append(note('Five points have user-reported 2025 activity; specific permits and conflicting receiving-water assignments require verification. All ten remain reference records until point-level status is established.'),table(['Facility'],byKind('Registered discharge'),f=>[f.name]));sea.append(dis);
 br.append(rv,sea);const future=mini('Future / unverified infrastructure — excluded','');future.classList.add('study-context');future.append(note('ERA Montcada: reported 2028–2033 recharge and municipal/industrial reuse expansion. ERA Besòs: 2025 operational status unconfirmed. No future volume included.'));S[7].append(br,future,note('Registered discharge locations are authorisations, not evidence of actual discharge volumes. Regenerated water may be reused or returned to the environment.'),nat);
 const STAGES=[
  [1,'Natural water resources','Basin scale','Where water originates, accumulates and is diverted.','Reservoirs, rivers, groundwater and sea'],
