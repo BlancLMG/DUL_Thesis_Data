@@ -1,8 +1,8 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-study2025';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-active2025';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261209';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-study2025';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-active2025';
 export function installScalePanel(){
 
 (()=>{
@@ -125,7 +125,7 @@ function dataTable(headers,records){
   }
   wrap.append(table);return wrap;
 }
-const table=(headers,items,fn)=>{const wrap=document.createElement('div');const yes=items.filter(studyIncluded),other=items.filter(f=>!studyIncluded(f));const make=rs=>dataTable([...headers,'Evidence year'],rs.map(f=>({f,cells:[...fn(f),studyClass(f)]})));if(yes.length)wrap.append(make(yes));if(other.length){const d=document.createElement('details');d.className='study-context';const s=document.createElement('summary');s.textContent='Reference only — not confirmed for 2025 ('+other.length+')';d.append(s,make(other));wrap.append(d)}return wrap};
+const table=(headers,items,fn)=>{const wrap=document.createElement('div');const yes=items.filter(studyIncluded),other=items.filter(f=>!studyIncluded(f));const make=rs=>dataTable([...headers,'Evidence year'],rs.map(f=>({f,cells:[...fn(f).map((v,i)=>studyClass(f)==='Active in 2025 — quantity unknown'&&/capacity|hm³|m³/i.test(headers[i])?'Unknown':v),studyClass(f)]})));if(yes.length)wrap.append(make(yes));if(other.length){const d=document.createElement('details');d.className='study-context';const s=document.createElement('summary');s.textContent='Reference only — not confirmed for 2025 ('+other.length+')';d.append(s,make(other));wrap.append(d)}return wrap};
 const simple=(headers,rows)=>dataTable(headers,rows.map(cells=>({cells})));
 const ordered=names=>names.map(n=>FD.find(f=>f.name===n)).filter(Boolean);
 const basins=f=>/Sau|Susqueda|Pasteral/.test(f.name)?'Ter':/Baells/.test(f.name)?'Llobregat':'Cardener';
@@ -233,7 +233,7 @@ if(fs)host.after(fs);
   const kids=[...board.children].filter(k=>k!==ring&&k!==info);
   const cut=kids.findIndex(k=>k.classList&&k.classList.contains('actions'));
   intro.append(...kids.slice(0,cut>0?cut:0));
-  const policy=$('<div class="study-policy"><b>Study year · 2025</b><p>Annual figures refer to 2025 unless marked otherwise. Estimates are provisional. Map facilities have a 2025 reference; undated, 2023 and 2026 records are listed separately in the stage tables. Coordinates and basemap are reference geography, not a verified 2025 snapshot.</p></div>');info.append(policy,detail,intro,...kids.slice(cut>0?cut:0));
+  const policy=$('<div class="study-policy"><b>Study year · 2025</b><p>Annual figures refer to 2025 unless marked otherwise. Estimates are provisional. Map facilities have 2025 operational evidence or a 2025 reference; unknown quantities are not inferred. Other records are listed separately. Coordinates and basemap are reference geography, not a verified 2025 snapshot.</p></div>');info.append(policy,detail,intro,...kids.slice(cut>0?cut:0));
   board.append(info);
   const inners=stEls.map(e=>e.querySelector('.sinner'));
   let cur=0,curInner=null;

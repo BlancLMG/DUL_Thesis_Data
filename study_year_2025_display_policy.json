@@ -1,6 +1,6 @@
 {
   "study_year": 2025,
-  "scope": "Display policy only; raw data preserved",
+  "scope": "Display policy only; raw data preserved. Operational evidence is independent of quantity reference year.",
   "classes": {
     "2025 reference": "Included in primary display; does not independently verify every value",
     "2023 reference": "Historical context until 2025 continuity is established",
@@ -22,13 +22,184 @@
     "New ETAP Estrella 2026 distinct from historical plant"
   ],
   "facility_counts": {
-    "main_2025": 22,
-    "context": 34
+    "main_2025": 42,
+    "context": 14
   },
   "connection_counts": {
     "dated_2025": 18,
     "dated_2023": 17,
     "post_2025": 10,
     "undated": 93
+  },
+  "operational_evidence_2025": {
+    "Pantà de Sau": {
+      "operational_year": 2025,
+      "source": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"
+      ],
+      "note": "ACA inventory updated July 2025, identifies operating reservoir system.",
+      "quantity_status": "unknown"
+    },
+    "Pantà de Susqueda": {
+      "operational_year": 2025,
+      "source": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"
+      ],
+      "note": "ACA inventory updated July 2025, identifies operating reservoir system.",
+      "quantity_status": "unknown"
+    },
+    "Pantà del Pasteral": {
+      "operational_year": 2025,
+      "source": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"
+      ],
+      "note": "ACA inventory updated July 2025, identifies operating reservoir system.",
+      "quantity_status": "unknown"
+    },
+    "Pantà de la Baells": {
+      "operational_year": 2025,
+      "source": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"
+      ],
+      "note": "ACA inventory updated July 2025, identifies operating reservoir system.",
+      "quantity_status": "unknown"
+    },
+    "Pantà de la Llosa del Cavall": {
+      "operational_year": 2025,
+      "source": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"
+      ],
+      "note": "ACA inventory updated July 2025, identifies operating reservoir system.",
+      "quantity_status": "unknown"
+    },
+    "Pantà de Sant Ponç": {
+      "operational_year": 2025,
+      "source": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"
+      ],
+      "note": "ACA inventory updated July 2025, identifies operating reservoir system.",
+      "quantity_status": "unknown"
+    },
+    "Fontsanta Cota 55": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/ca/estacio-distribuidora-de-fontsanta_3537"
+      ],
+      "note": "January 2025 operator description confirms storage complex, not separate tank identity.",
+      "quantity_status": "unknown"
+    },
+    "Trinitat Cota 70": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498"
+      ],
+      "note": "January 2025 operator description confirms pressure tiers and pumping complex; separate chamber activity not measured.",
+      "quantity_status": "unknown"
+    },
+    "Trinitat Cota 100": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498"
+      ],
+      "note": "January 2025 operator description confirms pressure tiers and pumping complex; separate chamber activity not measured.",
+      "quantity_status": "unknown"
+    },
+    "Trinitat Cota 200": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498"
+      ],
+      "note": "January 2025 operator description confirms pressure tiers and pumping complex; separate chamber activity not measured.",
+      "quantity_status": "unknown"
+    },
+    "Masquefa reservoir": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=39"
+      ],
+      "note": "2025 annual report network diagram identifies operating system; individual throughput unknown.",
+      "quantity_status": "unknown"
+    },
+    "Cota 250 reservoirs": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=39"
+      ],
+      "note": "2025 annual report network diagram identifies operating system; individual throughput unknown.",
+      "quantity_status": "unknown"
+    },
+    "Sant Quirze pumping station": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=39"
+      ],
+      "note": "2025 annual report network diagram identifies operating system; individual throughput unknown.",
+      "quantity_status": "unknown"
+    },
+    "Relleu Cota 54": {
+      "operational_year": 2025,
+      "source": [
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.",
+      "quantity_status": "unknown"
+    },
+    "Central Cornellà Cota 10": {
+      "operational_year": 2025,
+      "source": [
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.",
+      "quantity_status": "unknown"
+    },
+    "Finestrelles Cota 130": {
+      "operational_year": 2025,
+      "source": [
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.",
+      "quantity_status": "unknown"
+    },
+    "Finestrelles Cota 200": {
+      "operational_year": 2025,
+      "source": [
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.",
+      "quantity_status": "unknown"
+    },
+    "Santa Maria de Montcada reservoir": {
+      "operational_year": 2025,
+      "source": [
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.",
+      "quantity_status": "unknown"
+    },
+    "Esplugues Cota 100": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.esplugues.cat/wp-content/uploads/2025/07/Duprocim-Ajuntament-Esplugues-Juliol-2025-lq.pdf#page=20",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "July 2025 municipal protection plan identifies supply system; operator maintenance inventory corroborates existing assets; individual chamber activity unknown.",
+      "quantity_status": "unknown"
+    },
+    "Sant Pere Màrtir Cota 300": {
+      "operational_year": 2025,
+      "source": [
+        "https://www.esplugues.cat/wp-content/uploads/2025/07/Duprocim-Ajuntament-Esplugues-Juliol-2025-lq.pdf#page=20",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882",
+        "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"
+      ],
+      "note": "July 2025 municipal protection plan identifies supply system; operator maintenance inventory corroborates existing assets; individual chamber activity unknown.",
+      "quantity_status": "unknown"
+    }
   }
 }
