@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-evidence';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261209';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.

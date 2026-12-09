@@ -1,0 +1,95 @@
+{
+  "evidence_status": "User-supplied claims pending specific technical-document verification. No surveyed geometry or measured flow implied.",
+  "facility_count_unchanged": 56,
+  "notes": [
+    [
+      "Fontsanta Cota 55",
+      "Parent complex; 116000 m³ overlaps parent; reported tunnel and pumping capacity already recorded at parent."
+    ],
+    [
+      "Trinitat",
+      "Cota 130 is provisional logical tier, no new physical marker. Individual tier service boundaries unverified."
+    ],
+    [
+      "Masquefa reservoir",
+      "26800 m³ existing record retained; additional 4000 m³ expansion reported but commissioning not confirmed."
+    ],
+    [
+      "Besòs pumping station",
+      "Existing historical marker is not asserted active; proposed contemporary installation may duplicate Besòs drinking water plant; no new hydraulic connection assigned to historical marker."
+    ],
+    [
+      "La Llagosta",
+      "Alternative submitted coordinates not applied pending reconciliation."
+    ],
+    [
+      "ERA Montcada i Reixac",
+      "Reported ~1 hm³/year wetland volume not accepted as measured 2025 value; proposed future reuse excluded from current network."
+    ],
+    [
+      "Barcelona pressure zones",
+      "Neighbourhood associations are indicative, not surveyed boundaries; no district allocation inferred."
+    ]
+  ],
+  "reported_service_areas": [
+    [
+      "Montjuïc Cota 70",
+      "Montjuïc, Poble-sec, Sants-Montjuïc, port and Zona Franca"
+    ],
+    [
+      "Trinitat Cota 70",
+      "Ciutat Vella, lower Eixample, Poblenou, Sant Adrià, Badalona"
+    ],
+    [
+      "Trinitat Cota 100",
+      "Sant Andreu, upper Sant Martí, upper Sants, L'Hospitalet"
+    ],
+    [
+      "Trinitat Cota 130 (provisional tier)",
+      "Upper-middle Eixample, Gràcia, Horta-Guinardó, lower Sarrià-Sant Gervasi"
+    ],
+    [
+      "Trinitat Cota 200",
+      "Roquetes, Canyelles, El Carmel, upper Horta, lower Vallvidrera"
+    ],
+    [
+      "Sant Quirze pumping station",
+      "Sabadell, Terrassa, Sant Quirze, Rubí, Castellar, Matadepera"
+    ],
+    [
+      "Masquefa reservoir",
+      "Masquefa, Sant Esteve Sesrovires, Piera, Els Hostalets, Gelida, Sant Sadurní, Vilafranca, Garraf"
+    ],
+    [
+      "Finestrelles Cota 130",
+      "Pedralbes, Les Corts, Sarrià, Finestrelles, La Miranda"
+    ],
+    [
+      "Finestrelles Cota 200",
+      "Upper Pedralbes, Ciudad Diagonal, Esplugues hillside"
+    ],
+    [
+      "Sant Pere Màrtir Cota 300",
+      "Vallvidrera, Les Planes, Peu del Funicular, high Pedralbes, upper Esplugues and Sant Just border"
+    ],
+    [
+      "Montcada reservoir",
+      "Montcada Centre, Can Sant Joan, Mas Rampinyo"
+    ],
+    [
+      "Santa Maria de Montcada reservoir",
+      "Santa Maria and Terra Nostra"
+    ],
+    [
+      "Cerdanyola reservoir",
+      "Cerdanyola, Bellaterra, Serraparera, UAB, Parc de l'Alba"
+    ],
+    [
+      "La Llagosta",
+      "La Llagosta, Montcada, Santa Perpètua and northern metropolitan network"
+    ]
+  ],
+  "planned_not_current": [
+    "ERA Montcada: reported 2028–2033 aquifer recharge and expanded municipal/industrial reuse; project dates and funding unverified."
+  ]
+}

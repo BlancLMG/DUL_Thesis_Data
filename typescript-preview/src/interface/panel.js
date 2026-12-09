@@ -1,8 +1,8 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-evidence';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261209';
-import { facilityIcon, facilityContent, connectionInfo } from '../facilities/markers.js?v=20261209-cycle7';
+import { facilityIcon, facilityContent, connectionInfo } from '../facilities/markers.js?v=20261209-evidence';
 export function installScalePanel(){
 
 (()=>{
