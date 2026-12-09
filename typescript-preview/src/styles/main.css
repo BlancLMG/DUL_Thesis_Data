@@ -203,3 +203,11 @@
 /* Keep the existing intensity chart visible immediately below the cycle, outside the scrolling step details. */
 #waterboard.cycle-ring-board > .flowlegend{flex:0 0 auto;min-width:0;margin:2px 12px 4px;padding:7px 9px}
 @media(max-width:640px){#waterboard.cycle-ring-board > .flowlegend{margin:2px 6px 4px;padding:5px 7px}}
+
+/* Temporary compact route inspection bubble; never intercepts map input. */
+#route-hover-tip{position:fixed;z-index:1200;max-width:min(275px,calc(100vw - 24px));padding:9px 11px;background:rgba(255,255,255,.98);border:1px solid #dce5eb;border-radius:8px;box-shadow:0 4px 18px #23374b22;color:#263947;font:11px/1.35 Arial,sans-serif;pointer-events:none}
+#route-hover-tip[hidden]{display:none!important}
+#route-hover-tip small,#route-hover-tip strong,#route-hover-tip span{display:block}
+#route-hover-tip small{color:#627589;margin-bottom:4px}
+#route-hover-tip strong{font-size:11px;margin-top:5px}
+#route-hover-tip span{margin-top:2px;color:#465b6d}

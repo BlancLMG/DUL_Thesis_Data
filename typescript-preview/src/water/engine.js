@@ -206,6 +206,104 @@ const FV_TIER={motorway:0,trunk:0,primary:0,secondary:1,tertiary:1,minor:2,resid
 const fvMk=id=>{const c=document.createElement('canvas');c.id=id;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1';return c};
 const fvLayer=fvMk('flowlayer'),fvFx=fvMk('flowfx');canvas.after(fvLayer,fvFx);
 const lctx=fvLayer.getContext('2d'),fctx=fvFx.getContext('2d');
+
+/* Temporary route audit: hit-test only paths actually painted by the flow renderer. */
+const routeHoverPaths=[];
+const routeHoverIndex=new Map(waterConnectionData.map(r=>[r.id,r]));
+const routeHoverCtx=document.createElement('canvas').getContext('2d');
+const routeTip=document.createElement('div');routeTip.id='route-hover-tip';routeTip.setAttribute('role','tooltip');routeTip.hidden=true;document.body.append(routeTip);
+const routeStepNames=['Natural water resources','Production & desalination','Bulk distribution','Local distribution','Consumption','Wastewater treatment','Regeneration & discharge'];
+const routeReasons={
+ C001:'Shows raw water moving between reservoirs in the Ter system.',
+ C002:'Shows raw water moving downstream toward the Ter intake.',
+ C003:'Shows raw water reaching the treatment plant intake.',
+ C004:'Shows the raw-water supply from Baells toward Abrera.',
+ C005:'Shows the raw-water supply from Baells toward Sant Joan Despí.',
+ C006:'Shows upstream reservoir-to-reservoir transfer.',
+ C007:'Shows raw water from Sant Ponç toward Abrera.',
+ C008:'Shows raw water from Sant Ponç toward Sant Joan Despí.',
+ C009:'Shows treated water leaving production for a distribution hub.',
+ C011:'Shows the connection between Abrera production and Fontsanta.',
+ C013:'Shows treated Ter water reaching Trinitat.',
+ C014:'Shows water leaving Estrella for the urban network.',
+ C017:'Shows desalinated water entering the supply network.',
+ C020:'Shows bulk water entering Barcelona’s distribution network.',
+ C022:'Shows bulk water entering Barcelona’s distribution network.',
+ C023:'Shows the interconnection between the two distribution hubs.',
+ C045:'Shows collected wastewater going to treatment.',
+ C046:'Shows collected wastewater going to treatment.',
+ C055:'Shows transfer to a relay reservoir.',
+ C056:'Shows transfer between local storage levels.',
+ C057:'Shows supply toward the Cornellà distribution complex.',
+ C058:'Shows supply toward a relay reservoir.',
+ C062:'Shows treated water supplied to a Trinitat pressure tier.',
+ C063:'Shows treated water supplied to a Trinitat pressure tier.',
+ C064:'Shows treated water supplied to a Trinitat pressure tier.',
+ C054:'Shows desalinated water linked to the Ter supply system.',
+ C092:'Shows raw reservoir water entering production.',
+ C093:'Shows a regional link between production and regulation.',
+ C094:'Shows treated water reaching regional storage.',
+ C095:'Shows treated water reaching regional storage.',
+ C100:'Shows wastewater treatment linked to regeneration.',
+ C101:'Shows wastewater treatment linked to regeneration.',
+ C102:'Shows wastewater treatment linked to regeneration.',
+ C103:'Shows wastewater treatment linked to regeneration.',
+ C121:'Shows the storage-to-pumping relationship.',
+ C126:'Shows a reported link between local pressure tiers.',
+ C129:'Shows the reported supply to the higher pressure tier.',
+ C134:'Shows a reported contingency supply relationship.'
+};
+const layerWhy={surface:'Represents raw-water supply.',desal:'Represents desalinated-water supply.',wellSupply:'Represents groundwater used for supply.',supply:'Represents water transfer or distribution.',domestic:'Represents illustrative domestic supply.',loss:'Represents non-billed water.',leak:'Represents leakage toward the aquifer.',wells:'Represents private groundwater extraction.',munwell:'Represents municipal groundwater extraction.',metro:'Represents historical metro groundwater extraction.',temporary:'Represents temporary groundwater extraction.',waste:'Represents wastewater moving toward treatment.',reuse:'Represents regenerated-water reuse or return.',discharge:'Represents a recorded discharge relationship.',runoff:'Represents illustrative surface runoff, not a pipe.'};
+function routeHoverReason(p,step){
+ const id=p.connectionId, assigned=id?CONNECTION_STAGE[id]:null;
+ const reason=routeReasons[id]||(id&&/^C0(?:6[7-9]|7[0-6])$/.test(id)?'Shows a registered wastewater discharge relationship.':layerWhy[p.key]||'Represents a selected water-flow layer.');
+ if(assigned==null)return reason+' Shown because its layer is enabled; no separate step rule.';
+ if(assigned===3&&step>=3&&step<=5)return reason+' Steps 3–5 share the current distribution filter.';
+ return reason+' Assigned to this step by the current cycle filter.';
+}
+function hideRouteTip(){routeTip.hidden=true}
+function showRouteTip(e,items){
+ routeTip.replaceChildren();
+ const stepEl=document.querySelector('#scale-ring .rn.on'),step=stepEl?Number(stepEl.dataset.i)+1:0;
+ const label=document.createElement('small');label.textContent=step?'Step '+step+' · '+routeStepNames[step-1]:'Current water view';routeTip.append(label);
+ for(const p of items.slice(0,3)){
+  const rec=routeHoverIndex.get(p.connectionId),heading=document.createElement('strong'),why=document.createElement('span');
+  heading.textContent=rec?rec.origin+(rec.direction==='reversible'?' ↔ ':' → ')+rec.destination:(p.key==='runoff'?'Surface runoff':(layerWhy[p.key]||p.key).replace(/^Represents /,'').replace(/\.$/,''));
+  why.textContent=routeHoverReason(p,step);routeTip.append(heading,why);
+ }
+ routeTip.hidden=false;
+ const x=Math.min(e.clientX+13,window.innerWidth-routeTip.offsetWidth-8),y=e.clientY+15+routeTip.offsetHeight>window.innerHeight?e.clientY-routeTip.offsetHeight-10:e.clientY+15;
+ routeTip.style.left=Math.max(8,x)+'px';routeTip.style.top=Math.max(8,y)+'px';
+}
+let routeHoverEvent=null,routeHoverRAF=0;
+function inspectRouteHover(){
+ routeHoverRAF=0;const e=routeHoverEvent;if(!e)return hideRouteTip();
+ const container=map.getContainer(),rect=container.getBoundingClientRect();
+ const x=e.clientX-rect.left,y=e.clientY-rect.top;
+ if(x<0||y<0||x>rect.width||y>rect.height||!container.contains(e.target)||!CONNECTION_ROUTES_VISIBLE||map.isMoving())return hideRouteTip();
+ const hits=[],seen=new Set();
+ if(routeHoverCtx&&getComputedStyle(fvFx).visibility!=='hidden'&&getComputedStyle(fvFx).display!=='none'&&Number(getComputedStyle(fvFx).opacity)>.05){
+  routeHoverCtx.lineCap='round';routeHoverCtx.lineJoin='round';
+  for(const width of [5,12]){
+   routeHoverCtx.lineWidth=width;
+   for(let i=routeHoverPaths.length-1;i>=0;i--){
+    const {p,path}=routeHoverPaths[i],id=p.connectionId||p.key+':'+p.district;
+    if(seen.has(id)||!routeVisible(p)||!routeHoverCtx.isPointInStroke(path,x,y))continue;
+    hits.push(p);seen.add(id);
+   }
+   if(hits.length)break;
+  }
+ }
+ if(!hits.length&&active('runoff')){
+  const layers=['water-runoff','water-runoff-d0','water-runoff-d1','water-runoff-d2','water-runoff-d3'].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
+  if(layers.length&&map.queryRenderedFeatures([[x-4,y-4],[x+4,y+4]],{layers}).length)hits.push({key:'runoff'});
+ }
+ if(hits.length)showRouteTip(e,hits);else hideRouteTip();
+}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;routeHoverEvent=e;if(!routeHoverRAF)routeHoverRAF=requestAnimationFrame(inspectRouteHover)},{passive:true});
+document.addEventListener('pointerleave',hideRouteTip);window.addEventListener('blur',hideRouteTip);map.on('movestart',hideRouteTip);
+board.addEventListener('change',hideRouteTip);
+
 const fvSprite=(()=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.25,'rgba(150,200,255,.7)');gr.addColorStop(1,'rgba(110,168,249,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s})();
 const tick=()=>new Promise(r=>setTimeout(r,0));
 function fvSize(){const c=map.getContainer(),W=c.clientWidth,H=c.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(W===FV.W&&H===FV.H&&d===FV.dpr)return;FV.W=W;FV.H=H;FV.dpr=d;for(const cv of [fvLayer,fvFx]){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}}
@@ -334,7 +432,7 @@ function fvPath(p,head){
   return{path,hx,hy};
 }
 function fvFrame(ts){
-  requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;
+  requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;routeHoverPaths.length=0;
   if(FV.order&&!FV.S)return;
   const lines=pipeLines.filter(l=>routeVisible(l)&&(l.district<0||selection==='all'||l.district===+selection));
   pipeReveal((performance.now()-FV.A)/1000,lines);
@@ -359,6 +457,7 @@ function fvFrame(ts){
     if(now<start)continue;
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
     if(e>=1){r=p.full||(p.full=fvPath(p,p.total))}else r=fvPath(p,e*p.total);
+    routeHoverPaths.push({p,path:r.path});
     fctx.setLineDash([]);fctx.strokeStyle=p.unknown?'rgba(35,52,68,.38)':'rgba(120,175,250,.1)';fctx.lineWidth=p.roadProxy?3:4;fctx.stroke(r.path);
     fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=p.roadProxy?1.5:1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
     {
@@ -393,6 +492,7 @@ async function fvBuild(){
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
+  hideRouteTip();routeHoverPaths.length=0;
   if(!CONNECTION_ROUTES_VISIBLE)return;
   const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
