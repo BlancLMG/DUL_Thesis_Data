@@ -190,7 +190,7 @@
 @media(max-width:640px){:root{--bw:clamp(180px,55vw,300px)}#scale-ring .rn span{font-size:9px;width:62px}#scale-ring .rn0 span{width:120px}#scale-ring .rn3 span,#scale-ring .rn4 span{width:85px}#scale-ring .rmid{width:70px}#scale-ring .rmid b{font-size:10px}#scale-info{margin:4px 6px 8px;padding:8px}}
 
 /* Network audit: no pipe, route, or route-animation overlay may be displayed. */
-#flowlayer,#flowfx{display:none!important}
+#flowlayer,#flowfx,#connections-toggle{display:none!important}
 
 /* Study-year evidence separation */
 .study-policy{font:11px/1.45 Arial,sans-serif;color:#506476;background:#f4f7fa;border:1px solid #dce5eb;border-radius:6px;padding:8px;margin:6px 0 10px}
