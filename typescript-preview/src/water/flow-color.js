@@ -1,0 +1,14 @@
+// Shared quantitative colour scale for annual flow, not storage capacity.
+export const FLOW_STOPS=[0,5,20,60,175];
+export const FLOW_COLORS=['#6ea8f9','#3e84f0','#1056dd','#0429c0','#010b9a'];
+export const INACTIVE_COLOR='#171717';
+export const UNKNOWN_COLOR='#9438d8';
+export function flowColor(value){
+ if(value==null||!Number.isFinite(value)||value<0)return UNKNOWN_COLOR;
+ if(value>=FLOW_STOPS[4])return FLOW_COLORS[4];
+ let i=0;while(i<3&&value>FLOW_STOPS[i+1])i++;
+ const t=(value-FLOW_STOPS[i])/(FLOW_STOPS[i+1]-FLOW_STOPS[i]);
+ const a=parseInt(FLOW_COLORS[i].slice(1),16),b=parseInt(FLOW_COLORS[i+1].slice(1),16);
+ return '#'+[16,8,0].map(k=>Math.round(((a>>k)&255)*(1-t)+((b>>k)&255)*t).toString(16).padStart(2,'0')).join('');
+}
+export function annualThroughput(f){return f.year===2025&&Number.isFinite(f.volume_hm3)&&f.volume_hm3>=0?f.volume_hm3:null}

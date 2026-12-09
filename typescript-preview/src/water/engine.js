@@ -3,6 +3,7 @@
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261210';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261210';
+import { flowColor } from './flow-color.js?v=20261209-throughput-colors';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES=await fetch(new URL('../data/water_osrm_routes.geojson?v=20261208-osrm',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='LineString'&&f.geometry.coordinates.length>1).map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('regional route geometry unavailable',e);return new Map()});
@@ -57,19 +58,7 @@ const routeVisible=r=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
 // Route geometries are retained, but all network-route displays are disabled during connectivity audit.
 const CONNECTION_ROUTES_VISIBLE=true;
 const routes=[];function add(key,coords,amount,opts={}){routes.push({key,coords,amount,...opts})}
-const flowPalette=['#6ea8f9','#3e84f0','#1056dd','#0429c0','#010b9a'];
-function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
-function rgbToHex(r,g,b){return'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
-function mixColor(a,b,t){const A=hexToRgb(a),B=hexToRgb(b);return rgbToHex(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t)}
-function interpPalette(t){t=Math.max(0,Math.min(1,t));const n=flowPalette.length-1;const p=t*n;const i=Math.min(n-1,Math.floor(p));const f=p-i;return mixColor(flowPalette[i],flowPalette[i+1],f)}
-function amountNorm(amount,key){
-  if(amount==null||!Number.isFinite(amount)) return .34;
-  if(key==='domestic') return Math.max(0,Math.min(1,(amount-3.2)/(11.5-3.2)));
-  if(key==='commercial'||key==='municipal') return Math.max(0,Math.min(1,(amount-4)/(26-4)));
-  const max=174,min=.4;
-  return Math.max(0,Math.min(1,(Math.log(amount+1)-Math.log(min+1))/(Math.log(max+1)-Math.log(min+1))));
-}
-function routeColor(r){let c=r.amount==null?'#ffffff':interpPalette(amountNorm(r.amount,r.key)); return r.pale?mixColor(c,'#ffffff',.58):c}
+function routeColor(r){return r.amount==null?'#ffffff':flowColor(r.amount)}
 // Real facilities used as geographic anchors; avenue-following paths remain diagrammatic.
 const fontsanta=hub, westGate=[2.055,41.362], southGate=[2.107,41.336], northGate=[2.204,41.451], eastGate=[2.232,41.406];
 const AV={
@@ -361,7 +350,7 @@ function fvSchedule(){
   const S=FV.S;if(!S)return;const sel=selection==='all'?-1:+selection,dom=active('domestic'),n=S.n,t=new Float32Array(n),off=Math.max(0,(FV.readyAt-FV.A)/1000);
   // colour code: each district keeps its flow-intensity colour (lighter on the secondary streets)
   const vals=districts.map(d=>d.values[3]),vmin=Math.min(...vals),vmax=Math.max(...vals);
-  const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return interpPalette(.5+.5*(vals[i]-vmin)/((vmax-vmin)||1))});
+  const dcol=districts.map((d,i)=>{const l=pipeLines.find(l=>l.key==='domestic'&&l.district===i);return flowColor(vals[i])});
   FV.qcol=[];for(let q=0;q<districts.length*4;q++){FV.qcol.push(dcol[Math.floor(q/4)])}
   FV.colFn=q=>FV.qcol[q];
   // the water fans out from the two distribution hubs across every street, nearest streets first

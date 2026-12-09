@@ -2,7 +2,8 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-five-cycle';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-throughput-colors';
+import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261209-throughput-colors';
 export function installScalePanel(){
 
 (()=>{
@@ -80,7 +81,7 @@ function layerNodes(k){const l=labelOf(k);if(!l)return[];const out=[l];const n=l
 const FD=(typeof facilityData!=='undefined')?facilityData:[];
 const byKind=k=>FD.filter(f=>f.kind===k);
 const fmt=v=>(+v).toLocaleString('en',{minimumFractionDigits:1,maximumFractionDigits:1});
-const KCOL={'Drinking water production':'#6ea8f9','Desalination':'#0429c0','Wastewater treatment':'#010b9a','Water regeneration':'#3e84f0'};
+const KCOL={};
 function facList(kind,opt={}){
   const items=byKind(kind),wrap=document.createElement('div');
   const key=opt.value||(f=>f.volume_hm3);
@@ -89,8 +90,8 @@ function facList(kind,opt={}){
     const b=document.createElement('button');b.type='button';b.className='fac';
     const v=key(f);
     const val=v!=null?(opt.fmt?opt.fmt(v):fmt(v)):'';
-    let icon='';try{icon=facilityIcon({kind:f.kind})}catch(e){}
-    b.innerHTML='<div class="fr"><span class="fi">'+icon+'</span><span class="fn"></span>'+(val?'<span class="fv">'+val+'</span>':'')+'</div>'+((opt.bars&&v!=null)?'<div class="fb"><i style="width:'+Math.max(2,100*(+v)/mx).toFixed(1)+'%;background:'+(opt.color||KCOL[kind]||'#6ea8f9')+'"></i></div>':'');
+    let icon='';try{icon=facilityIcon(f,flowColor(annualThroughput(f)))}catch(e){}
+    b.innerHTML='<div class="fr"><span class="fi">'+icon+'</span><span class="fn"></span>'+(val?'<span class="fv">'+val+'</span>':'')+'</div>'+((opt.bars&&v!=null)?'<div class="fb"><i style="width:'+Math.max(2,100*(+v)/mx).toFixed(1)+'%;background:'+flowColor(annualThroughput(f))+'"></i></div>':'');
     b.querySelector('.fn').textContent=f.name+(f.coordinates?'':' · location pending');
     const svg=b.querySelector('.fi svg');if(svg){svg.setAttribute('width','18');svg.setAttribute('height','18')}
     b.onclick=()=>{const d=b.closest('.sinner').querySelector('.sdet');d.hidden=false;d.innerHTML=facilityContent(f)+connectionInfo(f)};
