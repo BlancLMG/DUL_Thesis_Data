@@ -48,9 +48,11 @@ function info(){let x=selection==='all'?null:districts[+selection];document.getE
 pick.onchange=()=>{selection=pick.value;info();update()};info();
 document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.getElementById('wateropen').hidden=false};document.getElementById('wateropen').onclick=()=>{board.hidden=false;document.getElementById('wateropen').hidden=true};
 // The layer key describes water type, not the cycle stage. Classify by documented connection.
-const CONNECTION_STAGE={C001:1,C002:1,C003:1,C004:1,C005:1,C006:1,C007:1,C008:1,C009:2,C011:2,C013:2,C014:2,C017:2,C054:2,C020:3,C022:3,C023:3,C045:4,C046:4};
-const waterStage=()=>window.__waterView||1;
-const stageAllows=r=>!r.connectionId||CONNECTION_STAGE[r.connectionId]==null||CONNECTION_STAGE[r.connectionId]===waterStage();
+const CONNECTION_STAGE={"C001":1,"C002":1,"C003":1,"C004":1,"C005":1,"C006":1,"C007":1,"C008":1,"C024":1,"C025":1,"C026":1,"C092":1,"C096":1,"C097":1,"C098":1,"C009":2,"C010":2,"C011":2,"C012":2,"C013":2,"C014":2,"C015":2,"C016":2,"C017":2,"C018":2,"C019":2,"C054":2,"C057":2,"C058":2,"C059":2,"C060":2,"C061":2,"C062":2,"C063":2,"C064":2,"C093":2,"C094":2,"C095":2,"C099":2,"C113":2,"C020":3,"C021":3,"C022":3,"C023":3,"C055":3,"C066":3,"C114":3,"C115":3,"C116":3,"C121":3,"C122":3,"C123":3,"C124":3,"C056":4,"C065":4,"C109":4,"C110":4,"C117":4,"C118":4,"C119":4,"C120":4,"C125":4,"C126":4,"C127":4,"C128":4,"C129":4,"C130":4,"C131":4,"C132":4,"C133":4,"C134":4,"C135":4,"C136":4,"C137":4,"C027":5,"C045":6,"C046":6,"C104":6,"C105":6,"C106":6,"C107":6,"C108":6,"C028":7,"C029":7,"C030":7,"C031":7,"C032":7,"C033":7,"C034":7,"C035":7,"C036":7,"C037":7,"C038":7,"C039":7,"C040":7,"C041":7,"C042":7,"C043":7,"C044":7,"C067":7,"C068":7,"C069":7,"C070":7,"C071":7,"C072":7,"C073":7,"C074":7,"C075":7,"C076":7,"C077":7,"C078":7,"C079":7,"C080":7,"C081":7,"C082":7,"C083":7,"C084":7,"C085":7,"C086":7,"C087":7,"C088":7,"C089":7,"C090":7,"C091":7,"C100":7,"C101":7,"C102":7,"C103":7,"C138":7};
+const waterStage=()=>Number(window.__cycleStep??1);
+const NON_RECORD_STAGE={domestic:5,loss:5,leak:5,wells:1,munwell:5,temporary:1,metro:1,runoff:1};
+const ZERO_FLOW_IDS=new Set(["C080","C083","C085","C088","C089"]);
+const stageAllows=r=>r.connectionId?(!ZERO_FLOW_IDS.has(r.connectionId)&&CONNECTION_STAGE[r.connectionId]===waterStage()):NON_RECORD_STAGE[r.key]===waterStage();
 const routeVisible=r=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
 // Route geometries are retained, but all network-route displays are disabled during connectivity audit.
 const CONNECTION_ROUTES_VISIBLE=true;
@@ -257,9 +259,7 @@ const layerWhy={surface:'Represents raw-water supply.',desal:'Represents desalin
 function routeHoverReason(p,step){
  const id=p.connectionId, assigned=id?CONNECTION_STAGE[id]:null;
  const reason=routeReasons[id]||(id&&/^C0(?:6[7-9]|7[0-6])$/.test(id)?'Shows a registered wastewater discharge relationship.':layerWhy[p.key]||'Represents a selected water-flow layer.');
- if(assigned==null)return reason+' Shown because its layer is enabled; no separate step rule.';
- if(assigned===3&&step>=3&&step<=5)return reason+' Steps 3–5 share the current distribution filter.';
- return reason+' Assigned to this step by the current cycle filter.';
+ return reason+' Assigned exclusively to this cycle step.';
 }
 function hideRouteTip(){routeTip.hidden=true}
 function showRouteTip(e,items){
@@ -294,7 +294,7 @@ function inspectRouteHover(){
    if(hits.length)break;
   }
  }
- if(!hits.length&&active('runoff')){
+ if(!hits.length&&waterStage()===1&&active('runoff')){
   const layers=['water-runoff','water-runoff-d0','water-runoff-d1','water-runoff-d2','water-runoff-d3'].filter(id=>map.getLayer(id)&&map.getLayoutProperty(id,'visibility')!=='none');
   if(layers.length&&map.queryRenderedFeatures([[x-4,y-4],[x+4,y+4]],{layers}).length)hits.push({key:'runoff'});
  }
@@ -488,7 +488,7 @@ async function fvTilesReady(){
 }
 async function fvBuild(){
   if(FV.building||FV.S)return;if(!STREETS&&!map.isSourceLoaded('osm-detail'))return;FV.building=true;
-  try{FV.polys=await fvCollect();FV.collZ=map.getZoom();await fvProject();FV.readyAt=performance.now();if(active('domestic'))fvSchedule()}
+  try{FV.polys=await fvCollect();FV.collZ=map.getZoom();await fvProject();FV.readyAt=performance.now();if(waterStage()===5&&active('domestic'))fvSchedule()}
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
@@ -496,6 +496,7 @@ function flowSync(){
   if(!CONNECTION_ROUTES_VISIBLE)return;
   const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
+  fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true;
 }
 window.__flowRefit=async()=>{if(!CONNECTION_ROUTES_VISIBLE)return;FV.ver++;FV.W=0;fvSize();
   for(let k=0;k<60&&FV.building;k++)await new Promise(r=>setTimeout(r,100));
@@ -528,7 +529,7 @@ const inflight=new Set();
 async function loadRoads(){
   if(!CONNECTION_ROUTES_VISIBLE)return;
   if(routingBusy)return;routingBusy=true;await bakedReady;revealAt=Date.now()+PIPE_REVEAL_MS;
-  const eligible=r=>!completed.has(r)&&!failed.has(r)&&!inflight.has(r)&&active(r.key)&&(r.district==null||selection==='all'||r.district===+selection);
+  const eligible=r=>!completed.has(r)&&!failed.has(r)&&!inflight.has(r)&&routeVisible(r)&&(r.district==null||selection==='all'||r.district===+selection);
   let done=0;const total=routes.filter(eligible).length;
   const worker=async()=>{for(;;){const r=routes.find(eligible);if(!r)return;inflight.add(r);
     try{const id=rid(r);let coords=rcache[id];if(!coords){coords=await roadGeometry(r);rcache[id]=coords.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]);rcDirty=true;rcSave()}
@@ -606,7 +607,7 @@ function natureUpdate(){
       setF('water-cap-minor',CAPCLS.minor);setF('water-cap-mid',CAPCLS.mid);setF('water-cap-major',CAPCLS.major);
       const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];NV_RUN.forEach(id=>setF(id,all));
       const vis=(id,on)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')};
-      NV_CAP.forEach(id=>vis(id,false));NV_RUN.forEach(id=>vis(id,CONNECTION_ROUTES_VISIBLE&&run));
+      NV_CAP.forEach(id=>vis(id,false));NV_RUN.forEach(id=>vis(id,CONNECTION_ROUTES_VISIBLE&&waterStage()===1&&run));
     }
     if(inf&&!NV.xs)nvXs();if(NV.xs)NV.xs.style.display=inf?'block':'none';
   }catch(e){console.warn('natureUpdate',e)}

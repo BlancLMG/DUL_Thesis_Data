@@ -211,3 +211,6 @@
 #route-hover-tip small{color:#627589;margin-bottom:4px}
 #route-hover-tip strong{font-size:11px;margin-top:5px}
 #route-hover-tip span{margin-top:2px;color:#465b6d}
+
+/* Short stage explanation, before any facility tables. */
+#scale-detail .ddesc{margin:8px 0 12px;padding:9px 10px;border:1px solid #dce5eb;border-radius:8px;background:#f7fafc;color:#40576a;font:12px/1.45 Arial,sans-serif}

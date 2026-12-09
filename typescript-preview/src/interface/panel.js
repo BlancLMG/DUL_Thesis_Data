@@ -70,7 +70,7 @@ function setScale(n){
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
-const STAGE_LAYERS={1:['surface'],2:['surface','wellSupply','desal','supply'],3:['supply'],4:['supply','loss'],5:['supply','loss','domestic'],6:['waste'],7:['reuse','discharge']};
+const STAGE_LAYERS={1:['surface','wellSupply','wells','temporary'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply'],4:['supply','wellSupply'],5:['domestic','loss','leak','munwell','wellSupply'],6:['waste'],7:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
@@ -166,13 +166,13 @@ const sea=document.createElement('div');sea.className='sea';sea.append(head('Mar
 const dis=mini('2026 discharge register · reference only',byKind('Registered discharge').length+'');dis.classList.add('study-context');dis.append(note('Five points have user-reported 2025 activity; specific permits and conflicting receiving-water assignments require verification. All ten remain reference records until point-level status is established.'),table(['Facility'],byKind('Registered discharge'),f=>[f.name]));sea.append(dis);
 br.append(rv,sea);const future=mini('Future / unverified infrastructure — excluded','');future.classList.add('study-context');future.append(note('ERA Montcada: reported 2028–2033 recharge and municipal/industrial reuse expansion. ERA Besòs: 2025 operational status unconfirmed. No future volume included.'));S[7].append(br,future,note('Registered discharge locations are authorisations, not evidence of actual discharge volumes. Regenerated water may be reused or returned to the environment.'),nat);
 const STAGES=[
- [1,'Natural water resources','Basin scale','Where water originates, accumulates and is diverted.','Reservoirs, rivers, groundwater and sea'],
- [2,'Production & desalination','Regional scale','Where natural water is transformed into drinking water.',production.length+' identified production facilities'],
- [3,'Bulk distribution','Regional scale','Where treated water is transported, regulated, stored and exchanged.','Strategic hubs, regional tanks and pumping'],
- [4,'Local distribution','Metropolitan scale','Where water is stored, pressurised and delivered to urban areas.','Urban reservoirs and hydraulic pressure zones'],
- [5,'Consumption','City scale','Where water becomes part of everyday urban life.','Districts, buildings and everyday activities'],
- [6,'Wastewater treatment','Regional scale','Where used water is collected and cleaned.',byKind('Wastewater treatment').length+' treatment plants'],
- [7,'Regeneration & discharge','Basin & coast scale','Where treated water is reused or returned to nature.','Reuse, environmental return and marine discharge']
+ [1,'Natural water resources','Basin scale','Untreated water is collected, stored and transported from rivers, reservoirs, aquifers and the sea to treatment intakes. Routes show raw-water movement before treatment.','Reservoirs, rivers, groundwater and sea'],
+ [2,'Production & desalination','Regional scale','Drinking water treatment and desalination plants transform raw water into drinking water. Routes show treated water leaving production facilities for the distribution system.',production.length+' identified production facilities'],
+ [3,'Bulk distribution','Regional scale','Regional arterial mains, large regulation reservoirs, pumping stations and tunnels transport treated water between major hubs and towards local networks.','Strategic hubs, regional tanks and pumping'],
+ [4,'Local distribution','Metropolitan scale','Local reservoirs, pumping stations and pressure zones distribute drinking water within municipalities according to elevation and demand.','Urban reservoirs and hydraulic pressure zones'],
+ [5,'Consumption','City scale','Water is delivered to homes, businesses, industry and municipal services. Routes represent final delivery or illustrative consumption and losses, not a verified street-by-street pipe network.','Districts, buildings and everyday activities'],
+ [6,'Wastewater treatment','Regional scale','Sewers and wastewater collectors carry used water from urban catchments to wastewater treatment plants (EDARs) for cleaning.',byKind('Wastewater treatment').length+' treatment plants'],
+ [7,'Regeneration & discharge','Basin & coast scale','Treated wastewater is sent to regeneration plants (ERAs), reused, or discharged to rivers and the sea. Routes show the return or reuse of treated water.','Reuse, environmental return and marine discharge']
 ];
 const ICONS=['<path d="M3 6c3-4 5 4 9 0s6 4 9 0M3 12c3-4 5 4 9 0s6 4 9 0M3 18c3-4 5 4 9 0s6 4 9 0"/>','<path d="M3 21V4h4v11l6-5v5l8-5v11H3Z M7 18h1m4 0h1m4 0h1"/>','<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v5H5v3m7-3h7v3"/>','<circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/><path d="M5 16V4m3 15c7 0 11-4 11-11"/>','<path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-8h4v8"/>','<path d="M3 4h18v4l-7 8v5l-4-2v-3L3 8Z"/>','<path d="m10 3 3-1 3 5M13 2l-5 8M21 13l1 5-6 1M22 18h-9M4 20l-3-4 4-5M1 16l5 8"/>'];
 const host=document.getElementById('watergroups');
@@ -180,6 +180,7 @@ const wrap=document.createElement('div');wrap.id='scale-stages';
 wrap.append($('<div class="sc-intro">Following the water · seven stages</div>'));
 const stEls=[];
 function applyLayers(n){
+  window.__cycleStep=n;
   window.__waterView=ENGINE_STAGE[n]||1;
   const clr=document.getElementById('nowater');if(clr)clr.click();
   for(const k of (STAGE_LAYERS[n]||[])){const i=board.querySelector('input[data-key="'+k+'"]');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}
@@ -248,7 +249,7 @@ if(fs)host.after(fs);
     board.classList.toggle('has-stage',!!n);
     if(n){const[,t,sc,desc]=STAGES[n-1];mid.textContent=sc;
       const hd=$('<div class="dh"><h3>'+n+'. '+t+'</h3><span class="stag">'+sc+'</span></div>');const ds=$('<p class="ddesc">'+desc+'</p>');
-      curInner=inners[n-1];detail.append(hd,curInner);detail.hidden=false}
+      curInner=inners[n-1];detail.append(hd,ds,curInner);detail.hidden=false}
     else{mid.textContent='Choose a step';detail.hidden=true}
     info.scrollTop=0;
     if(window.__layerFocus)window.__layerFocus(n);
