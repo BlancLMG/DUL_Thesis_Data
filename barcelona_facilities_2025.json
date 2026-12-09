@@ -195,7 +195,29 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "reported_name": "Besòs pumping station (Contemporary ETAP Besòs)",
+      "official_search_term": "Central bombament Besòs instal·lació actual",
+      "structure_classification": "Active integrated groundwater extraction pumping station and advanced DWTP (nanofiltration + reverse osmosis); distinct from historic 1891 Museu Casa de les Aigües in Montcada",
+      "operator": "Aigües de Barcelona / AMB",
+      "parent_facility_complex": "ETAP Besòs (ETAP Central Besòs / Trinitat)",
+      "municipality": "Barcelona (Trinitat Vella–Bon Pastor) / Santa Coloma de Gramenet / Sant Adrià de Besòs",
+      "reported_coordinates": [
+        2.19245,
+        41.44812
+      ],
+      "reported_current_capacity_l_s": "300–600",
+      "planned_expansion": "Toward 1,000 L/s / 19 hm³/year",
+      "operational_status": "Active",
+      "incoming_supply": "Alluvial groundwater wells in Barcelona, Santa Coloma, and Montcada + Rec Comtal recovery",
+      "service_area": "Pumps treated drinking water directly into Barcelona's northern metropolitan distribution network.",
+      "sources": [
+        "amb.cat",
+        "diba.cat"
+      ]
+    }
   },
   {
     "name": "La Llagosta",
@@ -228,7 +250,26 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "official_search_term": "ETAP La Llagosta distribució aigua tractada",
+      "structure_classification": "Groundwater DWTP (air stripping + reverse osmosis)",
+      "operator": "ATL / AMB",
+      "parent_facility_complex": "Planta Potabilitzadora de la Llagosta",
+      "municipality": "La Llagosta / Montcada i Reixac border",
+      "reported_coordinates": [
+        2.19362,
+        41.51084
+      ],
+      "operational_status": "Active",
+      "incoming_supply": "Local wells tapping the Montcada–La Llagosta Besòs alluvial aquifer",
+      "service_area": "Injects treated drinking water into the ATL / metropolitan arterial network serving La Llagosta, Montcada i Reixac, Santa Perpètua de Mogoda, and the northern metropolitan grid.",
+      "sources": [
+        "amb.cat",
+        "atl.cat"
+      ]
+    }
   },
   {
     "name": "Besòs",
@@ -261,7 +302,31 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "reported_name": "EDAR / ERA del Besòs",
+      "municipality": "Sant Adrià de Besòs / Barcelona (Fòrum)",
+      "reported_coordinates": [
+        2.22865,
+        41.41442
+      ],
+      "operator": "AMB / Aigües de Barcelona",
+      "share_of_amb_wastewater": "51%",
+      "wastewater_service_area": [
+        "Barcelona (65% of city — eastern and northern districts)",
+        "Badalona",
+        "Santa Coloma de Gramenet",
+        "Sant Adrià de Besòs",
+        "Montgat",
+        "Tiana",
+        "Montcada i Reixac (10%)"
+      ],
+      "current_reuse_and_transfers": "Primary/secondary effluent discharged via 3 km submarine outfall; reported ERA Besòs tertiary unit transfers reclaimed water to the Sant Adrià / Besòs industrial corridor and municipal park irrigation / street-cleaning networks.",
+      "sources": [
+        "amb.cat"
+      ]
+    }
   },
   {
     "name": "Baix Llobregat",
@@ -294,7 +359,32 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "reported_name": "EDAR / ERA del Prat de Llobregat",
+      "municipality": "El Prat de Llobregat",
+      "reported_coordinates": [
+        2.12648,
+        41.30754
+      ],
+      "operator": "AMB / Aigües de Barcelona",
+      "share_of_amb_wastewater": "~43% (remaining ~35% of Barcelona + Baix Llobregat)",
+      "wastewater_service_area": [
+        "Barcelona (~35% of city — western and southern districts)",
+        "L'Hospitalet de Llobregat",
+        "Cornellà de Llobregat",
+        "Esplugues de Llobregat",
+        "Sant Joan Despí",
+        "Sant Boi de Llobregat",
+        "El Prat de Llobregat",
+        "Viladecans, Gavà, Castelldefels (northern/eastern sectors)"
+      ],
+      "sources": [
+        "amb.cat",
+        "gencat.cat"
+      ]
+    }
   },
   {
     "name": "Montcada i Reixac",
@@ -327,7 +417,31 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "reported_name": "EDAR / ERA Montcada",
+      "municipality": "Montcada i Reixac (Ctra. de la Roca, km 6.51)",
+      "reported_coordinates": [
+        2.19124,
+        41.48463
+      ],
+      "operator": "AMB / Consorci Besòs Tordera",
+      "treatment_capacity_m3_day": 72500,
+      "share_of_amb_wastewater": "~6%",
+      "wastewater_service_area": [
+        "Sant Cugat del Vallès (80%)",
+        "Montcada i Reixac (90%)",
+        "Cerdanyola del Vallès",
+        "Ripollet",
+        "Badia del Vallès",
+        "Barberà del Vallès"
+      ],
+      "sources": [
+        "amb.cat",
+        "gencat.cat"
+      ]
+    }
   },
   {
     "name": "Sant Feliu de Llobregat",
@@ -591,7 +705,21 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "reported_name": "EDAR / ERA del Prat de Llobregat",
+      "reported_coordinates": [
+        2.12648,
+        41.30754
+      ],
+      "operator": "AMB / Aigües de Barcelona",
+      "current_reuse_and_transfers": "ERA del Llobregat transfers tertiary reclaimed water upstream to Molins de Rei (sustaining Llobregat River ecological flow and recharging the alluvial aquifer ahead of ETAP Sant Joan Despí), to the Baix Llobregat Agricultural Park, to Llobregat Delta wetlands and seawater-intrusion injection wells, and to Zona Franca / El Prat industrial and municipal users.",
+      "sources": [
+        "amb.cat",
+        "gencat.cat"
+      ]
+    }
   },
   {
     "name": "ERA Gavà-Viladecans",
@@ -690,7 +818,23 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "reported_name": "EDAR / ERA Montcada",
+      "reported_coordinates": [
+        2.19124,
+        41.48463
+      ],
+      "operator": "AMB / Consorci Besòs Tordera",
+      "current_regeneration_volume_m3_year": 1000000,
+      "current_reuse_and_transfers": "Routes ~1 hm³/year (1,000,000 m³/year) of biologically treated water into the adjacent Aiguamolls de Montcada (Can Cabanyes) constructed wetlands for reedbed nutrient polishing before discharge into the Besòs River to sustain ecological flow.",
+      "planned_2028_2033_transfers": "€6.19M ACA reuse upgrade to pump reclaimed water upstream for Besòs alluvial aquifer recharge (supporting ETAP Besòs and ETAP La Llagosta wells) and municipal/industrial networks.",
+      "sources": [
+        "amb.cat",
+        "gencat.cat"
+      ]
+    }
   },
   {
     "name": "Pantà de Sau",
@@ -1797,7 +1941,21 @@
     "parent_facility_complex": "Carretera de les Aigües High-Zone System",
     "dms_coordinates": "41°23'32.86\"N 2°05'48.52\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "7,000 m³ rock-excavated chamber linked to the Central Cornellà and Tibidabo high-elevation line."
+    "user_supplied_technical_notes": "7,000 m³ rock-excavated chamber linked to the Central Cornellà and Tibidabo high-elevation line.",
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "capacity_m3": 7000,
+      "operational_status": "Active",
+      "incoming_supply": "Supplied via Finestrelles Cota 200 intermediate step-pumping stage (originating from Central Cornellà / Llobregat corridor)",
+      "service_area": "Pis 300 (~190 m to 285 m a.s.l.) by gravity: upper Sarrià-Sant Gervasi (Vallvidrera, Les Planes, Peu del Funicular), Pedralbes upper ridge, and upper Esplugues / Sant Just Despí mountain borderlands.",
+      "reported_coordinates": [
+        2.09681,
+        41.39246
+      ],
+      "sources": [
+        "aiguesdebarcelona.cat"
+      ]
+    }
   },
   {
     "name": "Montcada reservoir",
@@ -1836,7 +1994,26 @@
     "parent_facility_complex": "Montcada i Reixac Municipal Distribution",
     "dms_coordinates": "41°28'58.26\"N 2°10'35.11\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Active regulation tank at Carrer Camí Vell a Montcada, 39 (distinct from the ruined Antic Dipòsit)."
+    "user_supplied_technical_notes": "Active regulation tank at Carrer Camí Vell a Montcada, 39 (distinct from the ruined Antic Dipòsit).",
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "official_search_term": "Dipòsit Montcada ATL zona abastament",
+      "structure_classification": "Municipal urban regulation reservoir (Xarxa en Baixa)",
+      "operator": "Aigües de Barcelona (AMB concession; bulk water delivered by ATL)",
+      "parent_facility_complex": "Montcada i Reixac Municipal Distribution",
+      "municipality": "Montcada i Reixac",
+      "reported_coordinates": [
+        2.17642,
+        41.48285
+      ],
+      "operational_status": "Active",
+      "incoming_supply": "Bulk Ter River water from ATL arterial main (ETAP Cardedeu)",
+      "service_area": "Central and eastern urban neighborhoods of Montcada i Reixac: Montcada Centre, Can Sant Joan, and Mas Rampinyo.",
+      "sources": [
+        "aiguesdebarcelona.cat",
+        "amb.cat"
+      ]
+    }
   },
   {
     "name": "Santa Maria de Montcada reservoir",
@@ -1875,7 +2052,26 @@
     "parent_facility_complex": "Montcada i Reixac Western Slope System",
     "dms_coordinates": "41°28'44.83\"N 2°09'50.00\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Standalone local regulation tank serving Santa Maria de Montcada and Terra Nostra."
+    "user_supplied_technical_notes": "Standalone local regulation tank serving Santa Maria de Montcada and Terra Nostra.",
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "official_search_term": "Central dipòsit Santa Maria de Montcada abastament",
+      "structure_classification": "Western slope local regulation reservoir (Xarxa en Baixa)",
+      "operator": "Aigües de Barcelona",
+      "parent_facility_complex": "Montcada i Reixac Western Slope System",
+      "municipality": "Montcada i Reixac",
+      "reported_coordinates": [
+        2.16389,
+        41.47912
+      ],
+      "operational_status": "Active",
+      "incoming_supply": "Primary: Ter River water via ATL Trinitat–Montcada arterial branch; Backup/Drought reinforcement: ETAP La Llagosta and Besòs aquifer groundwater feeding the northern metropolitan grid",
+      "service_area": "Santa Maria de Montcada and Terra Nostra neighborhoods on the northern flank of Collserola (west of C-58 / Ripoll river corridor).",
+      "sources": [
+        "aiguesdebarcelona.cat",
+        "amb.cat"
+      ]
+    }
   },
   {
     "name": "Cerdanyola reservoir",
@@ -1914,7 +2110,26 @@
     "parent_facility_complex": "Cerdanyola del Vallès Municipal Distribution",
     "dms_coordinates": "41°29'44.30\"N 2°07'36.66\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Elevated regulation tank in the Bellaterra / Serraparera sector fed via the Ter-Llobregat network."
+    "user_supplied_technical_notes": "Elevated regulation tank in the Bellaterra / Serraparera sector fed via the Ter-Llobregat network.",
+    "additional_operational_profile": {
+      "evidence_status": "User supplied, undated operational profile; institutional homepage references; not independently verified. Not a 2025 measurement.",
+      "official_search_term": "Dipòsit Cerdanyola del Vallès xarxa abastament",
+      "structure_classification": "Municipal elevated regulation reservoir (Bellaterra / Serraparera sector, paired with 6,000 m³ Parc de l'Alba / Centre Direccional tank)",
+      "operator": "Aigües de Barcelona",
+      "parent_facility_complex": "Cerdanyola del Vallès Municipal Distribution",
+      "municipality": "Cerdanyola del Vallès",
+      "reported_coordinates": [
+        2.12685,
+        41.49564
+      ],
+      "operational_status": "Active (reported confirmed against municipal distribution documentation)",
+      "incoming_supply": "Ter River water treated at ETAP Cardedeu via Montcada i Reixac arterial main",
+      "service_area": "Cerdanyola Centre, Serraparera, Bellaterra, and UAB / Parc de l'Alba technology district.",
+      "sources": [
+        "aiguesdebarcelona.cat",
+        "govern.cat"
+      ]
+    }
   },
   {
     "name": "Besòs pumping station",
