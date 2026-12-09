@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { city, facilityData } from '../data/loader.js?v=20261209';
+import { city, facilityData } from '../data/loader.js?v=20261210';
 
 
 export const status=document.getElementById('status');

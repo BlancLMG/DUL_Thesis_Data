@@ -32,3 +32,9 @@ function point(lon,lat) {
 export const connectionRoutes = rows
  .filter(x=>x.map_status==='schematic_endpoint_link'&&x.record_status!=='superseded_by_registered_destination')
  .map(x=>({id:x.connection_id,key:x.layer,coords:[point(x.visual_origin_longitude,x.visual_origin_latitude),point(x.visual_destination_longitude,x.visual_destination_latitude)],amount:nullableNumber(x.annual_quantity_hm3),schematic:true,reversible:x.directionality==='reversible'}));
+// Records with no schematic coordinates: if BOTH endpoints are registered facilities with a known location,
+// they are drawn as a straight line between those two facilities (no mapped route exists).
+const facCoord=new Map(rawFacilities.filter(f=>Array.isArray(f.coordinates)).map(f=>[f.name,f.coordinates]));
+export const straightConnectionRoutes = rows
+ .filter(x=>x.map_status==='not_mapped'&&x.record_status!=='superseded_by_registered_destination'&&x.layer&&facCoord.has(x.origin)&&facCoord.has(x.destination))
+ .map(x=>({id:x.connection_id,key:x.layer,coords:[facCoord.get(x.origin),facCoord.get(x.destination)],amount:nullableNumber(x.annual_quantity_hm3),schematic:true,straight:true,reversible:x.directionality==='reversible'}));

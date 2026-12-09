@@ -1,14 +1,14 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-dischargeclaims';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261209';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261210';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261210';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES=await fetch(new URL('../data/water_osrm_routes.geojson?v=20261208-osrm',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='LineString'&&f.geometry.coordinates.length>1).map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('regional route geometry unavailable',e);return new Map()});
 // Precomputed selections of ICGC watercourse edges, not a blanket river overlay.
 const BASIN_ROUTES=await fetch(new URL('../data/basin_river_connections.geojson?v=20261208-basinflow',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='MultiLineString').map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('Basin connection geometry unavailable',e);return new Map()});
-const STREETS=await fetch(new URL('../data/streets.json?v=20261209',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
+const STREETS=await fetch(new URL('../data/streets.json?v=20261210',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
 const SAVE=new Set(['Avinguda','Passeig','Gran Via','Ronda','Rambla','Via','Carretera','Travessera']);
 
 // shortest path along the Barcelona street graph (used for the two wastewater collectors)
@@ -42,7 +42,7 @@ for(const [title,items] of groups){
  if(title==='Groundwater circulation'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Groundwater supply refers to water entering the drinking water network; groundwater circulation describes the broader interaction between underground water and urban infrastructure.</p>');}
  groupsEl.append(el);
 }
-const inputs=[...board.querySelectorAll('input[data-key]')], active=k=>k!=='metro'&&inputs.some(e=>e.dataset.key===k&&e.checked);const metroInput=inputs.find(e=>e.dataset.key==='metro');if(metroInput){metroInput.disabled=true;metroInput.checked=false;metroInput.closest('label').title='Historical 2024 reference; excluded from 2025 analysis';}const defaultConnections=new Set(['surface','supply','desal','wellSupply','waste']);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=true});let selection='all';
+const inputs=[...board.querySelectorAll('input[data-key]')], active=k=>k!=='metro'&&inputs.some(e=>e.dataset.key===k&&e.checked);const metroInput=inputs.find(e=>e.dataset.key==='metro');if(metroInput){metroInput.disabled=true;metroInput.checked=false;metroInput.closest('label').title='Historical 2024 reference; excluded from 2025 analysis';}const defaultConnections=new Set(['surface','supply','desal','wellSupply','waste','discharge']);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=true});let selection='all';
 function chosen(){return selection==='all'?districts:[districts[+selection]]}
 function info(){let x=selection==='all'?null:districts[+selection];document.getElementById('districtstats').innerHTML=x?`<b>${x.name}</b><br>Population ${x.values[4].toLocaleString()} residents (Jan 2025 snapshot per project metadata)<br><small>Provisional model estimates; 2025 daily-rate and climate inputs require verification.</small><br>Rain ${x.values[0]} hm³/yr<br>ET ${x.values[1]} hm³/yr<br>Runoff ${x.values[2]} hm³/yr<br>Domestic ${x.values[3]} hm³/yr · ${x.values[5]} L/person/day`:'Select a district to inspect domestic consumption and local natural water data, and isolate its domestic pipe and local weather effects.';}
 pick.onchange=()=>{selection=pick.value;info();update()};info();
@@ -50,10 +50,10 @@ document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.get
 // The layer key describes water type, not the cycle stage. Classify by documented connection.
 const CONNECTION_STAGE={C001:1,C002:1,C003:1,C004:1,C005:1,C006:1,C007:1,C008:1,C009:2,C011:2,C013:2,C014:2,C017:2,C054:2,C020:3,C022:3,C023:3,C045:4,C046:4};
 const waterStage=()=>window.__waterView||1;
-const stageAllows=r=>!r.connectionId||CONNECTION_STAGE[r.connectionId]===waterStage();
+const stageAllows=r=>!r.connectionId||CONNECTION_STAGE[r.connectionId]==null||CONNECTION_STAGE[r.connectionId]===waterStage();
 const routeVisible=r=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
 // Route geometries are retained, but all network-route displays are disabled during connectivity audit.
-const CONNECTION_ROUTES_VISIBLE=false;
+const CONNECTION_ROUTES_VISIBLE=true;
 const routes=[];function add(key,coords,amount,opts={}){routes.push({key,coords,amount,...opts})}
 const flowPalette=['#6ea8f9','#3e84f0','#1056dd','#0429c0','#010b9a'];
 function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
@@ -87,14 +87,16 @@ for(let i=0;i<districts.length;i++){let d=districts[i];add('domestic',districtRo
 // Regional source corridors: known source locations, but paths are visualised rather than surveyed.
 // Source-reported connectivity links, schematic only; no physical alignment inferred.
 
-for(const r of connectionRoutes){
+for(const r of [...connectionRoutes,...straightConnectionRoutes]){
   const parts=BASIN_ROUTES.get(r.id);
   if(parts?.length){
     const coords=[],breaks=new Set();for(const part of parts){if(part.length<2)continue;if(coords.length)breaks.add(coords.length);coords.push(...part)}
     if(coords.length>1)add(r.key,coords,r.amount,{schematic:true,riverProxy:true,breaks,connectionId:r.id,reversible:r.reversible});
     continue;
   }
-  const coords=OSRM_ROUTES.get(r.id);if(!coords)continue;add(r.key,coords,r.amount,{schematic:true,roadProxy:true,connectionId:r.id,reversible:r.reversible});
+  const coords=OSRM_ROUTES.get(r.id);
+  if(!coords){add(r.key,r.coords,r.amount,{schematic:true,straightLine:true,connectionId:r.id,reversible:r.reversible});continue}
+  add(r.key,coords,r.amount,{schematic:true,roadProxy:true,connectionId:r.id,reversible:r.reversible});
 }
 add('loss',[junction.espanya,[2.185,41.378]],14.3,{pale:true,symbol:true});
 add('leak',[junction.macia,[2.177,41.393]],6.4,{pale:true});
@@ -394,7 +396,6 @@ function flowSync(){
   if(!CONNECTION_ROUTES_VISIBLE)return;
   const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
-  if(active('domestic')){fvEnsure();if(FV.S){FV.readyAt=0;fvSchedule()}}
 }
 window.__flowRefit=async()=>{if(!CONNECTION_ROUTES_VISIBLE)return;FV.ver++;FV.W=0;fvSize();
   for(let k=0;k<60&&FV.building;k++)await new Promise(r=>setTimeout(r,100));
@@ -410,7 +411,7 @@ if(CONNECTION_ROUTES_VISIBLE)requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}
 window.__waterViewChanged=updatePipes;
-const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='Connection routes hidden during network evidence audit. Facility records and reported relationships remain available.';groupsEl.before(routeStatus);
+const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='Every recorded connection with locatable endpoints is drawn: mapped river/road geometry where it exists, otherwise a straight line.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
  const way=r.coords.map(p=>p.map(x=>x.toFixed(6)).join(',')).join(';');
