@@ -200,6 +200,56 @@ const lctx=fvLayer.getContext('2d'),fctx=fvFx.getContext('2d');
 
 /* Temporary route audit: hit-test only paths actually painted by the flow renderer. */
 const routeHoverPaths=[];
+
+// Area endpoints are representative anchors, never surveyed junctions or additional pipes.
+// Only existing displayed geometry is used; records without drawable endpoints remain unmapped.
+const facilityNames=new Set(facilityData.map(f=>f.name));
+const areaDescription=name=>{
+ if(/sewer network|wastewater catchment/i.test(name))return 'Represents the wider wastewater collection network and catchment, not a single sewer junction.';
+ if(/distribution network|distribution grid|arterial network|arterial potable network|bulk supply network|potable network|pressure zone|distribution sector|Cota 100 network/i.test(name))return 'Represents a wider water distribution system supplying its service area, not a single physical junction or a mapped set of pipes.';
+ if(/aquifer|groundwater well network/i.test(name))return 'Represents a broader groundwater resource or abstraction system; the precise abstraction locations are not mapped here.';
+ if(/Mediterranean Sea|River environmental|environmental return|upstream.*discharge|sea outfall/i.test(name))return 'Represents the receiving water body or environmental return area, not a verified exact discharge location.';
+ if(/agricultur|irrigation|wetlands|industrial reuse|urban reuse|recreational reuse|street cleaning|green spaces|industry|aquifer seawater barrier/i.test(name))return 'Represents a reuse destination or service area; the exact delivery network is not mapped.';
+ return null;
+};
+function areaEndpoint(name){return name&&!facilityNames.has(name)?areaDescription(name):null}
+const areaLegend=document.getElementById('area-endpoint-legend');
+const areaLegendList=areaLegend.querySelector('.area-endpoint-list');
+let areaLegendSignature='',areaHits=[];
+function collectAreaEndpoints(lines){
+ const result=new Map();
+ for(const p of lines){
+  const rec=routeHoverIndex.get(p.connectionId);if(!rec)continue;
+  for(const [side,name] of [['origin',rec.origin],['destination',rec.destination]]){
+   const description=areaEndpoint(name);if(!description)continue;
+   const coords=p.coords[side==='origin'?0:p.coords.length-1];if(!coords)continue;
+   const key=name+'|'+coords.map(v=>v.toFixed(5)).join(',');
+   if(!result.has(key))result.set(key,{name,description,coords,side,routes:[]});
+   result.get(key).routes.push(p);
+  }
+ }
+ return [...result.values()];
+}
+function updateAreaLegend(areas){
+ const names=[...new Map(areas.map(a=>[a.name,a])).values()].sort((a,b)=>a.name.localeCompare(b.name));
+ const signature=names.map(a=>a.name).join('|');if(signature===areaLegendSignature)return;
+ areaLegendSignature=signature;areaLegend.hidden=!names.length;areaLegendList.replaceChildren();
+ for(const a of names){const row=document.createElement('div'),dot=document.createElement('i'),label=document.createElement('span');dot.className='area-pulse-symbol';label.textContent=a.name;label.title=a.description;row.append(dot,label);areaLegendList.append(row)}
+}
+function drawAreaEndpoints(areas,ts){
+ areaHits=[];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const phase=reduced?.45:(ts%2000)/2000;
+ for(const a of areas){
+  const pt=map.project(a.coords),x=pt.x,y=pt.y;
+  if(x<-30||y<-30||x>FV.W+30||y>FV.H+30)continue;
+  fctx.save();fctx.setLineDash([]);fctx.fillStyle='rgba(16,86,221,.13)';fctx.beginPath();fctx.arc(x,y,10,0,Math.PI*2);fctx.fill();
+  fctx.strokeStyle='rgba(16,86,221,'+(.65*(1-phase)+.1)+')';fctx.lineWidth=1.6;fctx.beginPath();fctx.arc(x,y,8+phase*15,0,Math.PI*2);fctx.stroke();
+  fctx.fillStyle='#1056dd';fctx.strokeStyle='#fff';fctx.lineWidth=1.2;fctx.beginPath();fctx.arc(x,y,3.8,0,Math.PI*2);fctx.fill();fctx.stroke();fctx.restore();
+  areaHits.push({...a,x,y});
+ }
+}
+
 const routeHoverIndex=new Map(waterConnectionData.map(r=>[r.id,r]));
 const routeHoverCtx=document.createElement('canvas').getContext('2d');
 const routeTip=document.createElement('div');routeTip.id='route-hover-tip';routeTip.setAttribute('role','tooltip');routeTip.hidden=true;document.body.append(routeTip);
@@ -270,6 +320,8 @@ function inspectRouteHover(){
  const container=map.getContainer(),rect=container.getBoundingClientRect();
  const x=e.clientX-rect.left,y=e.clientY-rect.top;
  if(x<0||y<0||x>rect.width||y>rect.height||!container.contains(e.target)||!CONNECTION_ROUTES_VISIBLE||map.isMoving())return hideRouteTip();
+ const area=areaHits.find(a=>Math.hypot(a.x-x,a.y-y)<=23&&a.routes.some(routeVisible));
+ if(area){routeTip.replaceChildren();const h=document.createElement('strong'),p=document.createElement('span');h.textContent=area.name;p.textContent=area.description;routeTip.append(h,p);routeTip.hidden=false;routeTip.style.left=Math.max(8,Math.min(e.clientX+13,window.innerWidth-routeTip.offsetWidth-8))+'px';routeTip.style.top=Math.max(8,Math.min(e.clientY+15,window.innerHeight-routeTip.offsetHeight-8))+'px';return;}
  const hits=[],seen=new Set();
  if(routeHoverCtx&&getComputedStyle(fvFx).visibility!=='hidden'&&getComputedStyle(fvFx).display!=='none'&&Number(getComputedStyle(fvFx).opacity)>.05){
   routeHoverCtx.lineCap='round';routeHoverCtx.lineJoin='round';
@@ -424,6 +476,7 @@ function fvFrame(ts){
   requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;routeHoverPaths.length=0;
   if(FV.order&&!FV.S)return;
   const lines=pipeLines.filter(l=>routeVisible(l)&&(l.district<0||selection==='all'||l.district===+selection));
+  const areas=collectAreaEndpoints(lines);updateAreaLegend(areas);areaHits=[];
   pipeReveal((performance.now()-FV.A)/1000,lines);
   if(!lines.length&&!FV.order){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
   FV.blank=false;fvSize();const now=(performance.now()-FV.A)/1000;
@@ -460,6 +513,7 @@ function fvFrame(ts){
     if(u<1&&!r.headHidden)fctx.drawImage(fvSprite,r.hx-13,r.hy-13,26,26);
     else if(p.key==='domestic'&&p.district>=0){const age=now-start-dur;if(age<1.5){const k=p.xy.length,x=p.xy[k-2],y=p.xy[k-1];fctx.strokeStyle=`rgba(62,132,240,${.65*(1-age/1.5)})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(x,y,6+age*26,0,7);fctx.stroke()}}
   }
+  drawAreaEndpoints(areas,ts);
 }
 function fvEnsure(){
   if(FV.S||FV.started)return;FV.started=true;
@@ -481,7 +535,7 @@ async function fvBuild(){
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
-  hideRouteTip();routeHoverPaths.length=0;
+  hideRouteTip();routeHoverPaths.length=0;areaHits=[];updateAreaLegend([]);
   if(!CONNECTION_ROUTES_VISIBLE)return;
   const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);

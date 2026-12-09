@@ -230,3 +230,7 @@
 #waterboard .flow-key span{display:inline-flex;align-items:center;gap:4px}
 #waterboard .flow-key i{width:9px;height:9px;display:inline-block;border:1px solid #8796a2;border-radius:2px;box-sizing:border-box}
 .facility-edge-arrow .dir i{border-left-color:var(--facility-flow-color,#171717)}
+
+/* Representative network/area symbols, separate from the quantitative flow key. */
+#area-endpoint-legend{flex:0 0 auto;margin:0 12px 4px;padding:6px 9px;border:1px solid #dce5eb;border-radius:8px;background:#fbfdff;color:#45606f;font:10px/1.35 Arial,sans-serif;max-height:100px;overflow:auto}
+#area-endpoint-legend[hidden]{display:none!important}.area-legend-title{font-weight:600;margin-bottom:3px}.area-endpoint-list>div{display:flex;align-items:center;gap:7px;margin:3px 0}.area-pulse-symbol{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1056dd;box-shadow:0 0 0 3px #1056dd30;flex:none;margin:0 3px;animation:area-legend-pulse 2s infinite}.area-endpoint-list+small{display:block;color:#647583;margin-top:3px;font-size:9px}@keyframes area-legend-pulse{0%,100%{box-shadow:0 0 0 2px #1056dd45}80%{box-shadow:0 0 0 6px #1056dd00}}@media(prefers-reduced-motion:reduce){.area-pulse-symbol{animation:none}}@media(max-width:640px){#area-endpoint-legend{margin:0 6px 3px;max-height:75px}}
