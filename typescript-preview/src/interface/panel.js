@@ -217,8 +217,44 @@ if(fs){
 // move the sources section directly after the stages
 if(fs)host.after(fs);
 
-// The seven-stage vertical sequence remains visible and expands in place.
-board.classList.add('cycle-board');
+// ---- circular scale menu (top left) and information window (bottom left): both live in the left column, apart from the map ----
+{
+  const C=150,CY=136,R=76,step=360/STAGES.length,pt=(i,k=0)=>{const a=(-90+step*i+k)*Math.PI/180;return[C+R*Math.cos(a),CY+R*Math.sin(a)]};
+  const ring=document.createElement('div');ring.id='scale-ring';ring.setAttribute('role','group');ring.setAttribute('aria-label','Following the water, step by step');
+  const arrows=STAGES.map((_,i)=>{const[x,y]=pt(i,step/2),a=step*i+step/2;return '<path class="rarr" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a+')" d="M-4.5 -3.5L3.5 0L-4.5 3.5"/>'}).join('');
+  const circ='M'+C+' '+(CY-R)+' A'+R+' '+R+' 0 0 1 '+C+' '+(CY+R)+' A'+R+' '+R+' 0 0 1 '+C+' '+(CY-R);
+  const dots=[0,3,6].map(b=>'<circle class="rdot" r="2.8"><animateMotion dur="10s" begin="-'+b+'s" repeatCount="indefinite" path="'+circ+'"/></circle>').join('');
+  const btns=STAGES.map((st,i)=>{const[x,y]=pt(i);return '<button type="button" class="rn rn'+i+'" data-i="'+i+'" style="left:'+(x/3).toFixed(2)+'%;top:'+(y/2.72).toFixed(2)+'%" aria-pressed="false"><i></i><span>'+st[1]+'</span></button>'}).join('');
+  ring.innerHTML='<svg viewBox="0 0 300 272" aria-hidden="true"><circle class="rc" cx="'+C+'" cy="'+CY+'" r="'+R+'"/>'+arrows+dots+'</svg><div class="rmid"><b>Following the water</b><small id="rmid-sc">Choose a step</small></div>'+btns;
+  board.classList.add('cycle-ring-board');board.prepend(ring);
+  const info=document.createElement('div');info.id='scale-info';
+  const detail=document.createElement('div');detail.id='scale-detail';detail.hidden=true;
+  const intro=document.createElement('div');intro.id='scale-intro';
+  const kids=[...board.children].filter(k=>k!==ring&&k!==info);
+  const cut=kids.findIndex(k=>k.classList&&k.classList.contains('actions'));
+  intro.append(...kids.slice(0,cut>0?cut:0));
+  info.append(detail,intro,...kids.slice(cut>0?cut:0));
+  board.append(info);
+  const inners=stEls.map(e=>e.querySelector('.sinner'));
+  let cur=0,curInner=null;
+  const mid=ring.querySelector('#rmid-sc');
+  function sync(){
+    const n=stEls.findIndex(e=>e.classList.contains('open'))+1;if(n===cur)return;
+    if(curInner&&cur)stEls[cur-1].querySelector('.sbody').append(curInner);
+    cur=n;curInner=null;detail.textContent='';
+    ring.querySelectorAll('.rn').forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.setAttribute('aria-pressed',i+1===n?'true':'false')});
+    board.classList.toggle('has-stage',!!n);
+    if(n){const[,t,sc,desc]=STAGES[n-1];mid.textContent=sc;
+      const hd=$('<div class="dh"><h3>'+n+'. '+t+'</h3><span class="stag">'+sc+'</span></div>');const ds=$('<p class="ddesc">'+desc+'</p>');
+      curInner=inners[n-1];detail.append(hd,curInner);detail.hidden=false}
+    else{mid.textContent='Choose a step';detail.hidden=true}
+    info.scrollTop=0;
+    if(window.__layerFocus)window.__layerFocus(n);
+  }
+  const mo2=new MutationObserver(sync);stEls.forEach(e=>mo2.observe(e,{attributes:true,attributeFilter:['class']}));
+  ring.addEventListener('click',e=>{const b=e.target.closest('.rn');if(!b)return;stEls[+b.dataset.i]._open()});
+  sync();
+}
 }
 // the layer list is created when the map finishes loading, so wait for it
 const h0=document.getElementById('watergroups');let done=false;

@@ -171,3 +171,20 @@
 #waterboard .cycle-section figcaption{font-size:10px;color:#647583;line-height:1.4}
 #waterboard .cycle-stage .sdet{overflow-wrap:anywhere}
 @media(max-width:640px){:root{--bw:clamp(180px,55vw,300px)}#waterboard.cycle-board{padding:12px 9px 20px!important}#waterboard .cycle-head{gap:6px}#waterboard .cycle-icon{width:29px;height:29px;flex-basis:29px}#waterboard .cycle-icon svg{width:19px;height:19px}#waterboard .cycle-label .stitle{font-size:12px}#waterboard .cycle-summary{font-size:10px}#waterboard .cycle-table{font-size:10px}#waterboard .cycle-stage:not(:last-of-type)::after{left:10px}}
+
+/* Restore the original circular navigation; seven equally spaced stages. */
+:root{--bw:clamp(250px,32vw,340px)}
+#waterboard.cycle-ring-board{display:flex!important;flex-direction:column;overflow:hidden!important;padding:0!important}
+#waterboard.cycle-ring-board #scale-stages>.stage,#waterboard.cycle-ring-board #scale-stages>.sc-intro{display:none}
+#scale-ring{aspect-ratio:300/272;margin:8px auto 2px}
+#scale-ring .rn span{font-size:10.5px;line-height:1.15}
+#scale-ring .rn0 span{bottom:100%;left:50%;transform:translate(-50%,-6px);width:155px;text-align:center}
+#scale-ring .rn1 span,#scale-ring .rn2 span{left:100%;right:auto;top:50%;bottom:auto;margin:0 0 0 8px;transform:translateY(-50%);width:76px;text-align:left}
+#scale-ring .rn3 span{top:100%;bottom:auto;left:1px;right:auto;margin:7px 0 0;transform:none;width:108px;text-align:left}
+#scale-ring .rn4 span{top:100%;bottom:auto;right:1px;left:auto;margin:7px 0 0;transform:none;width:104px;text-align:right}
+#scale-ring .rn5 span,#scale-ring .rn6 span{right:100%;left:auto;top:50%;bottom:auto;margin:0 8px 0 0;transform:translateY(-50%);width:76px;text-align:right}
+#scale-ring .rmid{width:93px}
+#scale-detail .cycle-description{font-style:italic;color:#526779;margin:0 0 10px}
+#scale-detail .cycle-table-wrap{overflow-x:auto}
+#scale-detail .sdet{overflow-wrap:anywhere}
+@media(max-width:640px){:root{--bw:clamp(180px,55vw,300px)}#scale-ring .rn span{font-size:9px;width:62px}#scale-ring .rn0 span{width:120px}#scale-ring .rn3 span,#scale-ring .rn4 span{width:85px}#scale-ring .rmid{width:70px}#scale-ring .rmid b{font-size:10px}#scale-info{margin:4px 6px 8px;padding:8px}}
