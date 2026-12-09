@@ -51,7 +51,7 @@ document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.get
 // The layer key describes water type, not the cycle stage. Classify by documented connection.
 const CONNECTION_STAGE={"C001":1,"C002":1,"C003":1,"C004":1,"C005":1,"C006":1,"C007":1,"C008":1,"C009":2,"C010":2,"C011":2,"C012":2,"C013":2,"C014":2,"C015":2,"C016":2,"C017":2,"C018":2,"C019":2,"C020":3,"C021":3,"C022":3,"C023":3,"C024":1,"C025":1,"C026":1,"C027":3,"C028":5,"C029":5,"C030":5,"C031":5,"C032":5,"C033":5,"C034":5,"C035":5,"C036":5,"C037":5,"C038":5,"C039":5,"C040":5,"C041":5,"C042":5,"C043":5,"C044":5,"C045":4,"C046":4,"C054":2,"C055":3,"C056":3,"C057":2,"C058":2,"C059":2,"C060":2,"C061":2,"C062":2,"C063":2,"C064":2,"C065":3,"C066":3,"C067":5,"C068":5,"C069":5,"C070":5,"C071":5,"C072":5,"C073":5,"C074":5,"C075":5,"C076":5,"C077":5,"C078":5,"C079":5,"C080":5,"C081":5,"C082":5,"C083":5,"C084":5,"C085":5,"C086":5,"C087":5,"C088":5,"C089":5,"C090":5,"C091":5,"C092":1,"C093":2,"C094":2,"C095":2,"C096":1,"C097":1,"C098":1,"C099":2,"C100":5,"C101":5,"C102":5,"C103":5,"C104":4,"C105":4,"C106":4,"C107":4,"C108":4,"C109":3,"C110":3,"C113":2,"C114":3,"C115":3,"C116":3,"C117":3,"C118":3,"C119":3,"C120":3,"C121":3,"C122":3,"C123":3,"C124":3,"C125":3,"C126":3,"C127":3,"C128":3,"C129":3,"C130":3,"C131":3,"C132":3,"C133":3,"C134":3,"C135":3,"C136":3,"C137":3,"C138":5};
 const waterStage=()=>Number(window.__cycleStep??1);
-const NON_RECORD_STAGE={domestic:3,loss:3,leak:3,wells:1,munwell:3,temporary:1,metro:1,runoff:1};
+const NON_RECORD_STAGE={domestic:3,loss:3,leak:3,wells:1,temporary:1,metro:1,runoff:1};
 const ZERO_FLOW_IDS=new Set(["C080","C083","C085","C088","C089"]);
 const stageAllows=r=>r.connectionId?(!ZERO_FLOW_IDS.has(r.connectionId)&&CONNECTION_STAGE[r.connectionId]===waterStage()):NON_RECORD_STAGE[r.key]===waterStage();
 const routeVisible=r=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
@@ -92,7 +92,7 @@ for(const r of [...connectionRoutes,...straightConnectionRoutes]){
 add('loss',[junction.espanya,[2.185,41.378]],14.3,{pale:true,symbol:true});
 add('leak',[junction.macia,[2.177,41.393]],6.4,{pale:true});
 add('wells',[[2.172,41.385],[2.183,41.396]],.4,{pale:true});
-add('munwell',[[2.134,41.394],[2.141,41.402]],.899,{pale:true});
+// Municipal groundwater quantity is retained as data only; the illustrative extraction route is not drawn.
 add('metro',[[2.148,41.377],junction.tetuan,[2.186,41.401]],5.9,{pale:true});
 add('temporary',[[2.205,41.423],[2.196,41.415]],2.2,{pale:true});
 const fc=features=>({type:'FeatureCollection',features});map.addSource('water-districts',{type:'geojson',data:fc([])});
@@ -216,6 +216,7 @@ function areaEndpoint(name){return name&&!facilityNames.has(name)?areaDescriptio
 const areaLegend=document.getElementById('area-endpoint-legend');
 const areaLegendList=areaLegend.querySelector('.area-endpoint-list');
 let areaLegendSignature='',areaHits=[];
+const areaPulseStarts=new Map();
 function collectAreaEndpoints(lines){
  const result=new Map();
  for(const p of lines){
@@ -239,8 +240,11 @@ function updateAreaLegend(areas){
 function drawAreaEndpoints(areas,ts){
  areaHits=[];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const phase=reduced?.45:(ts%2000)/2000;
+ const present=new Set();
  for(const a of areas){
+  const key=a.name+'|'+a.coords.map(v=>v.toFixed(5)).join(',');present.add(key);
+  if(!areaPulseStarts.has(key))areaPulseStarts.set(key,ts);
+  const phase=reduced?.45:((ts-areaPulseStarts.get(key))%2000)/2000;
   const pt=map.project(a.coords),x=pt.x,y=pt.y;
   if(x<-30||y<-30||x>FV.W+30||y>FV.H+30)continue;
   fctx.save();fctx.setLineDash([]);fctx.fillStyle='rgba(16,86,221,.13)';fctx.beginPath();fctx.arc(x,y,10,0,Math.PI*2);fctx.fill();
@@ -248,6 +252,7 @@ function drawAreaEndpoints(areas,ts){
   fctx.fillStyle='#1056dd';fctx.strokeStyle='#fff';fctx.lineWidth=1.2;fctx.beginPath();fctx.arc(x,y,3.8,0,Math.PI*2);fctx.fill();fctx.stroke();fctx.restore();
   areaHits.push({...a,x,y});
  }
+ for(const key of areaPulseStarts.keys())if(!present.has(key))areaPulseStarts.delete(key);
 }
 
 const routeHoverIndex=new Map(waterConnectionData.map(r=>[r.id,r]));
@@ -476,9 +481,10 @@ function fvFrame(ts){
   requestAnimationFrame(fvFrame);if(ts-FV.last<33)return;FV.last=ts;routeHoverPaths.length=0;
   if(FV.order&&!FV.S)return;
   const lines=pipeLines.filter(l=>routeVisible(l)&&(l.district<0||selection==='all'||l.district===+selection));
-  const areas=collectAreaEndpoints(lines);updateAreaLegend(areas);areaHits=[];
+  // A destination halo starts only after at least one of its visible incoming paths has finished revealing.
+  const completedAreaLines=[];areaHits=[];
   pipeReveal((performance.now()-FV.A)/1000,lines);
-  if(!lines.length&&!FV.order){if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
+  if(!lines.length&&!FV.order){updateAreaLegend([]);if(!FV.blank){fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true}return}
   FV.blank=false;fvSize();const now=(performance.now()-FV.A)/1000;
   fctx.setTransform(FV.dpr,0,0,FV.dpr,0,0);fctx.clearRect(0,0,FV.W,FV.H);
   if(FV.order){
@@ -500,6 +506,7 @@ function fvFrame(ts){
     const e=u>=1?1:1-Math.pow(1-u,1.35);let r;
     if(e>=1){r=p.full||(p.full=fvPath(p,p.total))}else r=fvPath(p,e*p.total);
     routeHoverPaths.push({p,path:r.path});
+    if(u>=1)completedAreaLines.push(p);
     fctx.setLineDash([]);fctx.strokeStyle=p.unknown?'rgba(35,52,68,.38)':'rgba(120,175,250,.1)';fctx.lineWidth=p.roadProxy?3:4;fctx.stroke(r.path);
     fctx.globalAlpha=p.pale?.6:.95;fctx.strokeStyle=p.color;fctx.lineWidth=p.roadProxy?1.5:1.6;fctx.stroke(r.path);fctx.globalAlpha=1;
     {
@@ -513,7 +520,7 @@ function fvFrame(ts){
     if(u<1&&!r.headHidden)fctx.drawImage(fvSprite,r.hx-13,r.hy-13,26,26);
     else if(p.key==='domestic'&&p.district>=0){const age=now-start-dur;if(age<1.5){const k=p.xy.length,x=p.xy[k-2],y=p.xy[k-1];fctx.strokeStyle=`rgba(62,132,240,${.65*(1-age/1.5)})`;fctx.lineWidth=2;fctx.beginPath();fctx.arc(x,y,6+age*26,0,7);fctx.stroke()}}
   }
-  drawAreaEndpoints(areas,ts);
+  const areas=collectAreaEndpoints(completedAreaLines);updateAreaLegend(areas);drawAreaEndpoints(areas,ts);
 }
 function fvEnsure(){
   if(FV.S||FV.started)return;FV.started=true;
@@ -535,7 +542,7 @@ async function fvBuild(){
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
-  hideRouteTip();routeHoverPaths.length=0;areaHits=[];updateAreaLegend([]);
+  hideRouteTip();routeHoverPaths.length=0;areaHits=[];areaPulseStarts.clear();updateAreaLegend([]);
   if(!CONNECTION_ROUTES_VISIBLE)return;
   const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);

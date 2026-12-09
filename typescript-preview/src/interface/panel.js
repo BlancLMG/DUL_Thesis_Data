@@ -71,7 +71,7 @@ function setScale(n){
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
-const STAGE_LAYERS={1:['surface','wellSupply','wells','temporary'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply','domestic','loss','leak','munwell'],4:['waste'],5:['reuse','discharge']};
+const STAGE_LAYERS={1:['surface','wellSupply','wells','temporary'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply','domestic','loss','leak'],4:['waste'],5:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
