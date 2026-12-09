@@ -51,7 +51,9 @@ document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.get
 const CONNECTION_STAGE={C001:1,C002:1,C003:1,C004:1,C005:1,C006:1,C007:1,C008:1,C009:2,C011:2,C013:2,C014:2,C017:2,C054:2,C020:3,C022:3,C023:3,C045:4,C046:4};
 const waterStage=()=>window.__waterView||1;
 const stageAllows=r=>!r.connectionId||CONNECTION_STAGE[r.connectionId]===waterStage();
-const routeVisible=r=>stageAllows(r)&&active(r.key);
+const routeVisible=r=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
+// Route geometries are retained, but all network-route displays are disabled during connectivity audit.
+const CONNECTION_ROUTES_VISIBLE=false;
 const routes=[];function add(key,coords,amount,opts={}){routes.push({key,coords,amount,...opts})}
 const flowPalette=['#6ea8f9','#3e84f0','#1056dd','#0429c0','#010b9a'];
 function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255]}
@@ -133,7 +135,7 @@ function buildPipe(r){
   push(total);
   pipeLines.push({rid:pipeLines.length,key:r.key,district:r.district??-1,coords:r.coords.slice(),cum,total,color,pale:!!r.pale,schematic:!!r.schematic,roadProxy:!!r.roadProxy,connectionId:r.connectionId,unknown:r.amount==null,reversible:!!r.reversible,born:performance.now()});
 }
-for(const r of routes.filter(r=>r.marine||r.schematic))buildPipe(r);
+if(CONNECTION_ROUTES_VISIBLE)for(const r of routes.filter(r=>r.marine||r.schematic))buildPipe(r);
 map.addSource('water-pipes',{type:'geojson',data:fc(pipeFeatures),tolerance:0,buffer:128});
 // Pipe widths are now static (cheap for the GPU). The travelling double bulge is drawn on the canvas, only for active routes.
 const PIPE_STOPS=[[7,3],[9,3.8],[10.8,4.5],[13.6,7],[15.5,10],[17.5,15]];
@@ -155,10 +157,10 @@ function pipePulse(t,W,H){
         prev=q}}}
   ctx.globalAlpha=1;
 }
-map.addLayer({id:'water-pipes-layer',type:'line',source:'water-pipes',layout:{'line-cap':'round','line-join':'round'},filter:['==',['get','key'],'__none__'],paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
+map.addLayer({id:'water-pipes-layer',type:'line',source:'water-pipes',layout:{visibility:CONNECTION_ROUTES_VISIBLE?'visible':'none','line-cap':'round','line-join':'round'},filter:['==',['get','key'],'__none__'],paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
 /* ===== gradual pipe reveal: connection pipes grow from their source, in step with the flow animation ===== */
 map.addSource('water-pipes-rv',{type:'geojson',data:fc([]),tolerance:0});
-map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
+map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layout:{visibility:CONNECTION_ROUTES_VISIBLE?'visible':'none','line-cap':'round','line-join':'round'},paint:{'line-color':['get','color'],'line-opacity':['get','opacity'],'line-width':pipeWidth(0),'line-width-transition':{duration:0,delay:0}}});
 map.setPaintProperty('water-pipes-layer','line-opacity',0);map.setPaintProperty('water-pipes-rv-layer','line-opacity',0); // every pipe is drawn by the flow canvas
 const PR={hold:false,done:new Set(),sig:null,had:false,shifted:new Set()};
 window.__pipeHold=v=>{PR.hold=!!v};
@@ -389,11 +391,12 @@ async function fvBuild(){
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){
+  if(!CONNECTION_ROUTES_VISIBLE)return;
   const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
   if(active('domestic')){fvEnsure();if(FV.S){FV.readyAt=0;fvSchedule()}}
 }
-window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
+window.__flowRefit=async()=>{if(!CONNECTION_ROUTES_VISIBLE)return;FV.ver++;FV.W=0;fvSize();
   for(let k=0;k<60&&FV.building;k++)await new Promise(r=>setTimeout(r,100));
   const cityNow=window.__isCityView&&window.__isCityView();
   // the street network must be read at the city zoom: at wider zooms the tiles only hold the main roads
@@ -403,11 +406,11 @@ window.__flowRefit=async()=>{FV.ver++;FV.W=0;fvSize();
       FV.polys=await fvCollect();FV.collZ=map.getZoom();FV.S=null;await fvProject();FV.readyAt=performance.now()}catch(e){console.error(e)}
     FV.building=false}
   else if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
-requestAnimationFrame(fvFrame);
+if(CONNECTION_ROUTES_VISIBLE)requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}
 window.__waterViewChanged=updatePipes;
-const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent=''+OSRM_ROUTES.size+' road-based connections and '+BASIN_ROUTES.size+' partial basin connections. White = unknown annual quantity. Sources: ICGC / OpenStreetMap contributors / OSRM. No measured hydraulic alignments.';groupsEl.before(routeStatus);
+const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='Connection routes hidden during network evidence audit. Facility records and reported relationships remain available.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
  const way=r.coords.map(p=>p.map(x=>x.toFixed(6)).join(',')).join(';');
@@ -417,11 +420,12 @@ async function roadGeometry(r){
 }
 const RCACHE='dul-road-routes-v5';let rcache={};try{rcache=JSON.parse(localStorage.getItem(RCACHE)||'{}')||{}}catch(e){rcache={}}
 const rid=r=>r.coords.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(';');
-const bakedReady=fetch('../routes_baked.json').then(x=>x.ok?x.json():null).then(j=>{if(j&&typeof j==='object')for(const k in j)if(!rcache[k])rcache[k]=j[k]}).catch(()=>{});
+const bakedReady=CONNECTION_ROUTES_VISIBLE?fetch('../routes_baked.json').then(x=>x.ok?x.json():null).then(j=>{if(j&&typeof j==='object')for(const k in j)if(!rcache[k])rcache[k]=j[k]}).catch(()=>{}):Promise.resolve();
 let rcDirty=false,rcTimer=0;function rcSave(){if(!rcDirty||rcTimer)return;rcTimer=setTimeout(()=>{rcTimer=0;rcDirty=false;try{localStorage.setItem(RCACHE,JSON.stringify(rcache))}catch(e){}},800)}
 const PIPE_REVEAL_MS=6000;let pipeTimer=0,revealAt=0;function flushPipes(now){const go=()=>{pipeTimer=0;map.getSource('water-pipes').setData(fc(pipeFeatures))};if(now){clearTimeout(pipeTimer);go();return}if(!pipeTimer)pipeTimer=setTimeout(go,Math.max(150,revealAt-Date.now()))}
 const inflight=new Set();
 async function loadRoads(){
+  if(!CONNECTION_ROUTES_VISIBLE)return;
   if(routingBusy)return;routingBusy=true;await bakedReady;revealAt=Date.now()+PIPE_REVEAL_MS;
   const eligible=r=>!completed.has(r)&&!failed.has(r)&&!inflight.has(r)&&active(r.key)&&(r.district==null||selection==='all'||r.district===+selection);
   let done=0;const total=routes.filter(eligible).length;
@@ -436,7 +440,7 @@ async function loadRoads(){
 }
 const retryRoads=document.createElement('button');retryRoads.textContent='Retry road routes';retryRoads.hidden=true;routeStatus.after(retryRoads);retryRoads.onclick=()=>{failed.clear();loadRoads()};
 // Replace handlers only after the native pipe layer exists.
-const ct=document.getElementById('connections-toggle');function syncConnectionButton(){ct.textContent=inputs.some(e=>defaultConnections.has(e.dataset.key)&&e.checked)?'Hide water connections':'Show water connections'}ct.onclick=()=>{const show=!inputs.some(e=>defaultConnections.has(e.dataset.key)&&e.checked);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=show});update();updatePipes();syncConnectionButton()};inputs.forEach(e=>e.onchange=()=>{update();updatePipes();loadRoads();syncConnectionButton()});
+const ct=document.getElementById('connections-toggle');ct.hidden=!CONNECTION_ROUTES_VISIBLE;ct.disabled=!CONNECTION_ROUTES_VISIBLE;function syncConnectionButton(){ct.textContent=inputs.some(e=>defaultConnections.has(e.dataset.key)&&e.checked)?'Hide water connections':'Show water connections'}ct.onclick=()=>{const show=!inputs.some(e=>defaultConnections.has(e.dataset.key)&&e.checked);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=show});update();updatePipes();syncConnectionButton()};inputs.forEach(e=>e.onchange=()=>{update();updatePipes();loadRoads();syncConnectionButton()});
 const originalPick=pick.onchange;pick.onchange=()=>{originalPick();updatePipes();loadRoads()};
 for(const id of ['allwater','nowater']){const el=document.getElementById(id),old=el.onclick;el.onclick=()=>{old();updatePipes();loadRoads();syncConnectionButton()};}
 updatePipes();
@@ -501,7 +505,7 @@ function natureUpdate(){
       setF('water-cap-minor',CAPCLS.minor);setF('water-cap-mid',CAPCLS.mid);setF('water-cap-major',CAPCLS.major);
       const all=[...CAPCLS.major,...CAPCLS.mid,...CAPCLS.minor];NV_RUN.forEach(id=>setF(id,all));
       const vis=(id,on)=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',on?'visible':'none')};
-      NV_CAP.forEach(id=>vis(id,false));NV_RUN.forEach(id=>vis(id,run));
+      NV_CAP.forEach(id=>vis(id,false));NV_RUN.forEach(id=>vis(id,CONNECTION_ROUTES_VISIBLE&&run));
     }
     if(inf&&!NV.xs)nvXs();if(NV.xs)NV.xs.style.display=inf?'block':'none';
   }catch(e){console.warn('natureUpdate',e)}

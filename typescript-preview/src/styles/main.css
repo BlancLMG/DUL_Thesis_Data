@@ -188,3 +188,6 @@
 #scale-detail .cycle-table-wrap{overflow-x:auto}
 #scale-detail .sdet{overflow-wrap:anywhere}
 @media(max-width:640px){:root{--bw:clamp(180px,55vw,300px)}#scale-ring .rn span{font-size:9px;width:62px}#scale-ring .rn0 span{width:120px}#scale-ring .rn3 span,#scale-ring .rn4 span{width:85px}#scale-ring .rmid{width:70px}#scale-ring .rmid b{font-size:10px}#scale-info{margin:4px 6px 8px;padding:8px}}
+
+/* Network audit: no pipe, route, or route-animation overlay may be displayed. */
+#flowlayer,#flowfx,#connections-toggle{display:none!important}
