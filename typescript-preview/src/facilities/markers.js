@@ -17,8 +17,8 @@ const popup=document.createElement('div');popup.id='facility-priority-popup';pop
 let timer=0,pinned=false,selected=null,focusN=0;
 // a scale selected in the circle keeps its own facilities in full colour and fades the rest (they stay visible and clickable)
 const seaOrigins=new Set(waterConnectionData.filter(r=>/sea/i.test(r.destination||'')).map(r=>r.origin));
-const FOCUS_KINDS={1:['Reservoir'],2:['Drinking water production','Desalination'],5:[],6:['Wastewater treatment'],7:['Water regeneration','Registered discharge']};
-function recMatch(r){if(!focusN||focusN===5)return true;if(focusN===3)return r.name==='Fontsanta'||r.name==='Trinitat'||(r.network||'').startsWith('ATL');if(focusN===4)return (r.network||'').startsWith('Aigües de Barcelona');if((FOCUS_KINDS[focusN]||[]).includes(r.kind))return true;return focusN===7&&r.kind==='Wastewater treatment'&&seaOrigins.has(r.name)}
+const FOCUS_KINDS={1:['Reservoir'],2:['Drinking water production','Desalination'],4:['Wastewater treatment'],5:['Water regeneration','Registered discharge']};
+function recMatch(r){if(!focusN)return true;if(focusN===3)return r.name==='Fontsanta'||r.name==='Trinitat'||(r.network||'').startsWith('ATL')||(r.network||'').startsWith('Aigües de Barcelona');if((FOCUS_KINDS[focusN]||[]).includes(r.kind))return true;return focusN===5&&r.kind==='Wastewater treatment'&&seaOrigins.has(r.name)}
 window.__layerFocus=n=>{focusN=n||0;applyFocus()};
 function close(){clearTimeout(timer);popup.hidden=true;pinned=false;selected=null}
 function hideLater(){clearTimeout(timer);if(!pinned)timer=setTimeout(close,300)}

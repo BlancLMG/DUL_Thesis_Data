@@ -48,9 +48,9 @@ function info(){let x=selection==='all'?null:districts[+selection];document.getE
 pick.onchange=()=>{selection=pick.value;info();update()};info();
 document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.getElementById('wateropen').hidden=false};document.getElementById('wateropen').onclick=()=>{board.hidden=false;document.getElementById('wateropen').hidden=true};
 // The layer key describes water type, not the cycle stage. Classify by documented connection.
-const CONNECTION_STAGE={"C001":1,"C002":1,"C003":1,"C004":1,"C005":1,"C006":1,"C007":1,"C008":1,"C024":1,"C025":1,"C026":1,"C092":1,"C096":1,"C097":1,"C098":1,"C009":2,"C010":2,"C011":2,"C012":2,"C013":2,"C014":2,"C015":2,"C016":2,"C017":2,"C018":2,"C019":2,"C054":2,"C057":2,"C058":2,"C059":2,"C060":2,"C061":2,"C062":2,"C063":2,"C064":2,"C093":2,"C094":2,"C095":2,"C099":2,"C113":2,"C020":3,"C021":3,"C022":3,"C023":3,"C055":3,"C066":3,"C114":3,"C115":3,"C116":3,"C121":3,"C122":3,"C123":3,"C124":3,"C056":4,"C065":4,"C109":4,"C110":4,"C117":4,"C118":4,"C119":4,"C120":4,"C125":4,"C126":4,"C127":4,"C128":4,"C129":4,"C130":4,"C131":4,"C132":4,"C133":4,"C134":4,"C135":4,"C136":4,"C137":4,"C027":5,"C045":6,"C046":6,"C104":6,"C105":6,"C106":6,"C107":6,"C108":6,"C028":7,"C029":7,"C030":7,"C031":7,"C032":7,"C033":7,"C034":7,"C035":7,"C036":7,"C037":7,"C038":7,"C039":7,"C040":7,"C041":7,"C042":7,"C043":7,"C044":7,"C067":7,"C068":7,"C069":7,"C070":7,"C071":7,"C072":7,"C073":7,"C074":7,"C075":7,"C076":7,"C077":7,"C078":7,"C079":7,"C080":7,"C081":7,"C082":7,"C083":7,"C084":7,"C085":7,"C086":7,"C087":7,"C088":7,"C089":7,"C090":7,"C091":7,"C100":7,"C101":7,"C102":7,"C103":7,"C138":7};
+const CONNECTION_STAGE={"C001":1,"C002":1,"C003":1,"C004":1,"C005":1,"C006":1,"C007":1,"C008":1,"C009":2,"C010":2,"C011":2,"C012":2,"C013":2,"C014":2,"C015":2,"C016":2,"C017":2,"C018":2,"C019":2,"C020":3,"C021":3,"C022":3,"C023":3,"C024":1,"C025":1,"C026":1,"C027":3,"C028":5,"C029":5,"C030":5,"C031":5,"C032":5,"C033":5,"C034":5,"C035":5,"C036":5,"C037":5,"C038":5,"C039":5,"C040":5,"C041":5,"C042":5,"C043":5,"C044":5,"C045":4,"C046":4,"C054":2,"C055":3,"C056":3,"C057":2,"C058":2,"C059":2,"C060":2,"C061":2,"C062":2,"C063":2,"C064":2,"C065":3,"C066":3,"C067":5,"C068":5,"C069":5,"C070":5,"C071":5,"C072":5,"C073":5,"C074":5,"C075":5,"C076":5,"C077":5,"C078":5,"C079":5,"C080":5,"C081":5,"C082":5,"C083":5,"C084":5,"C085":5,"C086":5,"C087":5,"C088":5,"C089":5,"C090":5,"C091":5,"C092":1,"C093":2,"C094":2,"C095":2,"C096":1,"C097":1,"C098":1,"C099":2,"C100":5,"C101":5,"C102":5,"C103":5,"C104":4,"C105":4,"C106":4,"C107":4,"C108":4,"C109":3,"C110":3,"C113":2,"C114":3,"C115":3,"C116":3,"C117":3,"C118":3,"C119":3,"C120":3,"C121":3,"C122":3,"C123":3,"C124":3,"C125":3,"C126":3,"C127":3,"C128":3,"C129":3,"C130":3,"C131":3,"C132":3,"C133":3,"C134":3,"C135":3,"C136":3,"C137":3,"C138":5};
 const waterStage=()=>Number(window.__cycleStep??1);
-const NON_RECORD_STAGE={domestic:5,loss:5,leak:5,wells:1,munwell:5,temporary:1,metro:1,runoff:1};
+const NON_RECORD_STAGE={domestic:3,loss:3,leak:3,wells:1,munwell:3,temporary:1,metro:1,runoff:1};
 const ZERO_FLOW_IDS=new Set(["C080","C083","C085","C088","C089"]);
 const stageAllows=r=>r.connectionId?(!ZERO_FLOW_IDS.has(r.connectionId)&&CONNECTION_STAGE[r.connectionId]===waterStage()):NON_RECORD_STAGE[r.key]===waterStage();
 const routeVisible=r=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
@@ -214,7 +214,7 @@ const routeHoverPaths=[];
 const routeHoverIndex=new Map(waterConnectionData.map(r=>[r.id,r]));
 const routeHoverCtx=document.createElement('canvas').getContext('2d');
 const routeTip=document.createElement('div');routeTip.id='route-hover-tip';routeTip.setAttribute('role','tooltip');routeTip.hidden=true;document.body.append(routeTip);
-const routeStepNames=['Natural water resources','Production & desalination','Bulk distribution','Local distribution','Consumption','Wastewater treatment','Regeneration & discharge'];
+const routeStepNames=['Natural water resources','Production & desalination','Distribution and consumption','Wastewater treatment','Regeneration & discharge'];
 const routeReasons={
  C001:'Shows raw water moving between reservoirs in the Ter system.',
  C002:'Shows raw water moving downstream toward the Ter intake.',
@@ -488,7 +488,7 @@ async function fvTilesReady(){
 }
 async function fvBuild(){
   if(FV.building||FV.S)return;if(!STREETS&&!map.isSourceLoaded('osm-detail'))return;FV.building=true;
-  try{FV.polys=await fvCollect();FV.collZ=map.getZoom();await fvProject();FV.readyAt=performance.now();if(waterStage()===5&&active('domestic'))fvSchedule()}
+  try{FV.polys=await fvCollect();FV.collZ=map.getZoom();await fvProject();FV.readyAt=performance.now();if(waterStage()===3&&active('domestic'))fvSchedule()}
   catch(e){console.error('Street network',e)}finally{FV.building=false}
 }
 function flowSync(){

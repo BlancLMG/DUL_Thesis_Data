@@ -214,3 +214,11 @@
 
 /* Short stage explanation, before any facility tables. */
 #scale-detail .ddesc{margin:8px 0 12px;padding:9px 10px;border:1px solid #dce5eb;border-radius:8px;background:#f7fafc;color:#40576a;font:12px/1.45 Arial,sans-serif}
+
+/* Five-stage cycle: restore outward-facing label positions for the merged cycle. */
+#scale-ring .rn1 span{left:100%;right:auto;top:50%;bottom:auto;margin:0 0 0 8px;transform:translateY(-50%);width:80px;text-align:left}
+#scale-ring .rn2 span{left:-6px;right:auto;top:100%;bottom:auto;margin:7px 0 0;transform:none;width:110px;text-align:left}
+#scale-ring .rn3 span{right:-6px;left:auto;top:100%;bottom:auto;margin:7px 0 0;transform:none;width:100px;text-align:right}
+#scale-ring .rn4 span{right:100%;left:auto;top:50%;bottom:auto;margin:0 8px 0 0;transform:translateY(-50%);width:80px;text-align:right}
+#scale-ring .rmid{width:93px}
+@media(max-width:640px){#scale-ring .rn1 span,#scale-ring .rn4 span{width:63px}#scale-ring .rn2 span,#scale-ring .rn3 span{width:83px}#scale-ring .rmid{width:70px}}

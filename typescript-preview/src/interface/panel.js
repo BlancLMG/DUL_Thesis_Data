@@ -2,7 +2,7 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-five-cycle';
 export function installScalePanel(){
 
 (()=>{
@@ -11,8 +11,8 @@ export function installScalePanel(){
 let lastMap=null,animNext=false,animTok=0;
 const isBulk=f=>f.name==='Fontsanta'||f.name==='Trinitat'||(f.network||'').startsWith('ATL');
 const isLocal=f=>(f.network||'').startsWith('Aigües de Barcelona');
-const stageMatch=(n,f)=>n===2?['Drinking water production','Desalination'].includes(f.kind):n===3?isBulk(f):n===4?isLocal(f):n===6?f.kind==='Wastewater treatment':n===7?['Water regeneration','Registered discharge','Wastewater treatment'].includes(f.kind):false;
-const ENGINE_STAGE={1:1,2:2,3:3,4:3,5:3,6:4,7:5};
+const stageMatch=(n,f)=>n===2?['Drinking water production','Desalination'].includes(f.kind):n===3?isBulk(f)||isLocal(f):n===4?f.kind==='Wastewater treatment':n===5?['Water regeneration','Registered discharge','Wastewater treatment'].includes(f.kind):false;
+const ENGINE_STAGE={1:1,2:2,3:3,4:4,5:5};
 const _fit=baseFitCurrentView;
 function stageBounds(n){
   const pts=[...CITY_BOUNDS];
@@ -47,14 +47,14 @@ window.__goCity=()=>{if(!lastMap)return false;cameraState.view='city';animNext=t
 window.__zoomTo=(c,z,cb)=>{if(lastMap){chipView=null;syncChips();flyTo(lastMap,{center:{lng:c[0],lat:c[1]},zoom:z,cb})}};
 let chipView=null;window.__isCityView=()=>chipView==='city';
 // scales 2, 3 and 4 (production/desalination, city, wastewater): every facility in view is shown as a small icon, never as a cluster counter
-window.__isSpreadView=()=>{const v=cameraState.view;return ['stage:2','stage:3','stage:4','stage:6','stage:7','city'].includes(v)};
-const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:7'],['city','City','City scale · Barcelona and its districts','city']];
+window.__isSpreadView=()=>{const v=cameraState.view;return ['stage:2','stage:3','stage:4','stage:5','city'].includes(v)};
+const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:5'],['city','City','City scale · Barcelona and its districts','city']];
 const chipBox=document.createElement('div');chipBox.id='scale-chips';chipBox.setAttribute('role','group');chipBox.setAttribute('aria-label','Map scale');
 chipBox.innerHTML='<span class="sc-lbl">Scale</span>'+CHIPS.map(c=>'<button type="button" data-chip="'+c[0]+'" title="'+c[2]+'" aria-pressed="false">'+c[1]+'</button>').join('');
 document.body.append(chipBox);
 function syncChips(){chipBox.querySelectorAll('button').forEach(b=>{const on=b.dataset.chip===chipView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 chipBox.addEventListener('click',e=>{const b=e.target.closest('button[data-chip]');if(!b||!lastMap)return;const c=CHIPS.find(x=>x[0]===b.dataset.chip);cameraState.view=c[3];animNext=true;fitCurrentView(lastMap)});
-function viewToChip(v){return v==='territory'?'basin':v==='stage:2'?'regional':(v==='stage:6'||v==='stage:7')?'coast':(v==='city'||v==='stage:4')?'city':v==='stage:3'?'regional':null}
+function viewToChip(v){return v==='territory'?'basin':v==='stage:2'?'regional':(v==='stage:4'||v==='stage:5')?'coast':v==='city'?'city':v==='stage:3'?'regional':null}
 cameraState.override=function(map){
   lastMap=map;
   const v=typeof cameraState.view==='string'?cameraState.view:'territory';
@@ -65,12 +65,12 @@ cameraState.override=function(map){
   return _fit.apply(this,arguments);
 };
 function setScale(n){
-  cameraState.view=n===5?'city':(n===0||n===1)?'territory':'stage:'+n;
+  cameraState.view=(n===0||n===1)?'territory':'stage:'+n;
   if(lastMap){animNext=true;fitCurrentView(lastMap)}else if(window.__pipeHold)window.__pipeHold(false)
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
-const STAGE_LAYERS={1:['surface','wellSupply','wells','temporary'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply'],4:['supply','wellSupply'],5:['domestic','loss','leak','munwell','wellSupply'],6:['waste'],7:['reuse','discharge']};
+const STAGE_LAYERS={1:['surface','wellSupply','wells','temporary'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply','domestic','loss','leak','munwell'],4:['waste'],5:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
@@ -165,19 +165,21 @@ const rv=document.createElement('div');rv.append(head('Regeneration and environm
 const sea=document.createElement('div');sea.className='sea';sea.append(head('Marine discharge'));addNodes(sea,layerNodes('discharge'));
 const dis=mini('2026 discharge register · reference only',byKind('Registered discharge').length+'');dis.classList.add('study-context');dis.append(note('Five points have user-reported 2025 activity; specific permits and conflicting receiving-water assignments require verification. All ten remain reference records until point-level status is established.'),table(['Facility'],byKind('Registered discharge'),f=>[f.name]));sea.append(dis);
 br.append(rv,sea);const future=mini('Future / unverified infrastructure — excluded','');future.classList.add('study-context');future.append(note('ERA Montcada: reported 2028–2033 recharge and municipal/industrial reuse expansion. ERA Besòs: 2025 operational status unconfirmed. No future volume included.'));S[7].append(br,future,note('Registered discharge locations are authorisations, not evidence of actual discharge volumes. Regenerated water may be reused or returned to the environment.'),nat);
+// Retain the original three distribution/consumption information sections as distinct subsections.
+const merged=document.createElement('div');
+merged.append(head('Bulk distribution'),S[3],head('Local distribution'),S[4],head('Consumption'),S[5]);
+const displaySections={1:S[1],2:S[2],3:merged,4:S[6],5:S[7]};
 const STAGES=[
- [1,'Natural water resources','Basin scale','Untreated water is collected, stored and transported from rivers, reservoirs, aquifers and the sea to treatment intakes. Routes show raw-water movement before treatment.','Reservoirs, rivers, groundwater and sea'],
- [2,'Production & desalination','Regional scale','Drinking water treatment and desalination plants transform raw water into drinking water. Routes show treated water leaving production facilities for the distribution system.',production.length+' identified production facilities'],
- [3,'Bulk distribution','Regional scale','Regional arterial mains, large regulation reservoirs, pumping stations and tunnels transport treated water between major hubs and towards local networks.','Strategic hubs, regional tanks and pumping'],
- [4,'Local distribution','Metropolitan scale','Local reservoirs, pumping stations and pressure zones distribute drinking water within municipalities according to elevation and demand.','Urban reservoirs and hydraulic pressure zones'],
- [5,'Consumption','City scale','Water is delivered to homes, businesses, industry and municipal services. Routes represent final delivery or illustrative consumption and losses, not a verified street-by-street pipe network.','Districts, buildings and everyday activities'],
- [6,'Wastewater treatment','Regional scale','Sewers and wastewater collectors carry used water from urban catchments to wastewater treatment plants (EDARs) for cleaning.',byKind('Wastewater treatment').length+' treatment plants'],
- [7,'Regeneration & discharge','Basin & coast scale','Treated wastewater is sent to regeneration plants (ERAs), reused, or discharged to rivers and the sea. Routes show the return or reuse of treated water.','Reuse, environmental return and marine discharge']
+ [1,'Natural water resources','Basin scale',"Untreated water is collected, stored and transported from rivers, reservoirs, aquifers and the sea to treatment intakes. Routes show raw-water movement before treatment.",'Reservoirs, rivers, groundwater and sea'],
+ [2,'Production & desalination','Regional scale',"Drinking water treatment and desalination plants transform raw water into drinking water. Routes show treated water leaving production facilities for the distribution system.",production.length+' identified production facilities'],
+ [3,'Distribution and consumption','Regional to city scale',"Treated water travels through regional arterial mains, large reservoirs, pumping stations and tunnels, then through local reservoirs and pressure zones to homes, businesses, industry and municipal services. Routes show distribution transfers; consumption and water losses are described without implying a mapped street-by-street network.",'Bulk transfer, local pressure zones and urban demand'],
+ [4,'Wastewater treatment','Regional scale',"Sewers and wastewater collectors carry used water from urban catchments to wastewater treatment plants (EDARs) for cleaning.",byKind('Wastewater treatment').length+' treatment plants'],
+ [5,'Regeneration & discharge','Basin & coast scale',"Treated wastewater is sent to regeneration plants (ERAs), reused, or discharged to rivers and the sea. Routes show the return or reuse of treated water.",'Reuse, environmental return and marine discharge']
 ];
 const ICONS=['<path d="M3 6c3-4 5 4 9 0s6 4 9 0M3 12c3-4 5 4 9 0s6 4 9 0M3 18c3-4 5 4 9 0s6 4 9 0"/>','<path d="M3 21V4h4v11l6-5v5l8-5v11H3Z M7 18h1m4 0h1m4 0h1"/>','<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v5H5v3m7-3h7v3"/>','<circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/><path d="M5 16V4m3 15c7 0 11-4 11-11"/>','<path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-8h4v8"/>','<path d="M3 4h18v4l-7 8v5l-4-2v-3L3 8Z"/>','<path d="m10 3 3-1 3 5M13 2l-5 8M21 13l1 5-6 1M22 18h-9M4 20l-3-4 4-5M1 16l5 8"/>'];
 const host=document.getElementById('watergroups');
 const wrap=document.createElement('div');wrap.id='scale-stages';
-wrap.append($('<div class="sc-intro">Following the water · seven stages</div>'));
+wrap.append($('<div class="sc-intro">Following the water · five stages</div>'));
 const stEls=[];
 function applyLayers(n){
   window.__cycleStep=n;
@@ -186,8 +188,8 @@ function applyLayers(n){
   for(const k of (STAGE_LAYERS[n]||[])){const i=board.querySelector('input[data-key="'+k+'"]');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}
 }
 for(const [n,t,sc,desc,sum] of STAGES){
-  const st=$('<section class="stage cycle-stage" data-stage="'+n+'"><button type="button" class="shead cycle-head" aria-expanded="false"><span class="cycle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n-1]+'</svg></span><span class="cycle-label"><span class="stitle">'+n+'. '+t+'</span><span class="cycle-summary">'+sum+'</span></span><span class="schev">⌄</span></button><div class="sbody"><div class="sinner"><p class="cycle-description">'+desc+'</p><div class="sdet" hidden></div></div></div></section>');
-  st.querySelector('.sinner').append(S[n]);
+  const st=$('<section class="stage cycle-stage" data-stage="'+n+'"><button type="button" class="shead cycle-head" aria-expanded="false"><span class="cycle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[[0,1,2,5,6][n-1]]+'</svg></span><span class="cycle-label"><span class="stitle">'+n+'. '+t+'</span><span class="cycle-summary">'+sum+'</span></span><span class="schev">⌄</span></button><div class="sbody"><div class="sinner"><p class="cycle-description">'+desc+'</p><div class="sdet" hidden></div></div></div></section>');
+  st.querySelector('.sinner').append(displaySections[n]);
   const h=st.querySelector('.shead');
   const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}if(window.__pipeHold)window.__pipeHold(true);applyLayers(open?n:0);setScale(open?n:0);if(window.__layerFocus)window.__layerFocus(open?n:0)};
   h.onclick=toggle;
