@@ -1429,5 +1429,38 @@
     "capacity_note": null,
     "municipality": null,
     "downstream_connection": null
+  },
+  {
+    "name": "ETAP Cardener — Navès",
+    "kind": "Drinking water production",
+    "year": 2025,
+    "volume_hm3": 5.764581,
+    "barcelona_only_hm3": null,
+    "role": "Treats raw water from Llosa del Cavall reservoir; ATL regional supply, with a bidirectional connection to Masquefa.",
+    "scope": "Entire facility production; Barcelona allocation unknown",
+    "source": "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=47",
+    "coordinates": [
+      1.573734,
+      42.08883
+    ],
+    "location_source": "https://contractaciopublica.cat/portal-api/descarrega-document/300059644/CE035303D95632EEEBBCF89176D48955#page=10",
+    "location_status": "Official ATL site coordinates (2023 procurement, p. 10)",
+    "barcelona_only_source_url": null,
+    "volume_source_reference": "ATL 2025 annual report, p. 47",
+    "location_source_note": "Facility-level anchor, not intake or pipe junction.",
+    "distribution_flow_m3_s": null,
+    "max_distribution_capacity_m3_s": null,
+    "pumping_to_abrera_m3_s": null,
+    "pumping_to_trinitat_m3_s": null,
+    "storage_capacity_m3": 1368.5,
+    "interconnection_tunnel_km": null,
+    "technical_source_url": "https://www.atl.cat/es/etap-del-cardener_22281",
+    "technical_reference_date": null,
+    "technical_note": "ATL rated treatment capacity 0.35 m³/s; storage capacity 1,368.5 m³.",
+    "wastewater_scope_source_url": null,
+    "reservoir_capacity_hm3": null,
+    "capacity_note": null,
+    "municipality": "Navès",
+    "downstream_connection": null
   }
 ]
