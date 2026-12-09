@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-evidence';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209-study2025';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261209';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
@@ -28,7 +28,7 @@ function streetRoute(coords){
 export function installWater(map){
  document.getElementById('hydrocanvas').style.visibility='visible';
 const hub=[2.068649,41.3707374], besos=[2.2222904,41.4095042], prat=[2.1262935,41.3124769], desal=[2.1342235,41.306637];
-const groups=[['City-wide natural water circulation',[['rain','Precipitation','68.475'],['mist','Evapotranspiration','71.477'],['runoff','Surface runoff','1.016'],['subrun','Subsurface runoff','0.206'],['infiltration','Groundwater infiltration','9.5']]],['Human water consumption',[['domestic','Domestic use','62.764']]],['Water supply and distribution',[['supply','Drinking water supply','106.9'],['surface','Surface supply · shared','131.9'],['desal','Desalination · shared','20.1'],['wellSupply','Groundwater supply · shared','31.8'],['loss','Non-billed water','14.3']]],['Groundwater circulation',[['leak','Pipe leakage to aquifer','6.4'],['wells','Private wells','0.4'],['munwell','Municipal groundwater','0.899'],['metro','Metro extraction · 2024','5.9'],['temporary','Temporary extraction','2.2']]],['Wastewater and discharge',[['waste','Wastewater to treatment','108.8'],['reuse','Regeneration · shared','26.9'],['discharge','Sea discharge · shared','174.0']]]];
+const groups=[['City-wide natural water circulation',[['rain','Precipitation · estimate','68.475'],['mist','Evapotranspiration · estimate','71.477'],['runoff','Surface runoff · estimate','1.016'],['subrun','Subsurface runoff · estimate','0.206'],['infiltration','Groundwater infiltration','9.5']]],['Human water consumption',[['domestic','Domestic use','62.764']]],['Water supply and distribution',[['supply','Drinking water supply','106.9'],['surface','Surface supply · shared','131.9'],['desal','Desalination · shared','20.1'],['wellSupply','Groundwater supply · shared','31.8'],['loss','Non-billed water','14.3']]],['Groundwater circulation',[['leak','Pipe leakage to aquifer','6.4'],['wells','Private wells','0.4'],['munwell','Municipal groundwater','0.899'],['metro','Metro extraction · 2024 reference only','5.9'],['temporary','Temporary extraction','2.2']]],['Wastewater and discharge',[['waste','Wastewater to treatment','108.8'],['reuse','Regeneration · shared','26.9'],['discharge','Sea discharge · shared','174.0']]]];
 const board=document.getElementById('waterboard'), pick=document.getElementById('districtpick'), canvas=document.getElementById('hydrocanvas'), ctx=canvas.getContext('2d');
 for(let i=0;i<districts.length;i++)pick.add(new Option(districts[i].name,i));
 const categoryDefinitions={"City-wide natural water circulation": "Exposes the quantity of water moving through Barcelona's natural environment without human intervention.", "Human water consumption": "Quantifies the drinking water used to sustain domestic human activities within the city.", "Water supply and distribution": "Describes where Barcelona's drinking water originates.", "Groundwater circulation": "Describes the replenishment, movement and extraction of water stored beneath the city.", "Wastewater and discharge": "Shows where wastewater is transported and treated before being reused or released back into the environment."};
@@ -42,9 +42,9 @@ for(const [title,items] of groups){
  if(title==='Groundwater circulation'){el.insertAdjacentHTML('beforeend','<p class="scope-note">Groundwater supply refers to water entering the drinking water network; groundwater circulation describes the broader interaction between underground water and urban infrastructure.</p>');}
  groupsEl.append(el);
 }
-const inputs=[...board.querySelectorAll('input[data-key]')], active=k=>inputs.some(e=>e.dataset.key===k&&e.checked);const defaultConnections=new Set(['surface','supply','desal','wellSupply','waste']);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=true});let selection='all';
+const inputs=[...board.querySelectorAll('input[data-key]')], active=k=>k!=='metro'&&inputs.some(e=>e.dataset.key===k&&e.checked);const metroInput=inputs.find(e=>e.dataset.key==='metro');if(metroInput){metroInput.disabled=true;metroInput.checked=false;metroInput.closest('label').title='Historical 2024 reference; excluded from 2025 analysis';}const defaultConnections=new Set(['surface','supply','desal','wellSupply','waste']);inputs.forEach(e=>{if(defaultConnections.has(e.dataset.key))e.checked=true});let selection='all';
 function chosen(){return selection==='all'?districts:[districts[+selection]]}
-function info(){let x=selection==='all'?null:districts[+selection];document.getElementById('districtstats').innerHTML=x?`<b>${x.name}</b><br>Population ${x.values[4].toLocaleString()} residents<br>Rain ${x.values[0]} hm³/yr<br>ET ${x.values[1]} hm³/yr<br>Runoff ${x.values[2]} hm³/yr<br>Domestic ${x.values[3]} hm³/yr · ${x.values[5]} L/person/day`:'Select a district to inspect domestic consumption and local natural water data, and isolate its domestic pipe and local weather effects.';}
+function info(){let x=selection==='all'?null:districts[+selection];document.getElementById('districtstats').innerHTML=x?`<b>${x.name}</b><br>Population ${x.values[4].toLocaleString()} residents (Jan 2025 snapshot per project metadata)<br><small>Provisional model estimates; 2025 daily-rate and climate inputs require verification.</small><br>Rain ${x.values[0]} hm³/yr<br>ET ${x.values[1]} hm³/yr<br>Runoff ${x.values[2]} hm³/yr<br>Domestic ${x.values[3]} hm³/yr · ${x.values[5]} L/person/day`:'Select a district to inspect domestic consumption and local natural water data, and isolate its domestic pipe and local weather effects.';}
 pick.onchange=()=>{selection=pick.value;info();update()};info();
 document.getElementById('hidewater').onclick=()=>{board.hidden=true;document.getElementById('wateropen').hidden=false};document.getElementById('wateropen').onclick=()=>{board.hidden=false;document.getElementById('wateropen').hidden=true};
 // The layer key describes water type, not the cycle stage. Classify by documented connection.
@@ -114,7 +114,7 @@ if(STREETS){
 map.addLayer({id:'water-district-outline',type:'line',source:'water-districts',paint:{'line-color':'#358ec1','line-width':1.2,'line-opacity':.65}});
 
 function update(){map.getSource('water-districts').setData(fc(active('district')?chosen().map(d=>({type:'Feature',properties:{},geometry:d.geometry})):[]));natureUpdate()}
-inputs.forEach(e=>e.onchange=update);document.getElementById('allwater').onclick=()=>{inputs.forEach(e=>e.checked=true);update()};document.getElementById('nowater').onclick=()=>{inputs.forEach(e=>e.checked=false);update()};update();
+inputs.forEach(e=>e.onchange=update);document.getElementById('allwater').onclick=()=>{inputs.forEach(e=>{if(!e.disabled)e.checked=true});update()};document.getElementById('nowater').onclick=()=>{inputs.forEach(e=>e.checked=false);update()};update();
 function project(p){return map.project(p)}
 // Native geographic line geometry, draped by MapLibre with the terrain.
 // Segment positions are fixed in geographic coordinates; only width changes.
@@ -582,7 +582,7 @@ function natureDraw(t,W,H){
     for(let i=0;i<NV.pts.length;i+=2*(NV.q+1)){const q=NV.pts[i];if(q[2]<.35||q[0]<w0||q[0]>e0||q[1]<s0||q[1]>n0)continue;if(selection!=='all'){if(q.sk!==selection){q.sk=selection;q.sv=selectedPoint(q)}if(!q.sv)continue}const p=project(q);if(!ok(p))continue;
       ctx.fillStyle=`rgba(50,112,205,${sa*(.25+.6*((q[3]+sa*.5)%1))})`;ctx.beginPath();ctx.arc(p.x,p.y,rad*(1-.3*(1-sa)),0,7);ctx.fill()}}}
 }
-let last=0;let wasActive=false;function frame(t){requestAnimationFrame(frame);const thr=NV.q>=2?130:(NV.q>=1?100:65),gap=t-last;if(gap<thr)return;last=t;const enabled=inputs.some(e=>e.checked && e.dataset.key!=='district');if(!enabled&&!wasActive)return;wasActive=enabled;const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,ratio=1; if(!W||!H)return;if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);if(!enabled)return;
+let last=0;let wasActive=false;function frame(t){requestAnimationFrame(frame);const thr=NV.q>=2?130:(NV.q>=1?100:65),gap=t-last;if(gap<thr)return;last=t;const enabled=inputs.some(e=>e.checked && e.dataset.key!=='district'&&e.dataset.key!=='metro');if(!enabled&&!wasActive)return;wasActive=enabled;const W=map.getContainer().clientWidth,H=map.getContainer().clientHeight,ratio=1; if(!W||!H)return;if(canvas.width!==Math.round(W*ratio)||canvas.height!==Math.round(H*ratio)){canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio)}ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);if(!enabled)return;
 const t0=performance.now();try{natureDraw(t,W,H)}catch(e){if(!NV.err){NV.err=true;console.warn('natureDraw',e)}}nvPerf(performance.now()-t0,gap,thr,t)}
 requestAnimationFrame(frame);
 }

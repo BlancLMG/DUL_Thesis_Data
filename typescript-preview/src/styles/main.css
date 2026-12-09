@@ -191,3 +191,11 @@
 
 /* Network audit: no pipe, route, or route-animation overlay may be displayed. */
 #flowlayer,#flowfx,#connections-toggle{display:none!important}
+
+/* Study-year evidence separation */
+.study-policy{font:11px/1.45 Arial,sans-serif;color:#506476;background:#f4f7fa;border:1px solid #dce5eb;border-radius:6px;padding:8px;margin:6px 0 10px}
+.study-policy p{margin:4px 0 0}
+.study-context{margin:8px 0;border:1px solid #dce5eb!important;border-radius:6px;padding:7px!important;background:#fafbfc;color:#526779}
+.study-context summary{font-size:11px;cursor:pointer;font-weight:600}
+.study-context .cycle-table{min-width:100%}
+.study-context .cycle-table td{color:#526779}

@@ -1,0 +1,34 @@
+{
+  "study_year": 2025,
+  "scope": "Display policy only; raw data preserved",
+  "classes": {
+    "2025 reference": "Included in primary display; does not independently verify every value",
+    "2023 reference": "Historical context until 2025 continuity is established",
+    "undated": "Reference only",
+    "post-2025": "Reference only unless observations explicitly refer to 2025",
+    "historical": "Excluded from operational map",
+    "future": "Excluded from current network",
+    "estimated": "Provisional, methodology and input dates need verification"
+  },
+  "excluded_quantitative": [
+    "Metro groundwater extraction 5.9 hm³/year (2024)",
+    "AMB network efficiency 84.4% (year unconfirmed; not a 2025 finding)",
+    "ERA Montcada 1 hm³/year (unverified)",
+    "AMB total reuse 33.442 hm³/year (includes unverified Montcada)"
+  ],
+  "future": [
+    "Masquefa additional 4000 m³ commissioning unconfirmed",
+    "ERA Montcada reported 2028–2033 reuse expansion",
+    "New ETAP Estrella 2026 distinct from historical plant"
+  ],
+  "facility_counts": {
+    "main_2025": 22,
+    "context": 34
+  },
+  "connection_counts": {
+    "dated_2025": 18,
+    "dated_2023": 17,
+    "post_2025": 10,
+    "undated": 93
+  }
+}
