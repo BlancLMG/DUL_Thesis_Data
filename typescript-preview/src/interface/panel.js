@@ -2,18 +2,21 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261209';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261209';
-import { facilityIcon, facilityContent, connectionInfo } from '../facilities/markers.js?v=20261209';
+import { facilityIcon, facilityContent, connectionInfo } from '../facilities/markers.js?v=20261209-cycle7';
 export function installScalePanel(){
 
 (()=>{
 
 // ---- scale -> camera: each stage frames the area its facilities occupy, reached by an animated zoom ----
 let lastMap=null,animNext=false,animTok=0;
-const STAGE_KINDS={2:['Drinking water production','Desalination','Distribution'],4:['Wastewater treatment','Water regeneration'],5:['Water regeneration','Registered discharge']};
+const isBulk=f=>f.name==='Fontsanta'||f.name==='Trinitat'||(f.network||'').startsWith('ATL');
+const isLocal=f=>(f.network||'').startsWith('Aigües de Barcelona');
+const stageMatch=(n,f)=>n===2?['Drinking water production','Desalination'].includes(f.kind):n===3?isBulk(f):n===4?isLocal(f):n===6?f.kind==='Wastewater treatment':n===7?['Water regeneration','Registered discharge','Wastewater treatment'].includes(f.kind):false;
+const ENGINE_STAGE={1:1,2:2,3:3,4:3,5:3,6:4,7:5};
 const _fit=baseFitCurrentView;
 function stageBounds(n){
   const pts=[...CITY_BOUNDS];
-  for(const f of facilityData)if(STAGE_KINDS[n].includes(f.kind)&&f.coordinates)pts.push(f.coordinates);
+  for(const f of facilityData)if(stageMatch(n,f)&&f.coordinates)pts.push(f.coordinates);
   return [[Math.min(...pts.map(q=>q[0])),Math.min(...pts.map(q=>q[1]))],[Math.max(...pts.map(q=>q[0])),Math.max(...pts.map(q=>q[1]))]];
 }
 const Z0={left:0,right:0,top:0,bottom:0};
@@ -44,30 +47,30 @@ window.__goCity=()=>{if(!lastMap)return false;cameraState.view='city';animNext=t
 window.__zoomTo=(c,z,cb)=>{if(lastMap){chipView=null;syncChips();flyTo(lastMap,{center:{lng:c[0],lat:c[1]},zoom:z,cb})}};
 let chipView=null;window.__isCityView=()=>chipView==='city';
 // scales 2, 3 and 4 (production/desalination, city, wastewater): every facility in view is shown as a small icon, never as a cluster counter
-window.__isSpreadView=()=>{const v=cameraState.view;return v==='stage:2'||v==='city'||v==='stage:4'};
-const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:5'],['city','City','City scale · Barcelona and its districts','city']];
+window.__isSpreadView=()=>{const v=cameraState.view;return ['stage:2','stage:3','stage:4','stage:6','stage:7','city'].includes(v)};
+const CHIPS=[['basin','Basin','Basin scale · reservoirs and the river basins','territory'],['regional','Regional','Regional scale · production and desalination plants','stage:2'],['coast','Coast','Coast scale · wastewater treatment, regeneration and discharge','stage:7'],['city','City','City scale · Barcelona and its districts','city']];
 const chipBox=document.createElement('div');chipBox.id='scale-chips';chipBox.setAttribute('role','group');chipBox.setAttribute('aria-label','Map scale');
 chipBox.innerHTML='<span class="sc-lbl">Scale</span>'+CHIPS.map(c=>'<button type="button" data-chip="'+c[0]+'" title="'+c[2]+'" aria-pressed="false">'+c[1]+'</button>').join('');
 document.body.append(chipBox);
 function syncChips(){chipBox.querySelectorAll('button').forEach(b=>{const on=b.dataset.chip===chipView;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
 chipBox.addEventListener('click',e=>{const b=e.target.closest('button[data-chip]');if(!b||!lastMap)return;const c=CHIPS.find(x=>x[0]===b.dataset.chip);cameraState.view=c[3];animNext=true;fitCurrentView(lastMap)});
-function viewToChip(v){return v==='territory'?'basin':v==='stage:2'?'regional':(v==='stage:4'||v==='stage:5')?'coast':v==='city'?'city':null}
+function viewToChip(v){return v==='territory'?'basin':v==='stage:2'?'regional':(v==='stage:6'||v==='stage:7')?'coast':(v==='city'||v==='stage:4')?'city':v==='stage:3'?'regional':null}
 cameraState.override=function(map){
   lastMap=map;
   const v=typeof cameraState.view==='string'?cameraState.view:'territory';
   chipView=viewToChip(v);syncChips();
-  window.__waterView=v==='territory'?1:v==='city'?3:v.startsWith('stage:')?+v.slice(6):1;if(window.__waterViewChanged)window.__waterViewChanged();
+  window.__waterView=v==='territory'?1:v==='city'?3:v.startsWith('stage:')?(ENGINE_STAGE[+v.slice(6)]||1):1;if(window.__waterViewChanged)window.__waterViewChanged();
   if(animNext){animNext=false;const t=viewTarget(map,v);if(t){flyTo(map,t);return}}
   if(v.startsWith('stage:')){const t=viewTarget(map,v);if(t)map.jumpTo({center:t.center,zoom:t.zoom,bearing:0,pitch:0,padding:Z0});return}
   return _fit.apply(this,arguments);
 };
 function setScale(n){
-  cameraState.view=n===3?'city':(n===0||n===1)?'territory':'stage:'+n;
+  cameraState.view=n===5?'city':(n===0||n===1)?'territory':'stage:'+n;
   if(lastMap){animNext=true;fitCurrentView(lastMap)}else if(window.__pipeHold)window.__pipeHold(false)
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
-const STAGE_LAYERS={1:['surface'],2:['surface','wellSupply','desal','supply'],3:['supply','loss','domestic'],4:['waste'],5:['reuse','discharge']};
+const STAGE_LAYERS={1:['surface'],2:['surface','wellSupply','desal','supply'],3:['supply'],4:['supply','loss'],5:['supply','loss','domestic'],6:['waste'],7:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
@@ -107,83 +110,86 @@ const scopeNotes=[...board.querySelectorAll('#watergroups .scope-note')];
 const supplyNote=scopeNotes.find(p=>/Surface supply, desalination/.test(p.textContent));
 const gwNote=scopeNotes.find(p=>/Groundwater supply refers/.test(p.textContent));
 
-// ---- stage bodies ----
-const S={};
-// 1
-S[1]=document.createElement('div');
-S[1].append(head('Reservoirs <em>storage capacity, not annual flow</em>'),facFrag(facList('Reservoir',{value:f=>f.reservoir_capacity_hm3,fmt:capFmt,bars:true,color:'#6ea8f9'})));
-function facFrag(x){return x}
-S[1].append(head('Water taken from the basins'));
-addNodes(S[1],layerNodes('surface'));
-if(supplyNote)S[1].append(supplyNote);
-// 2
-S[2]=document.createElement('div');
-S[2].append(head('Drinking water production <em>hm³/yr</em>'),facList('Drinking water production',{bars:true}));
-const same=head('Desalination <em>same scale as production</em>');same.classList.add('same');
-S[2].append(same,facList('Desalination',{bars:true}));
+// ---- seven-stage informational water cycle ----
+const S=Object.fromEntries(Array.from({length:7},(_,i)=>[i+1,document.createElement('div')]));
+const note=t=>{const p=document.createElement('p');p.className='scope-note cycle-note';p.textContent=t;return p};
+const number=(v,d=0)=>v==null?'Unknown':Number(v).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+function dataTable(headers,records){
+  const wrap=document.createElement('div');wrap.className='cycle-table-wrap';
+  const table=document.createElement('table');table.className='cycle-table';
+  const tr=table.createTHead().insertRow();headers.forEach(t=>{const th=document.createElement('th');th.scope='col';th.textContent=t;tr.append(th)});
+  const body=table.createTBody();
+  for(const record of records){
+    const row=body.insertRow();
+    record.cells.forEach((v,i)=>{const td=row.insertCell();if(i===0&&record.f){const b=document.createElement('button');b.type='button';b.className='cycle-fac';b.textContent=v;b.title='Show facility details';b.onclick=()=>{const detail=b.closest('.sinner').querySelector('.sdet');detail.hidden=false;detail.innerHTML=facilityContent(record.f)+connectionInfo(record.f);if(record.f.user_supplied_technical_notes){const p=document.createElement('p');p.textContent='User-supplied technical notes (unverified): '+record.f.user_supplied_technical_notes;detail.append(p)}detail.scrollIntoView({block:'nearest'});};td.append(b)}else td.textContent=v;});
+  }
+  wrap.append(table);return wrap;
+}
+const table=(headers,items,fn)=>dataTable(headers,items.map(f=>({f,cells:fn(f)})));
+const simple=(headers,rows)=>dataTable(headers,rows.map(cells=>({cells})));
+const ordered=names=>names.map(n=>FD.find(f=>f.name===n)).filter(Boolean);
+const basins=f=>/Sau|Susqueda|Pasteral/.test(f.name)?'Ter':/Baells/.test(f.name)?'Llobregat':'Cardener';
+S[1].append(head('Surface water reservoirs'),table(['Facility','Basin','Capacity (hm³)'],byKind('Reservoir'),f=>[f.name,basins(f),number(f.reservoir_capacity_hm3,2)]),head('Other natural resources'),simple(['Resource','Type'],[['Ter','River'],['Llobregat','River'],['Cardener','River'],['Besòs','River'],['Tordera','River'],['Mediterranean Sea','Seawater for desalination'],['Pla de Barcelona','Aquifer system'],['Llobregat Delta','Aquifer system'],['Besòs basin','Groundwater resources']]),note('Individual groundwater abstraction wells remain incompletely identified. This stage ends where raw water enters a production facility.'));
+addNodes(S[1],layerNodes('surface'));if(supplyNote)S[1].append(supplyNote);
+const production=ordered(['Sant Joan Despí','Ter — Cardedeu','Llobregat — Abrera','Llobregat desalination','Tordera desalination','ETAP Estrella','Besòs drinking water plant','La Llagosta','ETAP Cardener — Navès']);
+const prodLabels={'Sant Joan Despí':'ETAP Sant Joan Despí','Ter — Cardedeu':'ETAP Ter — Cardedeu','Llobregat — Abrera':'ETAP Llobregat — Abrera','Llobregat desalination':'ITAM Llobregat','Tordera desalination':'ITAM Tordera','Besòs drinking water plant':'ETAP Besòs','La Llagosta':'ETAP La Llagosta'};
+const resource=f=>f.kind==='Desalination'?'Mediterranean Sea':f.name==='Sant Joan Despí'?'Llobregat and groundwater':f.name==='Ter — Cardedeu'?'Ter':f.name==='Llobregat — Abrera'?'Llobregat':f.name.includes('Cardener')?'Cardener':'Groundwater';
+S[2].append(note("ETAP: Estació de Tractament d’Aigua Potable. ITAM: Instal·lació de Tractament d’Aigua Marina."),table(['Facility','Principal resource','2025 hm³'],production,f=>[prodLabels[f.name]||f.name,resource(f),number(f.volume_hm3,2)]),note('Production volumes cover the facilities’ full service areas, not necessarily Barcelona municipality. Cardener’s Barcelona-specific contribution remains unquantified.'));
 addNodes(S[2],[...layerNodes('wellSupply'),...layerNodes('desal')]);
-// 3
-S[3]=document.createElement('div');
-S[3].append(head('Distribution hubs'),facList('Distribution',{value:()=>null}));
-const tanks=mini('Distribution tanks','7 named');tanks.append(facList('Distribution reservoir',{value:f=>f.storage_capacity_m3?f.storage_capacity_m3/1e6:null,fmt:v=>(+v*1000).toLocaleString('en',{maximumFractionDigits:0})+' <small>10³ m³</small>'}));
-S[3].append(tanks);
-// one headline, one tick: every category below travels through the same pipes, so it is drawn once
+const bulk=ordered(['Fontsanta','Trinitat','Fontsanta Cota 55','Trinitat Cota 70','Trinitat Cota 100','Trinitat Cota 200','Masquefa reservoir','Cota 250 reservoirs','Sant Quirze pumping station']);
+const local=ordered(['Relleu Cota 54','Esplugues Cota 100','Central Cornellà Cota 10','Montjuïc Cota 70','Finestrelles Cota 130','Finestrelles Cota 200','Sant Pere Màrtir Cota 300','Montcada reservoir','Santa Maria de Montcada reservoir','Cerdanyola reservoir','Besòs pumping station']);
+const recent=new Set(['Masquefa reservoir','Cota 250 reservoirs','Sant Quirze pumping station',...local.slice(3).map(f=>f.name)]);
+const status=f=>recent.has(f.name)?'Newly added':'Existing';
+const bulkRole=f=>f.name==='Fontsanta'||f.name==='Trinitat'?'Strategic hub':f.name==='Masquefa reservoir'?'Regional regulation':f.name==='Cota 250 reservoirs'?'Regional storage':f.name.includes('pumping')?'Pumping station':'Bulk storage';
+S[3].append(table(['Facility','Function','Inventory'],bulk,f=>[f.name,bulkRole(f),status(f)]),note('Additional infrastructure: Collserola water tunnel, Ter–Llobregat arterial network and Abrera–Fontsanta connection.'),head('Known storage capacities'),table(['Facility','Capacity (m³)'],ordered(['Fontsanta Cota 55','Trinitat Cota 100','Trinitat Cota 70','Trinitat Cota 200','Masquefa reservoir','Cota 250 reservoirs']),f=>[f.name,number(f.storage_capacity_m3)+(recent.has(f.name)?' †':'')]),note('Storage capacity, not annual throughput. † User-supplied capacity, unverified. Fontsanta and Cota 55 overlap: do not count twice. Shared complex anchors do not establish individual tank positions.'));
+const designation=f=>f.name.match(/Cota \d+/)?.[0]||(f.name.includes('pumping')?'Pumping':'Unverified');
+S[4].append(table(['Facility','Designation','m³','Inventory'],local,f=>[f.name,designation(f),f.name.includes('pumping')?'—':number(f.storage_capacity_m3)+(f.name.includes('Sant Pere')?' †':''),status(f)]),note('† User-supplied storage capacity, unverified. Bulk/local classification is provisional; some assets serve both functions.'),head('Why different elevations exist'));
+const section=$('<figure class="cycle-section"><svg viewBox="0 0 300 130" role="img" aria-label="Conceptual section showing increasing nominal elevations from the coast to the hills"><path d="M8 112H58L92 98 133 77 176 52 230 20 292 8V112Z" fill="#eef5f9"/><path d="M8 112H58L92 98 133 77 176 52 230 20 292 8" stroke="#7993a5" stroke-width="1.5" fill="none"/><g stroke="#3b7dc2" fill="#fff" stroke-width="1.5"><rect x="30" y="95" width="18" height="10" rx="2"/><rect x="83" y="79" width="18" height="10" rx="2"/><rect x="127" y="58" width="18" height="10" rx="2"/><rect x="180" y="34" width="18" height="10" rx="2"/><rect x="237" y="12" width="18" height="10" rx="2"/></g><g fill="#315a7d" font-size="9" font-family="Arial"><text x="23" y="91">10</text><text x="77" y="75">54–70</text><text x="112" y="54">100–130</text><text x="176" y="30">200</text><text x="259" y="20">300</text><text x="8" y="125">Coast</text><text x="265" y="125">Hills</text></g></svg><figcaption>Conceptual section · nominal cota levels (m), not surveyed infrastructure or pipe alignments.</figcaption></figure>');
+S[4].append(section,note('Different elevation levels, pumps and reservoirs allow the network to serve coastal and hillside neighbourhoods at suitable pressures. This connects infrastructure directly to the section of the city.'));
 const NET=['supply','loss','domestic'];
 const lblText=k=>{const l=labelOf(k);if(!l)return['',''];const sp=l.querySelector('span');return[l.textContent.replace(sp?sp.textContent:'','').trim(),sp?sp.textContent.replace(' hm³/yr','').trim():'']};
 const defOf=k=>{const l=labelOf(k),n=l&&l.nextElementSibling;return n&&n.classList.contains('item-definition')?n.textContent:''};
 const rows=[];
-for(const k of NET){const [n,v]=lblText(k);rows.push([n,v,defOf(k)||(k==='domestic'?'Drinking water used to sustain domestic human activities within the city.':'')])}
+for(const k of NET){const [n,v]=lblText(k);rows.push([n,v,defOf(k)])}
 let srcNote='';
 if(cityCons){[...cityCons.querySelectorAll('.city-stat')].forEach(st=>{const nm=st.querySelector('span').textContent,v=st.querySelector('b').textContent.replace(' hm³/yr','');const p=st.nextElementSibling;rows.push([nm,v,p&&p.classList.contains('scope-note')?p.textContent:''])});const ps=[...cityCons.querySelectorAll('.scope-note')];srcNote=ps.length?ps[ps.length-1].textContent:''}
-const order=['Drinking water supply','Non-billed water','Domestic use','Commercial and industrial','Municipal drinking water'];
-rows.sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
 const net=$('<div class="netbox"><label class="nethead"><input type="checkbox" id="net-toggle"><b>Water in the network</b><span>hm³/yr</span></label><div class="netlist">'+rows.map(r=>'<div class="nrow"><div class="nr1"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'+(r[2]?'<div class="nr2">'+r[2]+'</div>':'')+'</div>').join('')+'</div>'+(srcNote?'<p class="nsrc">'+srcNote+'</p>':'')+'</div>');
-S[3].append(head('Water in the network'),net);
-// the original layer ticks stay in the page (hidden) so the map logic is unchanged; the headline drives them
+S[5].append(note('Unlike the preceding stages, consumption is distributed across thousands of buildings and everyday activities.'),head('City-wide water consumption'),net);
 const hold=document.createElement('div');hold.id='hidden-layers';hold.hidden=true;hold.style.display='none';
-hold.append(...NET.flatMap(layerNodes));
-if(cityCons)hold.append(cityCons);
-if(district)hold.append(district);
-const nat=mini('Natural water in the city','5 layers');
-nat.append(...['rain','mist','runoff','subrun','infiltration'].flatMap(layerNodes));
-const gw=mini('Groundwater circulation','5 layers');
-gw.append(...['leak','wells','munwell','metro','temporary'].flatMap(layerNodes));
-if(gwNote)gw.append(gwNote);
-S[3].append(gw);
-// 4
-S[4]=document.createElement('div');
-addNodes(S[4],layerNodes('waste'));
-S[4].append(head('Wastewater treatment plants <em>hm³/yr</em>'),facList('Wastewater treatment',{bars:true}));
-// 5
-S[5]=document.createElement('div');
+hold.append(...NET.flatMap(layerNodes));if(cityCons)hold.append(cityCons);if(district)S[5].append(district);
+const nat=mini('Natural water in the city','5 layers');nat.append(...['rain','mist','runoff','subrun','infiltration'].flatMap(layerNodes));
+const gw=mini('Groundwater circulation','5 layers');gw.append(...['leak','wells','munwell','metro','temporary'].flatMap(layerNodes));if(gwNote)gw.append(gwNote);S[5].append(gw);
+addNodes(S[6],layerNodes('waste'));S[6].append(head('Wastewater treatment plants'),table(['Facility','2025 hm³'],byKind('Wastewater treatment'),f=>[f.name,number(f.volume_hm3,2)]),note('Facility treatment volumes cover their service areas, including water from outside Barcelona municipality.'));
 const br=document.createElement('div');br.className='branch';
-const rv=document.createElement('div');rv.append(head('To the rivers'));addNodes(rv,layerNodes('reuse'));rv.append(facList('Water regeneration',{bars:true}));
-const sea=document.createElement('div');sea.className='sea';sea.append(head('To the sea'));addNodes(sea,layerNodes('discharge'));
+const rv=document.createElement('div');rv.append(head('Regeneration and environmental return'));addNodes(rv,layerNodes('reuse'));rv.append(table(['Facility','2025 hm³'],byKind('Water regeneration'),f=>[f.name,number(f.volume_hm3,2)]));
+const sea=document.createElement('div');sea.className='sea';sea.append(head('Marine discharge'));addNodes(sea,layerNodes('discharge'));
 const dis=mini('Registered discharge points',byKind('Registered discharge').length+'');dis.append(facList('Registered discharge',{value:()=>null}));sea.append(dis);
-br.append(rv,sea);S[5].append(br);S[5].append(nat);
-
+br.append(rv,sea);S[7].append(br,note('Registered discharge locations are authorisations, not evidence of actual discharge volumes. Regenerated water may be reused or returned to the environment.'),nat);
 const STAGES=[
- [1,'Reservoirs & rivers','Basin scale','Where water is stored and diverted',byKind('Reservoir').length+' reservoirs · Ter and Llobregat basins'],
- [2,'Production & desalination plants','Regional scale','Where water becomes drinking water',byKind('Drinking water production').length+' treatment plants · '+byKind('Desalination').length+' desalination plants'],
- [3,'Into the city','City scale','Distribution, use and the city’s own water',byKind('Distribution').length+' distribution hubs · network and groundwater'],
- [4,'Wastewater treatment','Regional scale','Where used water is collected and cleaned',byKind('Wastewater treatment').length+' treatment plants · 108.8 hm³'],
- [5,'Back to nature','Basin & coast scale','Where treated water leaves the system','To rivers 26.9 · To the sea 174.0 hm³ · natural water'],
+ [1,'Natural water resources','Basin scale','Where water originates, accumulates and is diverted.','Reservoirs, rivers, groundwater and sea'],
+ [2,'Production & desalination','Regional scale','Where natural water is transformed into drinking water.',production.length+' identified production facilities'],
+ [3,'Bulk distribution','Regional scale','Where treated water is transported, regulated, stored and exchanged.','Strategic hubs, regional tanks and pumping'],
+ [4,'Local distribution','Metropolitan scale','Where water is stored, pressurised and delivered to urban areas.','Urban reservoirs and hydraulic pressure zones'],
+ [5,'Consumption','City scale','Where water becomes part of everyday urban life.','Districts, buildings and everyday activities'],
+ [6,'Wastewater treatment','Regional scale','Where used water is collected and cleaned.',byKind('Wastewater treatment').length+' treatment plants'],
+ [7,'Regeneration & discharge','Basin & coast scale','Where treated water is reused or returned to nature.','Reuse, environmental return and marine discharge']
 ];
+const ICONS=['<path d="M3 6c3-4 5 4 9 0s6 4 9 0M3 12c3-4 5 4 9 0s6 4 9 0M3 18c3-4 5 4 9 0s6 4 9 0"/>','<path d="M3 21V4h4v11l6-5v5l8-5v11H3Z M7 18h1m4 0h1m4 0h1"/>','<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v5H5v3m7-3h7v3"/>','<circle cx="5" cy="19" r="3"/><circle cx="19" cy="5" r="3"/><path d="M5 16V4m3 15c7 0 11-4 11-11"/>','<path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-8h4v8"/>','<path d="M3 4h18v4l-7 8v5l-4-2v-3L3 8Z"/>','<path d="m10 3 3-1 3 5M13 2l-5 8M21 13l1 5-6 1M22 18h-9M4 20l-3-4 4-5M1 16l5 8"/>'];
 const host=document.getElementById('watergroups');
 const wrap=document.createElement('div');wrap.id='scale-stages';
-wrap.append($('<div class="sc-intro">Following the water, scale by scale</div>'));
+wrap.append($('<div class="sc-intro">Following the water · seven stages</div>'));
 const stEls=[];
 function applyLayers(n){
-  window.__waterView=n||1;
+  window.__waterView=ENGINE_STAGE[n]||1;
   const clr=document.getElementById('nowater');if(clr)clr.click();
   for(const k of (STAGE_LAYERS[n]||[])){const i=board.querySelector('input[data-key="'+k+'"]');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}
 }
 for(const [n,t,sc,desc,sum] of STAGES){
-  const st=$('<section class="stage" data-stage="'+n+'"><div class="rail"><div class="num">'+n+'</div>'+(n<5?'<div class="rline"></div>':'')+'</div><div class="sbody"><div class="shead" role="button" tabindex="0" aria-expanded="false"><div class="stitle">'+t+'</div><span class="stag">'+sc+'</span><span class="schev">⌄</span></div><div class="sdesc">'+desc+'</div><div class="ssum">'+sum+'</div><div class="sinner"><div class="sdet" hidden></div></div></div></section>');
+  const st=$('<section class="stage cycle-stage" data-stage="'+n+'"><button type="button" class="shead cycle-head" aria-expanded="false"><span class="cycle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n-1]+'</svg></span><span class="cycle-label"><span class="stitle">'+n+'. '+t+'</span><span class="cycle-summary">'+sum+'</span></span><span class="schev">⌄</span></button><div class="sbody"><div class="sinner"><p class="cycle-description">'+desc+'</p><div class="sdet" hidden></div></div></div></section>');
   st.querySelector('.sinner').append(S[n]);
   const h=st.querySelector('.shead');
-  const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}if(window.__pipeHold)window.__pipeHold(true);applyLayers(open?n:0);setScale(open?n:0)};
-  h.onclick=toggle;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}};
+  const toggle=()=>{const open=!st.classList.contains('open');stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(open){st.classList.add('open');h.setAttribute('aria-expanded','true');st.querySelector('.schev').textContent='⌃'}if(window.__pipeHold)window.__pipeHold(true);applyLayers(open?n:0);setScale(open?n:0);if(window.__layerFocus)window.__layerFocus(open?n:0)};
+  h.onclick=toggle;
   st._open=toggle;stEls.push(st);wrap.append(st);
 }
 host.textContent='';host.append(wrap);wrap.append(hold);
@@ -194,7 +200,7 @@ board.addEventListener('change',syncNet);['allwater','nowater'].forEach(id=>{con
 // nothing selected at start: clear every layer, keep every stage closed
 const clr=document.getElementById('nowater');if(clr)clr.click();
 // leaving the stage view from the other view buttons closes the open stage
-['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'})})});
+['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{stEls.forEach(e=>{e.classList.remove('open');e.querySelector('.shead').setAttribute('aria-expanded','false');e.querySelector('.schev').textContent='⌄'});if(window.__layerFocus)window.__layerFocus(0)})});
 
 // ---- facility section → reference notes only (lists now live in the stages) ----
 const fs=document.getElementById('facility-section');
@@ -211,44 +217,8 @@ if(fs){
 // move the sources section directly after the stages
 if(fs)host.after(fs);
 
-// ---- circular scale menu (top left) and information window (bottom left): both live in the left column, apart from the map ----
-{
-  const C=150,CY=124,R=62,pt=(i,k=0)=>{const a=(-90+72*i+k)*Math.PI/180;return[C+R*Math.cos(a),CY+R*Math.sin(a)]};
-  const ring=document.createElement('div');ring.id='scale-ring';ring.setAttribute('role','group');ring.setAttribute('aria-label','Following the water, step by step');
-  const arrows=[0,1,2,3,4].map(i=>{const[x,y]=pt(i,36),a=-90+72*i+36+90;return '<path class="rarr" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a+')" d="M-4.5 -3.5L3.5 0L-4.5 3.5"/>'}).join('');
-  const circ='M'+C+' '+(CY-R)+' A'+R+' '+R+' 0 0 1 '+C+' '+(CY+R)+' A'+R+' '+R+' 0 0 1 '+C+' '+(CY-R);
-  const dots=[0,3,6].map(b=>'<circle class="rdot" r="2.8"><animateMotion dur="10s" begin="-'+b+'s" repeatCount="indefinite" path="'+circ+'"/></circle>').join('');
-  const btns=STAGES.map((st,i)=>{const[x,y]=pt(i);return '<button type="button" class="rn rn'+i+'" data-i="'+i+'" style="left:'+(x/3).toFixed(2)+'%;top:'+(y/2.62).toFixed(2)+'%" aria-pressed="false"><i></i><span>'+st[1]+'</span></button>'}).join('');
-  ring.innerHTML='<svg viewBox="0 0 300 262" aria-hidden="true"><circle class="rc" cx="'+C+'" cy="'+CY+'" r="'+R+'"/>'+arrows+dots+'</svg><div class="rmid"><b>Following the water</b><small id="rmid-sc">Choose a step</small></div>'+btns;
-  board.prepend(ring);
-  const info=document.createElement('div');info.id='scale-info';
-  const detail=document.createElement('div');detail.id='scale-detail';detail.hidden=true;
-  const intro=document.createElement('div');intro.id='scale-intro';
-  const kids=[...board.children].filter(k=>k!==ring&&k!==info);
-  const cut=kids.findIndex(k=>k.classList&&k.classList.contains('actions'));
-  intro.append(...kids.slice(0,cut>0?cut:0));
-  info.append(detail,intro,...kids.slice(cut>0?cut:0));
-  board.append(info);
-  const inners=stEls.map(e=>e.querySelector('.sinner'));
-  let cur=0,curInner=null;
-  const mid=ring.querySelector('#rmid-sc');
-  function sync(){
-    const n=stEls.findIndex(e=>e.classList.contains('open'))+1;if(n===cur)return;
-    if(curInner&&cur)stEls[cur-1].querySelector('.sbody').append(curInner);
-    cur=n;curInner=null;detail.textContent='';
-    ring.querySelectorAll('.rn').forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.setAttribute('aria-pressed',i+1===n?'true':'false')});
-    board.classList.toggle('has-stage',!!n);
-    if(n){const[,t,sc,desc]=STAGES[n-1];mid.textContent=sc;
-      const hd=$('<div class="dh"><h3>'+t+'</h3><span class="stag">'+sc+'</span></div>');const ds=$('<p class="ddesc">'+desc+'</p>');
-      curInner=inners[n-1];detail.append(hd,ds,curInner);detail.hidden=false}
-    else{mid.textContent='Choose a step';detail.hidden=true}
-    info.scrollTop=0;
-    if(window.__layerFocus)window.__layerFocus(n);
-  }
-  const mo2=new MutationObserver(sync);stEls.forEach(e=>mo2.observe(e,{attributes:true,attributeFilter:['class']}));
-  ring.addEventListener('click',e=>{const b=e.target.closest('.rn');if(!b)return;stEls[+b.dataset.i]._open()});
-  sync();
-}
+// The seven-stage vertical sequence remains visible and expands in place.
+board.classList.add('cycle-board');
 }
 // the layer list is created when the map finishes loading, so wait for it
 const h0=document.getElementById('watergroups');let done=false;

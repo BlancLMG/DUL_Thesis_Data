@@ -138,3 +138,36 @@
 .facility-doodle-marker.fac-faded{opacity:.32;filter:grayscale(.85)}
 .facility-edge-arrow.fac-faded{opacity:.4;filter:grayscale(.85)}
 #facility-cluster-layer .fc-badge.fac-faded{opacity:.4;filter:grayscale(.85)}
+
+/* Seven-stage water cycle: vertical, expandable information architecture */
+:root{--bw:clamp(280px,35vw,420px)}
+#waterboard.cycle-board{display:block!important;overflow:auto!important;padding:20px 16px 30px!important;scrollbar-gutter:stable}
+#waterboard #scale-stages>.stage,#waterboard #scale-stages>.sc-intro{display:block}
+#waterboard .sc-intro{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#647583;margin:14px 0 12px;font-weight:600}
+#waterboard .cycle-stage{position:relative;display:block;margin:0;padding:0 0 18px;border:0}
+#waterboard .cycle-stage:not(:last-of-type)::after{content:'↓';position:absolute;left:15px;bottom:0;color:#8495a4;font-size:15px;line-height:18px}
+#waterboard .cycle-head{display:flex;align-items:center;width:100%;text-align:left;gap:10px;border:0;background:transparent;padding:7px 0;border-radius:8px;color:#1d2b36;cursor:pointer}
+#waterboard .cycle-head:hover,#waterboard .cycle-head:focus-visible{background:#f4f8fc;outline:1px solid #cfe0fb}
+#waterboard .cycle-icon{flex:0 0 38px;width:38px;height:38px;border-radius:10px;background:#eff6fc;color:#397ec6;display:grid;place-items:center}
+#waterboard .cycle-icon svg{width:24px;height:24px}
+#waterboard .cycle-label{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+#waterboard .cycle-label .stitle{font-size:14px;font-weight:700;line-height:1.25;color:#1d2b36}
+#waterboard .cycle-summary{font-size:11.5px;line-height:1.4;color:#647583;font-weight:400}
+#waterboard .cycle-stage.open .cycle-icon{background:#dcecff;color:#1056dd}
+#waterboard .cycle-stage.open .stitle{color:#1056dd}
+#waterboard .cycle-stage .sbody{padding:0;min-width:0}
+#waterboard .cycle-stage .sinner{padding:8px 0 5px}
+#waterboard .cycle-description{font-style:italic;color:#526779;margin:0 0 10px}
+#waterboard .cycle-table-wrap{overflow-x:auto;margin:8px 0 12px}
+#waterboard .cycle-table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.4;table-layout:auto}
+#waterboard .cycle-table th{text-align:left;font-size:10px;color:#526779;background:#f3f7fa;padding:6px 5px;border-bottom:1px solid #dce5eb;vertical-align:bottom}
+#waterboard .cycle-table td{padding:7px 5px;border-bottom:1px solid #e7edf1;vertical-align:top;overflow-wrap:anywhere}
+#waterboard .cycle-table td:last-child{font-variant-numeric:tabular-nums}
+#waterboard .cycle-fac{font:inherit;font-weight:600;text-align:left;color:#245e9c;background:transparent;border:0;padding:0;line-height:inherit;white-space:normal;overflow-wrap:anywhere}
+#waterboard .cycle-fac:hover,#waterboard .cycle-fac:focus-visible{text-decoration:underline}
+#waterboard .cycle-note{font-size:11px;line-height:1.5;margin:8px 0 12px;color:#647583}
+#waterboard .cycle-section{margin:8px 0 12px;border:1px solid #e2eaf1;border-radius:8px;padding:8px;background:#fff}
+#waterboard .cycle-section svg{width:100%;height:auto;display:block}
+#waterboard .cycle-section figcaption{font-size:10px;color:#647583;line-height:1.4}
+#waterboard .cycle-stage .sdet{overflow-wrap:anywhere}
+@media(max-width:640px){:root{--bw:clamp(180px,55vw,300px)}#waterboard.cycle-board{padding:12px 9px 20px!important}#waterboard .cycle-head{gap:6px}#waterboard .cycle-icon{width:29px;height:29px;flex-basis:29px}#waterboard .cycle-icon svg{width:19px;height:19px}#waterboard .cycle-label .stitle{font-size:12px}#waterboard .cycle-summary{font-size:10px}#waterboard .cycle-table{font-size:10px}#waterboard .cycle-stage:not(:last-of-type)::after{left:10px}}
