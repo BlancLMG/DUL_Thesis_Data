@@ -30,7 +30,18 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "5.3 m³/s rated treatment, stabilization/post-chlorination basin; ozone, activated carbon and RO, Llobregat surface/aquifer supplies. Reported 50–55% of 186 hm³ metropolitan balance; existing measured production 104.44 hm³ retained. Supplies Relleu, Cornellà and metropolitan grid; Barcelona-only quantity unknown.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments",
+        "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-EXPLOTACION-2021.pdf",
+        "https://regenious.eu/demo-case-1-sant-joan-despi-dwtp/",
+        "https://aiguesdebarcelona.cat/web/ab-corporativa/transparencia/gestio-economica/informacio-comptable"
+      ],
+      "rated_treatment_m3_s": 5.3
+    }
   },
   {
     "name": "Ter — Cardedeu",
@@ -63,7 +74,19 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "8 m³/s rated capacity, 557,664 m³ storage; 56 km intake gallery from Pasteral, 22.4 km main to Trinitat; shared Ter–Llobregat supply to Fontsanta via interconnection and Barcelona/metropolitan, Vallès and Maresme. 98.8181 hm³ raw intake vs existing 93.838259 hm³ treated output; no city-only split.",
+      "sources": [
+        "https://www.atl.cat/es/etap-del-ter_3170",
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf",
+        "https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/en/water/where-does-the-city-water-come-from"
+      ],
+      "rated_treatment_m3_s": 8,
+      "reported_storage_m3": 557664,
+      "reported_raw_intake_hm3": 98.8181
+    }
   },
   {
     "name": "Llobregat — Abrera",
@@ -96,7 +119,20 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "ETAP Llobregat/Abrera: 3.2 m³/s rated treatment, 213,000 m³ storage, 2025 production 49.425979 hm³ (EDR 29.384457 hm³). Supplies Fontsanta/Trinitat interconnected system, Cota 250/Vallès Occidental and Masquefa; individual allocations unknown.",
+      "sources": [
+        "https://www.atl.cat/es/etap-del-llobregat_2974",
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf",
+        "https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537",
+        "https://www.atl.cat/es/estaciones-de-tratamiento-de-agua-potable_2452"
+      ],
+      "rated_treatment_m3_s": 3.2,
+      "reported_storage_m3": 213000,
+      "reported_edr_hm3": 29.384457
+    }
   },
   {
     "name": "Llobregat desalination",
@@ -129,7 +165,24 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "ITAM Llobregat/El Prat: 60 hm³/year rated, 200,000 m³/day peak, no on-site potable storage. Reportedly all output goes to Fontsanta via 12 km pipe; user estimate 50–58 hm³ conflicts with existing 47.902588 hm³. Keep existing plant output; specific route quantity remains unknown until reconciled.",
+      "sources": [
+        "https://www.atl.cat/es/desalinizadora-del-llobregat_2458",
+        "https://www.atl.cat/ca/7981",
+        "https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537",
+        "https://www.gencat.cat/especial/prat/eng/funciona.htm"
+      ],
+      "rated_hm3_year": 60,
+      "reported_storage_m3": 0,
+      "alternative_2025_output_hm3": [
+        50,
+        58
+      ],
+      "review_note": "Verify 2025 output and claimed 100% transfer before assigning a route quantity."
+    }
   },
   {
     "name": "ETAP Estrella",
@@ -162,7 +215,18 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "New ETAP reportedly under construction in 2025. Existing 2.81 hm³ record may refer to historical Estrelles stripping plant, not new facility. Retain the record and connections for audit but suppress them on the 2025 map.",
+      "sources": [
+        "https://aiguesdebarcelona.cat/web/ab-corporativa/-/inauguracio-etap-estrella",
+        "https://www.amb.cat/es/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/etap-estrella/349249/11818"
+      ],
+      "display_status": "grey",
+      "hide_connections": true,
+      "review_note": "Resolve historical Estrelles versus new ETAP Estrella commissioning and 2025 quantity."
+    }
   },
   {
     "name": "Besòs drinking water plant",
@@ -217,6 +281,25 @@
         "amb.cat",
         "diba.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Pre-expansion 2025 plant operated with reported 300 L/s maximum (~9.46 hm³/year rated), existing 2.47 hm³ 2025 value retained pending individual output verification. 2026 upgrade 800–1,000 L/s (~19–25 hm³/year reported potential yield), Besòs River/Rec Comtal and Montcada wells. Future figures not used for 2025 colour.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments",
+        "https://govern.cat/salapremsa/notes-premsa/794036/paneque-lampliacio-potabilitzadora-del-besos-pas-consolidar-transicio-hidrica-deixar-dependre-pluja",
+        "https://barcelonasecreta.com/en/drinking-water-besos-river-barcelona/"
+      ],
+      "rated_2025_l_s": 300,
+      "future_2026_l_s": [
+        800,
+        1000
+      ],
+      "future_2026_potential_hm3_year": [
+        19,
+        25
+      ],
+      "review_note": "Confirm individual 2025 output versus company aggregate; do not use 2026 expansion."
     }
   },
   {
@@ -269,6 +352,18 @@
         "amb.cat",
         "atl.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Drought-support groundwater plant, Cubeta de la Llagosta; air stripping and reverse osmosis, no major storage. Rated 140 L/s ≈4.41504 hm³/year if continuous. Existing 1.6 hm³ 2025 value retained but identity/measurement needs review. Temporarily colour facility by annualised maximum at user request.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/etap-de-la-llagosta/349326/11818",
+        "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-SOSTENIBILIDAD-2022-ESP.pdf"
+      ],
+      "rated_l_s": 140,
+      "display_flow_proxy_hm3_year": 4.41504,
+      "review_note": "Capacity proxy only, not annual measured throughput. Design a separate drought-support icon later.",
+      "display_flow_proxy_basis": "Annualised rated capacity, not actual annual production"
     }
   },
   {
@@ -326,6 +421,17 @@
       "sources": [
         "amb.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "EDAR Fòrum: 525,000 m³/day design, 51% metropolitan / 65% Barcelona sewage reported; existing 83.3 hm³ Barcelona inflow retained. Reportedly 100% biological effluent discharged 3 km offshore; potable reuse future only. Annual marine discharge not independently measured.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments",
+        "https://www.elperiodico.com/es/sociedad/20250317/plan-govern-desbloquea-agua-regenerada-besos-montornes-montcada-llagosta-115297037"
+      ],
+      "rated_m3_day": 525000,
+      "reported_outfall_km": 3,
+      "review_note": "Verify exact offshore discharge coordinates, effluent quantity and future reclamation."
     }
   },
   {
@@ -384,6 +490,18 @@
         "amb.cat",
         "gencat.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "EDAR Prat: 420,000 m³/day design, 9 municipalities, reported ~35% of Barcelona sewage (scope/period differs from existing BCASA 25.5 hm³). ERA design 50–60 hm³/year; 61.8 hm³ upstream reuse cumulative late 2022–early 2025, not annual. River, wetlands, agriculture, barrier wells and 3.2 km submarine outfall.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments",
+        "https://www.iagua.es/noticias/agencia-catalana-agua/aportacion-agua-regenerada-al-llobregat-usos-prepotables-ha-sido-mas",
+        "EDAR Baix Llobregat — Dragados"
+      ],
+      "rated_m3_day": 420000,
+      "reported_outfall_km": 3.2,
+      "review_note": "Find precise GIS discharge coordinates; reconcile city share with existing 2025 balance."
     }
   },
   {
@@ -441,6 +559,17 @@
         "amb.cat",
         "gencat.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "72,500–72,600 m³/day design; six Vallès–Besòs municipalities, ~17–22 hm³ 2025 consistent with existing 19.543243. User reports zero Barcelona sewage, prior catchment allocation requires verification. Wetland reuse ~1 hm³/year not confirmed 2025; river return upstream of Besòs plant, direct river intake expanded 2026, not 2025.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-montcada-i-reixac/272917/11818",
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/era-de-montcada-i-reixac/369732/11818",
+        "https://aguassb.com/depuradoras/cataluna/barcelona/montcada-ES9081250002010E/"
+      ],
+      "reported_barcelona_wastewater_hm3": 0,
+      "review_note": "Verify catchment split, annual reuse and GIS discharge; do not backdate 2026 river intake."
     }
   },
   {
@@ -474,7 +603,19 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "64,000 m³/day design, 16 inland municipalities, reported ~20 hm³ 2025 vs existing 17.146079. Zero Barcelona sewage reported. River discharge and reclaimed water can indirectly support Llobregat aquifer/intakes upstream of Sant Joan Despí; Estrella new plant not active in 2025. No direct potable pipe.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-sant-feliu-de-llobregat/274395/11818",
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/era-de-sant-feliu-de-llobregat/368780/11818",
+        "https://govern.cat/salapremsa/notes-premsa/628342/el-govern-invertira-56-milions-d-euros-per-construir-una-estacio-de-regeneracio-d-aigua-a-la-depuradora-de-sant-feliu-de-llobregat",
+        "https://aiguesdebarcelona.cat/web/ab-corporativa/-/inauguracio-etap-estrella"
+      ],
+      "reported_barcelona_wastewater_hm3": 0,
+      "review_note": "Verify indirect hydraulic relevance, upgraded ERA dates and discharge GIS point."
+    }
   },
   {
     "name": "Gavà-Viladecans",
@@ -507,7 +648,19 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "64,000 m³/day design; Gavà, Viladecans, Castelldefels, Sant Climent, southeastern Sant Boi and Les Botigues de Sitges. Reported ~14.25 hm³ 2025 vs existing 14.817937; reuse ~3 hm³/year vs ACA ERA 4.98311. 1.5 km marine outfall. No Barcelona city wastewater reported.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-gava-i-viladecans/269712/11818",
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/era-de-gava-i-viladecans/369237/11818",
+        "https://www.ferrovial.com/es/negocio/proyectos/depuradora-de-aguas-residuales-edar-gava-viladecans/"
+      ],
+      "display_status": "grey",
+      "reported_barcelona_wastewater_hm3": 0,
+      "review_note": "Regional context only for now; verify actual offshore coordinates and 2025 figures."
+    }
   },
   {
     "name": "Begues",
@@ -540,7 +693,18 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "1,200 m³/day design; Begues only; sludge to Gavà-Viladecans (not water route); discharge Riera de Begues. Reported 0.2–0.3 hm³/year vs 0.402764 existing 2025. No Barcelona sewage.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-begues/263709/11818",
+        "https://aguassb.com/depuradoras/cataluna/barcelona/begues-ES9080200001040E/"
+      ],
+      "display_status": "grey",
+      "reported_barcelona_wastewater_hm3": 0,
+      "review_note": "Revisit regional context; find precise discharge coordinates."
+    }
   },
   {
     "name": "Vallvidrera",
@@ -573,7 +737,17 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "1,200 m³/day design; Vallvidrera, Les Planes and Tibidabo neighborhoods of Barcelona; biological/membrane treatment, sludge to Sant Feliu (not water connection), effluent Riera de Vallvidrera. Reported 0.25–0.35 hm³/year, existing 0.293927 retained.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-vallvidrera/51545/11818",
+        "https://aguassb.com/depuradoras/cataluna/barcelona/vallvidrera-ES9082050005010E/",
+        "https://ajuntament.barcelona.cat/sants-montjuic/es/guia-del-distrito/equipamientos-por-temas/listado/planta-depuradora-de-vallvidrera-99400045032"
+      ],
+      "review_note": "Find precise discharge coordinate; Barcelona mountain neighborhoods are relevant."
+    }
   },
   {
     "name": "Fontsanta",
@@ -606,7 +780,16 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "116,000 m³ C55 storage; 4 m³/s Trinitat and 3.3 m³/s Abrera pumping, 12 km Collserola tunnel; blends Llobregat, Ter and desalination water. Annual flow and city allocation unknown.",
+      "sources": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537",
+        "https://www.atl.cat/es/mas-de-80-personas-visitan-la-estacion-de-bombeo-de-fontsanta-durante-el-48h-open-house-barcelona_57261"
+      ],
+      "reported_storage_m3": 116000
+    }
   },
   {
     "name": "Trinitat",
@@ -639,7 +822,18 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "6.5 m³/s nominal, 11 peak, five tanks across C70/C100/C200; C130 intake and energy recovery; reported C70/C100 36,000 m³ each. Hydro power wording conflicts (two 2 MW plants vs 2 MW combined); no actual annual throughput.",
+      "sources": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498",
+        "https://lenergetica.cat/en/project/trinitat-hydroelectric-power-plant/",
+        "https://govern.cat/salapremsa/notes-premsa/294279/obres-atll-estacio-distribuidora-trinitat-milloren-garantia-aigua-cas-sequera",
+        "https://www.atl.cat/es/atl-abre-sus-puertas-de-la-estacion-distribuidora-de-trinitat-en-el-marco-del-open-barri-de-invierno_59483"
+      ],
+      "review_note": "Verify tank capacities and combined hydroelectric power; annual flow unknown."
+    }
   },
   {
     "name": "Tordera desalination",
@@ -672,7 +866,23 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "ITAM Tordera I/Blanes: rated 20 hm³/year, 20,000 m³ storage. Supplies La Selva and northern Maresme, surplus connection to Cardedeu; Barcelona allocation unknown. User estimate 18–20 hm³ in 2025 conflicts with existing 11.5 hm³; retain existing figure until reconciled. Tordera II future expansion separate.",
+      "sources": [
+        "https://www.atl.cat/es/desalinizadora-de-la-tordera_3406",
+        "https://aca.gencat.cat/es/laigua/infraestructures/dessalinitzadores/dessalinitzadora-de-la-tordera/",
+        "https://www.atl.cat/es/el-gobierno-culmina-los-acuerdos-con-el-estado-para-impulsar-las-desalinizadoras-del-foix-y-la-tordera-ii-dos-infraestructuras-clave_66291"
+      ],
+      "rated_hm3_year": 20,
+      "reported_storage_m3": 20000,
+      "alternative_2025_output_hm3": [
+        18,
+        20
+      ],
+      "review_note": "Resolve 11.5 versus 18–20 hm³ from original 2025 report."
+    }
   },
   {
     "name": "ERA Baix Llobregat",
@@ -867,7 +1077,30 @@
     "reservoir_capacity_hm3": 165.81,
     "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
     "municipality": "Vilanova de Sau (Osona)",
-    "downstream_connection": "Pantà de Susqueda (immediately downstream on the Ter River)"
+    "downstream_connection": "Pantà de Susqueda (immediately downstream on the Ter River)",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "165.81 hm³ capacity. Reported 2025 average stored volume 84 hm³; year-end 111.34 hm³ (67.1%). Releases through 55 MW hydroelectric station to Ter, Susqueda and Pasteral; regional municipal and irrigation intakes beyond Barcelona also supplied. Annual release unknown.",
+      "sources": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/",
+        "https://www.idescat.cat/indicadors/?id=aec&n=15191",
+        "https://www.atl.cat/es/etap-del-ter_3170",
+        "https://www.catalunyainfo.com/en/reservoirs/sau/",
+        "https://ca.wikipedia.org/wiki/Pant%C3%A0_de_Sau"
+      ],
+      "storage_observations_2025": [
+        {
+          "period": "annual mean",
+          "stored_hm3": 84
+        },
+        {
+          "period": "year end",
+          "stored_hm3": 111.34,
+          "reported_percent": 67.1
+        }
+      ],
+      "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
+    }
   },
   {
     "name": "Pantà de Susqueda",
@@ -900,7 +1133,35 @@
     "reservoir_capacity_hm3": 223.58,
     "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
     "municipality": "Osor (La Selva)",
-    "downstream_connection": "Pantà del Pasteral (downstream intake dam on the Ter River)"
+    "downstream_connection": "Pantà del Pasteral (downstream intake dam on the Ter River)",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Reported capacity range 223.58–233 hm³. Average stored volume 160 hm³; peak 221 hm³ on 28 December 2025. Releases via underground 86.2 MW station to Ter and Pasteral; Girona/Costa Brava and irrigation also supplied. Annual release unknown.",
+      "sources": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/",
+        "https://www.idescat.cat/indicadors/?id=aec&n=15191",
+        "https://www.atl.cat/es/etap-del-ter_3170",
+        "https://www.catalunyainfo.com/en/reservoirs/susqueda/",
+        "https://www.endesa.com/es/la-cara-e/transicion-ecologica/central-hidraulica-susqueda-tesoro-arquitectonico",
+        "https://www.rutadelter.cat/coneix-la-ruta-del-ter/rutes/ruta-del-patrimoni-cultural-fluvial/produccio/central-de-susqueda"
+      ],
+      "storage_observations_2025": [
+        {
+          "period": "annual mean",
+          "stored_hm3": 160
+        },
+        {
+          "date": "2025-12-28",
+          "stored_hm3": 221,
+          "period": "reported peak"
+        }
+      ],
+      "reported_capacity_range_hm3": [
+        223.58,
+        233
+      ],
+      "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
+    }
   },
   {
     "name": "Pantà del Pasteral",
@@ -933,7 +1194,22 @@
     "reservoir_capacity_hm3": 2,
     "capacity_note": "Approximate storage capacity from supplied CSV; not current stored volume.",
     "municipality": "La Cellera de Ter (La Selva)",
-    "downstream_connection": "ETAP del Ter via the Ter-Barcelona aqueduct"
+    "downstream_connection": "ETAP del Ter via the Ter-Barcelona aqueduct",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Daily regulation buffer, reported 1.4–2 hm³ storage and 6.5 MW hydroelectric station. 98.8181 hm³ raw intake to ETAP Ter in 2025; Montfullà (Girona/Costa Brava) and downstream irrigation are non-Barcelona context only. Reported normal-condition Ter transfer limit 140 hm³/year requires confirmation; total Pasteral throughput unknown.",
+      "sources": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/",
+        "https://www.atl.cat/es/etap-del-ter_3170",
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf",
+        "https://www.rutadelter.cat/coneix-la-ruta-del-ter/rutes/ruta-del-patrimoni-cultural-fluvial/distribucio/presa-del-pasteral",
+        "https://www.rutadelter.cat/coneix-la-ruta-del-ter/rutes/ruta-del-patrimoni-cultural-fluvial/produccio/central-del-pasteral",
+        "https://fundacionendesa.org/es/prensa/noticias/2018/marzo/una-exposicion-pone-en-valor-la-importancia-de-una-infraestructu"
+      ],
+      "reported_raw_transfer_hm3": 98.8181,
+      "reported_transfer_limit_hm3_year": 140,
+      "review_note": "Known partial transfer is not total facility throughput. TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
+    }
   },
   {
     "name": "Pantà de la Baells",
@@ -966,7 +1242,26 @@
     "reservoir_capacity_hm3": 108.71,
     "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
     "municipality": "Cercs (Berguedà)",
-    "downstream_connection": "Released down the Llobregat riverbed toward ETAP Abrera and ETAP Sant Joan Despí"
+    "downstream_connection": "Released down the Llobregat riverbed toward ETAP Abrera and ETAP Sant Joan Despí",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "108.71 hm³ capacity; reported December 2025 storage 85.5 hm³ (78.6%). Reported releases through hydroelectric station into Llobregat River, then regional intakes including Abrera and Sant Joan Despí, not dedicated drinking-water pipelines. Annual release unknown.",
+      "sources": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/",
+        "https://www.idescat.cat/indicadors/?id=aec&n=15190",
+        "https://www.catalunyainfo.com/en/reservoirs/la-baells/",
+        "https://www.sostenible.cat/article/centre-dinterpretacio-del-panta-de-la-baells-aigua-enginyeria-i-historia",
+        "https://www.cercs.cat/turisme/indrets-dinteres/embassament-de-la-baells.html"
+      ],
+      "storage_observations_2025": [
+        {
+          "period": "December",
+          "stored_hm3": 85.5,
+          "reported_percent": 78.6
+        }
+      ],
+      "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
+    }
   },
   {
     "name": "Pantà de la Llosa del Cavall",
@@ -999,7 +1294,25 @@
     "reservoir_capacity_hm3": 71.56,
     "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
     "municipality": "Navès (Solsonès)",
-    "downstream_connection": "Pantà de Sant Ponç (downstream on the Cardener River)"
+    "downstream_connection": "Pantà de Sant Ponç (downstream on the Cardener River)",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Dedicated raw-water intake and pumping to ETAP Cardener; 5,774,721 m³ intake in 2025. Approx. 42.1 hm³ released downstream to Sant Ponç via Cardener River. Other regional uses are context only.",
+      "sources": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/",
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf",
+        "https://www.sorigue.com/en/civil-work/llosa-cavall-reservoir",
+        "https://www.catalunyainfo.com/en/reservoirs/la-llosa-del-cavall/",
+        "Red de Abastecimiento de la Llosa del Cavall — Acuamed"
+      ],
+      "reported_2025_raw_intake_hm3": 5.774721,
+      "reported_2025_downstream_release_hm3": 42.1,
+      "reported_release_subtotal_hm3": 47.874721,
+      "throughput_caveat": "Sum of two reported distinct releases; completeness not verified.",
+      "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput.",
+      "display_flow_proxy_hm3_year": 47.874721,
+      "display_flow_proxy_basis": "Reported sum of direct intake and downstream release (approximate, completeness unverified)"
+    }
   },
   {
     "name": "Pantà de Sant Ponç",
@@ -1032,7 +1345,25 @@
     "reservoir_capacity_hm3": 24.41,
     "capacity_note": "Storage capacity from supplied CSV; not current stored volume.",
     "municipality": "Clariana de Cardener (Solsonès)",
-    "downstream_connection": "Cardener River into Llobregat River toward ETAP Abrera and ETAP Sant Joan Despí"
+    "downstream_connection": "Cardener River into Llobregat River toward ETAP Abrera and ETAP Sant Joan Despí",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Reported capacity 24.49 hm³ (legacy 24.41); 20.39 hm³ / 83.5% in autumn 2025. Reportedly releases through turbine into Cardener River, not direct potable pipes, serving Cardona, Manresa, Abrera, Sant Joan Despí and irrigation. Annual release unknown.",
+      "sources": [
+        "https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/",
+        "https://www.iagua.es/data/infraestructuras/presas/sant-ponc-san-pons",
+        "https://www.catalunyainfo.com/ca/embassaments/sant-ponc/"
+      ],
+      "storage_observations_2025": [
+        {
+          "period": "autumn",
+          "stored_hm3": 20.39,
+          "reported_percent": 83.5
+        }
+      ],
+      "reported_capacity_hm3": 24.49,
+      "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
+    }
   },
   {
     "name": "Fontsanta Cota 55",
@@ -1071,7 +1402,18 @@
     "parent_facility_complex": "Estació Distribuïdora de Fontsanta (EDF)",
     "dms_coordinates": "41°22'16.60\"N 2°04'02.15\"E",
     "official_reference_url": "https://atl.cat",
-    "user_supplied_technical_notes": "116,000 m³ storage + pumping station + 12 km Collserola tunnel linking Llobregat and Ter networks."
+    "user_supplied_technical_notes": "116,000 m³ storage + pumping station + 12 km Collserola tunnel linking Llobregat and Ter networks.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "116,000 m³ storage, same complex as Fontsanta; blends Abrera, El Prat and Trinitat/Ter water; up to 4 m³/s toward Trinitat, 3.3 toward Abrera. Shared Barcelona/Baix Llobregat grid.",
+      "sources": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537",
+        "https://www.atl.cat/es/estaciones-distribuidoras-de-agua-potable_50550",
+        "https://aiguesdebarcelona.cat/documents/42802/481302/Memoria-Explotacio-AB-2024.pdf"
+      ],
+      "reported_storage_m3": 116000,
+      "review_note": "Do not double-count parent complex and reservoir; annual throughput unknown."
+    }
   },
   {
     "name": "Relleu Cota 54",
@@ -1110,7 +1452,18 @@
     "parent_facility_complex": "Llobregat–Esplugues Step-Pumping Corridor",
     "dms_coordinates": "41°22'24.67\"N 2°04'31.48\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "3,125 m³ hydraulic relay tank stepping water up toward Esplugues Cota 100."
+    "user_supplied_technical_notes": "3,125 m³ hydraulic relay tank stepping water up toward Esplugues Cota 100.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "3,125 m³ balancing tank; up to 2,600 L/s from Sant Joan Despí and twin DN1600 mains from Fontsanta; pumps to Esplugues C100, supplies southern Baix Llobregat and Barcelona. Intermediate elevation prevents excessive lower-zone pressure.",
+      "sources": [
+        "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments",
+        "Decret 104/2000 — Generalitat",
+        "Pla d'Emergència en Situació de Sequera — Cerdanyola",
+        "https://quimicaalavista.wordpress.com/2024/03/05/62-la-xarxa-de-la-sgab-a-barcelona/"
+      ],
+      "reported_storage_m3": 3125
+    }
   },
   {
     "name": "Esplugues Cota 100",
@@ -1149,7 +1502,17 @@
     "parent_facility_complex": "Central / Dipòsit Esplugues (Can Clota)",
     "dms_coordinates": "41°22'54.62\"N 2°05'19.03\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Standalone 67,000 m³ main distribution reservoir for the 100 m pressure floor."
+    "user_supplied_technical_notes": "Standalone 67,000 m³ main distribution reservoir for the 100 m pressure floor.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "67,000 m³ tank supplied by Relleu C54; serves Barcelona mid/upper zones, Esplugues/L'Hospitalet and higher booster stations.",
+      "sources": [
+        "https://www.aiguesdebarcelona.cat/l-aigua-teva-ciutat/el-teu-barri-ciutat/esplugues-de-llobregat",
+        "Pla d'Emergència en Situació de Sequera — ACA / Cerdanyola",
+        "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-EXPLOTACION-2021.pdf"
+      ],
+      "reported_storage_m3": 67000
+    }
   },
   {
     "name": "Central Cornellà Cota 10",
@@ -1188,7 +1551,18 @@
     "parent_facility_complex": "Central Cornellà / Museu Agbar de les Aigües",
     "dms_coordinates": "41°21'20.47\"N 2°03'59.16\"E",
     "official_reference_url": "https://fundacioagbar.org",
-    "user_supplied_technical_notes": "1909 groundwater extraction plant and 12,120 m³ storage/pumping complex tapping the Llobregat aquifer."
+    "user_supplied_technical_notes": "1909 groundwater extraction plant and 12,120 m³ storage/pumping complex tapping the Llobregat aquifer.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Reported 15,000 m³ storage vs prior 12,120; up to 3,300 L/s from Sant Joan Despí and nine aquifer wells; supplies low-lying Barcelona and Cornellà/L'Hospitalet/El Prat.",
+      "sources": [
+        "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-EXPLOTACION-2021.pdf",
+        "Museu de les Aigües — El dipòsit de la Central Cornellà",
+        "Central de Cornellà — Espais Recobrats"
+      ],
+      "reported_storage_m3": 15000,
+      "review_note": "Resolve storage capacity discrepancy."
+    }
   },
   {
     "name": "Trinitat Cota 70",
@@ -1227,7 +1601,18 @@
     "parent_facility_complex": "Estació Distribuïdora de la Trinitat (EDT)",
     "dms_coordinates": "41°27'05.52\"N 2°10'57.66\"E",
     "official_reference_url": "https://atl.cat",
-    "user_supplied_technical_notes": "Lower regulation chamber within the 5-tank EDT complex, fed via hydroelectric turbines from cota 130."
+    "user_supplied_technical_notes": "Lower regulation chamber within the 5-tank EDT complex, fed via hydroelectric turbines from cota 130.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Two reported tanks 21,000 +15,000 =36,000 m³ versus prior 35,125 m³; blended Ter and Fontsanta water drops from C130 through turbines to lower Barcelona and northern coastal municipalities.",
+      "sources": [
+        "https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498",
+        "https://www.atl.cat/es/estaciones-distribuidoras-de-agua-potable_50550",
+        "https://www.scribd.com/document/719354188/SC20000680-PLEC-Conservacio-i-Manteniment-Actius-ATL-V2"
+      ],
+      "reported_storage_m3": 36000,
+      "review_note": "Resolve nominal versus historical storage capacity; annual throughput unknown."
+    }
   },
   {
     "name": "Trinitat Cota 100",
@@ -1764,7 +2149,19 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": "Navès",
-    "downstream_connection": null
+    "downstream_connection": null,
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Also ETAP Llosa del Cavall/Navès. 0.35 m³/s rated capacity, 1,368.5 m³ storage; raw intake 5.774721 hm³, treated production 5.764581 hm³ in 2025. Supplies Solsonès, Anoia, Bages and Masquefa/Penedès–Garraf. No direct Barcelona city supply reported.",
+      "sources": [
+        "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf",
+        "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf",
+        "https://www.atl.cat/ca/etap-del-cardener_22281"
+      ],
+      "reported_raw_intake_hm3": 5.774721,
+      "reported_treated_output_hm3": 5.764581,
+      "review_note": "Regional context facility, not direct Barcelona supply. Revisit whether to keep flow colour or show as a neutral token; for now retain existing active colour."
+    }
   },
   {
     "name": "Masquefa reservoir",
@@ -1803,7 +2200,18 @@
     "parent_facility_complex": "ATL Masquefa Regulation & Pumping Node",
     "dms_coordinates": "41°29'57.96\"N 1°49'52.51\"E",
     "official_reference_url": "https://atl.cat",
-    "user_supplied_technical_notes": "26,800 m³ reservoir + 4,000 m³ expansion + pumping station fed via 8 km line from ETAP Abrera."
+    "user_supplied_technical_notes": "26,800 m³ reservoir + 4,000 m³ expansion + pumping station fed via 8 km line from ETAP Abrera.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "26,800 m³, cota 310; Abrera and Cardener supply; serves Anoia, Baix Llobregat Nord, Alt Penedès and Garraf. Reported zero direct Barcelona delivery; annual total throughput unknown.",
+      "sources": [
+        "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf",
+        "https://www.atl.cat/es/gestion-del-agua_550",
+        "ATL Plec de Prescripcions Tècniques: Renovació de l'abastament a Masquefa"
+      ],
+      "reported_barcelona_direct_hm3": 0,
+      "review_note": "Regional context; do not treat zero city allocation as zero total flow."
+    }
   },
   {
     "name": "Cota 250 reservoirs",
@@ -1842,7 +2250,17 @@
     "parent_facility_complex": "Estació Distribuïdora Cota 250 (Sant Quirze)",
     "dms_coordinates": "41°32'11.12\"N 2°03'13.62\"E",
     "official_reference_url": "https://atl.cat",
-    "user_supplied_technical_notes": "Twin 25,000 m³ tanks (50,000 m³ total) filled via 15 km pressure pipe from ETAP Llobregat Abrera."
+    "user_supplied_technical_notes": "Twin 25,000 m³ tanks (50,000 m³ total) filled via 15 km pressure pipe from ETAP Llobregat Abrera.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Two 25,000 m³ tanks at 250 m; 27 km DN1250 Abrera main; distributes to Vallès Occidental. Reported zero direct Barcelona delivery, actual total throughput unknown.",
+      "sources": [
+        "https://www.atl.cat/memoria-de-actividades-2022_40702.pdf",
+        "ATL Projecte d'Execució de Renovació dels Dipòsits de Xarxa Sud",
+        "CIDO / ATL Servei d'auscultació ETAP Llobregat – Cota 250"
+      ],
+      "reported_barcelona_direct_hm3": 0
+    }
   },
   {
     "name": "Sant Quirze pumping station",
@@ -1959,7 +2377,15 @@
     "parent_facility_complex": "Central Finestrelles (Barcelona / Esplugues)",
     "dms_coordinates": "41°23'07.48\"N 2°06'03.20\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Lower chamber at Central Finestrelles opposite SJD Pediatric Cancer Center on Av. Pearson."
+    "user_supplied_technical_notes": "Lower chamber at Central Finestrelles opposite SJD Pediatric Cancer Center on Av. Pearson.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "130A/B/C chambers, supplied from Esplugues C100, serving upper slopes and boosting to C200. Individual volume unknown.",
+      "sources": [
+        "https://aiguesdebarcelona.cat/es/web/ab-corporativa/-/inauguracio-waterwall-diposit-finestrelles",
+        "Expedient AB/2022/020 — Rehabilitació Dipòsits Finestrelles 130B i 130C"
+      ]
+    }
   },
   {
     "name": "Finestrelles Cota 200",
@@ -1998,7 +2424,18 @@
     "parent_facility_complex": "Central Finestrelles (Barcelona / Esplugues)",
     "dms_coordinates": "41°23'10.14\"N 2°06'01.22\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Upper chamber and booster station within Central Finestrelles feeding Collserola foothills."
+    "user_supplied_technical_notes": "Upper chamber and booster station within Central Finestrelles feeding Collserola foothills.",
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Reported 7,000 m³ hillside tank, supplied from Esplugues C100 and Finestrelles C130; feeds Pedralbes, Sarrià, Esplugues/Sant Just and Sant Pere Màrtir C300.",
+      "sources": [
+        "https://aiguesdebarcelona.cat/es/web/ab-corporativa/-/inauguracio-waterwall-diposit-finestrelles",
+        "https://quimicaalavista.wordpress.com/2024/03/05/62-la-xarxa-de-la-sgab-a-barcelona/",
+        "Decret Legislatiu 3/2003 — Generalitat",
+        "Certificat d'Acord — Ajuntament d'Esplugues"
+      ],
+      "reported_storage_m3": 7000
+    }
   },
   {
     "name": "Sant Pere Màrtir Cota 300",
@@ -2051,6 +2488,16 @@
       "sources": [
         "aiguesdebarcelona.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "7,000 m³ mountain-excavated tank (1909); supplied from Finestrelles C200; serves high slopes and booster pumps toward Vallvidrera/Tibidabo.",
+      "sources": [
+        "https://www.aiguesdebarcelona.cat/l-aigua-teva-ciutat/el-teu-barri-ciutat/esplugues-de-llobregat",
+        "Depósito de Sant Pere Màrtir — Aigües de Barcelona",
+        "Descobrint Collserola — El dipòsit d'aigua de Sant Pere Màrtir"
+      ],
+      "reported_storage_m3": 7000
     }
   },
   {
@@ -2167,6 +2614,19 @@
         "aiguesdebarcelona.cat",
         "amb.cat"
       ]
+    },
+    "research_update_20261210": {
+      "evidence_status": "User-supplied research, 10 December 2026; cited sources supplied by user, not independently rechecked in this update. Existing measured 2025 values retained unless separately identified.",
+      "summary": "Possible local Terra Nostra pressure tanks, but recorded facility identity not established; no regional bulk reservoir reported. Historic Aigües de Montcada assets decommissioned. Keep as grey reference; hide all connected routes.",
+      "sources": [
+        "https://www.aiguesdebarcelona.cat/l-aigua-teva-ciutat/el-teu-barri-ciutat/montcada-i-reixac",
+        "https://www.montcada.cat/el-municipi/guia-del-municipi/equipaments/casa-de-les-aigues.html",
+        "https://www.espaisrecobrats.cat/diposits-daigues-de-montcada-a-la-trinitat-nova-casa-de-laigua-de-la-trinitat-nova/",
+        "https://laveu.cat/actualitat/territori/latl-desdoblara-la-canonada-que-subministra-aigua-a-montcada-i-reixac-per-reparar-les-fuites/"
+      ],
+      "display_status": "grey",
+      "hide_connections": true,
+      "review_note": "Verify whether the mapped tank exists, its coordinates and whether it has any relevant Barcelona connection."
     }
   },
   {

@@ -1,9 +1,9 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210x';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-research-update';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210x';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210x';
-import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261210x';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-research-update';
+import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261210-research-update';
 export function installScalePanel(){
 
 (()=>{
@@ -135,7 +135,7 @@ addNodes(S[1],layerNodes('surface'));if(supplyNote)S[1].append(supplyNote);
 const production=ordered(['Sant Joan Despí','Ter — Cardedeu','Llobregat — Abrera','Llobregat desalination','Tordera desalination','ETAP Estrella','Besòs drinking water plant','La Llagosta','ETAP Cardener — Navès']);
 const prodLabels={'Sant Joan Despí':'ETAP Sant Joan Despí','Ter — Cardedeu':'ETAP Ter — Cardedeu','Llobregat — Abrera':'ETAP Llobregat — Abrera','Llobregat desalination':'ITAM Llobregat','Tordera desalination':'ITAM Tordera','Besòs drinking water plant':'ETAP Besòs','La Llagosta':'ETAP La Llagosta'};
 const resource=f=>f.kind==='Desalination'?'Mediterranean Sea':f.name==='Sant Joan Despí'?'Llobregat and groundwater':f.name==='Ter — Cardedeu'?'Ter':f.name==='Llobregat — Abrera'?'Llobregat':f.name.includes('Cardener')?'Cardener':'Groundwater';
-S[2].append(note("ETAP: Estació de Tractament d’Aigua Potable. ITAM: Instal·lació de Tractament d’Aigua Marina."),table(['Facility','Principal resource','2025 hm³'],production,f=>[prodLabels[f.name]||f.name,resource(f),number(f.volume_hm3,2)]),note('Production volumes cover the facilities’ full service areas, not necessarily Barcelona municipality. Cardener’s Barcelona-specific contribution remains unquantified.'));
+S[2].append(note("ETAP: Estació de Tractament d’Aigua Potable. ITAM: Instal·lació de Tractament d’Aigua Marina."),table(['Facility','Principal resource','2025 hm³'],production,f=>[prodLabels[f.name]||f.name,resource(f),number(f.volume_hm3,2)]),note('Production volumes cover the facilities’ full service areas, not necessarily Barcelona municipality. Cardener is retained as regional context; no direct Barcelona supply is reported. Grey Estrella is pending identity/commissioning review.'));
 addNodes(S[2],[...layerNodes('wellSupply'),...layerNodes('desal')]);
 const bulk=ordered(['Fontsanta','Trinitat','Fontsanta Cota 55','Trinitat Cota 70','Trinitat Cota 100','Trinitat Cota 200','Masquefa reservoir','Cota 250 reservoirs','Sant Quirze pumping station']);
 const local=ordered(['Relleu Cota 54','Esplugues Cota 100','Central Cornellà Cota 10','Montjuïc Cota 70','Finestrelles Cota 130','Finestrelles Cota 200','Sant Pere Màrtir Cota 300','Montcada reservoir','Santa Maria de Montcada reservoir','Cerdanyola reservoir','Besòs pumping station']);

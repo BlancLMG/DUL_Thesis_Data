@@ -150,7 +150,7 @@
       "origin": "ETAP Estrella",
       "destination": "Barcelona distribution network",
       "step": 2,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 2,
       "function_name": "Production & desalination"
     },
@@ -159,7 +159,7 @@
       "origin": "ETAP Estrella",
       "destination": "Baix Llobregat potable distribution network",
       "step": 2,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 2,
       "function_name": "Production & desalination"
     },
@@ -249,7 +249,7 @@
       "origin": "Pla de Barcelona & Delta groundwater well network",
       "destination": "ETAP Estrella",
       "step": 1,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 1,
       "function_name": "Natural water resources"
     },
@@ -321,7 +321,7 @@
       "origin": "EDAR / ERA Besòs (CSV combined entry)",
       "destination": "Besòs urban/industrial reclaimed water reuse",
       "step": 5,
-      "display_exclusion": null,
+      "display_exclusion": "Future/unverified reclamation; reference only",
       "function_step": 7,
       "function_name": "Regeneration & discharge"
     },
@@ -555,7 +555,7 @@
       "origin": "ETAP Estrella",
       "destination": "Metropolitan Cota 100 network",
       "step": 2,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 2,
       "function_name": "Production & desalination"
     },
@@ -1221,7 +1221,7 @@
       "origin": "Ter regional arterial network",
       "destination": "Santa Maria de Montcada reservoir",
       "step": 3,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 4,
       "function_name": "Local distribution"
     },
@@ -1230,7 +1230,7 @@
       "origin": "La Llagosta",
       "destination": "Santa Maria de Montcada reservoir",
       "step": 3,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 4,
       "function_name": "Local distribution"
     },
@@ -1239,7 +1239,7 @@
       "origin": "Santa Maria de Montcada reservoir",
       "destination": "Santa Maria de Montcada local distribution network",
       "step": 3,
-      "display_exclusion": null,
+      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 4,
       "function_name": "Local distribution"
     },
@@ -1269,6 +1269,42 @@
       "display_exclusion": null,
       "function_step": 7,
       "function_name": "Regeneration & discharge"
+    },
+    {
+      "id": "C139",
+      "origin": "Esplugues Cota 100",
+      "destination": "Finestrelles Cota 130",
+      "step": 3,
+      "display_exclusion": null,
+      "function_step": 4,
+      "function_name": "Local distribution"
+    },
+    {
+      "id": "C140",
+      "origin": "Esplugues Cota 100",
+      "destination": "Finestrelles Cota 200",
+      "step": 3,
+      "display_exclusion": null,
+      "function_step": 4,
+      "function_name": "Local distribution"
+    },
+    {
+      "id": "C141",
+      "origin": "Central Cornellà Cota 10",
+      "destination": "Barcelona distribution network",
+      "step": 3,
+      "display_exclusion": null,
+      "function_step": 4,
+      "function_name": "Local distribution"
+    },
+    {
+      "id": "C142",
+      "origin": "Relleu Cota 54",
+      "destination": "Barcelona distribution network",
+      "step": 3,
+      "display_exclusion": null,
+      "function_step": 4,
+      "function_name": "Local distribution"
     }
   ],
   "function_stages": [

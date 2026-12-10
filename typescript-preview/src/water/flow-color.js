@@ -11,4 +11,5 @@ export function flowColor(value){
  const a=parseInt(FLOW_COLORS[i].slice(1),16),b=parseInt(FLOW_COLORS[i+1].slice(1),16);
  return '#'+[16,8,0].map(k=>Math.round(((a>>k)&255)*(1-t)+((b>>k)&255)*t).toString(16).padStart(2,'0')).join('');
 }
-export function annualThroughput(f){return f.year===2025&&Number.isFinite(f.volume_hm3)&&f.volume_hm3>=0?f.volume_hm3:null}
+export const CONTEXT_COLOR='#929aa2';
+export function annualThroughput(f){const proxy=f.research_update_20261210?.display_flow_proxy_hm3_year;if(Number.isFinite(proxy)&&proxy>=0)return proxy;return f.year===2025&&Number.isFinite(f.volume_hm3)&&f.volume_hm3>=0?f.volume_hm3:null}
