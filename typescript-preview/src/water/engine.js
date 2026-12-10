@@ -563,7 +563,7 @@ if(CONNECTION_ROUTES_VISIBLE)requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}
 window.__waterViewChanged=updatePipes;
-const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');routeStatus.textContent='Every recorded connection with locatable endpoints is drawn: mapped river/road geometry where it exists, otherwise a straight line.';groupsEl.before(routeStatus);
+const routeStatus=document.createElement('small');routeStatus.style.display='block';routeStatus.style.margin='6px 0';routeStatus.setAttribute('role','status');let _rs;routeStatus.textContent='Selected connections animation is illustrative and does not represent mapped water network.';groupsEl.before(routeStatus);
 let routingBusy=false;const completed=new Set(routes.filter(r=>r.marine||r.schematic));const failed=new Set();
 async function roadGeometry(r){
  const way=r.coords.map(p=>p.map(x=>x.toFixed(6)).join(',')).join(';');
@@ -586,9 +586,9 @@ async function loadRoads(){
     try{const id=rid(r);let coords=rcache[id];if(!coords){coords=await roadGeometry(r);rcache[id]=coords.map(c=>[+c[0].toFixed(5),+c[1].toFixed(5)]);rcDirty=true;rcSave()}
       buildPipe({...r,coords});completed.add(r);flushPipes()}
     catch(e){failed.add(r);console.warn('Street route unavailable',r.key,e)}
-    finally{inflight.delete(r);done++;routeStatus.textContent='Loading mapped streets… '+Math.min(done,total)+'/'+total}}};
-  try{routeStatus.textContent='Loading mapped streets…';await Promise.all([worker(),worker(),worker(),worker()])}
-  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;routeStatus.textContent=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected connections: ICGC river sections and OSM road proxies. River gaps remain unmapped; purple = unknown annual quantity. Animation is illustrative.';retryRoads.hidden=!n;
+    finally{inflight.delete(r);done++;_rs='Loading mapped streets… '+Math.min(done,total)+'/'+total}}};
+  try{_rs='Loading mapped streets…';await Promise.all([worker(),worker(),worker(),worker()])}
+  finally{routingBusy=false;flushPipes(true);const n=routes.filter(r=>failed.has(r)&&active(r.key)).length;_rs=n?n+' road route(s) unavailable. Use Retry to reload.':'Selected connections: ICGC river sections and OSM road proxies. River gaps remain unmapped; purple = unknown annual quantity. Animation is illustrative.';retryRoads.hidden=true;
     if(routes.some(eligible))loadRoads()}
 }
 const retryRoads=document.createElement('button');retryRoads.textContent='Retry road routes';retryRoads.hidden=true;routeStatus.after(retryRoads);retryRoads.onclick=()=>{failed.clear();loadRoads()};
