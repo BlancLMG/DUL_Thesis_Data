@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210x';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210z';
 import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-capacity-labels';
 import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261210-research-update';
 export function installScalePanel(){
@@ -71,7 +71,7 @@ function setScale(n){
 }
 // the three view buttons also zoom smoothly instead of jumping
 ['territory-home','facility-overview','facility-city'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{animNext=true},true)});
-const STAGE_LAYERS={1:['surface','wellSupply','wells','temporary'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply','domestic','loss','leak'],4:['waste'],5:['reuse','discharge']};
+const STAGE_LAYERS={1:['surface','wellSupply'],2:['surface','wellSupply','desal','supply'],3:['supply','surface','wellSupply','domestic','loss','leak'],4:['waste'],5:['reuse','discharge']};
 function build(){
 const board=document.getElementById('waterboard');
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};

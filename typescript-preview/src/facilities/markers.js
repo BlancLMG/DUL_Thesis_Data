@@ -2,7 +2,7 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210x';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210z';
 
 import { flowColor, annualThroughput, INACTIVE_COLOR, UNKNOWN_COLOR, CONTEXT_COLOR } from '../water/flow-color.js?v=20261210-research-update';
 
@@ -89,7 +89,7 @@ const SPREAD_Z=11;
 function clusterPass(){
   const shifts=[],zoomNow=map.getZoom(),sv=!!window.__isSpreadView&&window.__isSpreadView(),sz=sv?26:Math.round(Math.max(26,Math.min(44,44-18*(zoomNow-9.5)/1.5))),spreadMode=sv||zoomNow>=SPREAD_Z;
   CL_THR=sz+2;CL_LO=Math.round(sz*.6);applySize(sz);
-  const vis=entries.filter(x=>x.e.style.display!=='none'),n=vis.length;
+  const allVis=entries.filter(x=>x.e.style.display!=='none'),rv=cameraState.view==='territory'?allVis.filter(x=>x.f.kind==='Reservoir'):[],vis=rv.length?allVis.filter(x=>!rv.includes(x)):allVis,n=vis.length;
   const P=vis.map(x=>{const p=map.project(x.f.coordinates);return[p.x,p.y]});
   const thr=(map.getZoom()>=14.5||spreadMode)?0:CL_THR,par=vis.map((_,i)=>i),find=i=>par[i]===i?i:(par[i]=find(par[i])),nn=new Array(n).fill(1e9);
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<nn[i])nn[i]=d;if(d<nn[j])nn[j]=d;if(d<thr)par[find(i)]=find(j)}
@@ -127,6 +127,14 @@ function clusterPass(){
       if(dist>4){const ux=dx/dist,uy=dy/dist,ex=Q[i][0]-ux*sz*.5,ey=Q[i][1]-uy*sz*.5;lead+='<line x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+siteColor(siteGroups.get(vis[i].f.coordinates.join(','))||[vis[i].f])+'" stroke-width="1.2"/><circle cx="'+P[i][0].toFixed(1)+'" cy="'+P[i][1].toFixed(1)+'" r="2.4" fill="'+siteColor(siteGroups.get(vis[i].f.coordinates.join(','))||[vis[i].f])+'" stroke="#fff" stroke-width="1"/>'}
     }
   }
+  if(rv.length){// basin scale: every reservoir stays an individual icon, set slightly aside with a leader to its exact spot
+    const PR=rv.map(x=>{const p=map.project(x.f.coordinates);return[p.x,p.y]}),QR=relax(PR,sz+20);
+    rv.forEach((x,i)=>{const img=x.e.querySelector('img'),lb=x.e.querySelector('.reservoir-label'),dx=QR[i][0]-PR[i][0],dy=QR[i][1]-PR[i][1],dist=Math.hypot(dx,dy);
+      img.style.opacity='';x.e.style.pointerEvents='';if(lb)lb.style.opacity='';
+      const tr=dist>.5?'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)':'';img.style.transform=tr;if(lb)lb.style.transform=tr;
+      if(dist>.5){const q=map.unproject([QR[i][0],QR[i][1]]);shifts.push({k:x.f.coordinates.join(','),d:[q.lng,q.lat]})}
+      if(dist>4){const ux=dx/dist,uy=dy/dist,ex=QR[i][0]-ux*sz*.5,ey=QR[i][1]-uy*sz*.5,col=siteColor(siteGroups.get(x.f.coordinates.join(','))||[x.f]);
+        lead+='<line x1="'+PR[i][0].toFixed(1)+'" y1="'+PR[i][1].toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="1.2"/><circle cx="'+PR[i][0].toFixed(1)+'" cy="'+PR[i][1].toFixed(1)+'" r="2.4" fill="'+col+'" stroke="#fff" stroke-width="1"/>'}})}
   leadSvg.innerHTML=lead;
   if(window.__setSiteShifts)window.__setSiteShifts(shifts);
 }
