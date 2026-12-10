@@ -1,8 +1,8 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-research-update';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210x';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-research-update';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-adopted-research';
 import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261210-research-update';
 export function installScalePanel(){
 
@@ -115,6 +115,7 @@ const gwNote=scopeNotes.find(p=>/Groundwater supply refers/.test(p.textContent))
 const S=Object.fromEntries(Array.from({length:7},(_,i)=>[i+1,document.createElement('div')]));
 const note=t=>{const p=document.createElement('p');p.className='scope-note cycle-note';p.textContent=t;return p};
 const number=(v,d=0)=>v==null?'Unknown':Number(v).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+const annualLabel=f=>{const a=f.adopted_research_20261210;if(a?.volume_range_hm3)return '≈ '+a.volume_range_hm3.join('–');return (a?.volume_basis?'≈ ':'')+number(f.volume_hm3,2)};
 function dataTable(headers,records){
   const wrap=document.createElement('div');wrap.className='cycle-table-wrap';
   const table=document.createElement('table');table.className='cycle-table';
@@ -126,7 +127,7 @@ function dataTable(headers,records){
   }
   wrap.append(table);return wrap;
 }
-const table=(headers,items,fn)=>{const wrap=document.createElement('div');const yes=items.filter(studyIncluded),other=items.filter(f=>!studyIncluded(f));const make=rs=>dataTable([...headers,'Evidence year'],rs.map(f=>({f,cells:[...fn(f).map((v,i)=>studyClass(f)==='Active in 2025 — quantity unknown'&&/capacity|hm³|m³/i.test(headers[i])?'Unknown':v),studyClass(f)]})));if(yes.length)wrap.append(make(yes));if(other.length){const d=document.createElement('details');d.className='study-context';const s=document.createElement('summary');s.textContent='Reference only — not confirmed for 2025 ('+other.length+')';d.append(s,make(other));wrap.append(d)}return wrap};
+const table=(headers,items,fn)=>{const wrap=document.createElement('div');const yes=items.filter(studyIncluded),other=items.filter(f=>!studyIncluded(f));const make=rs=>dataTable([...headers,'Evidence year'],rs.map(f=>({f,cells:[...fn(f).map((v,i)=>studyClass(f)==='Active in 2025 — quantity unknown'&&/2025 hm³/i.test(headers[i])?'Unknown':v),studyClass(f)]})));if(yes.length)wrap.append(make(yes));if(other.length){const d=document.createElement('details');d.className='study-context';const s=document.createElement('summary');s.textContent='Reference only — not confirmed for 2025 ('+other.length+')';d.append(s,make(other));wrap.append(d)}return wrap};
 const simple=(headers,rows)=>dataTable(headers,rows.map(cells=>({cells})));
 const ordered=names=>names.map(n=>FD.find(f=>f.name===n)).filter(Boolean);
 const basins=f=>/Sau|Susqueda|Pasteral/.test(f.name)?'Ter':/Baells/.test(f.name)?'Llobregat':'Cardener';
@@ -135,7 +136,7 @@ addNodes(S[1],layerNodes('surface'));if(supplyNote)S[1].append(supplyNote);
 const production=ordered(['Sant Joan Despí','Ter — Cardedeu','Llobregat — Abrera','Llobregat desalination','Tordera desalination','ETAP Estrella','Besòs drinking water plant','La Llagosta','ETAP Cardener — Navès']);
 const prodLabels={'Sant Joan Despí':'ETAP Sant Joan Despí','Ter — Cardedeu':'ETAP Ter — Cardedeu','Llobregat — Abrera':'ETAP Llobregat — Abrera','Llobregat desalination':'ITAM Llobregat','Tordera desalination':'ITAM Tordera','Besòs drinking water plant':'ETAP Besòs','La Llagosta':'ETAP La Llagosta'};
 const resource=f=>f.kind==='Desalination'?'Mediterranean Sea':f.name==='Sant Joan Despí'?'Llobregat and groundwater':f.name==='Ter — Cardedeu'?'Ter':f.name==='Llobregat — Abrera'?'Llobregat':f.name.includes('Cardener')?'Cardener':'Groundwater';
-S[2].append(note("ETAP: Estació de Tractament d’Aigua Potable. ITAM: Instal·lació de Tractament d’Aigua Marina."),table(['Facility','Principal resource','2025 hm³'],production,f=>[prodLabels[f.name]||f.name,resource(f),number(f.volume_hm3,2)]),note('Production volumes cover the facilities’ full service areas, not necessarily Barcelona municipality. Cardener is retained as regional context; no direct Barcelona supply is reported. Grey Estrella is pending identity/commissioning review.'));
+S[2].append(note("ETAP: Estació de Tractament d’Aigua Potable. ITAM: Instal·lació de Tractament d’Aigua Marina."),table(['Facility','Principal resource','2025 hm³'],production,f=>[prodLabels[f.name]||f.name,resource(f),annualLabel(f)]),note('Production volumes cover the facilities’ full service areas, not necessarily Barcelona municipality. Cardener is retained as regional context; no direct Barcelona supply is reported. Grey Estrella is pending identity/commissioning review.'));
 addNodes(S[2],[...layerNodes('wellSupply'),...layerNodes('desal')]);
 const bulk=ordered(['Fontsanta','Trinitat','Fontsanta Cota 55','Trinitat Cota 70','Trinitat Cota 100','Trinitat Cota 200','Masquefa reservoir','Cota 250 reservoirs','Sant Quirze pumping station']);
 const local=ordered(['Relleu Cota 54','Esplugues Cota 100','Central Cornellà Cota 10','Montjuïc Cota 70','Finestrelles Cota 130','Finestrelles Cota 200','Sant Pere Màrtir Cota 300','Montcada reservoir','Santa Maria de Montcada reservoir','Cerdanyola reservoir','Besòs pumping station']);
@@ -160,9 +161,9 @@ const hold=document.createElement('div');hold.id='hidden-layers';hold.hidden=tru
 hold.append(...NET.flatMap(layerNodes));if(cityCons)hold.append(cityCons);if(district)S[5].append(district);
 const nat=mini('Natural water in the city','5 layers');nat.append(...['rain','mist','runoff','subrun','infiltration'].flatMap(layerNodes));
 const gw=mini('Groundwater circulation','2025 + historical context');gw.append(...['leak','wells','munwell','temporary'].flatMap(layerNodes));const oldMetro=mini('2024 reference — excluded from 2025 totals','');oldMetro.classList.add('study-context');oldMetro.append(note('Metro groundwater extraction: 5.9 hm³/year (2024). Actual 2025 value unavailable.'));hold.append(...layerNodes('metro'));gw.append(oldMetro);if(gwNote)gw.append(gwNote);S[5].append(gw);
-addNodes(S[6],layerNodes('waste'));S[6].append(head('Wastewater treatment plants'),table(['Facility','2025 hm³'],byKind('Wastewater treatment'),f=>[f.name,number(f.volume_hm3,2)]),note('Facility treatment volumes cover their service areas, including water from outside Barcelona municipality.'));
+addNodes(S[6],layerNodes('waste'));S[6].append(head('Wastewater treatment plants'),table(['Facility','2025 hm³'],byKind('Wastewater treatment'),f=>[f.name,annualLabel(f)]),note('Facility treatment volumes cover their service areas, including water from outside Barcelona municipality.'));
 const br=document.createElement('div');br.className='branch';
-const rv=document.createElement('div');rv.append(head('Regeneration and environmental return'));addNodes(rv,layerNodes('reuse'));rv.append(table(['Facility','2025 hm³'],byKind('Water regeneration'),f=>[f.name,number(f.volume_hm3,2)]));
+const rv=document.createElement('div');rv.append(head('Regeneration and environmental return'));addNodes(rv,layerNodes('reuse'));rv.append(table(['Facility','2025 hm³'],byKind('Water regeneration'),f=>[f.name,annualLabel(f)]));
 const sea=document.createElement('div');sea.className='sea';sea.append(head('Marine discharge'));addNodes(sea,layerNodes('discharge'));
 const dis=mini('2026 discharge register · reference only',byKind('Registered discharge').length+'');dis.classList.add('study-context');dis.append(note('Five points have user-reported 2025 activity; specific permits and conflicting receiving-water assignments require verification. All ten remain reference records until point-level status is established.'),table(['Facility'],byKind('Registered discharge'),f=>[f.name]));sea.append(dis);
 br.append(rv,sea);const future=mini('Future / unverified infrastructure — excluded','');future.classList.add('study-context');future.append(note('ERA Montcada: reported 2028–2033 recharge and municipal/industrial reuse expansion. ERA Besòs: 2025 operational status unconfirmed. No future volume included.'));S[7].append(br,future,note('Registered discharge locations are authorisations, not evidence of actual discharge volumes. Regenerated water may be reused or returned to the environment.'),nat);

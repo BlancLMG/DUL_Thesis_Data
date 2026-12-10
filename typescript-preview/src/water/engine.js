@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261210-research-update';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261210x';
 import { flowColor } from './flow-color.js?v=20261210-research-update';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)

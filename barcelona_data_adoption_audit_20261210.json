@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-10",
+  "policy": "Prioritize supplied research; preserve old values; midpoint only for estimated display; do not use storage/capacity as measured annual quantity.",
+  "changes": [
+    {
+      "facility": "Tordera desalination",
+      "field": "volume_hm3",
+      "previous": 11.5,
+      "adopted": 19,
+      "basis": "Midpoint of supplied approximate 2025 range; not a measured total"
+    },
+    {
+      "facility": "Llobregat desalination",
+      "field": "volume_hm3",
+      "previous": 47.902588,
+      "adopted": 54,
+      "basis": "Midpoint of supplied approximate 2025 range; not a measured total"
+    },
+    {
+      "facility": "Gavà-Viladecans",
+      "field": "volume_hm3",
+      "previous": 14.817937,
+      "adopted": 14.25,
+      "basis": "Supplied approximate 2025 treatment volume"
+    },
+    {
+      "facility": "Begues",
+      "field": "volume_hm3",
+      "previous": 0.402764,
+      "adopted": 0.25,
+      "basis": "Midpoint of supplied typical annual range; 2025-specific total unconfirmed"
+    },
+    {
+      "facility": "Sant Feliu de Llobregat",
+      "field": "volume_hm3",
+      "previous": 17.146079,
+      "adopted": 20,
+      "basis": "Supplied approximate 2025 treatment volume"
+    },
+    {
+      "facility": "ETAP Estrella",
+      "field": "volume_hm3",
+      "previous": 2.81,
+      "adopted": null,
+      "basis": "New facility reportedly under construction in 2025; legacy 2.81 hm³ may belong to a different plant"
+    },
+    {
+      "facility": "ETAP Estrella",
+      "field": "volume_source_reference",
+      "previous": "Annual production/treatment; full service area",
+      "adopted": "2025 throughput not established for new facility",
+      "basis": "Identity and commissioning review"
+    },
+    {
+      "facility": "Besòs drinking water plant",
+      "field": "volume_hm3",
+      "previous": 2.47,
+      "adopted": null,
+      "basis": "No individually published 2025 output established in supplied research; 300 L/s is capacity, not actual annual flow"
+    },
+    {
+      "facility": "Besòs drinking water plant",
+      "field": "volume_source_reference",
+      "previous": "Annual production/treatment; full service area",
+      "adopted": "2025 individual production unknown; pre-expansion rated capacity 300 L/s",
+      "basis": "Keep 2026 expansion separate"
+    },
+    {
+      "facility": "La Llagosta",
+      "field": "volume_hm3",
+      "previous": 1.6,
+      "adopted": null,
+      "basis": "Supplied research does not establish a separate 2025 output; temporary colour proxy retained"
+    },
+    {
+      "facility": "La Llagosta",
+      "field": "volume_source_reference",
+      "previous": "Annual production/treatment; full service area",
+      "adopted": "2025 actual production unknown; 4.41504 hm³/year annualised rated-capacity display proxy",
+      "basis": "Drought support facility"
+    },
+    {
+      "facility": "Pantà de Sant Ponç",
+      "field": "reservoir_capacity_hm3",
+      "previous": 24.41,
+      "adopted": 24.49,
+      "basis": "Supplied ACA capacity reference"
+    },
+    {
+      "facility": "Trinitat Cota 70",
+      "field": "storage_capacity_m3",
+      "previous": 35125,
+      "adopted": 36000,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Central Cornellà Cota 10",
+      "field": "storage_capacity_m3",
+      "previous": 12120,
+      "adopted": 15000,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Finestrelles Cota 200",
+      "field": "storage_capacity_m3",
+      "previous": null,
+      "adopted": 7000,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Llobregat — Abrera",
+      "field": "storage_capacity_m3",
+      "previous": null,
+      "adopted": 213000,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Ter — Cardedeu",
+      "field": "storage_capacity_m3",
+      "previous": null,
+      "adopted": 557664,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Tordera desalination",
+      "field": "storage_capacity_m3",
+      "previous": null,
+      "adopted": 20000,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Llobregat desalination",
+      "field": "storage_capacity_m3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "Supplied technical storage capacity; not annual flow"
+    },
+    {
+      "facility": "Trinitat Cota 100",
+      "field": "storage_capacity_m3",
+      "previous": 35700,
+      "adopted": 36000,
+      "basis": "Supplied Trinitat complex nominal capacity; prior 35,700 retained in audit"
+    },
+    {
+      "facility": "Gavà-Viladecans",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied service-area research reports no Barcelona city wastewater"
+    },
+    {
+      "facility": "Begues",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied service-area research reports no Barcelona city wastewater"
+    },
+    {
+      "facility": "Sant Feliu de Llobregat",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied service-area research reports no Barcelona city wastewater"
+    },
+    {
+      "facility": "Montcada i Reixac",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied service-area research reports no Barcelona city wastewater"
+    },
+    {
+      "facility": "ETAP Cardener — Navès",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied report of no direct Barcelona city supply; total throughput separate"
+    },
+    {
+      "facility": "Masquefa reservoir",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied report of no direct Barcelona city supply; total throughput separate"
+    },
+    {
+      "facility": "Cota 250 reservoirs",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied report of no direct Barcelona city supply; total throughput separate"
+    },
+    {
+      "facility": "Santa Maria de Montcada reservoir",
+      "field": "barcelona_only_hm3",
+      "previous": null,
+      "adopted": 0,
+      "basis": "User-supplied report of no direct Barcelona city supply; total throughput separate"
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_treatment_m3_s": 5.3
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Ter — Cardedeu",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_treatment_m3_s": 8,
+        "reported_raw_intake_hm3": 98.8181
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Llobregat — Abrera",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_treatment_m3_s": 3.2,
+        "reported_edr_hm3": 29.384457
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "ETAP Cardener — Navès",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "reported_raw_intake_hm3": 5.774721
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "La Llagosta",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_l_s": 140
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Besòs drinking water plant",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_2025_l_s": 300,
+        "future_2026_l_s": [
+          800,
+          1000
+        ],
+        "future_2026_potential_hm3_year": [
+          19,
+          25
+        ]
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Tordera desalination",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_hm3_year": 20
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Llobregat desalination",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_hm3_year": 60
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Baix Llobregat",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_m3_day": 420000
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "Besòs",
+      "field": "adopted_technical_specs",
+      "previous": null,
+      "adopted": {
+        "rated_m3_day": 525000
+      },
+      "basis": "Supplied rated specifications and raw intake, distinct from annual output"
+    },
+    {
+      "facility": "ERA Gavà-Viladecans",
+      "field": "reported_typical_reuse_hm3_year",
+      "previous": null,
+      "adopted": 3,
+      "basis": "Supplied approximate typical annual reuse, not explicitly measured 2025; retain existing 2025 ACA figure or unknown"
+    },
+    {
+      "facility": "ERA Montcada i Reixac",
+      "field": "reported_typical_reuse_hm3_year",
+      "previous": null,
+      "adopted": 1,
+      "basis": "Supplied approximate typical annual reuse, not explicitly measured 2025; retain existing 2025 ACA figure or unknown"
+    }
+  ],
+  "route_changes": [
+    {
+      "id": "C017",
+      "previous": {
+        "connection_id": "C017",
+        "origin": "Llobregat desalination",
+        "destination": "Fontsanta",
+        "water_type": "Drinking water",
+        "transport_method": "",
+        "annual_quantity_hm3": "",
+        "quantity_year": "",
+        "quantity_scope": "",
+        "relationship_status": "documented_2023_topology",
+        "source_dataset": "Viladecans drought emergency plan (September 2023), p. 13, hydraulic schematic",
+        "source_reference": "Viladecans drought emergency plan (September 2023), p. 13, hydraulic schematic",
+        "source_statement": "Connection shown in hydraulic schematic",
+        "origin_longitude": "2.1342235",
+        "origin_latitude": "41.306637",
+        "destination_longitude": "2.068649",
+        "destination_latitude": "41.3707374",
+        "visual_origin_longitude": "2.1342235",
+        "visual_origin_latitude": "41.306637",
+        "visual_destination_longitude": "2.068649",
+        "visual_destination_latitude": "41.3707374",
+        "geometry_status": "actual_alignment_unknown",
+        "map_status": "schematic_endpoint_link",
+        "layer": "desal",
+        "notes": "Topology documented in 2023; actual 2025 direction and amount not measured. Research update 2026-12-10 (user supplied): Reported all output to Fontsanta; conflicting plant production values (47.902588 versus 50–58 hm³) require verification before assigning route quantity.",
+        "directionality": "one_way_reported",
+        "reference_year": "2023",
+        "record_status": "active"
+      },
+      "adopted": {
+        "connection_id": "C017",
+        "origin": "Llobregat desalination",
+        "destination": "Fontsanta",
+        "water_type": "Drinking water",
+        "transport_method": "",
+        "annual_quantity_hm3": "54",
+        "quantity_year": "2025",
+        "quantity_scope": "Estimated entire plant output to Fontsanta, assuming reported 100% transfer; supplied range 50–58 hm³/year",
+        "relationship_status": "user_reported_2025_quantity_pending_verification",
+        "source_dataset": "Viladecans drought emergency plan (September 2023), p. 13, hydraulic schematic",
+        "source_reference": "https://www.atl.cat/es/desalinizadora-del-llobregat_2458 ; https://www.atl.cat/ca/7981 ; https://www.atl.cat/es/estacion-distribuidora-de-fontsanta_3537 ; https://www.gencat.cat/especial/prat/eng/funciona.htm",
+        "source_statement": "User reports all output pumped to Fontsanta via 12 km pipe; approximate 2025 production 50–58 hm³; midpoint 54 used for display.",
+        "origin_longitude": "2.1342235",
+        "origin_latitude": "41.306637",
+        "destination_longitude": "2.068649",
+        "destination_latitude": "41.3707374",
+        "visual_origin_longitude": "2.1342235",
+        "visual_origin_latitude": "41.306637",
+        "visual_destination_longitude": "2.068649",
+        "visual_destination_latitude": "41.3707374",
+        "geometry_status": "actual_alignment_unknown",
+        "map_status": "schematic_endpoint_link",
+        "layer": "desal",
+        "notes": "Adopted at user request; approximate 50–58 hm³/year, midpoint 54 for colour only. No measured route-specific total independently verified.",
+        "directionality": "one_way_reported",
+        "reference_year": "2023",
+        "record_status": "pending_verification"
+      }
+    }
+  ]
+}
