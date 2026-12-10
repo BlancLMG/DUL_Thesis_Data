@@ -267,3 +267,5 @@
 .facility-edge-arrow.fac-hl{opacity:1!important;filter:none!important;outline:2px solid #1056dd;border-radius:50%}
 @keyframes fachl{0%{box-shadow:0 0 0 0 rgba(16,86,221,.45)}100%{box-shadow:0 0 0 16px rgba(16,86,221,0)}}
 #landscape .ls-tank.sel rect{fill:#1056dd;stroke:#1056dd}#landscape .ls-tank.sel .ls-w{stroke:#fff}#landscape .ls-tank.sel .ls-n{font-weight:bold;fill:#1056dd}
+
+#storage-colour-legend{border-top:1px solid #dce5eb;margin-top:6px;padding-top:6px}#storage-colour-legend[hidden]{display:none!important}#storage-colour-legend small{font-size:9px;color:#647583}#storage-colour-legend .swatches>div span{font-size:9px}

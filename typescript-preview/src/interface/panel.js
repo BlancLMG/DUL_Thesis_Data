@@ -2,8 +2,8 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210z';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-capacity-labels';
-import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261210-research-update';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-storage-colours';
+import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
 export function installScalePanel(){
 
 (()=>{
@@ -90,8 +90,8 @@ function facList(kind,opt={}){
     const b=document.createElement('button');b.type='button';b.className='fac';
     const v=key(f);
     const val=v!=null?(opt.fmt?opt.fmt(v):fmt(v)):'';
-    let icon='';try{icon=facilityIcon(f,flowColor(annualThroughput(f)))}catch(e){}
-    b.innerHTML='<div class="fr"><span class="fi">'+icon+'</span><span class="fn"></span>'+(val?'<span class="fv">'+val+'</span>':'')+'</div>'+((opt.bars&&v!=null)?'<div class="fb"><i style="width:'+Math.max(2,100*(+v)/mx).toFixed(1)+'%;background:'+flowColor(annualThroughput(f))+'"></i></div>':'');
+    let icon='';try{icon=facilityIcon(f,facilityDisplayColor(f))}catch(e){}
+    b.innerHTML='<div class="fr"><span class="fi">'+icon+'</span><span class="fn"></span>'+(val?'<span class="fv">'+val+'</span>':'')+'</div>'+((opt.bars&&v!=null)?'<div class="fb"><i style="width:'+Math.max(2,100*(+v)/mx).toFixed(1)+'%;background:'+facilityDisplayColor(f)+'"></i></div>':'');
     b.querySelector('.fn').textContent=f.name+(f.coordinates?'':' · location pending');
     const svg=b.querySelector('.fi svg');if(svg){svg.setAttribute('width','18');svg.setAttribute('height','18')}
     b.onclick=()=>{const d=b.closest('.sinner').querySelector('.sdet');d.hidden=false;d.innerHTML=facilityContent(f)+connectionInfo(f)};
@@ -258,7 +258,7 @@ if(fs)host.after(fs);
     if(curInner&&cur)stEls[cur-1].querySelector('.sbody').append(curInner);
     cur=n;curInner=null;detail.textContent='';
     ring.querySelectorAll('.rn').forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.setAttribute('aria-pressed',i+1===n?'true':'false')});
-    board.classList.toggle('has-stage',!!n);
+    board.classList.toggle('has-stage',!!n);const storageLegend=document.getElementById('storage-colour-legend');if(storageLegend)storageLegend.hidden=n!==3;
     if(n){const[,t,sc,desc]=STAGES[n-1];mid.textContent=sc;
       const hd=$('<div class="dh"><h3>'+n+'. '+t+'</h3><span class="stag">'+sc+'</span></div>');const ds=$('<p class="ddesc">'+desc+'</p>');
       curInner=inners[n-1];detail.append(hd,ds,curInner);detail.hidden=false}
