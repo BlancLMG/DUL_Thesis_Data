@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { initial, style, status, fitCurrentView } from './camera.js?v=20261210z';
+import { initial, style, status, fitCurrentView } from './camera.js?v=20261211a';
 import { installFacilities } from '../facilities/markers.js?v=20261210-storage-colours';
 import { installWater } from '../water/engine.js?v=20261210-adopted-research';
 export function startMap(){

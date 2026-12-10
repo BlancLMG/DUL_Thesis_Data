@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210z';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211a';
 import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-storage-colours';
 import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
 export function installScalePanel(){

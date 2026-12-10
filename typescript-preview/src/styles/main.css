@@ -13,7 +13,7 @@
 .facility-edge-arrow{position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid #a9bfd5;background:#fff;box-shadow:0 2px 8px #183a5426;display:grid;place-items:center;pointer-events:auto;color:#1056dd;cursor:pointer;transform:translate(-50%,-50%)}
 .facility-edge-arrow[hidden]{display:none}.facility-edge-arrow:hover,.facility-edge-arrow:focus-visible{background:#e8f3ff;outline:2px solid #1056dd}
 .facility-edge-arrow svg{width:24px;height:24px;pointer-events:none}
-#facility-priority-popup{position:fixed;z-index:10000;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:white;border:1px solid #b7c8d7;border-radius:12px;padding:18px 20px;box-shadow:0 12px 45px #102f5066;font:13px/1.5 Arial,sans-serif;color:#202b36;pointer-events:auto}
+#facility-priority-popup{position:fixed;z-index:10000;width:min(340px,calc(100vw - 24px));max-height:min(58vh,calc(100vh - 160px));overflow:auto;background:white;border:1px solid #b7c8d7;border-radius:12px;padding:18px 20px;box-shadow:0 12px 45px #102f5066;font:13px/1.5 Arial,sans-serif;color:#202b36;pointer-events:auto}
 #facility-priority-popup[hidden]{display:none}#facility-priority-popup .facility-close{float:right;width:28px;height:28px;font-size:19px;margin-left:10px}#facility-priority-popup .facility-popup strong{font-size:17px}#facility-priority-popup a{color:#1056dd;overflow-wrap:anywhere}
 
 

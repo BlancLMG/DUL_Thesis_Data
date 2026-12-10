@@ -1,4 +1,4 @@
-import { facilityData } from '../data/loader.js?v=20261210z';
+import { facilityData } from '../data/loader.js?v=20261211a';
 // Barcelona landscape section: distribution tanks by position (distance from the sea) and height (cota, m above sea level).
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const tanks=facilityData.filter(f=>f.kind==='Distribution reservoir'&&f.coordinates).map(f=>{const m=/cota\s*(\d+)/i.exec(f.name);return{f,name:f.name,h:m?+m[1]:null,cap:f.storage_capacity_m3||null,alta:/ATL/.test(f.network||'')||/Xarxa en Alta|ATL/.test(f.location_source_note||'')||false}});

@@ -2,7 +2,7 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210z';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211a';
 
 import { flowColor, annualThroughput, INACTIVE_COLOR, UNKNOWN_COLOR, CONTEXT_COLOR, distributionStorage, storageColor, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
 
@@ -25,7 +25,7 @@ function recMatch(r){if(!focusN)return true;if(focusN===3)return r.kind==='Distr
 window.__layerFocus=n=>{focusN=n||0;applyFocus()};
 function close(){clearTimeout(timer);popup.hidden=true;pinned=false;selected=null;window.dispatchEvent(new CustomEvent('facility-selected',{detail:[]}))}
 function hideLater(){clearTimeout(timer);if(!pinned)timer=setTimeout(close,300)}
-function show(f,anchor,pin=false){clearTimeout(timer);if(pinned&&!pin&&selected!==f)return;if(pin&&pinned&&selected===f){close();return}pinned=pin||pinned;selected=f;window.dispatchEvent(new CustomEvent('facility-selected',{detail:(siteGroups.get(f.coordinates.join(','))||[f]).map(r=>r.name)}));popup.innerHTML='<button class="facility-close" type="button" aria-label="Close facility information">×</button>'+ (siteGroups.get(f.coordinates.join(','))||[f]).map(r=>facilityContent(r)+connectionInfo(r)).join('<hr>');popup.querySelector('button').onclick=close;popup.hidden=false;const r=anchor.getBoundingClientRect(),w=popup.offsetWidth,h=popup.offsetHeight;let x=r.right+12;if(x+w>innerWidth-12)x=r.left-w-12;popup.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+'px';popup.style.top=Math.max(12,Math.min(innerHeight-h-12,r.top+r.height/2-h/2))+'px'}
+function show(f,anchor,pin=false){clearTimeout(timer);if(pinned&&!pin&&selected!==f)return;if(pin&&pinned&&selected===f){close();return}pinned=pin||pinned;selected=f;window.dispatchEvent(new CustomEvent('facility-selected',{detail:(siteGroups.get(f.coordinates.join(','))||[f]).map(r=>r.name)}));popup.innerHTML='<button class="facility-close" type="button" aria-label="Close facility information">×</button>'+ (siteGroups.get(f.coordinates.join(','))||[f]).map(r=>facilityContent(r)+connectionInfo(r)).join('<hr>');popup.querySelector('button').onclick=close;popup.hidden=false;const ls=document.getElementById('landscape'),lr=ls&&!ls.hidden?ls.getBoundingClientRect():null;popup.style.left='auto';popup.style.top='auto';popup.style.right='18px';popup.style.bottom=(lr?Math.round(innerHeight-lr.top+10):84)+'px'}
 popup.addEventListener('mouseenter',()=>clearTimeout(timer));popup.addEventListener('mouseleave',hideLater);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const siteGroups=new Map();for(const f of facilityData){if(!f.coordinates||!studyIncluded(f))continue;const k=f.coordinates.join(',');if(!siteGroups.has(k))siteGroups.set(k,[]);siteGroups.get(k).push(f)}
 function facilityZoom(f){
@@ -36,15 +36,15 @@ function facilityZoom(f){
 }
 function flyToFacility(f){
   close();const z=facilityZoom(f);
-  const after=()=>{const en=entries.find(x=>x.f===f);if(en&&en.e.style.display!=='none')show(f,en.e,true)};
-  if(window.__zoomTo&&window.__cityZoom&&window.__cityZoom()!=null)window.__zoomTo(f.coordinates,z,after);else{map.once('moveend',after);map.flyTo({center:f.coordinates,zoom:z,duration:1800,essential:true})}
+  const after=()=>{if(selected===f&&!popup.hidden)return;const en=entries.find(x=>x.f===f);show(f,(en&&en.e)||document.body,true)};
+  if(window.__zoomTo&&window.__cityZoom&&window.__cityZoom()!=null)window.__zoomTo(f.coordinates,z,after);else{const c=map.getCenter();if(Math.abs(map.getZoom()-z)<.02&&Math.hypot(c.lng-f.coordinates[0],c.lat-f.coordinates[1])<1e-4)after();else{map.once('moveend',after);map.flyTo({center:f.coordinates,zoom:z,duration:1800,essential:true})}}
 }
 const normS=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 window.__highlightFacility=name=>{for(const x of entries){x.e.classList.remove('fac-hl');x.arrow&&x.arrow.classList.remove('fac-hl')}
   if(!name)return false;const x=entries.find(x=>(siteGroups.get(x.f.coordinates.join(','))||[x.f]).some(r=>r.name===name));if(!x)return false;x.e.classList.add('fac-hl');x.arrow&&x.arrow.classList.add('fac-hl');return true};
 window.__flyToCoord=c=>{close();map.flyTo({center:c,zoom:Math.max(map.getZoom(),12.2),duration:1600,essential:true})};
 window.__searchFacilities=q=>{const t=normS(q).split(/\s+/).filter(Boolean);if(!t.length)return[];return facilityData.filter(f=>f.coordinates&&studyIncluded(f)&&t.every(w=>normS(f.name+' '+f.kind).includes(w))).sort((x,y)=>normS(x.name).startsWith(t[0])===normS(y.name).startsWith(t[0])?x.name.localeCompare(y.name):normS(x.name).startsWith(t[0])?-1:1).map(f=>({name:f.name,kind:f.kind,go:()=>flyToFacility(f)}))};
-function bind(el,f,fly){el.addEventListener('click',e=>{e.stopPropagation();fly?flyToFacility(f):show(f,el,true)})}
+function bind(el,f){el.addEventListener('click',e=>{e.stopPropagation();flyToFacility(f)})}
 document.getElementById('facility-overview').onclick=()=>{close();cameraState.view='territory';fitCurrentView(map);if(window.__flowRefit)window.__flowRefit()};
 document.getElementById('facility-city').onclick=()=>{close();cameraState.view='city';fitCurrentView(map);if(window.__flowRefit)window.__flowRefit()};document.getElementById('territory-home').onclick=document.getElementById('facility-overview').onclick;
 for(const records of siteGroups.values()){const f=records[0];const e=document.createElement('button');e.type='button';e.className='facility-doodle-marker';e.setAttribute('aria-label',records.map(r=>r.name+' — '+r.kind).join(' / '));e.style.cssText='width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;line-height:0;z-index:3;';const img=document.createElement('img');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(facilityIcon(f));img.alt='';img.draggable=false;img.style.cssText='display:block;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 0 1px white);';e.appendChild(img);if(f.kind==='Reservoir'){e.classList.add('reservoir-marker');const label=document.createElement('span');label.className='reservoir-label';label.textContent=f.name.replace(/^Pantà (de la |del |de )/,'');e.appendChild(label)}new maplibregl.Marker({element:e,anchor:'center',pitchAlignment:'viewport',rotationAlignment:'viewport'}).setLngLat(f.coordinates).addTo(map);
