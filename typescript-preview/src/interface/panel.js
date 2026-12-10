@@ -1,9 +1,9 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261209-throughput-colors';
-import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261209-throughput-colors';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210t';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261210t';
+import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210t';
+import { flowColor, annualThroughput } from '../water/flow-color.js?v=20261210t';
 export function installScalePanel(){
 
 (()=>{
@@ -241,7 +241,13 @@ if(fs)host.after(fs);
   const kids=[...board.children].filter(k=>k!==ring&&k!==info&&k!==legend&&k!==areaLegend);
   const cut=kids.findIndex(k=>k.classList&&k.classList.contains('actions'));
   intro.append(...kids.slice(0,cut>0?cut:0));
-  info.append(detail,intro,...kids.slice(cut>0?cut:0));
+  const sbox=document.createElement('div');sbox.id='fac-search';sbox.innerHTML='<input type="search" placeholder="Search a facility by name" aria-label="Search a facility by name" autocomplete="off"><ul hidden></ul>';
+  {const inp=sbox.querySelector('input'),ul=sbox.querySelector('ul');
+   const run=()=>{const r=(window.__searchFacilities?window.__searchFacilities(inp.value):[]);ul.innerHTML='';ul.hidden=!inp.value.trim();
+    if(!r.length){if(inp.value.trim()){const li=document.createElement('li');li.className='none';li.textContent='No facility found';ul.append(li)}return}
+    r.slice(0,12).forEach(x=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<b></b><small></small>';b.firstChild.textContent=x.name;b.lastChild.textContent=x.kind;b.onclick=()=>{x.go();ul.hidden=true};li.append(b);ul.append(li)})};
+   inp.addEventListener('input',run);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=ul.querySelector('button');if(b)b.click()}else if(e.key==='Escape'){inp.value='';run()}})}
+  info.append(sbox,detail,intro,...kids.slice(cut>0?cut:0));
   board.append(info);
   const inners=stEls.map(e=>e.querySelector('.sinner'));
   let cur=0,curInner=null;

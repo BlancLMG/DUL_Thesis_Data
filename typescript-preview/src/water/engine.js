@@ -1,15 +1,15 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261210';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261210';
-import { flowColor } from './flow-color.js?v=20261209-throughput-colors';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261210t';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261210t';
+import { flowColor } from './flow-color.js?v=20261210t';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
-const OSRM_ROUTES=await fetch(new URL('../data/water_osrm_routes.geojson?v=20261208-osrm',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='LineString'&&f.geometry.coordinates.length>1).map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('regional route geometry unavailable',e);return new Map()});
+const OSRM_ROUTES=await fetch(new URL('../data/water_osrm_routes.geojson?v=20261210t',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='LineString'&&f.geometry.coordinates.length>1).map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('regional route geometry unavailable',e);return new Map()});
 // Precomputed selections of ICGC watercourse edges, not a blanket river overlay.
-const BASIN_ROUTES=await fetch(new URL('../data/basin_river_connections.geojson?v=20261208-basinflow',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='MultiLineString').map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('Basin connection geometry unavailable',e);return new Map()});
-const STREETS=await fetch(new URL('../data/streets.json?v=20261210',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
+const BASIN_ROUTES=await fetch(new URL('../data/basin_river_connections.geojson?v=20261210t',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='MultiLineString').map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('Basin connection geometry unavailable',e);return new Map()});
+const STREETS=await fetch(new URL('../data/streets.json?v=20261210t',import.meta.url)).then(r=>r.json()).catch(e=>{console.warn('street graph',e);return null});
 const SAVE=new Set(['Avinguda','Passeig','Gran Via','Ronda','Rambla','Via','Carretera','Travessera']);
 
 // shortest path along the Barcelona street graph (used for the two wastewater collectors)
