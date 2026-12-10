@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211a';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211b';
 import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261210-storage-colours';
 import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
 export function installScalePanel(){
@@ -184,7 +184,7 @@ const wrap=document.createElement('div');wrap.id='scale-stages';
 wrap.append($('<div class="sc-intro">Following the water · five stages</div>'));
 const stEls=[];
 function applyLayers(n){
-  window.__cycleStep=n;
+  window.__cycleStep=n;window.dispatchEvent(new CustomEvent('cycle-step',{detail:n}));
   window.__waterView=ENGINE_STAGE[n]||1;
   const clr=document.getElementById('nowater');if(clr)clr.click();
   for(const k of (STAGE_LAYERS[n]||[])){const i=board.querySelector('input[data-key="'+k+'"]');if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}))}}

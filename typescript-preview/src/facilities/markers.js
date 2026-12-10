@@ -2,7 +2,7 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261210-adopted-research';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211a';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211b';
 
 import { flowColor, annualThroughput, INACTIVE_COLOR, UNKNOWN_COLOR, CONTEXT_COLOR, distributionStorage, storageColor, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
 

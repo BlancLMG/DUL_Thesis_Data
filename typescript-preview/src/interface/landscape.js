@@ -1,4 +1,4 @@
-import { facilityData } from '../data/loader.js?v=20261211a';
+import { facilityData } from '../data/loader.js?v=20261210-adopted-research';
 // Barcelona landscape section: distribution tanks by position (distance from the sea) and height (cota, m above sea level).
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const tanks=facilityData.filter(f=>f.kind==='Distribution reservoir'&&f.coordinates).map(f=>{const m=/cota\s*(\d+)/i.exec(f.name);return{f,name:f.name,h:m?+m[1]:null,cap:f.storage_capacity_m3||null,alta:/ATL/.test(f.network||'')||/Xarxa en Alta|ATL/.test(f.location_source_note||'')||false}});
@@ -47,3 +47,6 @@ el.addEventListener('click',e=>{const g=e.target.closest('.ls-tank');if(g)show(g
 el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.ls-tank')){e.preventDefault();show(e.target.closest('.ls-tank'),true)}});
 function toggle(v){const on=v==null?el.hidden:v;el.hidden=!on;btn.setAttribute('aria-expanded',on?'true':'false');btn.classList.toggle('on',on);if(!on){tip.hidden=true;el.querySelectorAll('.ls-tank.sel').forEach(n=>n.classList.remove('sel'));if(window.__highlightFacility)window.__highlightFacility(null)}}
 btn.onclick=()=>toggle();
+// the elevation section is offered only in the distribution and consumption step
+const syncBtn=()=>{const on=window.__cycleStep===3;btn.hidden=!on;if(!on)toggle(false)};
+btn.hidden=true;window.addEventListener('cycle-step',syncBtn);syncBtn();

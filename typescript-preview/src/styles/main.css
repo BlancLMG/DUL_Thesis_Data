@@ -269,3 +269,17 @@
 #landscape .ls-tank.sel rect{fill:#1056dd;stroke:#1056dd}#landscape .ls-tank.sel .ls-w{stroke:#fff}#landscape .ls-tank.sel .ls-n{font-weight:bold;fill:#1056dd}
 
 #storage-colour-legend{border-top:1px solid #dce5eb;margin-top:6px;padding-top:6px}#storage-colour-legend[hidden]{display:none!important}#storage-colour-legend small{font-size:9px;color:#647583}#storage-colour-legend .swatches>div span{font-size:9px}
+
+#landscape-toggle[hidden]{display:none!important}
+#tour-dim{position:fixed;z-index:20000;pointer-events:none;border-radius:12px;box-shadow:0 0 0 9999px rgba(29,43,54,.55)}
+#tour-block{position:fixed;inset:0;z-index:19999}
+#tour-card{position:fixed;z-index:20001;width:330px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:18px 20px 16px;background:#fff;border:1px solid #dce5eb;border-radius:12px;box-shadow:0 10px 36px rgba(16,47,80,.35);font:13px/1.5 Arial,sans-serif;color:#1d2b36}
+#tour-card h3{margin:0 0 6px;font-size:17px}#tour-card p{margin:0 0 14px;color:#44525f}
+#tour-card .row{display:flex;align-items:center;gap:10px}#tour-card .dots{display:flex;gap:5px;flex:1}
+#tour-card .dots i{width:7px;height:7px;border-radius:50%;border:1.3px solid #1056dd;display:block}#tour-card .dots i.on{background:#1056dd}
+#tour-card .skip{border:0;background:none;color:#6b7885;font:13px Arial,sans-serif;cursor:pointer;width:auto;height:auto}
+#tour-card .go{border:0;background:#1056dd;color:#fff;font:13px Arial,sans-serif;padding:8px 16px;border-radius:8px;cursor:pointer;width:auto;height:auto}
+#tour-card .arr{position:absolute;width:14px;height:14px;background:#fff;transform:rotate(45deg);border:1px solid #dce5eb}
+#tour-card.center{text-align:center;width:420px}#tour-card.center h3{font-size:22px;margin-bottom:10px}#tour-card.center .row{justify-content:center}
+#tour-replay{position:fixed;right:76px;bottom:22px;z-index:6;width:auto;height:auto;padding:7px 12px;font:12px Arial,sans-serif;color:#1d2b36;background:#fff;border:1px solid #cdd5dd;border-radius:8px;cursor:pointer}
+#tour-replay:hover{border-color:#1056dd;color:#1056dd}
