@@ -1,4 +1,4 @@
-import { facilityData } from '../data/loader.js?v=20261210w';
+import { facilityData } from '../data/loader.js?v=20261210x';
 // Barcelona landscape section: distribution tanks by position (distance from the sea) and height (cota, m above sea level).
 const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const tanks=facilityData.filter(f=>f.kind==='Distribution reservoir'&&f.coordinates).map(f=>{const m=/cota\s*(\d+)/i.exec(f.name);return{f,name:f.name,h:m?+m[1]:null,cap:f.storage_capacity_m3||null,alta:/ATL/.test(f.network||'')||/Xarxa en Alta|ATL/.test(f.location_source_note||'')||false}});
@@ -37,10 +37,13 @@ const tip=el.querySelector('.ls-tip'),byName=new Map(tanks.map(t=>[t.name,t]));
 const show=(g,fly)=>{const t=byName.get(g.dataset.n);if(!t)return;const f=t.f;
  tip.innerHTML='<b>'+esc(t.name)+'</b><br>'+(t.h!=null?t.h+' m cota':'height not recorded')+(t.cap?' · '+t.cap.toLocaleString('en')+' m³':' · capacity not recorded')+'<br><small>'+esc(f.role||'')+'</small>';
  const r=g.getBoundingClientRect(),p=el.getBoundingClientRect();tip.hidden=false;tip.style.left=Math.min(Math.max(8,r.left-p.left-60),p.width-230)+'px';tip.style.top=(r.top-p.top-tip.offsetHeight-8)+'px';
- if(fly&&window.__flyToCoord)window.__flyToCoord(f.coordinates)};
+ if(fly){const on=window.__highlightFacility?window.__highlightFacility(t.name):false;el.querySelectorAll('.ls-tank.sel').forEach(n=>n.classList.remove('sel'));g.classList.add('sel');
+  tip.innerHTML+=on?'':'<br><small>Not drawn as a marker on the map.</small>';if(window.__flyToCoord)window.__flyToCoord(f.coordinates)}};
+// map → section: only while the section is displayed
+window.addEventListener('facility-selected',e=>{if(el.hidden)return;const names=new Set(e.detail||[]);el.querySelectorAll('.ls-tank').forEach(n=>n.classList.toggle('sel',names.has(n.dataset.n)))});
 el.addEventListener('mouseover',e=>{const g=e.target.closest('.ls-tank');if(g)show(g,false)});
 el.addEventListener('mouseleave',()=>{tip.hidden=true});
 el.addEventListener('click',e=>{const g=e.target.closest('.ls-tank');if(g)show(g,true);else if(e.target.closest('.ls-x'))toggle(false)});
 el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.ls-tank')){e.preventDefault();show(e.target.closest('.ls-tank'),true)}});
-function toggle(v){const on=v==null?el.hidden:v;el.hidden=!on;btn.setAttribute('aria-expanded',on?'true':'false');btn.classList.toggle('on',on);if(!on)tip.hidden=true}
+function toggle(v){const on=v==null?el.hidden:v;el.hidden=!on;btn.setAttribute('aria-expanded',on?'true':'false');btn.classList.toggle('on',on);if(!on){tip.hidden=true;el.querySelectorAll('.ls-tank.sel').forEach(n=>n.classList.remove('sel'));if(window.__highlightFacility)window.__highlightFacility(null)}}
 btn.onclick=()=>toggle();
