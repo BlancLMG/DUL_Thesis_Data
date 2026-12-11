@@ -184,13 +184,13 @@
         2.7666081,
         41.668515
       ],
-      "first_operational_date": "2003-07-01",
-      "source": "https://www.atl.cat/es/hace-22-a%C3%B1os-empezaba-una-nueva-etapa-para-la-gesti%C3%B3n-del-agua-en-catalu%C3%B1a_54701",
-      "notes": "Operator explicitly states start",
+      "first_operational_date": "2003-02-01",
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "notes": "Contemporary 2007 report explicitly dates first potable supply; supersedes later anniversary date.",
       "evidence_status": "operator",
       "capacity_history": [
         {
-          "from": "2003-07-01",
+          "from": "2003-02-01",
           "hm3_year": 10,
           "source": "https://www.atl.cat/es/hace-22-a%C3%B1os-empezaba-una-nueva-etapa-para-la-gesti%C3%B3n-del-agua-en-catalu%C3%B1a_54701"
         },
@@ -993,10 +993,10 @@
         ],
         null
       ],
-      "earliest_possible": "2003-07-01",
+      "earliest_possible": "2003-02-01",
       "operating_by": "2003",
       "status": "facility_link_inference",
-      "source": "https://www.atl.cat/es/hace-22-a%C3%B1os-empezaba-una-nueva-etapa-para-la-gesti%C3%B3n-del-agua-en-catalu%C3%B1a_54701",
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
       "note": "Original coastal desalination supply; modern arterial scope may differ."
     },
     {
@@ -2560,8 +2560,9 @@
       ],
       "earliest_possible": "2019-07-05",
       "status": "bounded",
-      "source": "https://www.atl.cat/ca/etap-del-cardener_22281",
-      "note": "Cannot predate plant; specific Masquefa connection date unresolved."
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "ATL 2023 report explicitly confirms service to municipal tanks and surplus to Masquefa; exact individual connection start unresolved, progressive from July 2019.",
+      "operating_by": "2023"
     },
     {
       "id": "C094",
@@ -2649,10 +2650,10 @@
           41.668515
         ]
       ],
-      "earliest_possible": "2003-07-01",
+      "earliest_possible": "2003-02-01",
       "operating_by": "2003",
       "status": "facility_link_inference",
-      "source": "https://www.atl.cat/es/hace-22-a%C3%B1os-empezaba-una-nueva-etapa-para-la-gesti%C3%B3n-del-agua-en-catalu%C3%B1a_54701",
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
       "note": "Original coastal desalination supply; modern arterial scope may differ."
     },
     {
@@ -3686,9 +3687,11 @@
         ],
         null
       ],
-      "status": "unknown",
+      "status": "bounded",
       "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
+      "note": "ATL 2023 report explicitly confirms service to municipal tanks and surplus to Masquefa; exact individual connection start unresolved, progressive from July 2019.",
+      "operating_by": "2023",
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50"
     },
     {
       "id": "C150",
@@ -3710,5 +3713,6 @@
       "first_operational_date": null,
       "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
     }
-  ]
+  ],
+  "historical_hydrology_file": "historical-hydrology.json"
 }
