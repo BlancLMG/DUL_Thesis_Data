@@ -3,7 +3,7 @@
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=20261211-compact-facility-popup';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=20261211b';
-import { flowColor } from './flow-color.js?v=20261210-research-update';
+import { flowColor } from './flow-color.js?v=20261211-all-reservoir-capacity';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES=await fetch(new URL('../data/water_osrm_routes.geojson?v=20261211b',import.meta.url)).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>new Map(j.features.filter(f=>f.geometry?.type==='LineString'&&f.geometry.coordinates.length>1).map(f=>[f.properties.connection_id,f.geometry.coordinates]))).catch(e=>{console.warn('regional route geometry unavailable',e);return new Map()});

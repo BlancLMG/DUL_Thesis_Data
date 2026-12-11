@@ -14,7 +14,7 @@ export function flowColor(value){
 export const CONTEXT_COLOR='#929aa2';
 export function annualThroughput(f){const proxy=f.research_update_20261210?.display_flow_proxy_hm3_year;if(Number.isFinite(proxy)&&proxy>=0)return proxy;return f.year===2025&&Number.isFinite(f.volume_hm3)&&f.volume_hm3>=0?f.volume_hm3:null}
 
-// A separate storage scale, in cubic metres, for distribution reservoirs only.
+// Separate capacity scales for natural dams (hm³) and distribution tanks (m³).
 export const STORAGE_STOPS=[0,10000,30000,70000,120000];
 export function distributionStorage(f){
  if(!['Distribution','Distribution reservoir'].includes(f.kind))return null;
@@ -28,8 +28,19 @@ export function storageColor(value){
  const t=(value-STORAGE_STOPS[i])/(STORAGE_STOPS[i+1]-STORAGE_STOPS[i]);
  return flowColor(FLOW_STOPS[i]+t*(FLOW_STOPS[i+1]-FLOW_STOPS[i]));
 }
+export const RESERVOIR_STORAGE_STOPS=[0,25,75,150,225];
+export function reservoirStorage(f){return f.kind==='Reservoir'&&Number.isFinite(f.reservoir_capacity_hm3)&&f.reservoir_capacity_hm3>=0?f.reservoir_capacity_hm3:null}
+export function reservoirStorageColor(value){
+ if(value==null||!Number.isFinite(value)||value<0)return UNKNOWN_COLOR;
+ if(value>=RESERVOIR_STORAGE_STOPS[4])return FLOW_COLORS[4];
+ let i=0;while(i<3&&value>RESERVOIR_STORAGE_STOPS[i+1])i++;
+ const t=(value-RESERVOIR_STORAGE_STOPS[i])/(RESERVOIR_STORAGE_STOPS[i+1]-RESERVOIR_STORAGE_STOPS[i]);
+ return flowColor(FLOW_STOPS[i]+t*(FLOW_STOPS[i+1]-FLOW_STOPS[i]));
+}
 export function facilityDisplayColor(f){
  if(f.research_update_20261210?.display_status==='grey')return CONTEXT_COLOR;
+ const reservoir=reservoirStorage(f);
+ if(reservoir!==null)return reservoirStorageColor(reservoir);
  const storage=distributionStorage(f);
  return storage!==null?storageColor(storage):flowColor(annualThroughput(f));
 }

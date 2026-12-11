@@ -2,8 +2,8 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261211-compact-facility-popup';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211b';
-import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=20261211-icon-hit';
-import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
+import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=20261211-all-reservoir-capacity';
+import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261211-all-reservoir-capacity';
 export function installScalePanel(){
 
 (()=>{
@@ -271,7 +271,7 @@ if(fs)host.after(fs);
     if(curInner&&cur)stEls[cur-1].querySelector('.sbody').append(curInner);
     cur=n;curInner=null;detail.textContent='';
     ring.querySelectorAll('.rn').forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.setAttribute('aria-pressed',i+1===n?'true':'false')});
-    board.classList.toggle('has-stage',!!n);const storageLegend=document.getElementById('storage-colour-legend');if(storageLegend)storageLegend.hidden=n!==3;
+    board.classList.toggle('has-stage',!!n);const storageLegend=document.getElementById('storage-colour-legend');if(storageLegend)storageLegend.hidden=n!==3;const naturalLegend=document.getElementById('natural-storage-colour-legend');if(naturalLegend)naturalLegend.hidden=n!==1;
     if(n)turnTo(n-1);
     if(n){const[,t,sc,desc]=STAGES[n-1];mid.textContent=sc;
       const hd=$('<div class="dh"><h3>'+n+'. '+t+'</h3><span class="stag">'+sc+'</span></div>');const ds=$('<p class="ddesc">'+desc+'</p>');
