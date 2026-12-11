@@ -222,7 +222,7 @@ function clusterPass(){
   const groups=new Map();for(let i=0;i<n;i++){const r=find(i);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(i)}
   let bi=0;
   for(const idx of groups.values()){
-    if(idx.length===1){const x=vis[idx[0]],img=x.e.querySelector('img');img.style.transform='';img.style.opacity='';img.style.pointerEvents='auto';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity='';continue}
+    if(idx.length===1){const x=vis[idx[0]],img=x.e.querySelector('img');img.style.transform='';img.style.opacity='';img.style.pointerEvents='auto';const lb=x.e.querySelector('.reservoir-label');if(lb){lb.style.opacity='';lb.style.transform=''}continue}
     const cx=idx.reduce((a,i)=>a+P[i][0],0)/idx.length,cy=idx.reduce((a,i)=>a+P[i][1],0)/idx.length;
     let msum=0;const items=[],kinds=new Set();
     for(const i of idx){
@@ -230,7 +230,7 @@ function clusterPass(){
       const img=x.e.querySelector('img'),dx=(cx-P[i][0])*(1-e),dy=(cy-P[i][1])*(1-e);
       if(Math.hypot(dx,dy)>.3){const q=map.unproject([P[i][0]+dx,P[i][1]+dy]);shifts.push({k:x.f.coordinates.join(','),d:[q.lng,q.lat]})}
       img.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+(.4+.6*e).toFixed(3)+')';img.style.opacity=Math.max(0,Math.min(1,(e-.05)/.85)).toFixed(2);
-      img.style.pointerEvents=e<.55?'none':'auto';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity=Math.max(0,(e-.6)/.4).toFixed(2);
+      img.style.pointerEvents=e<.55?'none':'auto';const lb=x.e.querySelector('.reservoir-label');if(lb){lb.style.transform='';lb.style.opacity=Math.max(0,(e-.6)/.4).toFixed(2)}
       for(const r of (siteGroups.get(x.f.coordinates.join(','))||[x.f])){items.push(r);kinds.add(r.kind)}
     }
     let md=1e9;for(let a=0;a<idx.length;a++)for(let c=a+1;c<idx.length;c++)md=Math.min(md,Math.hypot(P[idx[a]][0]-P[idx[c]][0],P[idx[a]][1]-P[idx[c]][1]));
@@ -257,7 +257,7 @@ function clusterPass(){
     const PR=rv.map(x=>{const p=map.project(x.f.coordinates);return[p.x,p.y]}),QR=relax(PR,sz+20);
     rv.forEach((x,i)=>{const img=x.e.querySelector('img'),lb=x.e.querySelector('.reservoir-label'),dx=QR[i][0]-PR[i][0],dy=QR[i][1]-PR[i][1],dist=Math.hypot(dx,dy);
       img.style.opacity='';img.style.pointerEvents='auto';if(lb)lb.style.opacity='';
-      const tr=dist>.5?'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)':'';img.style.transform=tr;if(lb)lb.style.transform=tr;
+      const tr=dist>.5?'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)':'';img.style.transform=tr;if(lb)lb.style.transform=(tr?tr+' ':'')+'translateX(-50%)';
       if(dist>.5){const q=map.unproject([QR[i][0],QR[i][1]]);shifts.push({k:x.f.coordinates.join(','),d:[q.lng,q.lat]})}
       if(dist>4){const ux=dx/dist,uy=dy/dist,ex=QR[i][0]-ux*sz*.5,ey=QR[i][1]-uy*sz*.5,col=siteColor(siteGroups.get(x.f.coordinates.join(','))||[x.f]);
         lead+='<line x1="'+PR[i][0].toFixed(1)+'" y1="'+PR[i][1].toFixed(1)+'" x2="'+ex.toFixed(1)+'" y2="'+ey.toFixed(1)+'" stroke="'+col+'" stroke-width="1.2"/><circle cx="'+PR[i][0].toFixed(1)+'" cy="'+PR[i][1].toFixed(1)+'" r="2.4" fill="'+col+'" stroke="#fff" stroke-width="1"/>'}})}

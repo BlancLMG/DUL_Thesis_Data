@@ -2,7 +2,7 @@
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261211-compact-facility-popup';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211b';
-import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=20261211-all-reservoir-capacity';
+import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=20261211-label-follow';
 import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261211-all-reservoir-capacity';
 export function installScalePanel(){
 

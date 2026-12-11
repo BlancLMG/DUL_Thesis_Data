@@ -288,3 +288,5 @@
 .facility-doodle-marker img{pointer-events:auto}
 .facility-doodle-marker:hover{outline:none!important}
 .facility-doodle-marker img:hover{outline:1px dashed #6ea8f9;outline-offset:2px;border-radius:50%!important}
+
+.reservoir-label{top:100%!important;margin-top:1px}
