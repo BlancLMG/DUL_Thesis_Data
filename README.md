@@ -18,4 +18,4 @@ Facility report URLs retained from earlier source register; source PDFs inspecte
 
 ## Active prototype
 
-The one authoritative prototype is [typescript-preview](typescript-preview/README.md) (strict TypeScript). Development rules for all assistants and contributors are in [AGENTS.md](AGENTS.md); `CLAUDE.md` simply points there. The root `index.html` is the frozen original prototype, kept only for its old URL; the original source is also recoverable at git tag `archive/pre-typescript-2026-12-11`.
+The one authoritative prototype is [typescript-preview](typescript-preview/README.md) (strict TypeScript). Development rules for all assistants and contributors are in [AGENTS.md](AGENTS.md); `CLAUDE.md` simply points there. The root `index.html` is the frozen original prototype, kept only for its old URL; the original source is also recoverable at branch `archive/pre-typescript-2026-12-11`.

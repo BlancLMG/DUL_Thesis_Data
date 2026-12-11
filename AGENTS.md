@@ -13,7 +13,7 @@ This file is the **single authoritative instruction manual** for every AI assist
 | `index.html` (repository root) | Frozen original prototype, kept only so its old URL keeps working. **Do not develop here.** |
 | `*.csv`, `*.json` at the repository root | Source datasets. Authoritative; see section 5. |
 
-The original JavaScript prototype is preserved and recoverable at git tag `archive/pre-typescript-2026-12-11` (the last commit of `main` before the TypeScript migration was merged). To inspect it: `git checkout archive/pre-typescript-2026-12-11`. Never build features there.
+The original JavaScript prototype is preserved and recoverable at the protected-by-convention branch `archive/pre-typescript-2026-12-11` (the last commit of `main` before the TypeScript migration was merged; never commit to it). To inspect it: `git checkout archive/pre-typescript-2026-12-11`. Never build features there.
 
 ## 2. Workflow for every change
 
