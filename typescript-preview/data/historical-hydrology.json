@@ -927,6 +927,446 @@
       "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
       "note": "",
       "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sau",
+      "period": "2021",
+      "value_hm3": 119,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sau",
+      "period": "2021",
+      "value_hm3": 71,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-24",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Susqueda",
+      "period": "2021",
+      "value_hm3": 204,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Susqueda",
+      "period": "2021",
+      "value_hm3": 168,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-10",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Baells",
+      "period": "2021",
+      "value_hm3": 90,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Baells",
+      "period": "2021",
+      "value_hm3": 66,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2021",
+      "value_hm3": 63,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2021",
+      "value_hm3": 47,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sant Ponç",
+      "period": "2021",
+      "value_hm3": 22,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sant Ponç",
+      "period": "2021",
+      "value_hm3": 21,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sau",
+      "period": "2022",
+      "value_hm3": 68,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sau",
+      "period": "2022",
+      "value_hm3": 30,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-10-24",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Susqueda",
+      "period": "2022",
+      "value_hm3": 128,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Susqueda",
+      "period": "2022",
+      "value_hm3": 96,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Baells",
+      "period": "2022",
+      "value_hm3": 49,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Baells",
+      "period": "2022",
+      "value_hm3": 31,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-12",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2022",
+      "value_hm3": 32,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2022",
+      "value_hm3": 21,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-12",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sant Ponç",
+      "period": "2022",
+      "value_hm3": 16,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sant Ponç",
+      "period": "2022",
+      "value_hm3": 11,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-12",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sau",
+      "period": "2023",
+      "value_hm3": 28,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sau",
+      "period": "2023",
+      "value_hm3": 11,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-04-11",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Susqueda",
+      "period": "2023",
+      "value_hm3": 70,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Susqueda",
+      "period": "2023",
+      "value_hm3": 41,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-11-17",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Baells",
+      "period": "2023",
+      "value_hm3": 31,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Baells",
+      "period": "2023",
+      "value_hm3": 23,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2023",
+      "value_hm3": 19,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2023",
+      "value_hm3": 14,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sant Ponç",
+      "period": "2023",
+      "value_hm3": 8,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sant Ponç",
+      "period": "2023",
+      "value_hm3": 6,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-10-14",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2020",
+      "value_hm3": 745.3,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2020",
+      "value_hm3": 608.5,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria",
+      "period": "2020",
+      "value_hm3": 144.7,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2020",
+      "value_hm3": 209.2,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2022",
+      "value_hm3": 163.2,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2022",
+      "value_hm3": 214.3,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria",
+      "period": "2022",
+      "value_hm3": 60.2,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2022",
+      "value_hm3": 70.7,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2023",
+      "value_hm3": 128.5,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2023",
+      "value_hm3": 144.6,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria",
+      "period": "2023",
+      "value_hm3": 40.4,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2023",
+      "value_hm3": 61.5,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2024",
+      "value_hm3": 227,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15189&t=202400",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2024",
+      "value_hm3": 172.3,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15189&t=202400",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
     }
   ],
   "notes": [
