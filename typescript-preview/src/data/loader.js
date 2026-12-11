@@ -23,7 +23,7 @@ if (parsed.errors.length) throw new Error('Connection CSV: '+JSON.stringify(pars
 const rows=parsed.data;
 export const waterConnectionData = rows
   .filter(x=>x.record_status!=='superseded_by_registered_destination')
-  .map(x=>({origin:x.origin,destination:x.destination,status:x.relationship_status,map:x.map_status,amount:nullableNumber(x.annual_quantity_hm3),direction:x.directionality,notes:x.notes,referenceYear:x.reference_year||null,quantityYear:x.quantity_year||null,id:x.connection_id}));
+  .map(x=>({origin:x.origin,destination:x.destination,status:x.relationship_status,map:x.map_status,amount:nullableNumber(x.annual_quantity_hm3),direction:x.directionality,notes:x.notes,referenceYear:x.reference_year||null,quantityYear:x.quantity_year||null,statement:x.source_statement,sourceReference:x.source_reference,sourceDataset:x.source_dataset,id:x.connection_id}));
 function point(lon,lat) {
   const x=nullableNumber(lon),y=nullableNumber(lat);
   if(x===null||y===null||Math.abs(x)>180||Math.abs(y)>90)throw new Error('Invalid mapped coordinates');

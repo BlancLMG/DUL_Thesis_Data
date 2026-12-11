@@ -1,8 +1,8 @@
 // @ts-nocheck
 // Compatibility migration: original renderer logic retained. Gradual strict typing is a follow-up.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261211-adopt-connections';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=20261211-compact-facility-popup';
 import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=20261211b';
-import { facilityIcon, facilityContent, connectionInfo, studyClass, studyIncluded } from '../facilities/markers.js?v=20261211-dam-icon';
+import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=20261211-compact-facility-popup';
 import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=20261210-storage-colours';
 export function installScalePanel(){
 
@@ -94,7 +94,7 @@ function facList(kind,opt={}){
     b.innerHTML='<div class="fr"><span class="fi">'+icon+'</span><span class="fn"></span>'+(val?'<span class="fv">'+val+'</span>':'')+'</div>'+((opt.bars&&v!=null)?'<div class="fb"><i style="width:'+Math.max(2,100*(+v)/mx).toFixed(1)+'%;background:'+facilityDisplayColor(f)+'"></i></div>':'');
     b.querySelector('.fn').textContent=f.name+(f.coordinates?'':' · location pending');
     const svg=b.querySelector('.fi svg');if(svg){svg.setAttribute('width','18');svg.setAttribute('height','18')}
-    b.onclick=()=>{const d=b.closest('.sinner').querySelector('.sdet');d.hidden=false;d.innerHTML=facilityContent(f)+connectionInfo(f)};
+    b.onclick=()=>{const d=b.closest('.sinner').querySelector('.sdet');d.hidden=false;d.innerHTML=facilityPopup(f)};
     wrap.append(b);
   }
   return wrap;
@@ -123,7 +123,7 @@ function dataTable(headers,records){
   const body=table.createTBody();
   for(const record of records){
     const row=body.insertRow();
-    record.cells.forEach((v,i)=>{const td=row.insertCell();if(i===0&&record.f){const b=document.createElement('button');b.type='button';b.className='cycle-fac';b.textContent=v;b.title='Show facility details';b.onclick=()=>{const detail=b.closest('.sinner').querySelector('.sdet');detail.hidden=false;detail.innerHTML=facilityContent(record.f)+connectionInfo(record.f);if(record.f.user_supplied_technical_notes){const p=document.createElement('p');p.textContent='User-supplied technical notes (unverified): '+record.f.user_supplied_technical_notes;detail.append(p)}detail.scrollIntoView({block:'nearest'});};td.append(b)}else td.textContent=v;});
+    record.cells.forEach((v,i)=>{const td=row.insertCell();if(i===0&&record.f){const b=document.createElement('button');b.type='button';b.className='cycle-fac';b.textContent=v;b.title='Show facility details';b.onclick=()=>{const detail=b.closest('.sinner').querySelector('.sdet');detail.hidden=false;detail.innerHTML=facilityPopup(record.f);detail.scrollIntoView({block:'nearest'});};td.append(b)}else td.textContent=v;});
   }
   wrap.append(table);return wrap;
 }
