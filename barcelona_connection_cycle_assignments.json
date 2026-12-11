@@ -1305,6 +1305,78 @@
       "display_exclusion": null,
       "function_step": 4,
       "function_name": "Local distribution"
+    },
+    {
+      "id": "C143",
+      "origin": "Begues",
+      "destination": "Riera de Begues",
+      "step": 5,
+      "function_step": 7,
+      "function_name": "Regeneration & discharge",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C144",
+      "origin": "Vallvidrera",
+      "destination": "Riera de Vallvidrera",
+      "step": 5,
+      "function_step": 7,
+      "function_name": "Regeneration & discharge",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C145",
+      "origin": "Sant Feliu de Llobregat",
+      "destination": "Llobregat River",
+      "step": 5,
+      "function_step": 7,
+      "function_name": "Regeneration & discharge",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C146",
+      "origin": "Montcada i Reixac",
+      "destination": "Besòs River",
+      "step": 5,
+      "function_step": 7,
+      "function_name": "Regeneration & discharge",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C147",
+      "origin": "Gavà-Viladecans",
+      "destination": "Mediterranean Sea outfall",
+      "step": 5,
+      "function_step": 7,
+      "function_name": "Regeneration & discharge",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C148",
+      "origin": "Baix Llobregat",
+      "destination": "Mediterranean Sea outfall",
+      "step": 5,
+      "function_step": 7,
+      "function_name": "Regeneration & discharge",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C149",
+      "origin": "ETAP Cardener — Navès",
+      "destination": "Solsonès, Anoia and Bages municipal tanks",
+      "step": 2,
+      "function_step": 2,
+      "function_name": "Production & desalination",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
+    },
+    {
+      "id": "C150",
+      "origin": "Cota 250 reservoirs",
+      "destination": "Vallès Occidental regional distribution network",
+      "step": 3,
+      "function_step": 3,
+      "function_name": "Bulk distribution",
+      "display_exclusion": "Popup-only regional/receiving-water context; no endpoint geometry supplied"
     }
   ],
   "function_stages": [
