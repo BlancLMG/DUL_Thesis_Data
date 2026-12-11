@@ -173,7 +173,7 @@ window.__searchFacilities=q=>{const t=normS(q).split(/\s+/).filter(Boolean);if(!
 function bind(el,f){el.addEventListener('click',e=>{e.stopPropagation();flyToFacility(f)})}
 document.getElementById('facility-overview').onclick=()=>{close();cameraState.view='territory';fitCurrentView(map);if(window.__flowRefit)window.__flowRefit()};
 document.getElementById('facility-city').onclick=()=>{close();cameraState.view='city';fitCurrentView(map);if(window.__flowRefit)window.__flowRefit()};document.getElementById('territory-home').onclick=document.getElementById('facility-overview').onclick;
-for(const records of siteGroups.values()){const f=records[0];const e=document.createElement('button');e.type='button';e.className='facility-doodle-marker';e.setAttribute('aria-label',records.map(r=>r.name+' — '+r.kind).join(' / '));e.style.cssText='width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;line-height:0;z-index:3;';const img=document.createElement('img');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(facilityIcon(f));img.alt='';img.draggable=false;img.style.cssText='display:block;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 0 1px white);';e.appendChild(img);if(f.kind==='Reservoir'){e.classList.add('reservoir-marker');const label=document.createElement('span');label.className='reservoir-label';label.textContent=f.name.replace(/^Pantà (de la |del |de )/,'');e.appendChild(label)}new maplibregl.Marker({element:e,anchor:'center',pitchAlignment:'viewport',rotationAlignment:'viewport'}).setLngLat(f.coordinates).addTo(map);
+for(const records of siteGroups.values()){const f=records[0];const e=document.createElement('button');e.type='button';e.className='facility-doodle-marker';e.setAttribute('aria-label',records.map(r=>r.name+' — '+r.kind).join(' / '));e.style.cssText='width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;line-height:0;z-index:3;';const img=document.createElement('img');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(facilityIcon(f));img.alt='';img.draggable=false;img.style.cssText='display:block;width:44px;height:44px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 0 1px white);';e.appendChild(img);if(f.kind==='Reservoir'){e.classList.add('reservoir-marker');const label=document.createElement('span');label.className='reservoir-label';label.textContent=f.name.replace(/^Pantà (de la |del |de )/,'');e.appendChild(label)}new maplibregl.Marker({element:e,anchor:'center',pitchAlignment:'viewport',rotationAlignment:'viewport'}).setLngLat(f.coordinates).addTo(map);
 const arrow=document.createElement('button');arrow.type='button';arrow.className='facility-edge-arrow';arrow.hidden=true;arrow.setAttribute('aria-label',records.map(r=>r.name).join(' / ')+' — off-screen facility');arrow.innerHTML='<img alt="" draggable="false" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(facilityIcon(f))+'"><span class="dir"><i></i></span>';overlay.append(arrow);bind(e,f);bind(arrow,f,true);entries.push({f,e,arrow})}
 function recordColor(f){if(f.research_update_20261210?.display_status==='grey')return CONTEXT_COLOR;return focusN&&recMatch(f)?facilityDisplayColor(f):INACTIVE_COLOR}
 function siteColor(records){if(records.every(f=>f.research_update_20261210?.display_status==='grey'))return CONTEXT_COLOR;const active=focusN?records.filter(f=>recMatch(f)&&f.research_update_20261210?.display_status!=='grey'):[];if(!active.length)return INACTIVE_COLOR;if(active.length===1)return recordColor(active[0]);const capacities=active.map(distributionStorage).filter(v=>v!==null);if(capacities.length)return storageColor(Math.max(...capacities));const colors=new Set(active.map(recordColor));return colors.size===1?[...colors][0]:UNKNOWN_COLOR}
@@ -222,7 +222,7 @@ function clusterPass(){
   const groups=new Map();for(let i=0;i<n;i++){const r=find(i);if(!groups.has(r))groups.set(r,[]);groups.get(r).push(i)}
   let bi=0;
   for(const idx of groups.values()){
-    if(idx.length===1){const x=vis[idx[0]],img=x.e.querySelector('img');img.style.transform='';img.style.opacity='';x.e.style.pointerEvents='';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity='';continue}
+    if(idx.length===1){const x=vis[idx[0]],img=x.e.querySelector('img');img.style.transform='';img.style.opacity='';img.style.pointerEvents='auto';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity='';continue}
     const cx=idx.reduce((a,i)=>a+P[i][0],0)/idx.length,cy=idx.reduce((a,i)=>a+P[i][1],0)/idx.length;
     let msum=0;const items=[],kinds=new Set();
     for(const i of idx){
@@ -230,7 +230,7 @@ function clusterPass(){
       const img=x.e.querySelector('img'),dx=(cx-P[i][0])*(1-e),dy=(cy-P[i][1])*(1-e);
       if(Math.hypot(dx,dy)>.3){const q=map.unproject([P[i][0]+dx,P[i][1]+dy]);shifts.push({k:x.f.coordinates.join(','),d:[q.lng,q.lat]})}
       img.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+(.4+.6*e).toFixed(3)+')';img.style.opacity=Math.max(0,Math.min(1,(e-.05)/.85)).toFixed(2);
-      x.e.style.pointerEvents=e<.55?'none':'';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity=Math.max(0,(e-.6)/.4).toFixed(2);
+      img.style.pointerEvents=e<.55?'none':'auto';const lb=x.e.querySelector('.reservoir-label');if(lb)lb.style.opacity=Math.max(0,(e-.6)/.4).toFixed(2);
       for(const r of (siteGroups.get(x.f.coordinates.join(','))||[x.f])){items.push(r);kinds.add(r.kind)}
     }
     let md=1e9;for(let a=0;a<idx.length;a++)for(let c=a+1;c<idx.length;c++)md=Math.min(md,Math.hypot(P[idx[a]][0]-P[idx[c]][0],P[idx[a]][1]-P[idx[c]][1]));
@@ -256,7 +256,7 @@ function clusterPass(){
   if(rv.length){// basin scale: every reservoir stays an individual icon, set slightly aside with a leader to its exact spot
     const PR=rv.map(x=>{const p=map.project(x.f.coordinates);return[p.x,p.y]}),QR=relax(PR,sz+20);
     rv.forEach((x,i)=>{const img=x.e.querySelector('img'),lb=x.e.querySelector('.reservoir-label'),dx=QR[i][0]-PR[i][0],dy=QR[i][1]-PR[i][1],dist=Math.hypot(dx,dy);
-      img.style.opacity='';x.e.style.pointerEvents='';if(lb)lb.style.opacity='';
+      img.style.opacity='';img.style.pointerEvents='auto';if(lb)lb.style.opacity='';
       const tr=dist>.5?'translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px)':'';img.style.transform=tr;if(lb)lb.style.transform=tr;
       if(dist>.5){const q=map.unproject([QR[i][0],QR[i][1]]);shifts.push({k:x.f.coordinates.join(','),d:[q.lng,q.lat]})}
       if(dist>4){const ux=dx/dist,uy=dy/dist,ex=QR[i][0]-ux*sz*.5,ey=QR[i][1]-uy*sz*.5,col=siteColor(siteGroups.get(x.f.coordinates.join(','))||[x.f]);

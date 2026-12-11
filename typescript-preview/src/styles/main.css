@@ -282,3 +282,9 @@
 
 /* Compact, consistent facility reading order; references are closed by default. */
 .facility-popup{max-width:none}.popup-facility-name{display:block;font-size:14px;line-height:1.35}.popup-muted{color:#697987;font-size:11px}.facility-popup p{margin:6px 0}.popup-followup{margin:10px 0!important;color:#566574;font-size:11px;line-height:1.5}.popup-connections{border-top:1px solid #dce5eb;margin-top:10px;padding-top:5px}.popup-connections h4{font-size:12px;margin:9px 0 5px;color:#203040}.popup-connection{margin:5px 0 9px;line-height:1.4}.popup-connection small{color:#566574;font-size:10px}.popup-references{border:1px solid #dce5eb;border-radius:6px;margin-top:10px;padding:6px 8px;font-size:11px;color:#40576a}.popup-references summary{cursor:pointer;font-weight:600}.popup-references ul{padding-left:16px;margin:7px 0 3px}.popup-references li{overflow-wrap:anywhere;margin:5px 0}.popup-references a{color:#1056dd}
+
+/* selection follows the visible icon, not the exact coordinate the button is anchored to */
+.facility-doodle-marker{pointer-events:none!important}
+.facility-doodle-marker img{pointer-events:auto}
+.facility-doodle-marker:hover{outline:none!important}
+.facility-doodle-marker img:hover{outline:1px dashed #6ea8f9;outline-offset:2px;border-radius:50%!important}
