@@ -230,8 +230,21 @@ if(fs)host.after(fs);
   const circ='M'+C+' '+(CY-R)+' A'+R+' '+R+' 0 0 1 '+C+' '+(CY+R)+' A'+R+' '+R+' 0 0 1 '+C+' '+(CY-R);
   const dots=[0,3,6].map(b=>'<circle class="rdot" r="2.8"><animateMotion dur="10s" begin="-'+b+'s" repeatCount="indefinite" path="'+circ+'"/></circle>').join('');
   const btns=STAGES.map((st,i)=>{const[x,y]=pt(i);return '<button type="button" class="rn rn'+i+'" data-i="'+i+'" style="left:'+(x/3).toFixed(2)+'%;top:'+(y/2.72).toFixed(2)+'%" aria-pressed="false"><i></i><span>'+st[1]+'</span></button>'}).join('');
-  ring.innerHTML='<svg viewBox="0 0 300 272" aria-hidden="true"><circle class="rc" cx="'+C+'" cy="'+CY+'" r="'+R+'"/>'+arrows+dots+'</svg><div class="rmid"><b>Following the water</b><small id="rmid-sc">Choose a step</small></div>'+btns;
+  ring.innerHTML='<svg viewBox="0 0 300 272" aria-hidden="true"><circle class="rc" cx="'+C+'" cy="'+CY+'" r="'+R+'"/><g id="rg">'+arrows+'</g>'+dots+'</svg><div class="rmid"><b>Following the water</b><small id="rmid-sc">Choose a step</small></div>'+btns;
   board.classList.add('cycle-ring-board');board.prepend(ring);
+  // the wheel turns clockwise so that the selected step always ends at the top
+  let rot=0,raf=0;
+  const rg=ring.querySelector('#rg'),nodes=[...ring.querySelectorAll('.rn')];
+  const place=th=>{rg.setAttribute('transform','rotate('+th.toFixed(2)+' '+C+' '+CY+')');
+    nodes.forEach((b,i)=>{const a=(-90+step*i+th)*Math.PI/180,x=C+R*Math.cos(a),y=CY+R*Math.sin(a),dx=Math.cos(a),dy=Math.sin(a);
+      b.style.left=(x/3).toFixed(2)+'%';b.style.top=(y/2.72).toFixed(2)+'%';
+      b.dataset.pos=Math.abs(dx)<.4?(dy<0?'t':'b'):(dx>0?'r':'l')})};
+  place(0);
+  function turnTo(i){const target=-step*i,delta=(((target-rot)%360)+360)%360;if(delta<.5)return;cancelAnimationFrame(raf);
+    const from=rot,to=rot+delta,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,dur=reduce?0:900+delta/360*700,t0=performance.now();
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const tick=now=>{const t=dur?Math.min(1,(now-t0)/dur):1;rot=from+(to-from)*ease(t);place(rot);if(t<1)raf=requestAnimationFrame(tick);else{rot=to%360;place(rot)}};
+    raf=requestAnimationFrame(tick)}
   const info=document.createElement('div');info.id='scale-info';
   const detail=document.createElement('div');detail.id='scale-detail';detail.hidden=true;
   const intro=document.createElement('div');intro.id='scale-intro';
@@ -259,6 +272,7 @@ if(fs)host.after(fs);
     cur=n;curInner=null;detail.textContent='';
     ring.querySelectorAll('.rn').forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.setAttribute('aria-pressed',i+1===n?'true':'false')});
     board.classList.toggle('has-stage',!!n);const storageLegend=document.getElementById('storage-colour-legend');if(storageLegend)storageLegend.hidden=n!==3;
+    if(n)turnTo(n-1);
     if(n){const[,t,sc,desc]=STAGES[n-1];mid.textContent=sc;
       const hd=$('<div class="dh"><h3>'+n+'. '+t+'</h3><span class="stag">'+sc+'</span></div>');const ds=$('<p class="ddesc">'+desc+'</p>');
       curInner=inners[n-1];detail.append(hd,ds,curInner);detail.hidden=false}
