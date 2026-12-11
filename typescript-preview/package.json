@@ -3,11 +3,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --test tests/flow-color.test.mjs"
+    "build": "node scripts/build.mjs",
+    "check": "npm run typecheck && node scripts/build.mjs --check && npm test",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "@types/geojson": "^7946.0.16",
+    "@types/papaparse": "^5.5.2",
+    "maplibre-gl": "^5.6.0",
+    "typescript": "^5.9.3"
   }
 }

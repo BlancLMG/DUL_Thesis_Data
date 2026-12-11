@@ -18,4 +18,4 @@ Facility report URLs retained from earlier source register; source PDFs inspecte
 
 ## Active prototype
 
-The canonical development target is [typescript-preview](typescript-preview/README.md). Edit its TypeScript source, not the legacy root prototype or generated JavaScript. See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for the shared development workflow.
+The one authoritative prototype is [typescript-preview](typescript-preview/README.md) (strict TypeScript). Development rules for all assistants and contributors are in [AGENTS.md](AGENTS.md); `CLAUDE.md` simply points there. The root `index.html` is the frozen original prototype, kept only for its old URL; the original source is also recoverable at git tag `archive/pre-typescript-2026-12-11`.

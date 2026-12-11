@@ -1,7 +1,3 @@
-# Barcelona water twin — canonical development instructions
+# Claude instructions
 
-The active prototype is `typescript-preview/index.html`. The canonical editable code is `typescript-preview/src/**/*.ts` (including `src/main.ts`). Adjacent JavaScript files are browser-ready outputs; do not independently edit them. The repository-root `index.html` is a legacy prototype; do not make parallel feature updates there unless the owner explicitly requests them. Preserve its existing URL and behavior.
-
-For every prototype change, edit the TypeScript source and relevant HTML/CSS or data; from `typescript-preview`, run `npm install`, `npm run typecheck`, `npm run build`, and `npm test`. Commit source AND rebuilt JavaScript together. Preserve existing .js import URLs, including query strings used for browser cache invalidation; bump relevant version strings when needed. Do not change data paths, units, unknown/null semantics, scientific quantities, or visual behavior unless explicitly requested. Test the preview in a browser before deploying. Coordinate changes through branches/PRs; avoid overwriting concurrent edits.
-
-Migration status: all eleven modules have TypeScript source counterparts; original JavaScript is retained as a safe browser baseline until rebuilt. Strict checking currently covers water/flow-color.ts only. Other modules are compatibility ports, not yet fully typed. Do not claim project-wide type safety. Expand the strict-check scope as types are introduced. Existing datasets remain authoritative and unchanged.
+All instructions for this repository are in **[AGENTS.md](AGENTS.md)**, the single authoritative manual shared by Claude and every other assistant. Read it before making any change, and follow it exactly. Do not add instructions here; add them to `AGENTS.md`.
