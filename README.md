@@ -14,3 +14,8 @@ Each CSV includes source URLs or input-source URLs for derived figures. Facility
 - OSM: https://www.openstreetmap.org/copyright
 
 Facility report URLs retained from earlier source register; source PDFs inspected locally for production and wastewater numbers. 
+
+
+## Active prototype
+
+The canonical development target is [typescript-preview](typescript-preview/README.md). Edit its TypeScript source, not the legacy root prototype or generated JavaScript. See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for the shared development workflow.
