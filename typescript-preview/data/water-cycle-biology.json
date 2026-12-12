@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "groundwater",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 731,
+      "sd": 143,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "publisher indexed text",
+      "display_numeric": true
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "river intake",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 525,
+      "sd": 241,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "publisher indexed text",
+      "display_numeric": true
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "decantation",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 448,
+      "sd": 182,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "publisher indexed text",
+      "display_numeric": true
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "sand filtration",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 561,
+      "sd": null,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "publisher indexed text",
+      "display_numeric": true
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "ozonation",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 378,
+      "sd": null,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "publisher indexed text",
+      "display_numeric": true
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "activated carbon",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 691,
+      "sd": null,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "publisher indexed text",
+      "display_numeric": true
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "reverse osmosis",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 432,
+      "sd": null,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "prior transcription pending verification",
+      "display_numeric": false
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "mixing",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 583,
+      "sd": null,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "prior transcription pending verification",
+      "display_numeric": false
+    },
+    {
+      "facility": "Sant Joan Despí",
+      "stage": "post chlorination",
+      "sampling_period": "2018-2019",
+      "publication_year": 2022,
+      "metric": "Chao1 estimated ASV richness",
+      "value": 314,
+      "sd": null,
+      "n": 8,
+      "source": "https://doi.org/10.3390/w14091435",
+      "verification": "prior transcription pending verification",
+      "display_numeric": false
+    }
+  ],
+  "coverage": [
+    {
+      "stage": "Ter/Llobregat rivers",
+      "group": "macroinvertebrates, diatoms, fish",
+      "status": "local monitoring; 2025 station values pending",
+      "source": "https://www.ub.edu/barcelonarius/web/index.php/riquesa-2025"
+    },
+    {
+      "stage": "reservoirs",
+      "group": "fish/phytoplankton",
+      "status": "monitoring programme; local numerical richness missing",
+      "source": "https://aplicacions.aca.gencat.cat/WDMA/"
+    },
+    {
+      "stage": "groundwater",
+      "group": "bacterial richness",
+      "status": "Sant Joan Despí intake only",
+      "source": "https://doi.org/10.3390/w14091435"
+    },
+    {
+      "stage": "other drinking water plants",
+      "group": "bacteria",
+      "status": "no comparable richness extracted",
+      "source": null
+    },
+    {
+      "stage": "desalination",
+      "group": "bacteria",
+      "status": "no local comparable richness extracted",
+      "source": null
+    },
+    {
+      "stage": "distribution/taps",
+      "group": "bacteria",
+      "status": "local sequencing study; comparable values pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/32919261/"
+    },
+    {
+      "stage": "sewage and wastewater treatment",
+      "group": "microbial communities and resistome",
+      "status": "local study 2024 samples; richness not extracted",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12918712/"
+    },
+    {
+      "stage": "regeneration",
+      "group": "microbial indicators",
+      "status": "local AMR study; not richness",
+      "source": "https://doi.org/10.1016/j.ijheh.2025.114664"
+    },
+    {
+      "stage": "river return",
+      "group": "microbial indicators",
+      "status": "local reuse study; not richness",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/36603611/"
+    },
+    {
+      "stage": "sea",
+      "group": "bacterial OTUs",
+      "status": "historical local study; incompatible method",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6491866/"
+    }
+  ],
+  "notes": [
+    "2018–2019 study is not 2025 measurement. Parallel treatment branches, not sequential. DNA richness not viable cell count. No common scale across studies."
+  ]
+}
