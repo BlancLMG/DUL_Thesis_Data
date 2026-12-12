@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "source": {
+    "publisher": "Servei Meteorològic de Catalunya",
+    "title": "Technical report on 2020–2023 drought",
+    "table": 1,
+    "url": "https://www.portaenrere.cat/wp-content/uploads/2024/09/informe_Meteocat_sequera_2020_2023.pdf#page=13",
+    "verification": "Rechecked extracted table text; PDF screenshot unavailable"
+  },
+  "metric": "precipitation anomaly relative to climatic reference",
+  "unit": "mm",
+  "scope": "river headwaters (Ter, Llobregat) and Catalonia aggregate",
+  "records": [
+    {
+      "episode": "first",
+      "period": "Apr 2005–Apr 2006",
+      "region": "Upper Ter",
+      "value_mm": 43,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2005–Apr 2006",
+      "region": "Upper Llobregat",
+      "value_mm": -73,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2005–Apr 2006",
+      "region": "Catalonia",
+      "value_mm": -3,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2006–Apr 2007",
+      "region": "Upper Ter",
+      "value_mm": -220,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2006–Apr 2007",
+      "region": "Upper Llobregat",
+      "value_mm": -271,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2006–Apr 2007",
+      "region": "Catalonia",
+      "value_mm": -130,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2007–Apr 2008",
+      "region": "Upper Ter",
+      "value_mm": -313,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2007–Apr 2008",
+      "region": "Upper Llobregat",
+      "value_mm": -290,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "Apr 2007–Apr 2008",
+      "region": "Catalonia",
+      "value_mm": -219,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "May 2005–Apr 2008",
+      "region": "Upper Ter",
+      "value_mm": -490,
+      "aggregation": "36_month_total",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "May 2005–Apr 2008",
+      "region": "Upper Llobregat",
+      "value_mm": -634,
+      "aggregation": "36_month_total",
+      "quality_flag": null
+    },
+    {
+      "episode": "first",
+      "period": "May 2005–Apr 2008",
+      "region": "Catalonia",
+      "value_mm": -352,
+      "aggregation": "36_month_total",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2020–Oct 2021",
+      "region": "Upper Ter",
+      "value_mm": -175,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2020–Oct 2021",
+      "region": "Upper Llobregat",
+      "value_mm": -121,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2020–Oct 2021",
+      "region": "Catalonia",
+      "value_mm": -138,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2021–Oct 2022",
+      "region": "Upper Ter",
+      "value_mm": -211,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2021–Oct 2022",
+      "region": "Upper Llobregat",
+      "value_mm": -209,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2021–Oct 2022",
+      "region": "Catalonia",
+      "value_mm": -114,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2022–Oct 2023",
+      "region": "Upper Ter",
+      "value_mm": -277,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2022–Oct 2023",
+      "region": "Upper Llobregat",
+      "value_mm": -247,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Oct 2022–Oct 2023",
+      "region": "Catalonia",
+      "value_mm": -194,
+      "aggregation": "published_annual_interval",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Nov 2020–Oct 2023",
+      "region": "Upper Ter",
+      "value_mm": -663,
+      "aggregation": "36_month_total",
+      "quality_flag": null
+    },
+    {
+      "episode": "second",
+      "period": "Nov 2020–Oct 2023",
+      "region": "Upper Llobregat",
+      "value_mm": -557,
+      "aggregation": "36_month_total",
+      "quality_flag": "printed_total_differs_from_components"
+    },
+    {
+      "episode": "second",
+      "period": "Nov 2020–Oct 2023",
+      "region": "Catalonia",
+      "value_mm": -446,
+      "aggregation": "36_month_total",
+      "quality_flag": null
+    }
+  ],
+  "notes": [
+    "Negative anomaly means less rain than normal, not negative rainfall. Do not equate anomaly with actual rainfall or number of rainy days.",
+    "Original annual interval labels retained; 36-month totals correspond to May 2005–April 2008 and November 2020–October 2023.",
+    "Published recent Llobregat annual components sum to -577 mm, but printed total is -557 mm; preserve both, flag discrepancy, do not reconcile without source confirmation."
+  ],
+  "persistence": [
+    {
+      "episode": "first",
+      "months": 19,
+      "region": "Catalonia",
+      "metric": "consecutive months of SPI12 below -0.5",
+      "source": "https://www.portaenrere.cat/wp-content/uploads/2024/09/informe_Meteocat_sequera_2020_2023.pdf#page=13"
+    },
+    {
+      "episode": "second",
+      "months": 31,
+      "as_of": "2023-10",
+      "region": "Catalonia",
+      "metric": "consecutive months of SPI12 below -0.5",
+      "source": "https://www.portaenrere.cat/wp-content/uploads/2024/09/informe_Meteocat_sequera_2020_2023.pdf#page=13"
+    }
+  ],
+  "missing": {
+    "monthly_precipitation": null,
+    "historical_evapotranspiration": null,
+    "historical_transpiration": null,
+    "historical_runoff": null
+  },
+  "archive_links": [
+    "https://www.meteo.cat/wpweb/climatologia/dades-i-productes-climatics/series-climatiques-des-de-1950/",
+    "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means?tab=download",
+    "https://www.meteo.cat/wpweb/climatologia/evolucio-observada-del-clima/estat-de-la-sequera/"
+  ]
+}
