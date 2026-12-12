@@ -38,3 +38,19 @@ Use documented findings, with citation and sampling period, not arbitrary biodiv
 
 ## Implementation and acceptance
 Provide timeline controls, previous/next, optional play/pause, return to 2025, and scene narrative at territory / infrastructure / biological scales. Reuse existing camera and map layers where practical. Show available measurements and evidence on click, and explicit missing-data states. Start with infrastructure and hydrology, keep biodiversity narrative source-backed only. Test build, date filters, missing values, route endpoints, mobile/desktop layout, and return to existing 2025 mode. Report remaining data gaps and test results. Keep changes on drought-history branch / draft PR #2 unless user explicitly requests merge.
+
+
+## Approved sensorial and visual direction (latest; supersedes earlier presentation suggestions)
+Read `typescript-preview/data/drought-narrative.json` first. It is the scene manifest and joins the existing evidence files without overwriting them. `historical-climate.json` contains signed annual rainfall anomalies and 36-month totals for upper Ter, upper Llobregat and Catalonia, plus drought persistence. It is not a monthly rainfall series. Published recent Llobregat annual components do not sum to the printed total; preserve both as reported and flag this issue.
+
+The guiding sequence is rainfall → hydrological contraction → biological transformation → infrastructural adaptation → transformed 2025 network. Make a short map-led geographical documentary, not a dashboard; alternate territory, infrastructure and organism imagery, with dates, location and one short caption or statistic per scene. Prioritize actual archival photographs with dates, location, attribution and permission; generic imagery must be marked illustrative. Avoid moral colour or harmony/dissonance judgments.
+
+- Rainfall: rhythmic percussion; use signed anomalies for relative artistic modulation, not measured rainfall frequency.
+- Water: ambient depth/intensity, with separately calibrated storage and discharge visuals.
+- Fish, macroinvertebrates, diatoms: independent melodic layers and abstract note dots; composition changes the melody. Richness may inform note variety where supported. Biological abundance determines volume/density only if comparable abundance observations exist. Otherwise use neutral volume/density or explicitly artistic choices. Never infer mortality from rainfall or water decline.
+- 2008 published community dissimilarity values inform the magnitude of an artistic motif transformation; they are not a literal percentage of notes/species replaced. No same-study pre-drought biology.
+- Recent drought: use documented fish shifts and programme-wide invertebrate richness as context, not equivalent dissimilarity measurements. Diatom change magnitude remains unknown. Do not fabricate numeric counterparts.
+- Infrastructure: use operational dates and existing map symbols; distinguish nominal capacity from measured output. Keep 2025 as default and return to it.
+- Annual 2025 urban natural-cycle estimates are separate from historical catchment climate data; historical evaporation/transpiration are optional later layers.
+
+Use the current Claude sensorial prototype if supplied; do not rebuild it unnecessarily. Keep captions short, evidence and caveats available on demand, and include a concise methodological note distinguishing recorded quantities and interpretive biological melodies. Missing measurements must not be encoded as zero. Monthly rainfall and dated storage would improve the experience but are not blockers. The new JSON files are data/implementation guidance, not a running audiovisual implementation. Check sources and schema, test the actual prototype, and report any unverified figures. No merge to main without user approval.
