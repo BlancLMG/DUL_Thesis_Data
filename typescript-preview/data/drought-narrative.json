@@ -12,24 +12,52 @@
     "living_system": "water-cycle-biology.json",
     "monthly_observations": "drought-climate-package/monthly_sonification.json",
     "observation_metadata": "drought-climate-package/metadata.json",
-    "additional_sources": "drought-additional-sources.json"
+    "additional_sources": "drought-additional-sources.json",
+    "era5_monthly_region": "era5-processed/era5_monthly_region.json",
+    "era5_metadata": "era5-processed/era5_metadata.json",
+    "river_monthly": "era5-processed/river_monthly_sonification.json",
+    "river_metadata": "era5-processed/river_metadata.json"
   },
   "layers": [
     {
       "id": "rain",
       "sound": "percussion / rhythm",
-      "visual": "rain particles or rhythm over upper catchments",
-      "driver": "precipitation anomaly",
-      "mode": "data-informed",
-      "rules": "Use annual anomalies as relative rhythmic modulation around a neutral baseline, not actual rainy-day frequency. No fake monthly readings."
+      "visual": "rain particles over monitored locations or clearly labelled station-mean territories",
+      "driver": "Meteocat station precipitation",
+      "mode": "observed",
+      "rules": "Monthly totals modulate average rhythm; actual daily rain triggers individual events only if daily CSV installed. No claim that a monthly total measures number of rain days."
     },
     {
       "id": "water",
-      "sound": "ambient intensity / depth",
-      "visual": "river flow thickness and reservoir stock markers",
-      "driver": "measured storage and discharge",
-      "mode": "measured",
-      "rules": "Stocks and flows use separate scales. Interpolate only visually between observed endpoints, never label intermediate values as measurements. Do not infer water surface extent without geometry."
+      "sound": "ambient depth",
+      "visual": "reservoir stock",
+      "driver": "ACA reservoir storage",
+      "mode": "observed",
+      "rules": "Use hm3; monthly mean stock is not monthly flow; five-reservoir aggregate excludes Pasteral. Daily CSV if installed."
+    },
+    {
+      "id": "river",
+      "sound": "continuous moving water",
+      "visual": "river flow intensity",
+      "driver": "ACA river discharge",
+      "mode": "observed",
+      "rules": "Use gauge-variable mean m3/s and observed days; distinguish null and measured zero; incomplete month uncertain. Do not add sequential gauges or convert discharge to reservoir stock."
+    },
+    {
+      "id": "evaporation",
+      "sound": "dissipation",
+      "visual": "fading atmospheric exchange",
+      "driver": "ERA5-Land actual evaporation components / total evapotranspiration",
+      "mode": "modelled",
+      "rules": "Monthly rectangular-region estimate; total includes transpiration and other components. Do not double count; retain sign of net evaporation; potential evaporation is not actual water loss."
+    },
+    {
+      "id": "transpiration",
+      "sound": "sustained organic texture",
+      "visual": "vegetation-atmosphere water exchange",
+      "driver": "ERA5-Land transpiration_mm",
+      "mode": "modelled",
+      "rules": "Represents estimated vegetation water flux, not plant count, richness or river organism abundance."
     },
     {
       "id": "fish",
@@ -126,7 +154,9 @@
       "period": "2005–2008",
       "caption": "Rainfall becomes scarce.",
       "layers": [
-        "rain"
+        "rain",
+        "evaporation",
+        "transpiration"
       ],
       "scope": "Upper Ter and Llobregat",
       "data": "historical-climate.json"
@@ -136,7 +166,8 @@
       "period": "2007-01-01 to 2008-01-01",
       "caption": "322 → 161 hm³",
       "layers": [
-        "water"
+        "water",
+        "river"
       ],
       "metric": "storage",
       "values": [
@@ -191,7 +222,9 @@
       "period": "2020–2023",
       "caption": "The drought returns.",
       "layers": [
-        "rain"
+        "rain",
+        "evaporation",
+        "transpiration"
       ],
       "data": "historical-climate.json"
     },
@@ -200,7 +233,8 @@
       "period": "2021–2023",
       "caption": "498 → 156 hm³",
       "layers": [
-        "water"
+        "water",
+        "river"
       ],
       "metric": "combined annual mean storage, five reservoirs",
       "values": [
@@ -249,7 +283,8 @@
       "caption": "20.9 → 75.4 hm³/year",
       "layers": [
         "infrastructure",
-        "water"
+        "water",
+        "river"
       ],
       "metric": "combined ATL desalinated output 2020 to 2023",
       "values": [
@@ -287,7 +322,10 @@
         "fish",
         "macroinvertebrates",
         "diatoms",
-        "infrastructure"
+        "infrastructure",
+        "river",
+        "evaporation",
+        "transpiration"
       ],
       "data": "existing 2025 twin",
       "note": "Return to baseline interface, not assertion of full ecological recovery."
@@ -311,12 +349,6 @@
       "required_for_initial_prototype": false
     },
     {
-      "priority": "optional",
-      "item": "historical evapotranspiration and transpiration",
-      "needed_for": "additional climatic layers",
-      "required_for_initial_prototype": false
-    },
-    {
       "priority": "implementation",
       "item": "existing Claude sensorial prototype link or code",
       "needed_for": "matching actual note/dot interface",
@@ -324,20 +356,28 @@
     },
     {
       "priority": "implementation",
-      "item": "import full daily CSV package into repository",
-      "needed_for": "daily rainfall and reservoir playback",
+      "item": "import full daily rainfall, reservoir and river CSVs and ERA5 spatial grid from local processed packages if daily/geographic playback needed",
+      "needed_for": "higher resolution playback; monthly committed data already available",
       "required_for_initial_prototype": false
     },
     {
-      "priority": "high",
-      "item": "daily river discharge",
-      "needed_for": "moving-water sound",
+      "priority": "optional",
+      "item": "apply actual catchment and AMB polygons to ERA5 grid",
+      "needed_for": "regional versus urban area estimates",
+      "required_for_initial_prototype": false
+    },
+    {
+      "priority": "verification",
+      "item": "review river gauge identity, quality flags and implausible series shifts before use",
+      "needed_for": "site-level accurate interpretation",
       "required_for_initial_prototype": false
     }
   ],
   "observation_precedence": {
-    "monthly": "Use monthly_sonification.json for measured monthly station-average rainfall and reservoir statistics; older annual anomaly and published storage records remain provenance and context.",
-    "daily": "Processed daily CSV package exists locally but is not yet committed; do not assume available in repo. Import complete package before enabling daily playback.",
-    "scope": "Station means are not catchment area-weighted rainfall. Five-reservoir combined storage excludes Pasteral."
+    "monthly": "Prefer uploaded-data monthly files for timeline: station-mean rainfall and reservoir storage from drought-climate-package/monthly_sonification.json; river discharge from era5-processed/river_monthly_sonification.json; modeled land fluxes from era5-processed/era5_monthly_region.json. Published annual anomalies remain context and should not be mixed with actual rainfall totals.",
+    "daily": "Complete daily rainfall, storage and river CSVs and ERA5 spatial grid are in separate local processed ZIP packages, not committed to this branch. Monthly prototype can run from committed files. No fake daily values.",
+    "scope": "Station means are not catchment area-weighted rainfall. Five-reservoir combined storage excludes Pasteral.",
+    "climate_scope": "ERA5 valid cells in downloaded rectangle, cosine-latitude weighted; not catchment/AMB average. Do not mix observed station mean and regional modeled rainfall as the same series.",
+    "river_scope": "16 specific gauge-variable series, 1605 observed monthly means, 1491 complete months. Missing dates 2005 and some later months; no invented values. Some gauges include tunnels or canals. Do not sum successive gauges."
   }
 }
