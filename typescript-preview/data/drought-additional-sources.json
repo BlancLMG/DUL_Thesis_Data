@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "source register; no new discharge, evaporation or abundance values extracted",
+  "status": "Source register updated 12 December 2026: user-uploaded ACA river and ERA5-Land data processed; monthly JSONs committed, full daily/grid files local. Organism abundance still not extracted.",
   "periods": [
     [
       2005,
@@ -19,7 +19,7 @@
       "resolution": "daily",
       "unit": "m3/s",
       "selection": "Ter, Llobregat, Cardener, Besòs; inspect gauge IDs, dates and quality flags",
-      "status": "download required"
+      "status": "user-supplied CSV processed; monthly series committed in era5-processed/river_monthly_sonification.json; source coverage from 2006, gaps retained"
     },
     {
       "layer": "river_discharge",
@@ -64,7 +64,8 @@
         "evaporation from open water surfaces excluding oceans",
         "potential evaporation"
       ],
-      "note": "Check accumulation convention, sign and documented swapped component labels before using; model estimates."
+      "note": "Check accumulation convention, sign and documented swapped component labels before using; model estimates.",
+      "status": "user-supplied monthly reanalysis processed; regional JSON and metadata committed, spatial grid local; no catchment/AMB polygon masking"
     },
     {
       "layer": "fish",
