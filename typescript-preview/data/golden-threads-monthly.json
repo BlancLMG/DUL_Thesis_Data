@@ -1,0 +1,6562 @@
+{
+  "schema_version": 1,
+  "source_commit": "7a2e8799c267df319e64b3b7c8bcd3e8b64b5c8f",
+  "scope": "Entire downloaded rectangular grid, valid model cells only; cosine latitude weighted. NOT catchment or AMB means; no boundary masks applied.",
+  "periods": [
+    "2005–2009",
+    "2020–2025"
+  ],
+  "source_files": [
+    "era5-processed/era5_monthly_region.json",
+    "drought-climate-package/monthly_sonification.json"
+  ],
+  "documentation": "https://confluence.ecmwf.int/spaces/CKB/pages/140385202/ERA5-Land%2Bdata%2Bdocumentation",
+  "units": {
+    "depth_mm": "mm per calendar month or year",
+    "mean_rate_mm_day": "mm/day averaged over period",
+    "relative_common": "dimensionless common scale",
+    "relative_within_process": "dimensionless per-process scale"
+  },
+  "definitions": {
+    "precipitation": "ERA5-Land total precipitation, includes snow water equivalent",
+    "evaporation": "total evapotranspiration minus transpiration, net upward positive; component residual retained, snow diagnostic not added",
+    "transpiration": "corrected ERA5-Land vegetation transpiration",
+    "runoff": "total runoff, surface plus subsurface; not river discharge"
+  },
+  "normalization": {
+    "common_max_mm_day": 6.196474,
+    "process_max_mm_day": {
+      "precipitation": 6.196474,
+      "evaporation": 1.67836,
+      "transpiration": 2.523447,
+      "runoff": 1.848526
+    },
+    "method": "Fixed maxima across all 132 months; use sqrt(relative_common) for width, compressed gain with independent mixing. Within-process scale optional for rhythm/pulse and not cross-process comparison.",
+    "annual_baseline": "2025 annual mean daily rates, not December snapshot."
+  },
+  "rules": [
+    "No extrapolation between 2009 and 2020 or outside supplied periods.",
+    "Meteocat station means contextual, not regional area means; do not combine with ERA5 fluxes for water balance.",
+    "No conversion to infrastructure hm3 without matched area; no ocean evaporation represented in land model.",
+    "Natural process interaction glow is separate from quantitative thickness and baseline gain; no invented facility losses.",
+    "Monthly rhythm is artistic, not recorded storm frequency; use daily rainfall if separately available.",
+    "Do not add total evapotranspiration, snow evaporation diagnostic or potential evaporation to four main fluxes. Runoff is not independent external input; not a mass balance.",
+    "Preserve component residual and original sign of components."
+  ],
+  "annual": [
+    {
+      "year": 2005,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 796.0014,
+        "evaporation": 286.6691,
+        "transpiration": 365.8366,
+        "runoff": 118.6529
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.180826,
+        "evaporation": 0.785395,
+        "transpiration": 1.002292,
+        "runoff": 0.325076
+      },
+      "relative_common": {
+        "precipitation": 0.351946,
+        "evaporation": 0.126749,
+        "transpiration": 0.161752,
+        "runoff": 0.052462
+      },
+      "relative_within_process": {
+        "precipitation": 0.351946,
+        "evaporation": 0.467954,
+        "transpiration": 0.397192,
+        "runoff": 0.175857
+      }
+    },
+    {
+      "year": 2006,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 688.4622,
+        "evaporation": 279.3338,
+        "transpiration": 385.0106,
+        "runoff": 132.4982
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.886198,
+        "evaporation": 0.765298,
+        "transpiration": 1.054824,
+        "runoff": 0.363009
+      },
+      "relative_common": {
+        "precipitation": 0.304399,
+        "evaporation": 0.123505,
+        "transpiration": 0.17023,
+        "runoff": 0.058583
+      },
+      "relative_within_process": {
+        "precipitation": 0.304399,
+        "evaporation": 0.45598,
+        "transpiration": 0.418009,
+        "runoff": 0.196377
+      }
+    },
+    {
+      "year": 2007,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 776.0871,
+        "evaporation": 307.0513,
+        "transpiration": 394.7657,
+        "runoff": 99.3148
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.126266,
+        "evaporation": 0.841236,
+        "transpiration": 1.08155,
+        "runoff": 0.272095
+      },
+      "relative_common": {
+        "precipitation": 0.343141,
+        "evaporation": 0.135761,
+        "transpiration": 0.174543,
+        "runoff": 0.043911
+      },
+      "relative_within_process": {
+        "precipitation": 0.343141,
+        "evaporation": 0.501225,
+        "transpiration": 0.4286,
+        "runoff": 0.147196
+      }
+    },
+    {
+      "year": 2008,
+      "days": 366,
+      "depth_mm": {
+        "precipitation": 981.9499,
+        "evaporation": 322.6312,
+        "transpiration": 390.1929,
+        "runoff": 151.2494
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.682923,
+        "evaporation": 0.881506,
+        "transpiration": 1.066101,
+        "runoff": 0.41325
+      },
+      "relative_common": {
+        "precipitation": 0.432976,
+        "evaporation": 0.142259,
+        "transpiration": 0.17205,
+        "runoff": 0.066691
+      },
+      "relative_within_process": {
+        "precipitation": 0.432976,
+        "evaporation": 0.525219,
+        "transpiration": 0.422478,
+        "runoff": 0.223556
+      }
+    },
+    {
+      "year": 2009,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 715.8853,
+        "evaporation": 286.282,
+        "transpiration": 397.9776,
+        "runoff": 174.2096
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.96133,
+        "evaporation": 0.784334,
+        "transpiration": 1.09035,
+        "runoff": 0.477287
+      },
+      "relative_common": {
+        "precipitation": 0.316523,
+        "evaporation": 0.126578,
+        "transpiration": 0.175963,
+        "runoff": 0.077026
+      },
+      "relative_within_process": {
+        "precipitation": 0.316523,
+        "evaporation": 0.467322,
+        "transpiration": 0.432087,
+        "runoff": 0.258198
+      }
+    },
+    {
+      "year": 2020,
+      "days": 366,
+      "depth_mm": {
+        "precipitation": 1087.3701,
+        "evaporation": 333.8582,
+        "transpiration": 444.36,
+        "runoff": 318.9955
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.970957,
+        "evaporation": 0.912181,
+        "transpiration": 1.214098,
+        "runoff": 0.871572
+      },
+      "relative_common": {
+        "precipitation": 0.479459,
+        "evaporation": 0.14721,
+        "transpiration": 0.195934,
+        "runoff": 0.140656
+      },
+      "relative_within_process": {
+        "precipitation": 0.479459,
+        "evaporation": 0.543495,
+        "transpiration": 0.481127,
+        "runoff": 0.471496
+      }
+    },
+    {
+      "year": 2021,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 796.3843,
+        "evaporation": 309.3412,
+        "transpiration": 391.433,
+        "runoff": 148.7396
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.181875,
+        "evaporation": 0.84751,
+        "transpiration": 1.072419,
+        "runoff": 0.407506
+      },
+      "relative_common": {
+        "precipitation": 0.352116,
+        "evaporation": 0.136773,
+        "transpiration": 0.173069,
+        "runoff": 0.065764
+      },
+      "relative_within_process": {
+        "precipitation": 0.352116,
+        "evaporation": 0.504963,
+        "transpiration": 0.424982,
+        "runoff": 0.220449
+      }
+    },
+    {
+      "year": 2022,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 647.086,
+        "evaporation": 266.4709,
+        "transpiration": 395.0562,
+        "runoff": 116.4609
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.772838,
+        "evaporation": 0.730057,
+        "transpiration": 1.082346,
+        "runoff": 0.319071
+      },
+      "relative_common": {
+        "precipitation": 0.286104,
+        "evaporation": 0.117818,
+        "transpiration": 0.174671,
+        "runoff": 0.051492
+      },
+      "relative_within_process": {
+        "precipitation": 0.286104,
+        "evaporation": 0.434983,
+        "transpiration": 0.428916,
+        "runoff": 0.172608
+      }
+    },
+    {
+      "year": 2023,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 343.4032,
+        "evaporation": 158.0741,
+        "transpiration": 205.0825,
+        "runoff": 41.4887
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.940831,
+        "evaporation": 0.43308,
+        "transpiration": 0.56187,
+        "runoff": 0.113668
+      },
+      "relative_common": {
+        "precipitation": 0.151833,
+        "evaporation": 0.069891,
+        "transpiration": 0.090676,
+        "runoff": 0.018344
+      },
+      "relative_within_process": {
+        "precipitation": 0.151833,
+        "evaporation": 0.258037,
+        "transpiration": 0.22266,
+        "runoff": 0.061491
+      }
+    },
+    {
+      "year": 2024,
+      "days": 366,
+      "depth_mm": {
+        "precipitation": 927.6344,
+        "evaporation": 327.1923,
+        "transpiration": 392.9324,
+        "runoff": 132.4557
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.53452,
+        "evaporation": 0.893968,
+        "transpiration": 1.073586,
+        "runoff": 0.361901
+      },
+      "relative_common": {
+        "precipitation": 0.409026,
+        "evaporation": 0.14427,
+        "transpiration": 0.173258,
+        "runoff": 0.058404
+      },
+      "relative_within_process": {
+        "precipitation": 0.409026,
+        "evaporation": 0.532644,
+        "transpiration": 0.425444,
+        "runoff": 0.195778
+      }
+    },
+    {
+      "year": 2025,
+      "days": 365,
+      "depth_mm": {
+        "precipitation": 1032.963,
+        "evaporation": 333.5678,
+        "transpiration": 430.0662,
+        "runoff": 206.3099
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.830036,
+        "evaporation": 0.913884,
+        "transpiration": 1.178264,
+        "runoff": 0.565233
+      },
+      "relative_common": {
+        "precipitation": 0.456717,
+        "evaporation": 0.147485,
+        "transpiration": 0.190151,
+        "runoff": 0.091218
+      },
+      "relative_within_process": {
+        "precipitation": 0.456717,
+        "evaporation": 0.54451,
+        "transpiration": 0.466926,
+        "runoff": 0.305775
+      }
+    }
+  ],
+  "months": [
+    {
+      "month": "2005-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 17.2784,
+        "evaporation": 8.2915,
+        "transpiration": 7.8888,
+        "runoff": 3.1484
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.557368,
+        "evaporation": 0.267468,
+        "transpiration": 0.254477,
+        "runoff": 0.101561
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 0,
+        "Llobregat": 0.03,
+        "Ter": 3.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 16.1803,
+        "bare_soil": 5.0541,
+        "open_water_excluding_ocean": 1.4186,
+        "canopy": 1.2664,
+        "snow": 0.5788,
+        "surface_runoff": 0.4136,
+        "subsurface_runoff": 2.7348,
+        "potential_evaporation": 86.0431,
+        "evaporation_component_residual": 0.5524
+      },
+      "temperature_c": 2.6125,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.089949,
+        "evaporation": 0.043165,
+        "transpiration": 0.041068,
+        "runoff": 0.01639
+      },
+      "relative_within_process": {
+        "precipitation": 0.089949,
+        "evaporation": 0.159363,
+        "transpiration": 0.100845,
+        "runoff": 0.054942
+      }
+    },
+    {
+      "month": "2005-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 59.6751,
+        "evaporation": 14.5131,
+        "transpiration": 10.4342,
+        "runoff": 4.8637
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.131254,
+        "evaporation": 0.518325,
+        "transpiration": 0.37265,
+        "runoff": 0.173704
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 40.4,
+        "Llobregat": 14.77,
+        "Ter": 29
+      },
+      "components_mm": {
+        "total_evapotranspiration": 24.9473,
+        "bare_soil": 6.9088,
+        "open_water_excluding_ocean": 1.2527,
+        "canopy": 4.5773,
+        "snow": 1.8141,
+        "surface_runoff": 1.7443,
+        "subsurface_runoff": 3.1194,
+        "potential_evaporation": 107.1778,
+        "evaporation_component_residual": 1.7743
+      },
+      "temperature_c": 1.6282,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.343946,
+        "evaporation": 0.083648,
+        "transpiration": 0.060139,
+        "runoff": 0.028033
+      },
+      "relative_within_process": {
+        "precipitation": 0.343946,
+        "evaporation": 0.308828,
+        "transpiration": 0.147675,
+        "runoff": 0.093969
+      }
+    },
+    {
+      "month": "2005-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 34.3646,
+        "evaporation": 20.2378,
+        "transpiration": 24.3625,
+        "runoff": 8.2341
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.108535,
+        "evaporation": 0.652832,
+        "transpiration": 0.785887,
+        "runoff": 0.265616
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 17.75,
+        "Llobregat": 15.43,
+        "Ter": 20.97
+      },
+      "components_mm": {
+        "total_evapotranspiration": 44.6003,
+        "bare_soil": 12.592,
+        "open_water_excluding_ocean": 0.4525,
+        "canopy": 6.0022,
+        "snow": 1.2135,
+        "surface_runoff": 3.7429,
+        "subsurface_runoff": 4.4912,
+        "potential_evaporation": 163.0085,
+        "evaporation_component_residual": 1.1911
+      },
+      "temperature_c": 6.6327,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.178898,
+        "evaporation": 0.105355,
+        "transpiration": 0.126828,
+        "runoff": 0.042866
+      },
+      "relative_within_process": {
+        "precipitation": 0.178898,
+        "evaporation": 0.38897,
+        "transpiration": 0.311434,
+        "runoff": 0.143691
+      }
+    },
+    {
+      "month": "2005-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 58.9583,
+        "evaporation": 29.9063,
+        "transpiration": 38.2705,
+        "runoff": 12.9055
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.965277,
+        "evaporation": 0.996877,
+        "transpiration": 1.275683,
+        "runoff": 0.430183
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 9.15,
+        "Llobregat": 7.87,
+        "Ter": 9.8
+      },
+      "components_mm": {
+        "total_evapotranspiration": 68.1768,
+        "bare_soil": 17.7818,
+        "open_water_excluding_ocean": 1.1199,
+        "canopy": 10.207,
+        "snow": 0.8037,
+        "surface_runoff": 4.8747,
+        "subsurface_runoff": 8.0308,
+        "potential_evaporation": 228.368,
+        "evaporation_component_residual": 0.7976
+      },
+      "temperature_c": 9.9637,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.317161,
+        "evaporation": 0.160878,
+        "transpiration": 0.205872,
+        "runoff": 0.069424
+      },
+      "relative_within_process": {
+        "precipitation": 0.317161,
+        "evaporation": 0.593959,
+        "transpiration": 0.505532,
+        "runoff": 0.232717
+      }
+    },
+    {
+      "month": "2005-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 66.9261,
+        "evaporation": 33.758,
+        "transpiration": 54.5797,
+        "runoff": 17.7496
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.158906,
+        "evaporation": 1.088968,
+        "transpiration": 1.760635,
+        "runoff": 0.572568
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 35.75,
+        "Llobregat": 52.7,
+        "Ter": 68.27
+      },
+      "components_mm": {
+        "total_evapotranspiration": 88.3377,
+        "bare_soil": 20.6937,
+        "open_water_excluding_ocean": 1.6485,
+        "canopy": 11.3351,
+        "snow": 0.0818,
+        "surface_runoff": 4.1747,
+        "subsurface_runoff": 13.5749,
+        "potential_evaporation": 298.3935,
+        "evaporation_component_residual": 0.0807
+      },
+      "temperature_c": 15.2176,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.348409,
+        "evaporation": 0.17574,
+        "transpiration": 0.284135,
+        "runoff": 0.092402
+      },
+      "relative_within_process": {
+        "precipitation": 0.348409,
+        "evaporation": 0.648829,
+        "transpiration": 0.69771,
+        "runoff": 0.309743
+      }
+    },
+    {
+      "month": "2005-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 40.9702,
+        "evaporation": 27.5406,
+        "transpiration": 52.9368,
+        "runoff": 6.9449
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.365673,
+        "evaporation": 0.91802,
+        "transpiration": 1.76456,
+        "runoff": 0.231497
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 10.75,
+        "Llobregat": 31.43,
+        "Ter": 68.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 80.4774,
+        "bare_soil": 16.1002,
+        "open_water_excluding_ocean": 2.1513,
+        "canopy": 9.2891,
+        "snow": 0,
+        "surface_runoff": 1.4204,
+        "subsurface_runoff": 5.5245,
+        "potential_evaporation": 336.5478,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 20.2057,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.220395,
+        "evaporation": 0.148152,
+        "transpiration": 0.284768,
+        "runoff": 0.037359
+      },
+      "relative_within_process": {
+        "precipitation": 0.220395,
+        "evaporation": 0.546974,
+        "transpiration": 0.699266,
+        "runoff": 0.125233
+      }
+    },
+    {
+      "month": "2005-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 69.1551,
+        "evaporation": 34.6246,
+        "transpiration": 50.9751,
+        "runoff": 6.2072
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.23081,
+        "evaporation": 1.116923,
+        "transpiration": 1.644358,
+        "runoff": 0.200232
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 19.35,
+        "Llobregat": 52.23,
+        "Ter": 75.67
+      },
+      "components_mm": {
+        "total_evapotranspiration": 85.5997,
+        "bare_soil": 18.3347,
+        "open_water_excluding_ocean": 2.8158,
+        "canopy": 13.4743,
+        "snow": 0,
+        "surface_runoff": 2.6156,
+        "subsurface_runoff": 3.5915,
+        "potential_evaporation": 332.0165,
+        "evaporation_component_residual": -0.0002
+      },
+      "temperature_c": 20.946,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.360013,
+        "evaporation": 0.180251,
+        "transpiration": 0.26537,
+        "runoff": 0.032314
+      },
+      "relative_within_process": {
+        "precipitation": 0.360013,
+        "evaporation": 0.665485,
+        "transpiration": 0.651632,
+        "runoff": 0.10832
+      }
+    },
+    {
+      "month": "2005-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 89.3811,
+        "evaporation": 37.9026,
+        "transpiration": 47.4002,
+        "runoff": 5.9814
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.883261,
+        "evaporation": 1.222665,
+        "transpiration": 1.529039,
+        "runoff": 0.192948
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 67.9,
+        "Llobregat": 72.07,
+        "Ter": 83.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 85.3028,
+        "bare_soil": 22.2363,
+        "open_water_excluding_ocean": 2.906,
+        "canopy": 12.7604,
+        "snow": 0,
+        "surface_runoff": 3.5748,
+        "subsurface_runoff": 2.4066,
+        "potential_evaporation": 293.348,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 19.2662,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.465307,
+        "evaporation": 0.197316,
+        "transpiration": 0.24676,
+        "runoff": 0.031138
+      },
+      "relative_within_process": {
+        "precipitation": 0.465307,
+        "evaporation": 0.728488,
+        "transpiration": 0.605933,
+        "runoff": 0.104379
+      }
+    },
+    {
+      "month": "2005-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 95.1515,
+        "evaporation": 31.7337,
+        "transpiration": 38.3038,
+        "runoff": 6.6216
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.171717,
+        "evaporation": 1.05779,
+        "transpiration": 1.276793,
+        "runoff": 0.22072
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 101.4,
+        "Llobregat": 84.17,
+        "Ter": 126
+      },
+      "components_mm": {
+        "total_evapotranspiration": 70.0375,
+        "bare_soil": 17.466,
+        "open_water_excluding_ocean": 2.2694,
+        "canopy": 11.9979,
+        "snow": 0.0002,
+        "surface_runoff": 4.4917,
+        "subsurface_runoff": 2.1299,
+        "potential_evaporation": 194.1537,
+        "evaporation_component_residual": 0.0004
+      },
+      "temperature_c": 16.3199,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.511858,
+        "evaporation": 0.170708,
+        "transpiration": 0.206052,
+        "runoff": 0.03562
+      },
+      "relative_within_process": {
+        "precipitation": 0.511858,
+        "evaporation": 0.630252,
+        "transpiration": 0.505972,
+        "runoff": 0.119403
+      }
+    },
+    {
+      "month": "2005-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 133.3226,
+        "evaporation": 23.9551,
+        "transpiration": 20.9449,
+        "runoff": 15.3418
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.300729,
+        "evaporation": 0.772745,
+        "transpiration": 0.675642,
+        "runoff": 0.494897
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 87.7,
+        "Llobregat": 112.47,
+        "Ter": 119.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 44.9,
+        "bare_soil": 9.6611,
+        "open_water_excluding_ocean": 1.047,
+        "canopy": 13.2459,
+        "snow": 0.0012,
+        "surface_runoff": 9.525,
+        "subsurface_runoff": 5.8168,
+        "potential_evaporation": 108.696,
+        "evaporation_component_residual": 0.0011
+      },
+      "temperature_c": 13.4192,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.694061,
+        "evaporation": 0.124707,
+        "transpiration": 0.109037,
+        "runoff": 0.079868
+      },
+      "relative_within_process": {
+        "precipitation": 0.694061,
+        "evaporation": 0.460417,
+        "transpiration": 0.267746,
+        "runoff": 0.267725
+      }
+    },
+    {
+      "month": "2005-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 109.3251,
+        "evaporation": 16.6904,
+        "transpiration": 13.0464,
+        "runoff": 22.2929
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.64417,
+        "evaporation": 0.556347,
+        "transpiration": 0.43488,
+        "runoff": 0.743097
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 131.75,
+        "Llobregat": 43.6,
+        "Ter": 44.07
+      },
+      "components_mm": {
+        "total_evapotranspiration": 29.7368,
+        "bare_soil": 6.5711,
+        "open_water_excluding_ocean": 2.1627,
+        "canopy": 7.7323,
+        "snow": 0.2406,
+        "surface_runoff": 11.5375,
+        "subsurface_runoff": 10.7554,
+        "potential_evaporation": 81.8368,
+        "evaporation_component_residual": 0.2243
+      },
+      "temperature_c": 6.8926,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.588104,
+        "evaporation": 0.089784,
+        "transpiration": 0.070182,
+        "runoff": 0.119923
+      },
+      "relative_within_process": {
+        "precipitation": 0.588104,
+        "evaporation": 0.331483,
+        "transpiration": 0.172336,
+        "runoff": 0.401994
+      }
+    },
+    {
+      "month": "2005-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 21.4933,
+        "evaporation": 7.5154,
+        "transpiration": 6.6937,
+        "runoff": 8.3618
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.693332,
+        "evaporation": 0.242432,
+        "transpiration": 0.215926,
+        "runoff": 0.269735
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 4.95,
+        "Llobregat": 20.37,
+        "Ter": 13.3
+      },
+      "components_mm": {
+        "total_evapotranspiration": 14.2091,
+        "bare_soil": 3.8363,
+        "open_water_excluding_ocean": 1.2258,
+        "canopy": 2.0871,
+        "snow": 0.4097,
+        "surface_runoff": 0.8911,
+        "subsurface_runoff": 7.4707,
+        "potential_evaporation": 57.8211,
+        "evaporation_component_residual": 0.3662
+      },
+      "temperature_c": 1.9813,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.111891,
+        "evaporation": 0.039124,
+        "transpiration": 0.034847,
+        "runoff": 0.04353
+      },
+      "relative_within_process": {
+        "precipitation": 0.111891,
+        "evaporation": 0.144446,
+        "transpiration": 0.085568,
+        "runoff": 0.145919
+      }
+    },
+    {
+      "month": "2006-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 119.1526,
+        "evaporation": 9.1987,
+        "transpiration": 6.7229,
+        "runoff": 18.1804
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.843632,
+        "evaporation": 0.296732,
+        "transpiration": 0.216868,
+        "runoff": 0.586465
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 123.85,
+        "Llobregat": 96.1,
+        "Ter": 129.33
+      },
+      "components_mm": {
+        "total_evapotranspiration": 15.9216,
+        "bare_soil": 3.4248,
+        "open_water_excluding_ocean": 0.4888,
+        "canopy": 5.2109,
+        "snow": 0.1341,
+        "surface_runoff": 7.3855,
+        "subsurface_runoff": 10.7948,
+        "potential_evaporation": 52.1015,
+        "evaporation_component_residual": 0.0742
+      },
+      "temperature_c": 3.0371,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.620293,
+        "evaporation": 0.047887,
+        "transpiration": 0.034999,
+        "runoff": 0.094645
+      },
+      "relative_within_process": {
+        "precipitation": 0.620293,
+        "evaporation": 0.176799,
+        "transpiration": 0.085941,
+        "runoff": 0.317261
+      }
+    },
+    {
+      "month": "2006-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 25.8161,
+        "evaporation": 12.7112,
+        "transpiration": 13.2127,
+        "runoff": 15.2906
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.922004,
+        "evaporation": 0.453971,
+        "transpiration": 0.471882,
+        "runoff": 0.546093
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 12.9,
+        "Llobregat": 5.87,
+        "Ter": 8.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 25.9239,
+        "bare_soil": 6.8515,
+        "open_water_excluding_ocean": 0.6905,
+        "canopy": 4.387,
+        "snow": 0.8526,
+        "surface_runoff": 2.2194,
+        "subsurface_runoff": 13.0712,
+        "potential_evaporation": 82.9424,
+        "evaporation_component_residual": 0.7822
+      },
+      "temperature_c": 3.8501,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.148795,
+        "evaporation": 0.073263,
+        "transpiration": 0.076153,
+        "runoff": 0.08813
+      },
+      "relative_within_process": {
+        "precipitation": 0.148795,
+        "evaporation": 0.270485,
+        "transpiration": 0.186999,
+        "runoff": 0.295421
+      }
+    },
+    {
+      "month": "2006-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 58.118,
+        "evaporation": 23.0314,
+        "transpiration": 28.3267,
+        "runoff": 23.1097
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.874774,
+        "evaporation": 0.742948,
+        "transpiration": 0.913765,
+        "runoff": 0.745474
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 17.45,
+        "Llobregat": 27.93,
+        "Ter": 29.2
+      },
+      "components_mm": {
+        "total_evapotranspiration": 51.3581,
+        "bare_soil": 13.3762,
+        "open_water_excluding_ocean": 0.5891,
+        "canopy": 8.2712,
+        "snow": 0.8225,
+        "surface_runoff": 5.1844,
+        "subsurface_runoff": 17.9253,
+        "potential_evaporation": 149.9839,
+        "evaporation_component_residual": 0.7949
+      },
+      "temperature_c": 7.6004,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.302555,
+        "evaporation": 0.119899,
+        "transpiration": 0.147465,
+        "runoff": 0.120306
+      },
+      "relative_within_process": {
+        "precipitation": 0.302555,
+        "evaporation": 0.442663,
+        "transpiration": 0.36211,
+        "runoff": 0.40328
+      }
+    },
+    {
+      "month": "2006-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 47.1161,
+        "evaporation": 29.6503,
+        "transpiration": 43.5385,
+        "runoff": 26.5162
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.570537,
+        "evaporation": 0.988343,
+        "transpiration": 1.451283,
+        "runoff": 0.883873
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 5.25,
+        "Llobregat": 38.57,
+        "Ter": 49.73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 73.1888,
+        "bare_soil": 17.6996,
+        "open_water_excluding_ocean": 1.132,
+        "canopy": 10.5494,
+        "snow": 0.2713,
+        "surface_runoff": 4.4323,
+        "subsurface_runoff": 22.0839,
+        "potential_evaporation": 205.7939,
+        "evaporation_component_residual": 0.2693
+      },
+      "temperature_c": 11.0189,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.253457,
+        "evaporation": 0.159501,
+        "transpiration": 0.234211,
+        "runoff": 0.142641
+      },
+      "relative_within_process": {
+        "precipitation": 0.253457,
+        "evaporation": 0.588874,
+        "transpiration": 0.575119,
+        "runoff": 0.47815
+      }
+    },
+    {
+      "month": "2006-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 39.3385,
+        "evaporation": 29.7215,
+        "transpiration": 56.7482,
+        "runoff": 13.8715
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.268984,
+        "evaporation": 0.958758,
+        "transpiration": 1.830587,
+        "runoff": 0.447468
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 2.8,
+        "Llobregat": 21.9,
+        "Ter": 28.8
+      },
+      "components_mm": {
+        "total_evapotranspiration": 86.4697,
+        "bare_soil": 17.5273,
+        "open_water_excluding_ocean": 2.0338,
+        "canopy": 10.1525,
+        "snow": 0.008,
+        "surface_runoff": 1.1331,
+        "subsurface_runoff": 12.7385,
+        "potential_evaporation": 308.8718,
+        "evaporation_component_residual": 0.0079
+      },
+      "temperature_c": 15.4079,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.204791,
+        "evaporation": 0.154726,
+        "transpiration": 0.295424,
+        "runoff": 0.072213
+      },
+      "relative_within_process": {
+        "precipitation": 0.204791,
+        "evaporation": 0.571247,
+        "transpiration": 0.725431,
+        "runoff": 0.242067
+      }
+    },
+    {
+      "month": "2006-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 26.1041,
+        "evaporation": 23.4109,
+        "transpiration": 54.2573,
+        "runoff": 7.2344
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.870137,
+        "evaporation": 0.780363,
+        "transpiration": 1.808577,
+        "runoff": 0.241147
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 2.45,
+        "Llobregat": 16.87,
+        "Ter": 7.93
+      },
+      "components_mm": {
+        "total_evapotranspiration": 77.6682,
+        "bare_soil": 14.1038,
+        "open_water_excluding_ocean": 2.0816,
+        "canopy": 7.2241,
+        "snow": 0.0013,
+        "surface_runoff": 0.8555,
+        "subsurface_runoff": 6.3789,
+        "potential_evaporation": 347.9121,
+        "evaporation_component_residual": 0.0014
+      },
+      "temperature_c": 19.0675,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.140425,
+        "evaporation": 0.125937,
+        "transpiration": 0.291872,
+        "runoff": 0.038917
+      },
+      "relative_within_process": {
+        "precipitation": 0.140425,
+        "evaporation": 0.464956,
+        "transpiration": 0.716709,
+        "runoff": 0.130454
+      }
+    },
+    {
+      "month": "2006-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 58.3776,
+        "evaporation": 31.6618,
+        "transpiration": 52.5243,
+        "runoff": 6.3258
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.883148,
+        "evaporation": 1.021348,
+        "transpiration": 1.694332,
+        "runoff": 0.204058
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 0.05,
+        "Llobregat": 83.47,
+        "Ter": 71.27
+      },
+      "components_mm": {
+        "total_evapotranspiration": 84.1861,
+        "bare_soil": 18.3461,
+        "open_water_excluding_ocean": 2.6349,
+        "canopy": 10.6808,
+        "snow": 0,
+        "surface_runoff": 2.4706,
+        "subsurface_runoff": 3.8553,
+        "potential_evaporation": 361.8104,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 23.0844,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.303906,
+        "evaporation": 0.164827,
+        "transpiration": 0.273435,
+        "runoff": 0.032931
+      },
+      "relative_within_process": {
+        "precipitation": 0.303906,
+        "evaporation": 0.608539,
+        "transpiration": 0.671436,
+        "runoff": 0.11039
+      }
+    },
+    {
+      "month": "2006-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 92.9034,
+        "evaporation": 43.2378,
+        "transpiration": 44.6505,
+        "runoff": 4.9657
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.996884,
+        "evaporation": 1.394768,
+        "transpiration": 1.440339,
+        "runoff": 0.160184
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 55.85,
+        "Llobregat": 54.77,
+        "Ter": 75.67
+      },
+      "components_mm": {
+        "total_evapotranspiration": 87.8883,
+        "bare_soil": 22.774,
+        "open_water_excluding_ocean": 3.2894,
+        "canopy": 17.1743,
+        "snow": 0,
+        "surface_runoff": 2.41,
+        "subsurface_runoff": 2.5557,
+        "potential_evaporation": 288.9975,
+        "evaporation_component_residual": 0.0001
+      },
+      "temperature_c": 18.7248,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.483643,
+        "evaporation": 0.225091,
+        "transpiration": 0.232445,
+        "runoff": 0.025851
+      },
+      "relative_within_process": {
+        "precipitation": 0.483643,
+        "evaporation": 0.83103,
+        "transpiration": 0.570782,
+        "runoff": 0.086655
+      }
+    },
+    {
+      "month": "2006-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 112.3062,
+        "evaporation": 29.9141,
+        "transpiration": 33.9191,
+        "runoff": 7.4596
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.74354,
+        "evaporation": 0.997137,
+        "transpiration": 1.130637,
+        "runoff": 0.248653
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 113.1,
+        "Llobregat": 108.27,
+        "Ter": 125.07
+      },
+      "components_mm": {
+        "total_evapotranspiration": 63.8332,
+        "bare_soil": 15.2287,
+        "open_water_excluding_ocean": 1.7208,
+        "canopy": 12.9647,
+        "snow": 0,
+        "surface_runoff": 5.311,
+        "subsurface_runoff": 2.1486,
+        "potential_evaporation": 174.5707,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 17.6954,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.60414,
+        "evaporation": 0.16092,
+        "transpiration": 0.182465,
+        "runoff": 0.040128
+      },
+      "relative_within_process": {
+        "precipitation": 0.60414,
+        "evaporation": 0.594114,
+        "transpiration": 0.448053,
+        "runoff": 0.134514
+      }
+    },
+    {
+      "month": "2006-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 62.3296,
+        "evaporation": 23.3329,
+        "transpiration": 29.2256,
+        "runoff": 4.9498
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.010632,
+        "evaporation": 0.752674,
+        "transpiration": 0.942761,
+        "runoff": 0.159671
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 42.7,
+        "Llobregat": 33.27,
+        "Ter": 34.17
+      },
+      "components_mm": {
+        "total_evapotranspiration": 52.5585,
+        "bare_soil": 13.6579,
+        "open_water_excluding_ocean": 1.4776,
+        "canopy": 8.2016,
+        "snow": -0.0042,
+        "surface_runoff": 3.0793,
+        "subsurface_runoff": 1.8705,
+        "potential_evaporation": 139.2074,
+        "evaporation_component_residual": -0.0042
+      },
+      "temperature_c": 14.8844,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.32448,
+        "evaporation": 0.121468,
+        "transpiration": 0.152145,
+        "runoff": 0.025768
+      },
+      "relative_within_process": {
+        "precipitation": 0.32448,
+        "evaporation": 0.448458,
+        "transpiration": 0.3736,
+        "runoff": 0.086377
+      }
+    },
+    {
+      "month": "2006-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 22.8019,
+        "evaporation": 12.5963,
+        "transpiration": 14.0109,
+        "runoff": 2.3443
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.760063,
+        "evaporation": 0.419877,
+        "transpiration": 0.46703,
+        "runoff": 0.078143
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 1.65,
+        "Llobregat": 7.6,
+        "Ter": 8.9
+      },
+      "components_mm": {
+        "total_evapotranspiration": 26.6072,
+        "bare_soil": 7.0701,
+        "open_water_excluding_ocean": 1.5506,
+        "canopy": 3.9922,
+        "snow": -0.0155,
+        "surface_runoff": 0.6713,
+        "subsurface_runoff": 1.6729,
+        "potential_evaporation": 87.0063,
+        "evaporation_component_residual": -0.0166
+      },
+      "temperature_c": 10.0226,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.122661,
+        "evaporation": 0.067761,
+        "transpiration": 0.07537,
+        "runoff": 0.012611
+      },
+      "relative_within_process": {
+        "precipitation": 0.122661,
+        "evaporation": 0.250171,
+        "transpiration": 0.185076,
+        "runoff": 0.042273
+      }
+    },
+    {
+      "month": "2006-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 24.0981,
+        "evaporation": 10.8669,
+        "transpiration": 7.8739,
+        "runoff": 2.2502
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.777358,
+        "evaporation": 0.350545,
+        "transpiration": 0.253997,
+        "runoff": 0.072587
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 35.55,
+        "Llobregat": 18.23,
+        "Ter": 17.73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 18.7408,
+        "bare_soil": 5.0721,
+        "open_water_excluding_ocean": 1.7976,
+        "canopy": 3.8114,
+        "snow": 0.1888,
+        "surface_runoff": 0.552,
+        "subsurface_runoff": 1.6982,
+        "potential_evaporation": 74.5186,
+        "evaporation_component_residual": 0.1858
+      },
+      "temperature_c": 4.7271,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.125452,
+        "evaporation": 0.056572,
+        "transpiration": 0.040991,
+        "runoff": 0.011714
+      },
+      "relative_within_process": {
+        "precipitation": 0.125452,
+        "evaporation": 0.208862,
+        "transpiration": 0.100655,
+        "runoff": 0.039268
+      }
+    },
+    {
+      "month": "2007-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 13.1481,
+        "evaporation": 7.8724,
+        "transpiration": 8.9022,
+        "runoff": 1.992
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.424132,
+        "evaporation": 0.253948,
+        "transpiration": 0.287168,
+        "runoff": 0.064258
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 3.2,
+        "Llobregat": 8,
+        "Ter": 7.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 16.7746,
+        "bare_soil": 4.7998,
+        "open_water_excluding_ocean": 0.8422,
+        "canopy": 1.9964,
+        "snow": 0.2347,
+        "surface_runoff": 0.2991,
+        "subsurface_runoff": 1.6929,
+        "potential_evaporation": 71.7347,
+        "evaporation_component_residual": 0.234
+      },
+      "temperature_c": 5.1836,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.068447,
+        "evaporation": 0.040983,
+        "transpiration": 0.046344,
+        "runoff": 0.01037
+      },
+      "relative_within_process": {
+        "precipitation": 0.068447,
+        "evaporation": 0.151307,
+        "transpiration": 0.1138,
+        "runoff": 0.034762
+      }
+    },
+    {
+      "month": "2007-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 49.1239,
+        "evaporation": 13.4707,
+        "transpiration": 12.997,
+        "runoff": 4.2571
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.754425,
+        "evaporation": 0.481096,
+        "transpiration": 0.464179,
+        "runoff": 0.152039
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 32.1,
+        "Llobregat": 17.37,
+        "Ter": 22.3
+      },
+      "components_mm": {
+        "total_evapotranspiration": 26.4677,
+        "bare_soil": 7.1838,
+        "open_water_excluding_ocean": 0.3595,
+        "canopy": 5.672,
+        "snow": 0.2634,
+        "surface_runoff": 2.5616,
+        "subsurface_runoff": 1.6955,
+        "potential_evaporation": 88.8524,
+        "evaporation_component_residual": 0.2554
+      },
+      "temperature_c": 6.4153,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.283133,
+        "evaporation": 0.07764,
+        "transpiration": 0.07491,
+        "runoff": 0.024536
+      },
+      "relative_within_process": {
+        "precipitation": 0.283133,
+        "evaporation": 0.286646,
+        "transpiration": 0.183946,
+        "runoff": 0.082249
+      }
+    },
+    {
+      "month": "2007-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 55.3971,
+        "evaporation": 24.5445,
+        "transpiration": 24.5506,
+        "runoff": 4.1236
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.787003,
+        "evaporation": 0.791758,
+        "transpiration": 0.791955,
+        "runoff": 0.133019
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 19.15,
+        "Llobregat": 31.73,
+        "Ter": 20.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 49.0951,
+        "bare_soil": 12.9363,
+        "open_water_excluding_ocean": 1.6899,
+        "canopy": 8.8781,
+        "snow": 1.0514,
+        "surface_runoff": 2.09,
+        "subsurface_runoff": 2.0336,
+        "potential_evaporation": 186.116,
+        "evaporation_component_residual": 1.0402
+      },
+      "temperature_c": 6.9666,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.28839,
+        "evaporation": 0.127776,
+        "transpiration": 0.127807,
+        "runoff": 0.021467
+      },
+      "relative_within_process": {
+        "precipitation": 0.28839,
+        "evaporation": 0.471745,
+        "transpiration": 0.313839,
+        "runoff": 0.071959
+      }
+    },
+    {
+      "month": "2007-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 136.3137,
+        "evaporation": 34.279,
+        "transpiration": 38.6319,
+        "runoff": 20.358
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.54379,
+        "evaporation": 1.142633,
+        "transpiration": 1.28773,
+        "runoff": 0.6786
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 99.85,
+        "Llobregat": 110.27,
+        "Ter": 131.9
+      },
+      "components_mm": {
+        "total_evapotranspiration": 72.9109,
+        "bare_soil": 16.5488,
+        "open_water_excluding_ocean": 0.467,
+        "canopy": 17.2372,
+        "snow": 0.0389,
+        "surface_runoff": 9.6582,
+        "subsurface_runoff": 10.6999,
+        "potential_evaporation": 174.111,
+        "evaporation_component_residual": 0.026
+      },
+      "temperature_c": 10.9749,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.733286,
+        "evaporation": 0.184401,
+        "transpiration": 0.207817,
+        "runoff": 0.109514
+      },
+      "relative_within_process": {
+        "precipitation": 0.733286,
+        "evaporation": 0.680803,
+        "transpiration": 0.510306,
+        "runoff": 0.367103
+      }
+    },
+    {
+      "month": "2007-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 95.1678,
+        "evaporation": 42.2342,
+        "transpiration": 61.7582,
+        "runoff": 14.2006
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.069929,
+        "evaporation": 1.362394,
+        "transpiration": 1.9922,
+        "runoff": 0.458084
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 30,
+        "Llobregat": 51.7,
+        "Ter": 64.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 103.9924,
+        "bare_soil": 25.1585,
+        "open_water_excluding_ocean": 1.9723,
+        "canopy": 15.015,
+        "snow": 0.0888,
+        "surface_runoff": 5.3046,
+        "subsurface_runoff": 8.896,
+        "potential_evaporation": 272.0455,
+        "evaporation_component_residual": 0.0884
+      },
+      "temperature_c": 14.4232,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.495432,
+        "evaporation": 0.219866,
+        "transpiration": 0.321505,
+        "runoff": 0.073927
+      },
+      "relative_within_process": {
+        "precipitation": 0.495432,
+        "evaporation": 0.811741,
+        "transpiration": 0.789476,
+        "runoff": 0.24781
+      }
+    },
+    {
+      "month": "2007-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 43.2154,
+        "evaporation": 33.0735,
+        "transpiration": 60.5,
+        "runoff": 8.2664
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.440513,
+        "evaporation": 1.10245,
+        "transpiration": 2.016667,
+        "runoff": 0.275547
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 0.95,
+        "Llobregat": 32.9,
+        "Ter": 54.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 93.5735,
+        "bare_soil": 19.6109,
+        "open_water_excluding_ocean": 2.1037,
+        "canopy": 11.3571,
+        "snow": 0.0018,
+        "surface_runoff": 2.2685,
+        "subsurface_runoff": 5.9979,
+        "potential_evaporation": 307.6298,
+        "evaporation_component_residual": 0.0018
+      },
+      "temperature_c": 17.9961,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.232473,
+        "evaporation": 0.177916,
+        "transpiration": 0.325454,
+        "runoff": 0.044468
+      },
+      "relative_within_process": {
+        "precipitation": 0.232473,
+        "evaporation": 0.656861,
+        "transpiration": 0.799172,
+        "runoff": 0.149063
+      }
+    },
+    {
+      "month": "2007-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 54.5746,
+        "evaporation": 33.862,
+        "transpiration": 53.9833,
+        "runoff": 5.9958
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.760471,
+        "evaporation": 1.092323,
+        "transpiration": 1.741397,
+        "runoff": 0.193413
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 4.3,
+        "Llobregat": 4.3,
+        "Ter": 20.73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 87.8453,
+        "bare_soil": 18.7753,
+        "open_water_excluding_ocean": 2.5707,
+        "canopy": 12.516,
+        "snow": 0,
+        "surface_runoff": 1.6864,
+        "subsurface_runoff": 4.3094,
+        "potential_evaporation": 333.0432,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 19.9817,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.284109,
+        "evaporation": 0.176281,
+        "transpiration": 0.28103,
+        "runoff": 0.031213
+      },
+      "relative_within_process": {
+        "precipitation": 0.284109,
+        "evaporation": 0.650828,
+        "transpiration": 0.690087,
+        "runoff": 0.104631
+      }
+    },
+    {
+      "month": "2007-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 124.0843,
+        "evaporation": 42.5325,
+        "transpiration": 47.9751,
+        "runoff": 10.7488
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.002719,
+        "evaporation": 1.372016,
+        "transpiration": 1.547584,
+        "runoff": 0.346735
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 122.6,
+        "Llobregat": 72.63,
+        "Ter": 74.63
+      },
+      "components_mm": {
+        "total_evapotranspiration": 90.5076,
+        "bare_soil": 21.4,
+        "open_water_excluding_ocean": 2.7512,
+        "canopy": 18.3814,
+        "snow": 0,
+        "surface_runoff": 6.8412,
+        "subsurface_runoff": 3.9076,
+        "potential_evaporation": 256.3737,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 19.0641,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.645967,
+        "evaporation": 0.221419,
+        "transpiration": 0.249752,
+        "runoff": 0.055957
+      },
+      "relative_within_process": {
+        "precipitation": 0.645967,
+        "evaporation": 0.817474,
+        "transpiration": 0.613282,
+        "runoff": 0.187574
+      }
+    },
+    {
+      "month": "2007-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 58.1285,
+        "evaporation": 29.8661,
+        "transpiration": 35.9642,
+        "runoff": 4.7792
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.937617,
+        "evaporation": 0.995537,
+        "transpiration": 1.198807,
+        "runoff": 0.159307
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 14.8,
+        "Llobregat": 20.5,
+        "Ter": 25.97
+      },
+      "components_mm": {
+        "total_evapotranspiration": 65.8303,
+        "bare_soil": 16.6351,
+        "open_water_excluding_ocean": 2.3955,
+        "canopy": 10.8179,
+        "snow": 0.0177,
+        "surface_runoff": 1.6294,
+        "subsurface_runoff": 3.1498,
+        "potential_evaporation": 212.8728,
+        "evaporation_component_residual": 0.0176
+      },
+      "temperature_c": 16.3566,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.312697,
+        "evaporation": 0.160662,
+        "transpiration": 0.193466,
+        "runoff": 0.025709
+      },
+      "relative_within_process": {
+        "precipitation": 0.312697,
+        "evaporation": 0.593161,
+        "transpiration": 0.475067,
+        "runoff": 0.086181
+      }
+    },
+    {
+      "month": "2007-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 97.3095,
+        "evaporation": 24.9261,
+        "transpiration": 27.0323,
+        "runoff": 16.0689
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.139016,
+        "evaporation": 0.804068,
+        "transpiration": 0.87201,
+        "runoff": 0.518352
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 153.9,
+        "Llobregat": 46.07,
+        "Ter": 93.93
+      },
+      "components_mm": {
+        "total_evapotranspiration": 51.9584,
+        "bare_soil": 12.9572,
+        "open_water_excluding_ocean": 2.0287,
+        "canopy": 9.9243,
+        "snow": 0.0162,
+        "surface_runoff": 10.2115,
+        "subsurface_runoff": 5.8575,
+        "potential_evaporation": 139.7963,
+        "evaporation_component_residual": 0.0159
+      },
+      "temperature_c": 12.2631,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.506581,
+        "evaporation": 0.129762,
+        "transpiration": 0.140727,
+        "runoff": 0.083653
+      },
+      "relative_within_process": {
+        "precipitation": 0.506581,
+        "evaporation": 0.47908,
+        "transpiration": 0.345563,
+        "runoff": 0.280414
+      }
+    },
+    {
+      "month": "2007-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 24.4693,
+        "evaporation": 11.5413,
+        "transpiration": 15.1243,
+        "runoff": 4.5924
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.815643,
+        "evaporation": 0.38471,
+        "transpiration": 0.504143,
+        "runoff": 0.15308
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 1.15,
+        "Llobregat": 23.03,
+        "Ter": 12.47
+      },
+      "components_mm": {
+        "total_evapotranspiration": 26.6656,
+        "bare_soil": 7.4938,
+        "open_water_excluding_ocean": 1.7426,
+        "canopy": 2.1823,
+        "snow": 0.1244,
+        "surface_runoff": 0.7088,
+        "subsurface_runoff": 3.8835,
+        "potential_evaporation": 104.8722,
+        "evaporation_component_residual": 0.1226
+      },
+      "temperature_c": 6.4938,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.13163,
+        "evaporation": 0.062085,
+        "transpiration": 0.08136,
+        "runoff": 0.024704
+      },
+      "relative_within_process": {
+        "precipitation": 0.13163,
+        "evaporation": 0.229218,
+        "transpiration": 0.199783,
+        "runoff": 0.082812
+      }
+    },
+    {
+      "month": "2007-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 25.1549,
+        "evaporation": 8.849,
+        "transpiration": 7.3466,
+        "runoff": 3.932
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.811448,
+        "evaporation": 0.285452,
+        "transpiration": 0.236987,
+        "runoff": 0.126839
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 18.6,
+        "Llobregat": 1.3,
+        "Ter": 5.53
+      },
+      "components_mm": {
+        "total_evapotranspiration": 16.1956,
+        "bare_soil": 4.3755,
+        "open_water_excluding_ocean": 1.2081,
+        "canopy": 3.0024,
+        "snow": 0.2682,
+        "surface_runoff": 0.6506,
+        "subsurface_runoff": 3.2814,
+        "potential_evaporation": 67.0495,
+        "evaporation_component_residual": 0.263
+      },
+      "temperature_c": 3.8374,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.130953,
+        "evaporation": 0.046067,
+        "transpiration": 0.038245,
+        "runoff": 0.02047
+      },
+      "relative_within_process": {
+        "precipitation": 0.130953,
+        "evaporation": 0.170078,
+        "transpiration": 0.093914,
+        "runoff": 0.068616
+      }
+    },
+    {
+      "month": "2008-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 34.2596,
+        "evaporation": 8.918,
+        "transpiration": 9.7917,
+        "runoff": 4.6084
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.105148,
+        "evaporation": 0.287677,
+        "transpiration": 0.315861,
+        "runoff": 0.148658
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 23.25,
+        "Llobregat": 29,
+        "Ter": 27.9
+      },
+      "components_mm": {
+        "total_evapotranspiration": 18.7097,
+        "bare_soil": 4.9283,
+        "open_water_excluding_ocean": 0.4337,
+        "canopy": 3.3935,
+        "snow": 0.1759,
+        "surface_runoff": 1.6739,
+        "subsurface_runoff": 2.9345,
+        "potential_evaporation": 64.9836,
+        "evaporation_component_residual": 0.1625
+      },
+      "temperature_c": 5.49,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.178351,
+        "evaporation": 0.046426,
+        "transpiration": 0.050974,
+        "runoff": 0.023991
+      },
+      "relative_within_process": {
+        "precipitation": 0.178351,
+        "evaporation": 0.171404,
+        "transpiration": 0.12517,
+        "runoff": 0.08042
+      }
+    },
+    {
+      "month": "2008-02",
+      "days": 29,
+      "depth_mm": {
+        "precipitation": 23.5847,
+        "evaporation": 12.1055,
+        "transpiration": 13.7116,
+        "runoff": 3.5485
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.813266,
+        "evaporation": 0.417431,
+        "transpiration": 0.472814,
+        "runoff": 0.122362
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 29.1,
+        "Llobregat": 20.2,
+        "Ter": 23.7
+      },
+      "components_mm": {
+        "total_evapotranspiration": 25.8171,
+        "bare_soil": 6.9796,
+        "open_water_excluding_ocean": 0.4789,
+        "canopy": 4.427,
+        "snow": 0.227,
+        "surface_runoff": 0.8571,
+        "subsurface_runoff": 2.6914,
+        "potential_evaporation": 89.7176,
+        "evaporation_component_residual": 0.22
+      },
+      "temperature_c": 6.2223,
+      "leaf_area_high": 2.6047,
+      "leaf_area_low": 2.3142,
+      "relative_common": {
+        "precipitation": 0.131247,
+        "evaporation": 0.067366,
+        "transpiration": 0.076304,
+        "runoff": 0.019747
+      },
+      "relative_within_process": {
+        "precipitation": 0.131247,
+        "evaporation": 0.248714,
+        "transpiration": 0.187368,
+        "runoff": 0.066194
+      }
+    },
+    {
+      "month": "2008-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 67.4218,
+        "evaporation": 23.4354,
+        "transpiration": 24.3379,
+        "runoff": 5.6171
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.174897,
+        "evaporation": 0.755981,
+        "transpiration": 0.785094,
+        "runoff": 0.181197
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 19.55,
+        "Llobregat": 30.13,
+        "Ter": 53.07
+      },
+      "components_mm": {
+        "total_evapotranspiration": 47.7733,
+        "bare_soil": 12.8748,
+        "open_water_excluding_ocean": 1.5251,
+        "canopy": 8.0355,
+        "snow": 1.0177,
+        "surface_runoff": 2.6544,
+        "subsurface_runoff": 2.9626,
+        "potential_evaporation": 180.4979,
+        "evaporation_component_residual": 1
+      },
+      "temperature_c": 6.9401,
+      "leaf_area_high": 2.7014,
+      "leaf_area_low": 2.39,
+      "relative_common": {
+        "precipitation": 0.350989,
+        "evaporation": 0.122002,
+        "transpiration": 0.1267,
+        "runoff": 0.029242
+      },
+      "relative_within_process": {
+        "precipitation": 0.350989,
+        "evaporation": 0.450428,
+        "transpiration": 0.31112,
+        "runoff": 0.098022
+      }
+    },
+    {
+      "month": "2008-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 71.6186,
+        "evaporation": 32.5479,
+        "transpiration": 38.5246,
+        "runoff": 9.341
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.387287,
+        "evaporation": 1.08493,
+        "transpiration": 1.284153,
+        "runoff": 0.311367
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 20.65,
+        "Llobregat": 79.93,
+        "Ter": 78.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 71.0725,
+        "bare_soil": 18.6063,
+        "open_water_excluding_ocean": 1.1133,
+        "canopy": 12.3445,
+        "snow": 0.4923,
+        "surface_runoff": 4.4991,
+        "subsurface_runoff": 4.8419,
+        "potential_evaporation": 216.7653,
+        "evaporation_component_residual": 0.4838
+      },
+      "temperature_c": 9.864,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.385265,
+        "evaporation": 0.175088,
+        "transpiration": 0.207239,
+        "runoff": 0.050249
+      },
+      "relative_within_process": {
+        "precipitation": 0.385265,
+        "evaporation": 0.646423,
+        "transpiration": 0.508888,
+        "runoff": 0.168441
+      }
+    },
+    {
+      "month": "2008-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 192.0907,
+        "evaporation": 44.317,
+        "transpiration": 43.9487,
+        "runoff": 33.4279
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 6.196474,
+        "evaporation": 1.429581,
+        "transpiration": 1.4177,
+        "runoff": 1.078319
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 135.75,
+        "Llobregat": 180.23,
+        "Ter": 173.7
+      },
+      "components_mm": {
+        "total_evapotranspiration": 88.2657,
+        "bare_soil": 18.2957,
+        "open_water_excluding_ocean": 1.2615,
+        "canopy": 24.7418,
+        "snow": 0.0185,
+        "surface_runoff": 18,
+        "subsurface_runoff": 15.4279,
+        "potential_evaporation": 210.9967,
+        "evaporation_component_residual": 0.018
+      },
+      "temperature_c": 13.0994,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 1,
+        "evaporation": 0.230709,
+        "transpiration": 0.228791,
+        "runoff": 0.174021
+      },
+      "relative_within_process": {
+        "precipitation": 1,
+        "evaporation": 0.851773,
+        "transpiration": 0.561811,
+        "runoff": 0.58334
+      }
+    },
+    {
+      "month": "2008-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 115.6293,
+        "evaporation": 47.8192,
+        "transpiration": 67.2873,
+        "runoff": 29.6926
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.85431,
+        "evaporation": 1.593973,
+        "transpiration": 2.24291,
+        "runoff": 0.989753
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 31.3,
+        "Llobregat": 209.27,
+        "Ter": 130.57
+      },
+      "components_mm": {
+        "total_evapotranspiration": 115.1065,
+        "bare_soil": 26.0843,
+        "open_water_excluding_ocean": 1.7489,
+        "canopy": 19.9862,
+        "snow": -0.0001,
+        "surface_runoff": 10.2593,
+        "subsurface_runoff": 19.4333,
+        "potential_evaporation": 256.1054,
+        "evaporation_component_residual": -0.0002
+      },
+      "temperature_c": 16.9036,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.622017,
+        "evaporation": 0.257239,
+        "transpiration": 0.361966,
+        "runoff": 0.159728
+      },
+      "relative_within_process": {
+        "precipitation": 0.622017,
+        "evaporation": 0.949721,
+        "transpiration": 0.888828,
+        "runoff": 0.535428
+      }
+    },
+    {
+      "month": "2008-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 81.4646,
+        "evaporation": 40.7891,
+        "transpiration": 69.7626,
+        "runoff": 17.509
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.62789,
+        "evaporation": 1.315777,
+        "transpiration": 2.250406,
+        "runoff": 0.564806
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 40.4,
+        "Llobregat": 58.87,
+        "Ter": 90.43
+      },
+      "components_mm": {
+        "total_evapotranspiration": 110.5517,
+        "bare_soil": 25.1348,
+        "open_water_excluding_ocean": 2.5466,
+        "canopy": 13.1078,
+        "snow": 0,
+        "surface_runoff": 5.6964,
+        "subsurface_runoff": 11.8126,
+        "potential_evaporation": 307.2833,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 20.0711,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.424094,
+        "evaporation": 0.212343,
+        "transpiration": 0.363175,
+        "runoff": 0.09115
+      },
+      "relative_within_process": {
+        "precipitation": 0.424094,
+        "evaporation": 0.783966,
+        "transpiration": 0.891798,
+        "runoff": 0.305544
+      }
+    },
+    {
+      "month": "2008-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 53.4725,
+        "evaporation": 31.3188,
+        "transpiration": 49.8467,
+        "runoff": 8.8704
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.724919,
+        "evaporation": 1.010284,
+        "transpiration": 1.607958,
+        "runoff": 0.286142
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 10.85,
+        "Llobregat": 80.43,
+        "Ter": 75.4
+      },
+      "components_mm": {
+        "total_evapotranspiration": 81.1655,
+        "bare_soil": 17.1588,
+        "open_water_excluding_ocean": 2.8084,
+        "canopy": 11.3515,
+        "snow": 0,
+        "surface_runoff": 1.9095,
+        "subsurface_runoff": 6.9609,
+        "potential_evaporation": 292.4702,
+        "evaporation_component_residual": 0.0001
+      },
+      "temperature_c": 20.3741,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.278371,
+        "evaporation": 0.163042,
+        "transpiration": 0.259496,
+        "runoff": 0.046178
+      },
+      "relative_within_process": {
+        "precipitation": 0.278371,
+        "evaporation": 0.601947,
+        "transpiration": 0.637207,
+        "runoff": 0.154795
+      }
+    },
+    {
+      "month": "2008-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 64.1543,
+        "evaporation": 30.0564,
+        "transpiration": 32.3361,
+        "runoff": 6.2136
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.138477,
+        "evaporation": 1.00188,
+        "transpiration": 1.07787,
+        "runoff": 0.20712
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 30.4,
+        "Llobregat": 61.53,
+        "Ter": 61.5
+      },
+      "components_mm": {
+        "total_evapotranspiration": 62.3925,
+        "bare_soil": 15.3818,
+        "open_water_excluding_ocean": 2.6875,
+        "canopy": 11.9877,
+        "snow": -0.0006,
+        "surface_runoff": 1.7258,
+        "subsurface_runoff": 4.4878,
+        "potential_evaporation": 201.6687,
+        "evaporation_component_residual": -0.0006
+      },
+      "temperature_c": 16.0808,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.345112,
+        "evaporation": 0.161686,
+        "transpiration": 0.173949,
+        "runoff": 0.033425
+      },
+      "relative_within_process": {
+        "precipitation": 0.345112,
+        "evaporation": 0.59694,
+        "transpiration": 0.427142,
+        "runoff": 0.112046
+      }
+    },
+    {
+      "month": "2008-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 93.1295,
+        "evaporation": 25.2787,
+        "transpiration": 22.0661,
+        "runoff": 6.4566
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.004177,
+        "evaporation": 0.815442,
+        "transpiration": 0.71181,
+        "runoff": 0.208277
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 86.15,
+        "Llobregat": 121.6,
+        "Ter": 91.83
+      },
+      "components_mm": {
+        "total_evapotranspiration": 47.3448,
+        "bare_soil": 11.5482,
+        "open_water_excluding_ocean": 1.9107,
+        "canopy": 11.7826,
+        "snow": 0.0536,
+        "surface_runoff": 2.6425,
+        "subsurface_runoff": 3.8141,
+        "potential_evaporation": 142.3793,
+        "evaporation_component_residual": 0.0372
+      },
+      "temperature_c": 12.4325,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.48482,
+        "evaporation": 0.131598,
+        "transpiration": 0.114873,
+        "runoff": 0.033612
+      },
+      "relative_within_process": {
+        "precipitation": 0.48482,
+        "evaporation": 0.485856,
+        "transpiration": 0.282078,
+        "runoff": 0.112672
+      }
+    },
+    {
+      "month": "2008-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 80.6139,
+        "evaporation": 14.9318,
+        "transpiration": 12.1871,
+        "runoff": 13.0323
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.68713,
+        "evaporation": 0.497727,
+        "transpiration": 0.406237,
+        "runoff": 0.43441
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 44.35,
+        "Llobregat": 67.47,
+        "Ter": 55.97
+      },
+      "components_mm": {
+        "total_evapotranspiration": 27.1189,
+        "bare_soil": 6.5327,
+        "open_water_excluding_ocean": 1.9406,
+        "canopy": 6.2509,
+        "snow": 0.2384,
+        "surface_runoff": 7.113,
+        "subsurface_runoff": 5.9192,
+        "potential_evaporation": 81.5332,
+        "evaporation_component_residual": 0.2076
+      },
+      "temperature_c": 5.8699,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.433655,
+        "evaporation": 0.080324,
+        "transpiration": 0.065559,
+        "runoff": 0.070106
+      },
+      "relative_within_process": {
+        "precipitation": 0.433655,
+        "evaporation": 0.296556,
+        "transpiration": 0.160985,
+        "runoff": 0.235003
+      }
+    },
+    {
+      "month": "2008-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 104.5104,
+        "evaporation": 11.1134,
+        "transpiration": 6.3925,
+        "runoff": 12.932
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.371303,
+        "evaporation": 0.358497,
+        "transpiration": 0.20621,
+        "runoff": 0.417161
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 78.05,
+        "Llobregat": 32.67,
+        "Ter": 71.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 17.5059,
+        "bare_soil": 3.574,
+        "open_water_excluding_ocean": 1.1361,
+        "canopy": 6.2594,
+        "snow": 0.2387,
+        "surface_runoff": 5.0371,
+        "subsurface_runoff": 7.8949,
+        "potential_evaporation": 54.1316,
+        "evaporation_component_residual": 0.1439
+      },
+      "temperature_c": 3.2731,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.544068,
+        "evaporation": 0.057855,
+        "transpiration": 0.033279,
+        "runoff": 0.067322
+      },
+      "relative_within_process": {
+        "precipitation": 0.544068,
+        "evaporation": 0.2136,
+        "transpiration": 0.081718,
+        "runoff": 0.225672
+      }
+    },
+    {
+      "month": "2009-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 55.0748,
+        "evaporation": 9.7984,
+        "transpiration": 8.1988,
+        "runoff": 16.767
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.776606,
+        "evaporation": 0.316077,
+        "transpiration": 0.264477,
+        "runoff": 0.540871
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 59.2,
+        "Llobregat": 42.83,
+        "Ter": 47.2
+      },
+      "components_mm": {
+        "total_evapotranspiration": 17.9972,
+        "bare_soil": 4.2039,
+        "open_water_excluding_ocean": 0.8093,
+        "canopy": 4.3138,
+        "snow": 0.5925,
+        "surface_runoff": 2.6036,
+        "subsurface_runoff": 14.1634,
+        "potential_evaporation": 58.9691,
+        "evaporation_component_residual": 0.4714
+      },
+      "temperature_c": 2.9221,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.286712,
+        "evaporation": 0.051009,
+        "transpiration": 0.042682,
+        "runoff": 0.087287
+      },
+      "relative_within_process": {
+        "precipitation": 0.286712,
+        "evaporation": 0.188325,
+        "transpiration": 0.104808,
+        "runoff": 0.292596
+      }
+    },
+    {
+      "month": "2009-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 44.2693,
+        "evaporation": 13.464,
+        "transpiration": 14.5345,
+        "runoff": 18.0097
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.581046,
+        "evaporation": 0.480857,
+        "transpiration": 0.519089,
+        "runoff": 0.643204
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 36.85,
+        "Llobregat": 33.7,
+        "Ter": 35.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 27.9985,
+        "bare_soil": 7.0088,
+        "open_water_excluding_ocean": 0.7961,
+        "canopy": 4.8398,
+        "snow": 0.8666,
+        "surface_runoff": 2.27,
+        "subsurface_runoff": 15.7396,
+        "potential_evaporation": 87.4811,
+        "evaporation_component_residual": 0.8193
+      },
+      "temperature_c": 4.2107,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.255153,
+        "evaporation": 0.077602,
+        "transpiration": 0.083772,
+        "runoff": 0.103802
+      },
+      "relative_within_process": {
+        "precipitation": 0.255153,
+        "evaporation": 0.286504,
+        "transpiration": 0.205706,
+        "runoff": 0.347955
+      }
+    },
+    {
+      "month": "2009-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 49.2417,
+        "evaporation": 21.8219,
+        "transpiration": 31.1577,
+        "runoff": 20.6891
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.588442,
+        "evaporation": 0.703932,
+        "transpiration": 1.005087,
+        "runoff": 0.66739
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 65.35,
+        "Llobregat": 55.67,
+        "Ter": 57.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 52.9796,
+        "bare_soil": 13.2248,
+        "open_water_excluding_ocean": 0.9938,
+        "canopy": 6.4483,
+        "snow": 1.1693,
+        "surface_runoff": 3.2052,
+        "subsurface_runoff": 17.484,
+        "potential_evaporation": 170.5752,
+        "evaporation_component_residual": 1.155
+      },
+      "temperature_c": 7.3265,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.256346,
+        "evaporation": 0.113602,
+        "transpiration": 0.162203,
+        "runoff": 0.107705
+      },
+      "relative_within_process": {
+        "precipitation": 0.256346,
+        "evaporation": 0.419417,
+        "transpiration": 0.398299,
+        "runoff": 0.361039
+      }
+    },
+    {
+      "month": "2009-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 140.4962,
+        "evaporation": 37.1458,
+        "transpiration": 36.0294,
+        "runoff": 30.0271
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.683207,
+        "evaporation": 1.238193,
+        "transpiration": 1.20098,
+        "runoff": 1.000903
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 68.05,
+        "Llobregat": 100.37,
+        "Ter": 87.17
+      },
+      "components_mm": {
+        "total_evapotranspiration": 73.1752,
+        "bare_soil": 15.9962,
+        "open_water_excluding_ocean": 0.9628,
+        "canopy": 19.7241,
+        "snow": 0.4759,
+        "surface_runoff": 9.5631,
+        "subsurface_runoff": 20.464,
+        "potential_evaporation": 168.2093,
+        "evaporation_component_residual": 0.4627
+      },
+      "temperature_c": 8.9542,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.755786,
+        "evaporation": 0.199822,
+        "transpiration": 0.193817,
+        "runoff": 0.161528
+      },
+      "relative_within_process": {
+        "precipitation": 0.755786,
+        "evaporation": 0.73774,
+        "transpiration": 0.475928,
+        "runoff": 0.54146
+      }
+    },
+    {
+      "month": "2009-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 42.7535,
+        "evaporation": 34.6652,
+        "transpiration": 69.9222,
+        "runoff": 38.885
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.379145,
+        "evaporation": 1.118232,
+        "transpiration": 2.255555,
+        "runoff": 1.254355
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 26.75,
+        "Llobregat": 21.07,
+        "Ter": 30.9
+      },
+      "components_mm": {
+        "total_evapotranspiration": 104.5874,
+        "bare_soil": 25.406,
+        "open_water_excluding_ocean": 1.5427,
+        "canopy": 7.6346,
+        "snow": 0.0879,
+        "surface_runoff": 7.5916,
+        "subsurface_runoff": 31.2933,
+        "potential_evaporation": 282.7228,
+        "evaporation_component_residual": 0.0819
+      },
+      "temperature_c": 15.7532,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.222569,
+        "evaporation": 0.180463,
+        "transpiration": 0.364006,
+        "runoff": 0.20243
+      },
+      "relative_within_process": {
+        "precipitation": 0.222569,
+        "evaporation": 0.666265,
+        "transpiration": 0.893839,
+        "runoff": 0.67857
+      }
+    },
+    {
+      "month": "2009-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 56.4361,
+        "evaporation": 34.8162,
+        "transpiration": 61.2308,
+        "runoff": 14.1595
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.881203,
+        "evaporation": 1.16054,
+        "transpiration": 2.041027,
+        "runoff": 0.471983
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 7.05,
+        "Llobregat": 47.1,
+        "Ter": 91.2
+      },
+      "components_mm": {
+        "total_evapotranspiration": 96.047,
+        "bare_soil": 20.0356,
+        "open_water_excluding_ocean": 2.314,
+        "canopy": 12.466,
+        "snow": 0.0007,
+        "surface_runoff": 2.1585,
+        "subsurface_runoff": 12.001,
+        "potential_evaporation": 312.8814,
+        "evaporation_component_residual": 0.0006
+      },
+      "temperature_c": 19.0418,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.303592,
+        "evaporation": 0.18729,
+        "transpiration": 0.329385,
+        "runoff": 0.07617
+      },
+      "relative_within_process": {
+        "precipitation": 0.303592,
+        "evaporation": 0.691473,
+        "transpiration": 0.808825,
+        "runoff": 0.255329
+      }
+    },
+    {
+      "month": "2009-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 59.7274,
+        "evaporation": 33.1611,
+        "transpiration": 59.0162,
+        "runoff": 11.6755
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.92669,
+        "evaporation": 1.069713,
+        "transpiration": 1.903748,
+        "runoff": 0.376629
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 31.5,
+        "Llobregat": 44.83,
+        "Ter": 61.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 92.1773,
+        "bare_soil": 18.0968,
+        "open_water_excluding_ocean": 2.636,
+        "canopy": 12.4283,
+        "snow": 0,
+        "surface_runoff": 4.13,
+        "subsurface_runoff": 7.5454,
+        "potential_evaporation": 345.9681,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 21.1282,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.310933,
+        "evaporation": 0.172633,
+        "transpiration": 0.307231,
+        "runoff": 0.060781
+      },
+      "relative_within_process": {
+        "precipitation": 0.310933,
+        "evaporation": 0.637356,
+        "transpiration": 0.754424,
+        "runoff": 0.203746
+      }
+    },
+    {
+      "month": "2009-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 48.2579,
+        "evaporation": 28.0999,
+        "transpiration": 45.7291,
+        "runoff": 6.1106
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.556706,
+        "evaporation": 0.906448,
+        "transpiration": 1.475132,
+        "runoff": 0.197116
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 1.2,
+        "Llobregat": 47.97,
+        "Ter": 86.17
+      },
+      "components_mm": {
+        "total_evapotranspiration": 73.829,
+        "bare_soil": 15.4801,
+        "open_water_excluding_ocean": 2.7603,
+        "canopy": 9.8596,
+        "snow": 0,
+        "surface_runoff": 1.544,
+        "subsurface_runoff": 4.5666,
+        "potential_evaporation": 316.0305,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 21.9103,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.251224,
+        "evaporation": 0.146284,
+        "transpiration": 0.23806,
+        "runoff": 0.031811
+      },
+      "relative_within_process": {
+        "precipitation": 0.251224,
+        "evaporation": 0.54008,
+        "transpiration": 0.58457,
+        "runoff": 0.106634
+      }
+    },
+    {
+      "month": "2009-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 63.4243,
+        "evaporation": 27.6362,
+        "transpiration": 30.3019,
+        "runoff": 4.5084
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.114143,
+        "evaporation": 0.921207,
+        "transpiration": 1.010063,
+        "runoff": 0.15028
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 35.55,
+        "Llobregat": 65.87,
+        "Ter": 114.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 57.9381,
+        "bare_soil": 14.2156,
+        "open_water_excluding_ocean": 2.5744,
+        "canopy": 10.8465,
+        "snow": -0.0003,
+        "surface_runoff": 1.5243,
+        "subsurface_runoff": 2.9841,
+        "potential_evaporation": 227.8807,
+        "evaporation_component_residual": -0.0003
+      },
+      "temperature_c": 17.1058,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.341185,
+        "evaporation": 0.148666,
+        "transpiration": 0.163006,
+        "runoff": 0.024253
+      },
+      "relative_within_process": {
+        "precipitation": 0.341185,
+        "evaporation": 0.548873,
+        "transpiration": 0.400271,
+        "runoff": 0.081297
+      }
+    },
+    {
+      "month": "2009-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 63.3194,
+        "evaporation": 21.2847,
+        "transpiration": 23.2039,
+        "runoff": 5.5028
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.042561,
+        "evaporation": 0.686603,
+        "transpiration": 0.748513,
+        "runoff": 0.17751
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 80.95,
+        "Llobregat": 61.2,
+        "Ter": 73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 44.4886,
+        "bare_soil": 11.7388,
+        "open_water_excluding_ocean": 2.2743,
+        "canopy": 7.2838,
+        "snow": -0.0122,
+        "surface_runoff": 3.0824,
+        "subsurface_runoff": 2.4204,
+        "potential_evaporation": 169.4284,
+        "evaporation_component_residual": -0.0122
+      },
+      "temperature_c": 13.7507,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.329633,
+        "evaporation": 0.110805,
+        "transpiration": 0.120797,
+        "runoff": 0.028647
+      },
+      "relative_within_process": {
+        "precipitation": 0.329633,
+        "evaporation": 0.409092,
+        "transpiration": 0.296623,
+        "runoff": 0.096028
+      }
+    },
+    {
+      "month": "2009-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 34.5656,
+        "evaporation": 13.5363,
+        "transpiration": 12.8992,
+        "runoff": 3.1747
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.152187,
+        "evaporation": 0.45121,
+        "transpiration": 0.429973,
+        "runoff": 0.105823
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 3.8,
+        "Llobregat": 5.53,
+        "Ter": 13.07
+      },
+      "components_mm": {
+        "total_evapotranspiration": 26.4355,
+        "bare_soil": 7.5431,
+        "open_water_excluding_ocean": 1.4943,
+        "canopy": 4.4089,
+        "snow": 0.0983,
+        "surface_runoff": 1.1891,
+        "subsurface_runoff": 1.9856,
+        "potential_evaporation": 98.3634,
+        "evaporation_component_residual": 0.09
+      },
+      "temperature_c": 8.9592,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.185942,
+        "evaporation": 0.072817,
+        "transpiration": 0.06939,
+        "runoff": 0.017078
+      },
+      "relative_within_process": {
+        "precipitation": 0.185942,
+        "evaporation": 0.26884,
+        "transpiration": 0.170391,
+        "runoff": 0.057247
+      }
+    },
+    {
+      "month": "2009-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 58.3191,
+        "evaporation": 10.8523,
+        "transpiration": 5.7539,
+        "runoff": 4.7002
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.881261,
+        "evaporation": 0.350074,
+        "transpiration": 0.18561,
+        "runoff": 0.151619
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 43.5,
+        "Llobregat": 72.67,
+        "Ter": 59.87
+      },
+      "components_mm": {
+        "total_evapotranspiration": 16.6062,
+        "bare_soil": 3.9189,
+        "open_water_excluding_ocean": 1.4105,
+        "canopy": 5.3031,
+        "snow": 0.2827,
+        "surface_runoff": 2.5781,
+        "subsurface_runoff": 2.1221,
+        "potential_evaporation": 65.2279,
+        "evaporation_component_residual": 0.2198
+      },
+      "temperature_c": 4.608,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.303602,
+        "evaporation": 0.056496,
+        "transpiration": 0.029954,
+        "runoff": 0.024469
+      },
+      "relative_within_process": {
+        "precipitation": 0.303602,
+        "evaporation": 0.208581,
+        "transpiration": 0.073554,
+        "runoff": 0.082022
+      }
+    },
+    {
+      "month": "2020-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 163.0923,
+        "evaporation": 11.8631,
+        "transpiration": 9.4113,
+        "runoff": 57.3043
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 5.261042,
+        "evaporation": 0.382681,
+        "transpiration": 0.30359,
+        "runoff": 1.848526
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 131.55,
+        "Llobregat": 100.67,
+        "Ter": 195.73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 21.2744,
+        "bare_soil": 4.6093,
+        "open_water_excluding_ocean": 0.8819,
+        "canopy": 6.5785,
+        "snow": -0.1189,
+        "surface_runoff": 28.4125,
+        "subsurface_runoff": 28.8918,
+        "potential_evaporation": 63.8748,
+        "evaporation_component_residual": -0.2066
+      },
+      "temperature_c": 4.9516,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.849038,
+        "evaporation": 0.061758,
+        "transpiration": 0.048994,
+        "runoff": 0.298319
+      },
+      "relative_within_process": {
+        "precipitation": 0.849038,
+        "evaporation": 0.228009,
+        "transpiration": 0.120308,
+        "runoff": 1
+      }
+    },
+    {
+      "month": "2020-02",
+      "days": 29,
+      "depth_mm": {
+        "precipitation": 13.8527,
+        "evaporation": 12.0657,
+        "transpiration": 20.3924,
+        "runoff": 27.6197
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.477679,
+        "evaporation": 0.416059,
+        "transpiration": 0.703186,
+        "runoff": 0.952403
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 1.95,
+        "Llobregat": 0.13,
+        "Ter": 0.33
+      },
+      "components_mm": {
+        "total_evapotranspiration": 32.4581,
+        "bare_soil": 8.9315,
+        "open_water_excluding_ocean": 0.4892,
+        "canopy": 2.4508,
+        "snow": 0.2128,
+        "surface_runoff": 2.4187,
+        "subsurface_runoff": 25.201,
+        "potential_evaporation": 97.3745,
+        "evaporation_component_residual": 0.1942
+      },
+      "temperature_c": 7.9003,
+      "leaf_area_high": 2.6047,
+      "leaf_area_low": 2.3142,
+      "relative_common": {
+        "precipitation": 0.077089,
+        "evaporation": 0.067144,
+        "transpiration": 0.113482,
+        "runoff": 0.153701
+      },
+      "relative_within_process": {
+        "precipitation": 0.077089,
+        "evaporation": 0.247896,
+        "transpiration": 0.278661,
+        "runoff": 0.515223
+      }
+    },
+    {
+      "month": "2020-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 83.7836,
+        "evaporation": 25.7216,
+        "transpiration": 27.0326,
+        "runoff": 24.552
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.702697,
+        "evaporation": 0.829729,
+        "transpiration": 0.872019,
+        "runoff": 0.792
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 58.05,
+        "Llobregat": 44.5,
+        "Ter": 32.17
+      },
+      "components_mm": {
+        "total_evapotranspiration": 52.7542,
+        "bare_soil": 12.5099,
+        "open_water_excluding_ocean": 1.2965,
+        "canopy": 11.4598,
+        "snow": 0.4649,
+        "surface_runoff": 4.1154,
+        "subsurface_runoff": 20.4366,
+        "potential_evaporation": 143.2933,
+        "evaporation_component_residual": 0.4554
+      },
+      "temperature_c": 7.905,
+      "leaf_area_high": 2.7014,
+      "leaf_area_low": 2.39,
+      "relative_common": {
+        "precipitation": 0.436167,
+        "evaporation": 0.133903,
+        "transpiration": 0.140728,
+        "runoff": 0.127815
+      },
+      "relative_within_process": {
+        "precipitation": 0.436167,
+        "evaporation": 0.494369,
+        "transpiration": 0.345567,
+        "runoff": 0.428449
+      }
+    },
+    {
+      "month": "2020-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 142.8242,
+        "evaporation": 32.7136,
+        "transpiration": 37.1359,
+        "runoff": 36.8106
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.760807,
+        "evaporation": 1.090453,
+        "transpiration": 1.237863,
+        "runoff": 1.22702
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 261.1,
+        "Llobregat": 92.47,
+        "Ter": 72.43
+      },
+      "components_mm": {
+        "total_evapotranspiration": 69.8495,
+        "bare_soil": 15.8403,
+        "open_water_excluding_ocean": 0.7479,
+        "canopy": 16.0363,
+        "snow": 0.0921,
+        "surface_runoff": 11.5497,
+        "subsurface_runoff": 25.2609,
+        "potential_evaporation": 159.526,
+        "evaporation_component_residual": 0.0891
+      },
+      "temperature_c": 10.8369,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.768309,
+        "evaporation": 0.17598,
+        "transpiration": 0.199769,
+        "runoff": 0.198019
+      },
+      "relative_within_process": {
+        "precipitation": 0.768309,
+        "evaporation": 0.649713,
+        "transpiration": 0.490544,
+        "runoff": 0.663783
+      }
+    },
+    {
+      "month": "2020-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 81.806,
+        "evaporation": 41.8974,
+        "transpiration": 68.469,
+        "runoff": 27.2689
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.638903,
+        "evaporation": 1.351529,
+        "transpiration": 2.208677,
+        "runoff": 0.879642
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 25.4,
+        "Llobregat": 88.7,
+        "Ter": 86.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 110.3664,
+        "bare_soil": 26.082,
+        "open_water_excluding_ocean": 1.6311,
+        "canopy": 14.1883,
+        "snow": -0.0039,
+        "surface_runoff": 4.9593,
+        "subsurface_runoff": 22.3096,
+        "potential_evaporation": 249.8823,
+        "evaporation_component_residual": -0.004
+      },
+      "temperature_c": 15.8679,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.425872,
+        "evaporation": 0.218113,
+        "transpiration": 0.356441,
+        "runoff": 0.141958
+      },
+      "relative_within_process": {
+        "precipitation": 0.425872,
+        "evaporation": 0.805268,
+        "transpiration": 0.875262,
+        "runoff": 0.475861
+      }
+    },
+    {
+      "month": "2020-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 155.6555,
+        "evaporation": 50.3508,
+        "transpiration": 56.4527,
+        "runoff": 43.285
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 5.188517,
+        "evaporation": 1.67836,
+        "transpiration": 1.881757,
+        "runoff": 1.442833
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 61.4,
+        "Llobregat": 151.6,
+        "Ter": 224.57
+      },
+      "components_mm": {
+        "total_evapotranspiration": 106.8035,
+        "bare_soil": 22.5622,
+        "open_water_excluding_ocean": 1.9324,
+        "canopy": 25.8573,
+        "snow": -0.0011,
+        "surface_runoff": 15.1608,
+        "subsurface_runoff": 28.1242,
+        "potential_evaporation": 220.1498,
+        "evaporation_component_residual": -0.0011
+      },
+      "temperature_c": 16.9325,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.837334,
+        "evaporation": 0.270857,
+        "transpiration": 0.303682,
+        "runoff": 0.232847
+      },
+      "relative_within_process": {
+        "precipitation": 0.837334,
+        "evaporation": 1,
+        "transpiration": 0.745709,
+        "runoff": 0.780532
+      }
+    },
+    {
+      "month": "2020-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 77.3268,
+        "evaporation": 41.419,
+        "transpiration": 76.0272,
+        "runoff": 28.8803
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.494413,
+        "evaporation": 1.336097,
+        "transpiration": 2.45249,
+        "runoff": 0.931623
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 67.15,
+        "Llobregat": 118.27,
+        "Ter": 63.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 117.4462,
+        "bare_soil": 25.0642,
+        "open_water_excluding_ocean": 2.4126,
+        "canopy": 13.9423,
+        "snow": 0,
+        "surface_runoff": 6.4591,
+        "subsurface_runoff": 22.4213,
+        "potential_evaporation": 301.0818,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 21.3811,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.402554,
+        "evaporation": 0.215622,
+        "transpiration": 0.395788,
+        "runoff": 0.150347
+      },
+      "relative_within_process": {
+        "precipitation": 0.402554,
+        "evaporation": 0.796073,
+        "transpiration": 0.971881,
+        "runoff": 0.503982
+      }
+    },
+    {
+      "month": "2020-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 92.74,
+        "evaporation": 35.5803,
+        "transpiration": 55.8129,
+        "runoff": 18.5013
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.991613,
+        "evaporation": 1.147752,
+        "transpiration": 1.800416,
+        "runoff": 0.596816
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 17.25,
+        "Llobregat": 119.97,
+        "Ter": 143.43
+      },
+      "components_mm": {
+        "total_evapotranspiration": 91.3932,
+        "bare_soil": 18.4887,
+        "open_water_excluding_ocean": 3.0276,
+        "canopy": 14.0644,
+        "snow": -0.0004,
+        "surface_runoff": 5.3205,
+        "subsurface_runoff": 13.1808,
+        "potential_evaporation": 293.4408,
+        "evaporation_component_residual": -0.0004
+      },
+      "temperature_c": 21.5358,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.482793,
+        "evaporation": 0.185227,
+        "transpiration": 0.290555,
+        "runoff": 0.096315
+      },
+      "relative_within_process": {
+        "precipitation": 0.482793,
+        "evaporation": 0.683853,
+        "transpiration": 0.713475,
+        "runoff": 0.32286
+      }
+    },
+    {
+      "month": "2020-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 72.7185,
+        "evaporation": 32.8531,
+        "transpiration": 44.7624,
+        "runoff": 12.0774
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.42395,
+        "evaporation": 1.095103,
+        "transpiration": 1.49208,
+        "runoff": 0.40258
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 106.6,
+        "Llobregat": 47.83,
+        "Ter": 57.27
+      },
+      "components_mm": {
+        "total_evapotranspiration": 77.6155,
+        "bare_soil": 20.2238,
+        "open_water_excluding_ocean": 2.4776,
+        "canopy": 10.1299,
+        "snow": 0.0219,
+        "surface_runoff": 3.585,
+        "subsurface_runoff": 8.4924,
+        "potential_evaporation": 202.1399,
+        "evaporation_component_residual": 0.0218
+      },
+      "temperature_c": 16.8966,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.391182,
+        "evaporation": 0.17673,
+        "transpiration": 0.240795,
+        "runoff": 0.064969
+      },
+      "relative_within_process": {
+        "precipitation": 0.391182,
+        "evaporation": 0.652484,
+        "transpiration": 0.591286,
+        "runoff": 0.217784
+      }
+    },
+    {
+      "month": "2020-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 87.5104,
+        "evaporation": 24.8585,
+        "transpiration": 26.4619,
+        "runoff": 14.3837
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.822916,
+        "evaporation": 0.801887,
+        "transpiration": 0.85361,
+        "runoff": 0.46399
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 52.15,
+        "Llobregat": 27.23,
+        "Ter": 48.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 51.3204,
+        "bare_soil": 12.8275,
+        "open_water_excluding_ocean": 1.8652,
+        "canopy": 10.1142,
+        "snow": 0.0519,
+        "surface_runoff": 5.9094,
+        "subsurface_runoff": 8.4742,
+        "potential_evaporation": 137.2164,
+        "evaporation_component_residual": 0.0516
+      },
+      "temperature_c": 11.4781,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.455568,
+        "evaporation": 0.12941,
+        "transpiration": 0.137757,
+        "runoff": 0.07488
+      },
+      "relative_within_process": {
+        "precipitation": 0.455568,
+        "evaporation": 0.47778,
+        "transpiration": 0.338271,
+        "runoff": 0.251005
+      }
+    },
+    {
+      "month": "2020-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 82.9902,
+        "evaporation": 13.2923,
+        "transpiration": 13.789,
+        "runoff": 16.1853
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.76634,
+        "evaporation": 0.443077,
+        "transpiration": 0.459633,
+        "runoff": 0.53951
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 51.75,
+        "Llobregat": 54.9,
+        "Ter": 102.3
+      },
+      "components_mm": {
+        "total_evapotranspiration": 27.0813,
+        "bare_soil": 6.195,
+        "open_water_excluding_ocean": 1.0455,
+        "canopy": 6.101,
+        "snow": -0.0451,
+        "surface_runoff": 6.4545,
+        "subsurface_runoff": 9.7308,
+        "potential_evaporation": 73.92,
+        "evaporation_component_residual": -0.0492
+      },
+      "temperature_c": 9.458,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.446438,
+        "evaporation": 0.071505,
+        "transpiration": 0.074177,
+        "runoff": 0.087067
+      },
+      "relative_within_process": {
+        "precipitation": 0.446438,
+        "evaporation": 0.263994,
+        "transpiration": 0.182145,
+        "runoff": 0.29186
+      }
+    },
+    {
+      "month": "2020-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 33.0699,
+        "evaporation": 11.2428,
+        "transpiration": 8.6127,
+        "runoff": 12.127
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.066771,
+        "evaporation": 0.362671,
+        "transpiration": 0.277829,
+        "runoff": 0.391194
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 33.45,
+        "Llobregat": 9.23,
+        "Ter": 13.77
+      },
+      "components_mm": {
+        "total_evapotranspiration": 19.8555,
+        "bare_soil": 5.1528,
+        "open_water_excluding_ocean": 1.7074,
+        "canopy": 4.1553,
+        "snow": 0.2493,
+        "surface_runoff": 1.2248,
+        "subsurface_runoff": 10.9022,
+        "potential_evaporation": 67.2009,
+        "evaporation_component_residual": 0.2273
+      },
+      "temperature_c": 4.473,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.172158,
+        "evaporation": 0.058529,
+        "transpiration": 0.044837,
+        "runoff": 0.063132
+      },
+      "relative_within_process": {
+        "precipitation": 0.172158,
+        "evaporation": 0.216087,
+        "transpiration": 0.110099,
+        "runoff": 0.211625
+      }
+    },
+    {
+      "month": "2021-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 49.5937,
+        "evaporation": 10.5779,
+        "transpiration": 7.7689,
+        "runoff": 12.7404
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.599797,
+        "evaporation": 0.341223,
+        "transpiration": 0.25061,
+        "runoff": 0.410981
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 35.1,
+        "Llobregat": 34.83,
+        "Ter": 20.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 18.3468,
+        "bare_soil": 4.5143,
+        "open_water_excluding_ocean": 1.1176,
+        "canopy": 4.3336,
+        "snow": 0.691,
+        "surface_runoff": 1.6964,
+        "subsurface_runoff": 11.044,
+        "potential_evaporation": 65.3015,
+        "evaporation_component_residual": 0.6124
+      },
+      "temperature_c": 2.5961,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.258179,
+        "evaporation": 0.055067,
+        "transpiration": 0.040444,
+        "runoff": 0.066325
+      },
+      "relative_within_process": {
+        "precipitation": 0.258179,
+        "evaporation": 0.203307,
+        "transpiration": 0.099313,
+        "runoff": 0.222329
+      }
+    },
+    {
+      "month": "2021-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 51.708,
+        "evaporation": 13.9804,
+        "transpiration": 15.5192,
+        "runoff": 14.5921
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.846714,
+        "evaporation": 0.4993,
+        "transpiration": 0.554257,
+        "runoff": 0.521146
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 19.85,
+        "Llobregat": 30.83,
+        "Ter": 30.83
+      },
+      "components_mm": {
+        "total_evapotranspiration": 29.4996,
+        "bare_soil": 7.1837,
+        "open_water_excluding_ocean": 0.2602,
+        "canopy": 6.3918,
+        "snow": 0.1687,
+        "surface_runoff": 3.0204,
+        "subsurface_runoff": 11.5717,
+        "potential_evaporation": 81.8878,
+        "evaporation_component_residual": 0.1447
+      },
+      "temperature_c": 7.4025,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.298027,
+        "evaporation": 0.080578,
+        "transpiration": 0.089447,
+        "runoff": 0.084104
+      },
+      "relative_within_process": {
+        "precipitation": 0.298027,
+        "evaporation": 0.297493,
+        "transpiration": 0.219643,
+        "runoff": 0.281925
+      }
+    },
+    {
+      "month": "2021-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 40.0705,
+        "evaporation": 23.3212,
+        "transpiration": 31.9966,
+        "runoff": 17.6491
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.292597,
+        "evaporation": 0.752297,
+        "transpiration": 1.032148,
+        "runoff": 0.569326
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 9,
+        "Llobregat": 9.23,
+        "Ter": 34.87
+      },
+      "components_mm": {
+        "total_evapotranspiration": 55.3178,
+        "bare_soil": 14.1491,
+        "open_water_excluding_ocean": 1.1615,
+        "canopy": 7.387,
+        "snow": 0.6256,
+        "surface_runoff": 2.476,
+        "subsurface_runoff": 15.1731,
+        "potential_evaporation": 159.2029,
+        "evaporation_component_residual": 0.6236
+      },
+      "temperature_c": 7.6245,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.208602,
+        "evaporation": 0.121407,
+        "transpiration": 0.16657,
+        "runoff": 0.091879
+      },
+      "relative_within_process": {
+        "precipitation": 0.208602,
+        "evaporation": 0.448233,
+        "transpiration": 0.409023,
+        "runoff": 0.307989
+      }
+    },
+    {
+      "month": "2021-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 81.4518,
+        "evaporation": 31.8357,
+        "transpiration": 35.6106,
+        "runoff": 19.1775
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.71506,
+        "evaporation": 1.06119,
+        "transpiration": 1.18702,
+        "runoff": 0.63925
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 48,
+        "Llobregat": 109.2,
+        "Ter": 85.23
+      },
+      "components_mm": {
+        "total_evapotranspiration": 67.4463,
+        "bare_soil": 15.5252,
+        "open_water_excluding_ocean": 1.3923,
+        "canopy": 14.5321,
+        "snow": 0.3871,
+        "surface_runoff": 4.258,
+        "subsurface_runoff": 14.9195,
+        "potential_evaporation": 188.5377,
+        "evaporation_component_residual": 0.3861
+      },
+      "temperature_c": 9.1596,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.438162,
+        "evaporation": 0.171257,
+        "transpiration": 0.191564,
+        "runoff": 0.103164
+      },
+      "relative_within_process": {
+        "precipitation": 0.438162,
+        "evaporation": 0.632278,
+        "transpiration": 0.470396,
+        "runoff": 0.345816
+      }
+    },
+    {
+      "month": "2021-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 88.4053,
+        "evaporation": 41.0823,
+        "transpiration": 54.9721,
+        "runoff": 20.4331
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.851784,
+        "evaporation": 1.325235,
+        "transpiration": 1.773294,
+        "runoff": 0.659132
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 13.65,
+        "Llobregat": 30.4,
+        "Ter": 57.9
+      },
+      "components_mm": {
+        "total_evapotranspiration": 96.0544,
+        "bare_soil": 22.7424,
+        "open_water_excluding_ocean": 1.4749,
+        "canopy": 16.7957,
+        "snow": 0.0698,
+        "surface_runoff": 6.2558,
+        "subsurface_runoff": 14.1772,
+        "potential_evaporation": 237.8211,
+        "evaporation_component_residual": 0.0693
+      },
+      "temperature_c": 13.2963,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.460227,
+        "evaporation": 0.213869,
+        "transpiration": 0.286178,
+        "runoff": 0.106372
+      },
+      "relative_within_process": {
+        "precipitation": 0.460227,
+        "evaporation": 0.789601,
+        "transpiration": 0.702727,
+        "runoff": 0.356572
+      }
+    },
+    {
+      "month": "2021-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 57.9083,
+        "evaporation": 37.4105,
+        "transpiration": 61.9747,
+        "runoff": 13.1072
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.930277,
+        "evaporation": 1.247017,
+        "transpiration": 2.065823,
+        "runoff": 0.436907
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 5.55,
+        "Llobregat": 100.27,
+        "Ter": 67.1
+      },
+      "components_mm": {
+        "total_evapotranspiration": 99.3852,
+        "bare_soil": 21.7501,
+        "open_water_excluding_ocean": 1.983,
+        "canopy": 13.6773,
+        "snow": 0,
+        "surface_runoff": 2.4599,
+        "subsurface_runoff": 10.6473,
+        "potential_evaporation": 288.3504,
+        "evaporation_component_residual": 0.0001
+      },
+      "temperature_c": 18.9261,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.311512,
+        "evaporation": 0.201246,
+        "transpiration": 0.333387,
+        "runoff": 0.070509
+      },
+      "relative_within_process": {
+        "precipitation": 0.311512,
+        "evaporation": 0.742997,
+        "transpiration": 0.818651,
+        "runoff": 0.236354
+      }
+    },
+    {
+      "month": "2021-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 52.4279,
+        "evaporation": 29.8093,
+        "transpiration": 56.0156,
+        "runoff": 8.9774
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.691223,
+        "evaporation": 0.96159,
+        "transpiration": 1.806955,
+        "runoff": 0.289594
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 12.15,
+        "Llobregat": 23.03,
+        "Ter": 20.23
+      },
+      "components_mm": {
+        "total_evapotranspiration": 85.8249,
+        "bare_soil": 16.2425,
+        "open_water_excluding_ocean": 2.7882,
+        "canopy": 10.7786,
+        "snow": 0,
+        "surface_runoff": 1.8208,
+        "subsurface_runoff": 7.1565,
+        "potential_evaporation": 343.0644,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 21.1024,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.272933,
+        "evaporation": 0.155183,
+        "transpiration": 0.29161,
+        "runoff": 0.046735
+      },
+      "relative_within_process": {
+        "precipitation": 0.272933,
+        "evaporation": 0.572934,
+        "transpiration": 0.716066,
+        "runoff": 0.156662
+      }
+    },
+    {
+      "month": "2021-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 62.4368,
+        "evaporation": 34.882,
+        "transpiration": 45.0685,
+        "runoff": 6.6041
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.01409,
+        "evaporation": 1.125226,
+        "transpiration": 1.453823,
+        "runoff": 0.213035
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 8.5,
+        "Llobregat": 45.2,
+        "Ter": 48.4
+      },
+      "components_mm": {
+        "total_evapotranspiration": 79.9505,
+        "bare_soil": 19.1069,
+        "open_water_excluding_ocean": 2.6318,
+        "canopy": 13.1433,
+        "snow": 0,
+        "surface_runoff": 2.0156,
+        "subsurface_runoff": 4.5884,
+        "potential_evaporation": 280.6436,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 20.8843,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.325038,
+        "evaporation": 0.181591,
+        "transpiration": 0.234621,
+        "runoff": 0.03438
+      },
+      "relative_within_process": {
+        "precipitation": 0.325038,
+        "evaporation": 0.670432,
+        "transpiration": 0.576126,
+        "runoff": 0.115246
+      }
+    },
+    {
+      "month": "2021-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 95.5936,
+        "evaporation": 35.3499,
+        "transpiration": 35.1404,
+        "runoff": 7.4482
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.186453,
+        "evaporation": 1.17833,
+        "transpiration": 1.171347,
+        "runoff": 0.248273
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 30.35,
+        "Llobregat": 185.57,
+        "Ter": 100.9
+      },
+      "components_mm": {
+        "total_evapotranspiration": 70.4903,
+        "bare_soil": 17.5816,
+        "open_water_excluding_ocean": 2.0815,
+        "canopy": 15.6869,
+        "snow": 0,
+        "surface_runoff": 4.1311,
+        "subsurface_runoff": 3.3171,
+        "potential_evaporation": 179.0828,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 18.0105,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.514236,
+        "evaporation": 0.190161,
+        "transpiration": 0.189034,
+        "runoff": 0.040067
+      },
+      "relative_within_process": {
+        "precipitation": 0.514236,
+        "evaporation": 0.702072,
+        "transpiration": 0.464185,
+        "runoff": 0.134309
+      }
+    },
+    {
+      "month": "2021-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 73.9174,
+        "evaporation": 22.4049,
+        "transpiration": 25.7445,
+        "runoff": 8.0634
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.384432,
+        "evaporation": 0.722739,
+        "transpiration": 0.830468,
+        "runoff": 0.26011
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 55.15,
+        "Llobregat": 29.77,
+        "Ter": 35.5
+      },
+      "components_mm": {
+        "total_evapotranspiration": 48.1494,
+        "bare_soil": 12.0039,
+        "open_water_excluding_ocean": 1.7905,
+        "canopy": 8.6132,
+        "snow": -0.0021,
+        "surface_runoff": 4.711,
+        "subsurface_runoff": 3.3524,
+        "potential_evaporation": 138.1488,
+        "evaporation_component_residual": -0.0027
+      },
+      "temperature_c": 13.0746,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.384805,
+        "evaporation": 0.116637,
+        "transpiration": 0.134023,
+        "runoff": 0.041977
+      },
+      "relative_within_process": {
+        "precipitation": 0.384805,
+        "evaporation": 0.430622,
+        "transpiration": 0.329101,
+        "runoff": 0.140712
+      }
+    },
+    {
+      "month": "2021-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 108.5847,
+        "evaporation": 20.195,
+        "transpiration": 12.2314,
+        "runoff": 11.6153
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.61949,
+        "evaporation": 0.673167,
+        "transpiration": 0.407713,
+        "runoff": 0.387177
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 98.1,
+        "Llobregat": 49.6,
+        "Ter": 61.47
+      },
+      "components_mm": {
+        "total_evapotranspiration": 32.4264,
+        "bare_soil": 7.0869,
+        "open_water_excluding_ocean": 2.1881,
+        "canopy": 10.7438,
+        "snow": 0.1878,
+        "surface_runoff": 6.5955,
+        "subsurface_runoff": 5.0198,
+        "potential_evaporation": 93.2276,
+        "evaporation_component_residual": 0.1762
+      },
+      "temperature_c": 6.9908,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.584121,
+        "evaporation": 0.108637,
+        "transpiration": 0.065798,
+        "runoff": 0.062483
+      },
+      "relative_within_process": {
+        "precipitation": 0.584121,
+        "evaporation": 0.401086,
+        "transpiration": 0.16157,
+        "runoff": 0.209452
+      }
+    },
+    {
+      "month": "2021-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 34.2863,
+        "evaporation": 8.4921,
+        "transpiration": 9.3905,
+        "runoff": 8.3318
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.10601,
+        "evaporation": 0.273939,
+        "transpiration": 0.302919,
+        "runoff": 0.268768
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 2.3,
+        "Llobregat": 0.6,
+        "Ter": 2.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 17.8826,
+        "bare_soil": 4.6554,
+        "open_water_excluding_ocean": 0.7547,
+        "canopy": 2.9786,
+        "snow": 0.1556,
+        "surface_runoff": 1.6121,
+        "subsurface_runoff": 6.7197,
+        "potential_evaporation": 56.0761,
+        "evaporation_component_residual": 0.1034
+      },
+      "temperature_c": 5.5435,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.17849,
+        "evaporation": 0.044209,
+        "transpiration": 0.048886,
+        "runoff": 0.043374
+      },
+      "relative_within_process": {
+        "precipitation": 0.17849,
+        "evaporation": 0.163218,
+        "transpiration": 0.120042,
+        "runoff": 0.145396
+      }
+    },
+    {
+      "month": "2022-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 29.8251,
+        "evaporation": 8.7705,
+        "transpiration": 10.5304,
+        "runoff": 9.0197
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.9621,
+        "evaporation": 0.282919,
+        "transpiration": 0.33969,
+        "runoff": 0.290958
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 13.25,
+        "Llobregat": 2.8,
+        "Ter": 2.5
+      },
+      "components_mm": {
+        "total_evapotranspiration": 19.3009,
+        "bare_soil": 5.2902,
+        "open_water_excluding_ocean": 1.0791,
+        "canopy": 2.1163,
+        "snow": 0.3063,
+        "surface_runoff": 1.344,
+        "subsurface_runoff": 7.6757,
+        "potential_evaporation": 71.8644,
+        "evaporation_component_residual": 0.2849
+      },
+      "temperature_c": 3.7984,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.155266,
+        "evaporation": 0.045658,
+        "transpiration": 0.05482,
+        "runoff": 0.046955
+      },
+      "relative_within_process": {
+        "precipitation": 0.155266,
+        "evaporation": 0.168569,
+        "transpiration": 0.134613,
+        "runoff": 0.1574
+      }
+    },
+    {
+      "month": "2022-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 19.8421,
+        "evaporation": 12.1498,
+        "transpiration": 16.4046,
+        "runoff": 7.7865
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.708646,
+        "evaporation": 0.433921,
+        "transpiration": 0.585879,
+        "runoff": 0.278089
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 3.3,
+        "Llobregat": 9.37,
+        "Ter": 10.93
+      },
+      "components_mm": {
+        "total_evapotranspiration": 28.5544,
+        "bare_soil": 7.6749,
+        "open_water_excluding_ocean": 0.5336,
+        "canopy": 3.6243,
+        "snow": 0.3276,
+        "surface_runoff": 0.8757,
+        "subsurface_runoff": 6.9107,
+        "potential_evaporation": 98.4736,
+        "evaporation_component_residual": 0.317
+      },
+      "temperature_c": 6.7426,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.114363,
+        "evaporation": 0.070027,
+        "transpiration": 0.09455,
+        "runoff": 0.044879
+      },
+      "relative_within_process": {
+        "precipitation": 0.114363,
+        "evaporation": 0.258539,
+        "transpiration": 0.232174,
+        "runoff": 0.150438
+      }
+    },
+    {
+      "month": "2022-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 122.025,
+        "evaporation": 26.9148,
+        "transpiration": 18.4205,
+        "runoff": 16.5176
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.93629,
+        "evaporation": 0.868219,
+        "transpiration": 0.59421,
+        "runoff": 0.532826
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 75.95,
+        "Llobregat": 80.67,
+        "Ter": 98.57
+      },
+      "components_mm": {
+        "total_evapotranspiration": 45.3353,
+        "bare_soil": 9.3783,
+        "open_water_excluding_ocean": 0.7492,
+        "canopy": 16.343,
+        "snow": 0.4554,
+        "surface_runoff": 6.7492,
+        "subsurface_runoff": 9.7684,
+        "potential_evaporation": 115.4036,
+        "evaporation_component_residual": 0.4443
+      },
+      "temperature_c": 7.3837,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.635247,
+        "evaporation": 0.140115,
+        "transpiration": 0.095895,
+        "runoff": 0.085989
+      },
+      "relative_within_process": {
+        "precipitation": 0.635247,
+        "evaporation": 0.517302,
+        "transpiration": 0.235476,
+        "runoff": 0.288244
+      }
+    },
+    {
+      "month": "2022-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 95.0904,
+        "evaporation": 33.5579,
+        "transpiration": 45.0924,
+        "runoff": 26.0761
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.16968,
+        "evaporation": 1.118597,
+        "transpiration": 1.50308,
+        "runoff": 0.869203
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 32.75,
+        "Llobregat": 46.93,
+        "Ter": 56.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 78.6503,
+        "bare_soil": 19.8068,
+        "open_water_excluding_ocean": 1.2791,
+        "canopy": 12.0432,
+        "snow": 0.4322,
+        "surface_runoff": 9.0364,
+        "subsurface_runoff": 17.0397,
+        "potential_evaporation": 206.4681,
+        "evaporation_component_residual": 0.4288
+      },
+      "temperature_c": 9.901,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.51153,
+        "evaporation": 0.180522,
+        "transpiration": 0.24257,
+        "runoff": 0.140274
+      },
+      "relative_within_process": {
+        "precipitation": 0.51153,
+        "evaporation": 0.666482,
+        "transpiration": 0.595646,
+        "runoff": 0.470214
+      }
+    },
+    {
+      "month": "2022-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 67.9604,
+        "evaporation": 38.2267,
+        "transpiration": 72.899,
+        "runoff": 23.496
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.192271,
+        "evaporation": 1.233119,
+        "transpiration": 2.351581,
+        "runoff": 0.757935
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 23.1,
+        "Llobregat": 61.3,
+        "Ter": 65.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 111.1257,
+        "bare_soil": 26.3144,
+        "open_water_excluding_ocean": 1.7728,
+        "canopy": 10.0887,
+        "snow": 0.0512,
+        "surface_runoff": 4.0596,
+        "subsurface_runoff": 19.4363,
+        "potential_evaporation": 303.9423,
+        "evaporation_component_residual": 0.0508
+      },
+      "temperature_c": 16.5532,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.353793,
+        "evaporation": 0.199003,
+        "transpiration": 0.379503,
+        "runoff": 0.122317
+      },
+      "relative_within_process": {
+        "precipitation": 0.353793,
+        "evaporation": 0.734717,
+        "transpiration": 0.931892,
+        "runoff": 0.410021
+      }
+    },
+    {
+      "month": "2022-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 49.1092,
+        "evaporation": 34.3337,
+        "transpiration": 70.6535,
+        "runoff": 10.0519
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.636973,
+        "evaporation": 1.144457,
+        "transpiration": 2.355117,
+        "runoff": 0.335063
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 7,
+        "Llobregat": 40.07,
+        "Ter": 41.33
+      },
+      "components_mm": {
+        "total_evapotranspiration": 104.9872,
+        "bare_soil": 22.8958,
+        "open_water_excluding_ocean": 2.3041,
+        "canopy": 9.1339,
+        "snow": 0,
+        "surface_runoff": 1.4578,
+        "subsurface_runoff": 8.5941,
+        "potential_evaporation": 346.4452,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 21.348,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.264178,
+        "evaporation": 0.184695,
+        "transpiration": 0.380074,
+        "runoff": 0.054073
+      },
+      "relative_within_process": {
+        "precipitation": 0.264178,
+        "evaporation": 0.68189,
+        "transpiration": 0.933294,
+        "runoff": 0.18126
+      }
+    },
+    {
+      "month": "2022-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 47.6846,
+        "evaporation": 29.272,
+        "transpiration": 63.1826,
+        "runoff": 6.4408
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.538213,
+        "evaporation": 0.944258,
+        "transpiration": 2.038148,
+        "runoff": 0.207768
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 3.2,
+        "Llobregat": 29.93,
+        "Ter": 18
+      },
+      "components_mm": {
+        "total_evapotranspiration": 92.4546,
+        "bare_soil": 18.561,
+        "open_water_excluding_ocean": 3.0172,
+        "canopy": 7.6939,
+        "snow": 0,
+        "surface_runoff": 1.4755,
+        "subsurface_runoff": 4.9653,
+        "potential_evaporation": 386.4309,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 23.7332,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.24824,
+        "evaporation": 0.152386,
+        "transpiration": 0.328921,
+        "runoff": 0.03353
+      },
+      "relative_within_process": {
+        "precipitation": 0.24824,
+        "evaporation": 0.562608,
+        "transpiration": 0.807684,
+        "runoff": 0.112397
+      }
+    },
+    {
+      "month": "2022-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 103.8554,
+        "evaporation": 40.5521,
+        "transpiration": 50.8027,
+        "runoff": 8.3811
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.350174,
+        "evaporation": 1.308132,
+        "transpiration": 1.638797,
+        "runoff": 0.270358
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 75.1,
+        "Llobregat": 113.47,
+        "Ter": 122.2
+      },
+      "components_mm": {
+        "total_evapotranspiration": 91.3548,
+        "bare_soil": 22.5075,
+        "open_water_excluding_ocean": 2.8173,
+        "canopy": 15.2273,
+        "snow": 0,
+        "surface_runoff": 5.3221,
+        "subsurface_runoff": 3.059,
+        "potential_evaporation": 302.7061,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 22.5856,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.540658,
+        "evaporation": 0.211109,
+        "transpiration": 0.264473,
+        "runoff": 0.043631
+      },
+      "relative_within_process": {
+        "precipitation": 0.540658,
+        "evaporation": 0.779411,
+        "transpiration": 0.649428,
+        "runoff": 0.146256
+      }
+    },
+    {
+      "month": "2022-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 49.532,
+        "evaporation": 18.0584,
+        "transpiration": 19.9076,
+        "runoff": 3.5676
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.651067,
+        "evaporation": 0.601947,
+        "transpiration": 0.663587,
+        "runoff": 0.11892
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 14.1,
+        "Llobregat": 85.37,
+        "Ter": 78.67
+      },
+      "components_mm": {
+        "total_evapotranspiration": 37.966,
+        "bare_soil": 9.2451,
+        "open_water_excluding_ocean": 1.4465,
+        "canopy": 7.3669,
+        "snow": -0.0002,
+        "surface_runoff": 2.4174,
+        "subsurface_runoff": 1.1501,
+        "potential_evaporation": 100.5981,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 17.9267,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.266453,
+        "evaporation": 0.097143,
+        "transpiration": 0.107091,
+        "runoff": 0.019192
+      },
+      "relative_within_process": {
+        "precipitation": 0.266453,
+        "evaporation": 0.358652,
+        "transpiration": 0.262968,
+        "runoff": 0.064332
+      }
+    },
+    {
+      "month": "2022-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 23.7044,
+        "evaporation": 11.232,
+        "transpiration": 15.7859,
+        "runoff": 1.9275
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.764658,
+        "evaporation": 0.362323,
+        "transpiration": 0.509223,
+        "runoff": 0.062177
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 23.6,
+        "Llobregat": 15.33,
+        "Ter": 10.4
+      },
+      "components_mm": {
+        "total_evapotranspiration": 27.0179,
+        "bare_soil": 6.9383,
+        "open_water_excluding_ocean": 0.5773,
+        "canopy": 3.7171,
+        "snow": -0.0007,
+        "surface_runoff": 0.9085,
+        "subsurface_runoff": 1.019,
+        "potential_evaporation": 69.6778,
+        "evaporation_component_residual": -0.0007
+      },
+      "temperature_c": 16.0735,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.123402,
+        "evaporation": 0.058472,
+        "transpiration": 0.082179,
+        "runoff": 0.010034
+      },
+      "relative_within_process": {
+        "precipitation": 0.123402,
+        "evaporation": 0.215879,
+        "transpiration": 0.201797,
+        "runoff": 0.033636
+      }
+    },
+    {
+      "month": "2022-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 19.6925,
+        "evaporation": 8.5594,
+        "transpiration": 7.1511,
+        "runoff": 1.4536
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.656417,
+        "evaporation": 0.285313,
+        "transpiration": 0.23837,
+        "runoff": 0.048453
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 18.45,
+        "Llobregat": 16.07,
+        "Ter": 19.1
+      },
+      "components_mm": {
+        "total_evapotranspiration": 15.7105,
+        "bare_soil": 3.8637,
+        "open_water_excluding_ocean": 1.1066,
+        "canopy": 3.5623,
+        "snow": 0.0283,
+        "surface_runoff": 0.5903,
+        "subsurface_runoff": 0.8632,
+        "potential_evaporation": 49.3026,
+        "evaporation_component_residual": 0.0268
+      },
+      "temperature_c": 9.8574,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.105934,
+        "evaporation": 0.046044,
+        "transpiration": 0.038469,
+        "runoff": 0.007819
+      },
+      "relative_within_process": {
+        "precipitation": 0.105934,
+        "evaporation": 0.169995,
+        "transpiration": 0.094462,
+        "runoff": 0.026212
+      }
+    },
+    {
+      "month": "2022-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 18.7649,
+        "evaporation": 4.8436,
+        "transpiration": 4.2259,
+        "runoff": 1.7425
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.605319,
+        "evaporation": 0.156245,
+        "transpiration": 0.136319,
+        "runoff": 0.05621
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 29.95,
+        "Llobregat": 37.6,
+        "Ter": 29.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 9.0695,
+        "bare_soil": 2.036,
+        "open_water_excluding_ocean": 0.4259,
+        "canopy": 2.3507,
+        "snow": 0.0355,
+        "surface_runoff": 0.8325,
+        "subsurface_runoff": 0.9101,
+        "potential_evaporation": 25.8627,
+        "evaporation_component_residual": 0.031
+      },
+      "temperature_c": 6.9253,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.097688,
+        "evaporation": 0.025215,
+        "transpiration": 0.021999,
+        "runoff": 0.009071
+      },
+      "relative_within_process": {
+        "precipitation": 0.097688,
+        "evaporation": 0.093094,
+        "transpiration": 0.054021,
+        "runoff": 0.030408
+      }
+    },
+    {
+      "month": "2023-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 12.657,
+        "evaporation": 6.2714,
+        "transpiration": 4.704,
+        "runoff": 1.2965
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.40829,
+        "evaporation": 0.202303,
+        "transpiration": 0.151742,
+        "runoff": 0.041823
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 5.1,
+        "Llobregat": 8,
+        "Ter": 6.73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 10.9754,
+        "bare_soil": 2.8856,
+        "open_water_excluding_ocean": 1.0338,
+        "canopy": 1.949,
+        "snow": 0.4108,
+        "surface_runoff": 0.272,
+        "subsurface_runoff": 1.0245,
+        "potential_evaporation": 42.7498,
+        "evaporation_component_residual": 0.403
+      },
+      "temperature_c": 3.6922,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.065891,
+        "evaporation": 0.032648,
+        "transpiration": 0.024488,
+        "runoff": 0.006749
+      },
+      "relative_within_process": {
+        "precipitation": 0.065891,
+        "evaporation": 0.120536,
+        "transpiration": 0.060133,
+        "runoff": 0.022625
+      }
+    },
+    {
+      "month": "2023-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 24.757,
+        "evaporation": 7.2839,
+        "transpiration": 7.0191,
+        "runoff": 2.1164
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.884179,
+        "evaporation": 0.260139,
+        "transpiration": 0.250682,
+        "runoff": 0.075586
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 42.4,
+        "Llobregat": 32.1,
+        "Ter": 41.73
+      },
+      "components_mm": {
+        "total_evapotranspiration": 14.303,
+        "bare_soil": 3.6019,
+        "open_water_excluding_ocean": 0.4584,
+        "canopy": 2.807,
+        "snow": 0.4332,
+        "surface_runoff": 1.0596,
+        "subsurface_runoff": 1.0568,
+        "potential_evaporation": 49.2787,
+        "evaporation_component_residual": 0.4166
+      },
+      "temperature_c": 4.8427,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.142691,
+        "evaporation": 0.041982,
+        "transpiration": 0.040456,
+        "runoff": 0.012198
+      },
+      "relative_within_process": {
+        "precipitation": 0.142691,
+        "evaporation": 0.154996,
+        "transpiration": 0.099341,
+        "runoff": 0.04089
+      }
+    },
+    {
+      "month": "2023-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 8.2323,
+        "evaporation": 9.8157,
+        "transpiration": 16.568,
+        "runoff": 2.4408
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.265558,
+        "evaporation": 0.316635,
+        "transpiration": 0.534452,
+        "runoff": 0.078735
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 1.2,
+        "Llobregat": 1.43,
+        "Ter": 11.6
+      },
+      "components_mm": {
+        "total_evapotranspiration": 26.3837,
+        "bare_soil": 7.3501,
+        "open_water_excluding_ocean": 0.3135,
+        "canopy": 2.013,
+        "snow": 0.1416,
+        "surface_runoff": 0.7994,
+        "subsurface_runoff": 1.6415,
+        "potential_evaporation": 90.6402,
+        "evaporation_component_residual": 0.1391
+      },
+      "temperature_c": 9.5866,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.042856,
+        "evaporation": 0.051099,
+        "transpiration": 0.086251,
+        "runoff": 0.012706
+      },
+      "relative_within_process": {
+        "precipitation": 0.042856,
+        "evaporation": 0.188657,
+        "transpiration": 0.211794,
+        "runoff": 0.042593
+      }
+    },
+    {
+      "month": "2023-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 24.3359,
+        "evaporation": 12.4203,
+        "transpiration": 19.5352,
+        "runoff": 3.0532
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.811197,
+        "evaporation": 0.41401,
+        "transpiration": 0.651173,
+        "runoff": 0.101773
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 20.3,
+        "Llobregat": 40.1,
+        "Ter": 55.03
+      },
+      "components_mm": {
+        "total_evapotranspiration": 31.9555,
+        "bare_soil": 6.7061,
+        "open_water_excluding_ocean": 0.7057,
+        "canopy": 4.8881,
+        "snow": 0.1206,
+        "surface_runoff": 1.2799,
+        "subsurface_runoff": 1.7733,
+        "potential_evaporation": 123.9441,
+        "evaporation_component_residual": 0.1204
+      },
+      "temperature_c": 11.9479,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.130913,
+        "evaporation": 0.066814,
+        "transpiration": 0.105088,
+        "runoff": 0.016424
+      },
+      "relative_within_process": {
+        "precipitation": 0.130913,
+        "evaporation": 0.246675,
+        "transpiration": 0.258049,
+        "runoff": 0.055056
+      }
+    },
+    {
+      "month": "2023-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 54.053,
+        "evaporation": 23.0527,
+        "transpiration": 24.7069,
+        "runoff": 5.2777
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.743645,
+        "evaporation": 0.743635,
+        "transpiration": 0.796997,
+        "runoff": 0.170248
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 34.7,
+        "Llobregat": 91.2,
+        "Ter": 111.2
+      },
+      "components_mm": {
+        "total_evapotranspiration": 47.7596,
+        "bare_soil": 11.3092,
+        "open_water_excluding_ocean": 1.1022,
+        "canopy": 10.6255,
+        "snow": 0.0158,
+        "surface_runoff": 3.0188,
+        "subsurface_runoff": 2.2589,
+        "potential_evaporation": 131.698,
+        "evaporation_component_residual": 0.0158
+      },
+      "temperature_c": 14.0371,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.281393,
+        "evaporation": 0.120009,
+        "transpiration": 0.128621,
+        "runoff": 0.027475
+      },
+      "relative_within_process": {
+        "precipitation": 0.281393,
+        "evaporation": 0.443072,
+        "transpiration": 0.315837,
+        "runoff": 0.092099
+      }
+    },
+    {
+      "month": "2023-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 56.2713,
+        "evaporation": 22.0842,
+        "transpiration": 29.4797,
+        "runoff": 10.0168
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.87571,
+        "evaporation": 0.73614,
+        "transpiration": 0.982657,
+        "runoff": 0.333893
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 23.8,
+        "Llobregat": 109.7,
+        "Ter": 169.3
+      },
+      "components_mm": {
+        "total_evapotranspiration": 51.5639,
+        "bare_soil": 11.5124,
+        "open_water_excluding_ocean": 0.9745,
+        "canopy": 9.5973,
+        "snow": 0,
+        "surface_runoff": 4.8579,
+        "subsurface_runoff": 5.1589,
+        "potential_evaporation": 130.001,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 19.2163,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.302706,
+        "evaporation": 0.1188,
+        "transpiration": 0.158583,
+        "runoff": 0.053884
+      },
+      "relative_within_process": {
+        "precipitation": 0.302706,
+        "evaporation": 0.438607,
+        "transpiration": 0.389411,
+        "runoff": 0.180627
+      }
+    },
+    {
+      "month": "2023-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 29.5872,
+        "evaporation": 21.0939,
+        "transpiration": 32.2699,
+        "runoff": 4.8496
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.954426,
+        "evaporation": 0.680448,
+        "transpiration": 1.040965,
+        "runoff": 0.156439
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 4.05,
+        "Llobregat": 37.4,
+        "Ter": 22.87
+      },
+      "components_mm": {
+        "total_evapotranspiration": 53.3638,
+        "bare_soil": 12.5775,
+        "open_water_excluding_ocean": 1.4181,
+        "canopy": 7.0983,
+        "snow": 0,
+        "surface_runoff": 1.3515,
+        "subsurface_runoff": 3.4981,
+        "potential_evaporation": 157.8484,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 22.4387,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.154027,
+        "evaporation": 0.109812,
+        "transpiration": 0.167993,
+        "runoff": 0.025246
+      },
+      "relative_within_process": {
+        "precipitation": 0.154027,
+        "evaporation": 0.405424,
+        "transpiration": 0.412517,
+        "runoff": 0.084629
+      }
+    },
+    {
+      "month": "2023-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 50.0777,
+        "evaporation": 16.8102,
+        "transpiration": 25.812,
+        "runoff": 4.8287
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.61541,
+        "evaporation": 0.542265,
+        "transpiration": 0.832645,
+        "runoff": 0.155765
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 53.95,
+        "Llobregat": 30.2,
+        "Ter": 69.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 42.6222,
+        "bare_soil": 9.2024,
+        "open_water_excluding_ocean": 1.6634,
+        "canopy": 5.9444,
+        "snow": 0,
+        "surface_runoff": 2.5233,
+        "subsurface_runoff": 2.3055,
+        "potential_evaporation": 161.0174,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 22.3322,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.260698,
+        "evaporation": 0.087512,
+        "transpiration": 0.134374,
+        "runoff": 0.025138
+      },
+      "relative_within_process": {
+        "precipitation": 0.260698,
+        "evaporation": 0.323092,
+        "transpiration": 0.329963,
+        "runoff": 0.084264
+      }
+    },
+    {
+      "month": "2023-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 19.6282,
+        "evaporation": 14.8909,
+        "transpiration": 21.7104,
+        "runoff": 2.1374
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.654273,
+        "evaporation": 0.496363,
+        "transpiration": 0.72368,
+        "runoff": 0.071247
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 44.6,
+        "Llobregat": 49.83,
+        "Ter": 53.87
+      },
+      "components_mm": {
+        "total_evapotranspiration": 36.6013,
+        "bare_soil": 10.1193,
+        "open_water_excluding_ocean": 1.1481,
+        "canopy": 3.6235,
+        "snow": 0,
+        "surface_runoff": 0.7008,
+        "subsurface_runoff": 1.4366,
+        "potential_evaporation": 114.0171,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 19.0998,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.105588,
+        "evaporation": 0.080104,
+        "transpiration": 0.116789,
+        "runoff": 0.011498
+      },
+      "relative_within_process": {
+        "precipitation": 0.105588,
+        "evaporation": 0.295743,
+        "transpiration": 0.286782,
+        "runoff": 0.038543
+      }
+    },
+    {
+      "month": "2023-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 27.8988,
+        "evaporation": 11.1813,
+        "transpiration": 12.2058,
+        "runoff": 1.9421
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.899961,
+        "evaporation": 0.360687,
+        "transpiration": 0.393735,
+        "runoff": 0.062648
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 57.45,
+        "Llobregat": 30.9,
+        "Ter": 24.1
+      },
+      "components_mm": {
+        "total_evapotranspiration": 23.3871,
+        "bare_soil": 6.0361,
+        "open_water_excluding_ocean": 1.0284,
+        "canopy": 4.1169,
+        "snow": -0.0001,
+        "surface_runoff": 0.8255,
+        "subsurface_runoff": 1.1166,
+        "potential_evaporation": 85.8626,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 16.2516,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.145238,
+        "evaporation": 0.058208,
+        "transpiration": 0.063542,
+        "runoff": 0.01011
+      },
+      "relative_within_process": {
+        "precipitation": 0.145238,
+        "evaporation": 0.214904,
+        "transpiration": 0.156031,
+        "runoff": 0.033891
+      }
+    },
+    {
+      "month": "2023-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 19.5378,
+        "evaporation": 8.5589,
+        "transpiration": 6.784,
+        "runoff": 1.6977
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.65126,
+        "evaporation": 0.285297,
+        "transpiration": 0.226133,
+        "runoff": 0.05659
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 2.55,
+        "Llobregat": 7.03,
+        "Ter": 12.57
+      },
+      "components_mm": {
+        "total_evapotranspiration": 15.3429,
+        "bare_soil": 4.2492,
+        "open_water_excluding_ocean": 1.1381,
+        "canopy": 3.137,
+        "snow": 0.036,
+        "surface_runoff": 0.7509,
+        "subsurface_runoff": 0.9468,
+        "potential_evaporation": 57.5732,
+        "evaporation_component_residual": 0.0346
+      },
+      "temperature_c": 9.7713,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.105102,
+        "evaporation": 0.046042,
+        "transpiration": 0.036494,
+        "runoff": 0.009133
+      },
+      "relative_within_process": {
+        "precipitation": 0.105102,
+        "evaporation": 0.169986,
+        "transpiration": 0.089613,
+        "runoff": 0.030614
+      }
+    },
+    {
+      "month": "2023-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 16.367,
+        "evaporation": 4.6107,
+        "transpiration": 4.2875,
+        "runoff": 1.8318
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.527968,
+        "evaporation": 0.148732,
+        "transpiration": 0.138306,
+        "runoff": 0.05909
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 1.9,
+        "Llobregat": 12.97,
+        "Ter": 16.67
+      },
+      "components_mm": {
+        "total_evapotranspiration": 8.8982,
+        "bare_soil": 2.4822,
+        "open_water_excluding_ocean": 0.6542,
+        "canopy": 1.4112,
+        "snow": 0.0659,
+        "surface_runoff": 0.7913,
+        "subsurface_runoff": 1.0405,
+        "potential_evaporation": 35.3526,
+        "evaporation_component_residual": 0.0631
+      },
+      "temperature_c": 6.2719,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.085205,
+        "evaporation": 0.024003,
+        "transpiration": 0.02232,
+        "runoff": 0.009536
+      },
+      "relative_within_process": {
+        "precipitation": 0.085205,
+        "evaporation": 0.088617,
+        "transpiration": 0.054808,
+        "runoff": 0.031966
+      }
+    },
+    {
+      "month": "2024-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 15.3169,
+        "evaporation": 5.145,
+        "transpiration": 4.4658,
+        "runoff": 1.5876
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.494094,
+        "evaporation": 0.165968,
+        "transpiration": 0.144058,
+        "runoff": 0.051213
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 13.15,
+        "Llobregat": 34.63,
+        "Ter": 28.27
+      },
+      "components_mm": {
+        "total_evapotranspiration": 9.6108,
+        "bare_soil": 2.5879,
+        "open_water_excluding_ocean": 0.4829,
+        "canopy": 1.9751,
+        "snow": 0.1023,
+        "surface_runoff": 0.4874,
+        "subsurface_runoff": 1.1002,
+        "potential_evaporation": 37.3082,
+        "evaporation_component_residual": 0.0991
+      },
+      "temperature_c": 6.0396,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.079738,
+        "evaporation": 0.026784,
+        "transpiration": 0.023248,
+        "runoff": 0.008265
+      },
+      "relative_within_process": {
+        "precipitation": 0.079738,
+        "evaporation": 0.098887,
+        "transpiration": 0.057088,
+        "runoff": 0.027705
+      }
+    },
+    {
+      "month": "2024-02",
+      "days": 29,
+      "depth_mm": {
+        "precipitation": 25.2251,
+        "evaporation": 8.4216,
+        "transpiration": 8.0858,
+        "runoff": 1.9224
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.869831,
+        "evaporation": 0.2904,
+        "transpiration": 0.278821,
+        "runoff": 0.06629
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 17.1,
+        "Llobregat": 11.17,
+        "Ter": 11.7
+      },
+      "components_mm": {
+        "total_evapotranspiration": 16.5074,
+        "bare_soil": 4.4586,
+        "open_water_excluding_ocean": 0.4439,
+        "canopy": 3.3695,
+        "snow": 0.1528,
+        "surface_runoff": 0.8094,
+        "subsurface_runoff": 1.113,
+        "potential_evaporation": 58.9292,
+        "evaporation_component_residual": 0.1496
+      },
+      "temperature_c": 8.0313,
+      "leaf_area_high": 2.6047,
+      "leaf_area_low": 2.3142,
+      "relative_common": {
+        "precipitation": 0.140375,
+        "evaporation": 0.046865,
+        "transpiration": 0.044997,
+        "runoff": 0.010698
+      },
+      "relative_within_process": {
+        "precipitation": 0.140375,
+        "evaporation": 0.173026,
+        "transpiration": 0.110492,
+        "runoff": 0.035861
+      }
+    },
+    {
+      "month": "2024-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 90.056,
+        "evaporation": 26.8177,
+        "transpiration": 27.0297,
+        "runoff": 8.8773
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.905032,
+        "evaporation": 0.865087,
+        "transpiration": 0.871926,
+        "runoff": 0.286365
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 73.9,
+        "Llobregat": 105.7,
+        "Ter": 125.7
+      },
+      "components_mm": {
+        "total_evapotranspiration": 53.8474,
+        "bare_soil": 14.2788,
+        "open_water_excluding_ocean": 0.975,
+        "canopy": 11.0125,
+        "snow": 0.5828,
+        "surface_runoff": 4.9995,
+        "subsurface_runoff": 3.8778,
+        "potential_evaporation": 167.4262,
+        "evaporation_component_residual": 0.5514
+      },
+      "temperature_c": 8.9647,
+      "leaf_area_high": 2.7014,
+      "leaf_area_low": 2.39,
+      "relative_common": {
+        "precipitation": 0.46882,
+        "evaporation": 0.13961,
+        "transpiration": 0.140713,
+        "runoff": 0.046214
+      },
+      "relative_within_process": {
+        "precipitation": 0.46882,
+        "evaporation": 0.515436,
+        "transpiration": 0.34553,
+        "runoff": 0.154915
+      }
+    },
+    {
+      "month": "2024-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 106.8992,
+        "evaporation": 33.8167,
+        "transpiration": 41.1462,
+        "runoff": 11.691
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.563307,
+        "evaporation": 1.127223,
+        "transpiration": 1.37154,
+        "runoff": 0.3897
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 93.85,
+        "Llobregat": 68.7,
+        "Ter": 78.7
+      },
+      "components_mm": {
+        "total_evapotranspiration": 74.9629,
+        "bare_soil": 18.8539,
+        "open_water_excluding_ocean": 1.7984,
+        "canopy": 12.9648,
+        "snow": 0.2005,
+        "surface_runoff": 5.8856,
+        "subsurface_runoff": 5.8054,
+        "potential_evaporation": 241.6323,
+        "evaporation_component_residual": 0.1996
+      },
+      "temperature_c": 11.333,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.575054,
+        "evaporation": 0.181914,
+        "transpiration": 0.221342,
+        "runoff": 0.062891
+      },
+      "relative_within_process": {
+        "precipitation": 0.575054,
+        "evaporation": 0.671622,
+        "transpiration": 0.543518,
+        "runoff": 0.210817
+      }
+    },
+    {
+      "month": "2024-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 139.6921,
+        "evaporation": 47.1158,
+        "transpiration": 52.5723,
+        "runoff": 25.0427
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.506197,
+        "evaporation": 1.519865,
+        "transpiration": 1.695881,
+        "runoff": 0.807829
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 25.85,
+        "Llobregat": 62.83,
+        "Ter": 123.17
+      },
+      "components_mm": {
+        "total_evapotranspiration": 99.6881,
+        "bare_soil": 23.401,
+        "open_water_excluding_ocean": 1.4963,
+        "canopy": 22.1633,
+        "snow": 0.0556,
+        "surface_runoff": 12.6008,
+        "subsurface_runoff": 12.4419,
+        "potential_evaporation": 229.2378,
+        "evaporation_component_residual": 0.0552
+      },
+      "temperature_c": 13.6498,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.72722,
+        "evaporation": 0.245279,
+        "transpiration": 0.273685,
+        "runoff": 0.130369
+      },
+      "relative_within_process": {
+        "precipitation": 0.72722,
+        "evaporation": 0.905566,
+        "transpiration": 0.672049,
+        "runoff": 0.437013
+      }
+    },
+    {
+      "month": "2024-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 108.8052,
+        "evaporation": 46.0632,
+        "transpiration": 61.752,
+        "runoff": 29.2904
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.62684,
+        "evaporation": 1.53544,
+        "transpiration": 2.0584,
+        "runoff": 0.976347
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 73.1,
+        "Llobregat": 105.53,
+        "Ter": 119.27
+      },
+      "components_mm": {
+        "total_evapotranspiration": 107.8152,
+        "bare_soil": 25.9227,
+        "open_water_excluding_ocean": 1.912,
+        "canopy": 18.2285,
+        "snow": 0,
+        "surface_runoff": 8.1851,
+        "subsurface_runoff": 21.1052,
+        "potential_evaporation": 263.7763,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 18.0052,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.585307,
+        "evaporation": 0.247793,
+        "transpiration": 0.332189,
+        "runoff": 0.157565
+      },
+      "relative_within_process": {
+        "precipitation": 0.585307,
+        "evaporation": 0.914845,
+        "transpiration": 0.81571,
+        "runoff": 0.528176
+      }
+    },
+    {
+      "month": "2024-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 50.2977,
+        "evaporation": 35.5519,
+        "transpiration": 68.1723,
+        "runoff": 13.1511
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.622506,
+        "evaporation": 1.146835,
+        "transpiration": 2.199106,
+        "runoff": 0.424229
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 24.3,
+        "Llobregat": 42.13,
+        "Ter": 31.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 103.7242,
+        "bare_soil": 23.9546,
+        "open_water_excluding_ocean": 2.5791,
+        "canopy": 9.0183,
+        "snow": 0,
+        "surface_runoff": 2.3152,
+        "subsurface_runoff": 10.8359,
+        "potential_evaporation": 346.2303,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 22.3568,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.261843,
+        "evaporation": 0.185079,
+        "transpiration": 0.354896,
+        "runoff": 0.068463
+      },
+      "relative_within_process": {
+        "precipitation": 0.261843,
+        "evaporation": 0.683307,
+        "transpiration": 0.871469,
+        "runoff": 0.229496
+      }
+    },
+    {
+      "month": "2024-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 61.2298,
+        "evaporation": 33.072,
+        "transpiration": 48.8526,
+        "runoff": 7.0989
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.975155,
+        "evaporation": 1.066839,
+        "transpiration": 1.57589,
+        "runoff": 0.228997
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 13.8,
+        "Llobregat": 99.43,
+        "Ter": 90.8
+      },
+      "components_mm": {
+        "total_evapotranspiration": 81.9246,
+        "bare_soil": 19.1024,
+        "open_water_excluding_ocean": 2.9405,
+        "canopy": 11.0292,
+        "snow": 0,
+        "surface_runoff": 1.6387,
+        "subsurface_runoff": 5.4602,
+        "potential_evaporation": 309.9066,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 22.7225,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.318755,
+        "evaporation": 0.172169,
+        "transpiration": 0.25432,
+        "runoff": 0.036956
+      },
+      "relative_within_process": {
+        "precipitation": 0.318755,
+        "evaporation": 0.635644,
+        "transpiration": 0.624499,
+        "runoff": 0.123881
+      }
+    },
+    {
+      "month": "2024-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 88.2628,
+        "evaporation": 35.9277,
+        "transpiration": 33.049,
+        "runoff": 5.7452
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.942093,
+        "evaporation": 1.19759,
+        "transpiration": 1.101633,
+        "runoff": 0.191507
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 84.95,
+        "Llobregat": 73.93,
+        "Ter": 53.53
+      },
+      "components_mm": {
+        "total_evapotranspiration": 68.9767,
+        "bare_soil": 17.6586,
+        "open_water_excluding_ocean": 2.7228,
+        "canopy": 15.5461,
+        "snow": 0.0001,
+        "surface_runoff": 2.375,
+        "subsurface_runoff": 3.3702,
+        "potential_evaporation": 204.4758,
+        "evaporation_component_residual": 0.0002
+      },
+      "temperature_c": 16.2881,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.474801,
+        "evaporation": 0.19327,
+        "transpiration": 0.177784,
+        "runoff": 0.030906
+      },
+      "relative_within_process": {
+        "precipitation": 0.474801,
+        "evaporation": 0.713548,
+        "transpiration": 0.436559,
+        "runoff": 0.1036
+      }
+    },
+    {
+      "month": "2024-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 146.7807,
+        "evaporation": 26.5616,
+        "transpiration": 23.4903,
+        "runoff": 15.7807
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.734861,
+        "evaporation": 0.856826,
+        "transpiration": 0.757752,
+        "runoff": 0.509055
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 117.1,
+        "Llobregat": 126.53,
+        "Ter": 137.47
+      },
+      "components_mm": {
+        "total_evapotranspiration": 50.0519,
+        "bare_soil": 11.9023,
+        "open_water_excluding_ocean": 1.3515,
+        "canopy": 13.3147,
+        "snow": -0.0067,
+        "surface_runoff": 11.5732,
+        "subsurface_runoff": 4.2075,
+        "potential_evaporation": 126.1149,
+        "evaporation_component_residual": -0.0069
+      },
+      "temperature_c": 14.4316,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.764122,
+        "evaporation": 0.138276,
+        "transpiration": 0.122288,
+        "runoff": 0.082152
+      },
+      "relative_within_process": {
+        "precipitation": 0.764122,
+        "evaporation": 0.510514,
+        "transpiration": 0.300284,
+        "runoff": 0.275384
+      }
+    },
+    {
+      "month": "2024-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 55.7157,
+        "evaporation": 17.5006,
+        "transpiration": 14.0867,
+        "runoff": 5.7359
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.85719,
+        "evaporation": 0.583353,
+        "transpiration": 0.469557,
+        "runoff": 0.191197
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 114.7,
+        "Llobregat": 40,
+        "Ter": 28.27
+      },
+      "components_mm": {
+        "total_evapotranspiration": 31.5873,
+        "bare_soil": 6.8032,
+        "open_water_excluding_ocean": 1.5362,
+        "canopy": 9.1861,
+        "snow": -0.0234,
+        "surface_runoff": 2.2817,
+        "subsurface_runoff": 3.4543,
+        "potential_evaporation": 79.6333,
+        "evaporation_component_residual": -0.0249
+      },
+      "temperature_c": 10.468,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.299717,
+        "evaporation": 0.094143,
+        "transpiration": 0.075778,
+        "runoff": 0.030856
+      },
+      "relative_within_process": {
+        "precipitation": 0.299717,
+        "evaporation": 0.347573,
+        "transpiration": 0.186078,
+        "runoff": 0.103432
+      }
+    },
+    {
+      "month": "2024-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 39.3532,
+        "evaporation": 11.1985,
+        "transpiration": 10.2297,
+        "runoff": 6.5325
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.269458,
+        "evaporation": 0.361242,
+        "transpiration": 0.32999,
+        "runoff": 0.210726
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 39.75,
+        "Llobregat": 15.5,
+        "Ter": 14.37
+      },
+      "components_mm": {
+        "total_evapotranspiration": 21.4282,
+        "bare_soil": 5.1541,
+        "open_water_excluding_ocean": 1.5322,
+        "canopy": 4.3174,
+        "snow": 0.2102,
+        "surface_runoff": 1.5413,
+        "subsurface_runoff": 4.9912,
+        "potential_evaporation": 67.0542,
+        "evaporation_component_residual": 0.1948
+      },
+      "temperature_c": 5.7007,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.204868,
+        "evaporation": 0.058298,
+        "transpiration": 0.053254,
+        "runoff": 0.034007
+      },
+      "relative_within_process": {
+        "precipitation": 0.204868,
+        "evaporation": 0.215235,
+        "transpiration": 0.13077,
+        "runoff": 0.113997
+      }
+    },
+    {
+      "month": "2025-01",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 24.6246,
+        "evaporation": 11.5598,
+        "transpiration": 12.0472,
+        "runoff": 7.0299
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.794342,
+        "evaporation": 0.372897,
+        "transpiration": 0.388619,
+        "runoff": 0.226771
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 4.8,
+        "Llobregat": 7,
+        "Ter": 10.4
+      },
+      "components_mm": {
+        "total_evapotranspiration": 23.607,
+        "bare_soil": 6.7256,
+        "open_water_excluding_ocean": 1.0395,
+        "canopy": 3.5963,
+        "snow": 0.207,
+        "surface_runoff": 1.23,
+        "subsurface_runoff": 5.8,
+        "potential_evaporation": 89.0003,
+        "evaporation_component_residual": 0.1984
+      },
+      "temperature_c": 5.5539,
+      "leaf_area_high": 2.5878,
+      "leaf_area_low": 2.2972,
+      "relative_common": {
+        "precipitation": 0.128193,
+        "evaporation": 0.060179,
+        "transpiration": 0.062716,
+        "runoff": 0.036597
+      },
+      "relative_within_process": {
+        "precipitation": 0.128193,
+        "evaporation": 0.222179,
+        "transpiration": 0.154003,
+        "runoff": 0.122677
+      }
+    },
+    {
+      "month": "2025-02",
+      "days": 28,
+      "depth_mm": {
+        "precipitation": 49.2691,
+        "evaporation": 12.9837,
+        "transpiration": 13.8958,
+        "runoff": 7.8094
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.759611,
+        "evaporation": 0.463704,
+        "transpiration": 0.496279,
+        "runoff": 0.278907
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 53,
+        "Llobregat": 34.1,
+        "Ter": 48
+      },
+      "components_mm": {
+        "total_evapotranspiration": 26.8795,
+        "bare_soil": 6.5149,
+        "open_water_excluding_ocean": 0.4909,
+        "canopy": 5.7605,
+        "snow": 0.2236,
+        "surface_runoff": 2.209,
+        "subsurface_runoff": 5.6003,
+        "potential_evaporation": 78.3569,
+        "evaporation_component_residual": 0.2174
+      },
+      "temperature_c": 6.5601,
+      "leaf_area_high": 2.6038,
+      "leaf_area_low": 2.3135,
+      "relative_common": {
+        "precipitation": 0.28397,
+        "evaporation": 0.074834,
+        "transpiration": 0.080091,
+        "runoff": 0.045011
+      },
+      "relative_within_process": {
+        "precipitation": 0.28397,
+        "evaporation": 0.276284,
+        "transpiration": 0.196667,
+        "runoff": 0.150881
+      }
+    },
+    {
+      "month": "2025-03",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 172.1506,
+        "evaporation": 30.5149,
+        "transpiration": 20.7968,
+        "runoff": 36.0157
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 5.553245,
+        "evaporation": 0.984352,
+        "transpiration": 0.670865,
+        "runoff": 1.161797
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 121.2,
+        "Llobregat": 156.43,
+        "Ter": 152.13
+      },
+      "components_mm": {
+        "total_evapotranspiration": 51.3117,
+        "bare_soil": 9.9844,
+        "open_water_excluding_ocean": 0.9961,
+        "canopy": 18.9761,
+        "snow": 0.5713,
+        "surface_runoff": 14.9944,
+        "subsurface_runoff": 21.0213,
+        "potential_evaporation": 122.9227,
+        "evaporation_component_residual": 0.5583
+      },
+      "temperature_c": 7.1781,
+      "leaf_area_high": 2.701,
+      "leaf_area_low": 2.3897,
+      "relative_common": {
+        "precipitation": 0.896194,
+        "evaporation": 0.158857,
+        "transpiration": 0.108266,
+        "runoff": 0.187493
+      },
+      "relative_within_process": {
+        "precipitation": 0.896194,
+        "evaporation": 0.586496,
+        "transpiration": 0.265853,
+        "runoff": 0.628499
+      }
+    },
+    {
+      "month": "2025-04",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 93.704,
+        "evaporation": 34.0702,
+        "transpiration": 43.0142,
+        "runoff": 35.0991
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.123467,
+        "evaporation": 1.135673,
+        "transpiration": 1.433807,
+        "runoff": 1.16997
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 23.35,
+        "Llobregat": 73.3,
+        "Ter": 72.93
+      },
+      "components_mm": {
+        "total_evapotranspiration": 77.0844,
+        "bare_soil": 17.9508,
+        "open_water_excluding_ocean": 0.926,
+        "canopy": 15.0244,
+        "snow": 0.1713,
+        "surface_runoff": 7.884,
+        "subsurface_runoff": 27.2152,
+        "potential_evaporation": 182.3686,
+        "evaporation_component_residual": 0.169
+      },
+      "temperature_c": 11.1532,
+      "leaf_area_high": 2.8619,
+      "leaf_area_low": 2.4959,
+      "relative_common": {
+        "precipitation": 0.504072,
+        "evaporation": 0.183277,
+        "transpiration": 0.231391,
+        "runoff": 0.188812
+      },
+      "relative_within_process": {
+        "precipitation": 0.504072,
+        "evaporation": 0.676656,
+        "transpiration": 0.568194,
+        "runoff": 0.63292
+      }
+    },
+    {
+      "month": "2025-05",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 101.8701,
+        "evaporation": 45.7013,
+        "transpiration": 63.0473,
+        "runoff": 28.6633
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.286132,
+        "evaporation": 1.474235,
+        "transpiration": 2.033784,
+        "runoff": 0.924623
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 58.55,
+        "Llobregat": 94.73,
+        "Ter": 91.57
+      },
+      "components_mm": {
+        "total_evapotranspiration": 108.7486,
+        "bare_soil": 24.7312,
+        "open_water_excluding_ocean": 1.6122,
+        "canopy": 19.3566,
+        "snow": 0.0012,
+        "surface_runoff": 6.2997,
+        "subsurface_runoff": 22.3636,
+        "potential_evaporation": 246.0825,
+        "evaporation_component_residual": 0.0013
+      },
+      "temperature_c": 14.4724,
+      "leaf_area_high": 3.0689,
+      "leaf_area_low": 2.5732,
+      "relative_common": {
+        "precipitation": 0.530323,
+        "evaporation": 0.237915,
+        "transpiration": 0.328216,
+        "runoff": 0.149218
+      },
+      "relative_within_process": {
+        "precipitation": 0.530323,
+        "evaporation": 0.878378,
+        "transpiration": 0.805955,
+        "runoff": 0.500195
+      }
+    },
+    {
+      "month": "2025-06",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 26.1134,
+        "evaporation": 26.6017,
+        "transpiration": 75.7034,
+        "runoff": 15.3403
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 0.870447,
+        "evaporation": 0.886723,
+        "transpiration": 2.523447,
+        "runoff": 0.511343
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 0,
+        "Llobregat": 10.07,
+        "Ter": 28.53
+      },
+      "components_mm": {
+        "total_evapotranspiration": 102.3051,
+        "bare_soil": 18.0118,
+        "open_water_excluding_ocean": 2.1615,
+        "canopy": 6.4284,
+        "snow": 0,
+        "surface_runoff": 1.2551,
+        "subsurface_runoff": 14.0852,
+        "potential_evaporation": 355.7309,
+        "evaporation_component_residual": 0
+      },
+      "temperature_c": 22.4128,
+      "leaf_area_high": 3.2026,
+      "leaf_area_low": 2.5975,
+      "relative_common": {
+        "precipitation": 0.140475,
+        "evaporation": 0.143101,
+        "transpiration": 0.407239,
+        "runoff": 0.082522
+      },
+      "relative_within_process": {
+        "precipitation": 0.140475,
+        "evaporation": 0.528327,
+        "transpiration": 1,
+        "runoff": 0.276622
+      }
+    },
+    {
+      "month": "2025-07",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 123.1025,
+        "evaporation": 47.5515,
+        "transpiration": 60.3257,
+        "runoff": 14.3263
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.971048,
+        "evaporation": 1.533919,
+        "transpiration": 1.94599,
+        "runoff": 0.462139
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 44.9,
+        "Llobregat": 160.7,
+        "Ter": 138.67
+      },
+      "components_mm": {
+        "total_evapotranspiration": 107.8772,
+        "bare_soil": 25.0612,
+        "open_water_excluding_ocean": 3.2887,
+        "canopy": 19.2017,
+        "snow": 0,
+        "surface_runoff": 6.2907,
+        "subsurface_runoff": 8.0355,
+        "potential_evaporation": 304.1409,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 21.2461,
+      "leaf_area_high": 3.1813,
+      "leaf_area_low": 2.5651,
+      "relative_common": {
+        "precipitation": 0.640856,
+        "evaporation": 0.247547,
+        "transpiration": 0.314048,
+        "runoff": 0.074581
+      },
+      "relative_within_process": {
+        "precipitation": 0.640856,
+        "evaporation": 0.913939,
+        "transpiration": 0.771163,
+        "runoff": 0.250004
+      }
+    },
+    {
+      "month": "2025-08",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 73.0153,
+        "evaporation": 36.3895,
+        "transpiration": 54.8803,
+        "runoff": 8.8309
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 2.355332,
+        "evaporation": 1.173855,
+        "transpiration": 1.770332,
+        "runoff": 0.284868
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 61.95,
+        "Llobregat": 60.23,
+        "Ter": 73.23
+      },
+      "components_mm": {
+        "total_evapotranspiration": 91.2698,
+        "bare_soil": 21.4705,
+        "open_water_excluding_ocean": 2.4674,
+        "canopy": 12.4517,
+        "snow": 0,
+        "surface_runoff": 3.542,
+        "subsurface_runoff": 5.2889,
+        "potential_evaporation": 304.3693,
+        "evaporation_component_residual": -0.0001
+      },
+      "temperature_c": 22.401,
+      "leaf_area_high": 3.0978,
+      "leaf_area_low": 2.5242,
+      "relative_common": {
+        "precipitation": 0.380108,
+        "evaporation": 0.189439,
+        "transpiration": 0.2857,
+        "runoff": 0.045973
+      },
+      "relative_within_process": {
+        "precipitation": 0.380108,
+        "evaporation": 0.699406,
+        "transpiration": 0.701553,
+        "runoff": 0.154105
+      }
+    },
+    {
+      "month": "2025-09",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 118.1153,
+        "evaporation": 35.5297,
+        "transpiration": 38.1539,
+        "runoff": 13.953
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 3.937177,
+        "evaporation": 1.184323,
+        "transpiration": 1.271797,
+        "runoff": 0.4651
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 51.85,
+        "Llobregat": 104.5,
+        "Ter": 119.87
+      },
+      "components_mm": {
+        "total_evapotranspiration": 73.6836,
+        "bare_soil": 18.297,
+        "open_water_excluding_ocean": 2.4047,
+        "canopy": 14.8279,
+        "snow": 0.0001,
+        "surface_runoff": 9.3734,
+        "subsurface_runoff": 4.5796,
+        "potential_evaporation": 185.404,
+        "evaporation_component_residual": 0.0001
+      },
+      "temperature_c": 17.4154,
+      "leaf_area_high": 3.0066,
+      "leaf_area_low": 2.4834,
+      "relative_common": {
+        "precipitation": 0.63539,
+        "evaporation": 0.191129,
+        "transpiration": 0.205245,
+        "runoff": 0.075059
+      },
+      "relative_within_process": {
+        "precipitation": 0.63539,
+        "evaporation": 0.705643,
+        "transpiration": 0.503992,
+        "runoff": 0.251606
+      }
+    },
+    {
+      "month": "2025-10",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 61.1503,
+        "evaporation": 25.6358,
+        "transpiration": 26.8185,
+        "runoff": 6.9351
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.97259,
+        "evaporation": 0.826961,
+        "transpiration": 0.865113,
+        "runoff": 0.223713
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 32.75,
+        "Llobregat": 45.4,
+        "Ter": 46.63
+      },
+      "components_mm": {
+        "total_evapotranspiration": 52.4543,
+        "bare_soil": 13.1698,
+        "open_water_excluding_ocean": 1.7478,
+        "canopy": 10.7181,
+        "snow": 0.0001,
+        "surface_runoff": 1.9641,
+        "subsurface_runoff": 4.9711,
+        "potential_evaporation": 140.4308,
+        "evaporation_component_residual": 0.0001
+      },
+      "temperature_c": 13.8594,
+      "leaf_area_high": 2.8066,
+      "leaf_area_low": 2.3926,
+      "relative_common": {
+        "precipitation": 0.318341,
+        "evaporation": 0.133457,
+        "transpiration": 0.139614,
+        "runoff": 0.036103
+      },
+      "relative_within_process": {
+        "precipitation": 0.318341,
+        "evaporation": 0.49272,
+        "transpiration": 0.34283,
+        "runoff": 0.121022
+      }
+    },
+    {
+      "month": "2025-11",
+      "days": 30,
+      "depth_mm": {
+        "precipitation": 55.1325,
+        "evaporation": 15.4904,
+        "transpiration": 14.6486,
+        "runoff": 8.1799
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 1.83775,
+        "evaporation": 0.516347,
+        "transpiration": 0.488287,
+        "runoff": 0.272663
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 42.65,
+        "Llobregat": 29.57,
+        "Ter": 35.53
+      },
+      "components_mm": {
+        "total_evapotranspiration": 30.139,
+        "bare_soil": 7.8358,
+        "open_water_excluding_ocean": 2.047,
+        "canopy": 5.4477,
+        "snow": 0.1672,
+        "surface_runoff": 2.6721,
+        "subsurface_runoff": 5.5078,
+        "potential_evaporation": 94.1451,
+        "evaporation_component_residual": 0.1599
+      },
+      "temperature_c": 8.1035,
+      "leaf_area_high": 2.6656,
+      "leaf_area_low": 2.3287,
+      "relative_common": {
+        "precipitation": 0.29658,
+        "evaporation": 0.083329,
+        "transpiration": 0.078801,
+        "runoff": 0.044003
+      },
+      "relative_within_process": {
+        "precipitation": 0.29658,
+        "evaporation": 0.30765,
+        "transpiration": 0.1935,
+        "runoff": 0.147503
+      }
+    },
+    {
+      "month": "2025-12",
+      "days": 31,
+      "depth_mm": {
+        "precipitation": 134.7153,
+        "evaporation": 11.5393,
+        "transpiration": 6.7345,
+        "runoff": 24.127
+      },
+      "mean_rate_mm_day": {
+        "precipitation": 4.345655,
+        "evaporation": 0.372235,
+        "transpiration": 0.217242,
+        "runoff": 0.77829
+      },
+      "rain_station_mean_mm": {
+        "Barcelona": 127.85,
+        "Llobregat": 76.87,
+        "Ter": 116.33
+      },
+      "components_mm": {
+        "total_evapotranspiration": 18.2738,
+        "bare_soil": 3.2522,
+        "open_water_excluding_ocean": 0.6682,
+        "canopy": 7.5938,
+        "snow": 0.0636,
+        "surface_runoff": 10.6632,
+        "subsurface_runoff": 13.4637,
+        "potential_evaporation": 47.4053,
+        "evaporation_component_residual": 0.0251
+      },
+      "temperature_c": 6.206,
+      "leaf_area_high": 2.6049,
+      "leaf_area_low": 2.3038,
+      "relative_common": {
+        "precipitation": 0.701311,
+        "evaporation": 0.060072,
+        "transpiration": 0.035059,
+        "runoff": 0.125602
+      },
+      "relative_within_process": {
+        "precipitation": 0.701311,
+        "evaporation": 0.221785,
+        "transpiration": 0.086089,
+        "runoff": 0.421033
+      }
+    }
+  ]
+}
