@@ -1,0 +1,1377 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "metric": "storage",
+      "site": "Pantà de Sau",
+      "period": "2007-01-01",
+      "value_hm3": 85.76,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sau",
+      "period": "2008-01-01",
+      "value_hm3": 34.66,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "release",
+      "site": "Pantà de Sau",
+      "period": "2007",
+      "value_hm3": 223.46,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "Total dam release; not Barcelona allocation; sequential releases overlap.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Susqueda",
+      "period": "2007-01-01",
+      "value_hm3": 138.94,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Susqueda",
+      "period": "2008-01-01",
+      "value_hm3": 67.32,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "release",
+      "site": "Pantà de Susqueda",
+      "period": "2007",
+      "value_hm3": 341.73,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "Total dam release; not Barcelona allocation; sequential releases overlap.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Baells",
+      "period": "2007-01-01",
+      "value_hm3": 46,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Baells",
+      "period": "2008-01-01",
+      "value_hm3": 30.62,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "release",
+      "site": "Pantà de la Baells",
+      "period": "2007",
+      "value_hm3": 58.87,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "Total dam release; not Barcelona allocation; sequential releases overlap.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2007-01-01",
+      "value_hm3": 36.67,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2008-01-01",
+      "value_hm3": 16.88,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "release",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2007",
+      "value_hm3": 46.83,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "Total dam release; not Barcelona allocation; sequential releases overlap.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sant Ponç",
+      "period": "2007-01-01",
+      "value_hm3": 14.87,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sant Ponç",
+      "period": "2008-01-01",
+      "value_hm3": 11.74,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "release",
+      "site": "Pantà de Sant Ponç",
+      "period": "2007",
+      "value_hm3": 51.6,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "Total dam release; not Barcelona allocation; sequential releases overlap.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Ter-Llobregat system",
+      "period": "2007-01-01",
+      "value_hm3": 322.23,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Ter-Llobregat system",
+      "period": "2008-01-01",
+      "value_hm3": 161.22,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=325",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "release",
+      "site": "Ter-Llobregat system",
+      "period": "2007",
+      "value_hm3": 452.19,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "Official aggregate, not sum of individual dam releases.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sau",
+      "period": "2006-10-first-week",
+      "value_hm3": 110,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Susqueda",
+      "period": "2006-10-first-week",
+      "value_hm3": 154,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Baells",
+      "period": "2006-10-first-week",
+      "value_hm3": 66,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2006-10-first-week",
+      "value_hm3": 45,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sant Ponç",
+      "period": "2006-10-first-week",
+      "value_hm3": 13,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sau",
+      "period": "2007-10-first-week",
+      "value_hm3": 78,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Susqueda",
+      "period": "2007-10-first-week",
+      "value_hm3": 61,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Baells",
+      "period": "2007-10-first-week",
+      "value_hm3": 39,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2007-10-first-week",
+      "value_hm3": 23,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sant Ponç",
+      "period": "2007-10-first-week",
+      "value_hm3": 16,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sau",
+      "period": "2008-10-first-week",
+      "value_hm3": 67,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Susqueda",
+      "period": "2008-10-first-week",
+      "value_hm3": 156,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Baells",
+      "period": "2008-10-first-week",
+      "value_hm3": 91,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2008-10-first-week",
+      "value_hm3": 49,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sant Ponç",
+      "period": "2008-10-first-week",
+      "value_hm3": 16,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sau",
+      "period": "2009-10-first-week",
+      "value_hm3": 112,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Susqueda",
+      "period": "2009-10-first-week",
+      "value_hm3": 187,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Baells",
+      "period": "2009-10-first-week",
+      "value_hm3": 80,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2009-10-first-week",
+      "value_hm3": 68,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage",
+      "site": "Pantà de Sant Ponç",
+      "period": "2009-10-first-week",
+      "value_hm3": 16,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=4",
+      "note": "October snapshot, not annual minimum",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2006",
+      "value_hm3": 323.8,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2006",
+      "value_hm3": 260.45,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria (Cardona gauge)",
+      "period": "2006",
+      "value_hm3": 56.58,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2006",
+      "value_hm3": 138.01,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2007",
+      "value_hm3": 201.1,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2007",
+      "value_hm3": 166.11,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria (Cardona gauge)",
+      "period": "2007",
+      "value_hm3": 63.05,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2007",
+      "value_hm3": 106.49,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2008",
+      "value_hm3": 424.9,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2008",
+      "value_hm3": 295.3,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria (Cardona gauge)",
+      "period": "2008",
+      "value_hm3": 69.5,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2008",
+      "value_hm3": 105.7,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2009",
+      "value_hm3": 387,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2009",
+      "value_hm3": 403.3,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria (Cardona gauge)",
+      "period": "2009",
+      "value_hm3": 99.4,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2009",
+      "value_hm3": 125.4,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2016/gi16272015aigua.pdf#page=2",
+      "note": "Gauge volume, not facility abstraction. Ter derived from Sau inflow.",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Pasteral",
+      "period": "2020",
+      "value_hm3": 129.228347,
+      "source": "https://www.atl.cat/memoria-d-activitats-d-atl-2020_26583.pdf#page=56",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat surface",
+      "period": "2020",
+      "value_hm3": 58.913709,
+      "source": "https://www.atl.cat/memoria-d-activitats-d-atl-2020_26583.pdf#page=56",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat groundwater",
+      "period": "2020",
+      "value_hm3": 0.113211,
+      "source": "https://www.atl.cat/memoria-d-activitats-d-atl-2020_26583.pdf#page=56",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Cardener surface",
+      "period": "2020",
+      "value_hm3": 3.371919,
+      "source": "https://www.atl.cat/memoria-d-activitats-d-atl-2020_26583.pdf#page=56",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Llobregat desalination",
+      "period": "2020",
+      "value_hm3": 17.442699,
+      "source": "https://www.atl.cat/memoria-d-activitats-d-atl-2020_26583.pdf#page=56",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Tordera desalination",
+      "period": "2020",
+      "value_hm3": 3.467345,
+      "source": "https://www.atl.cat/memoria-d-activitats-d-atl-2020_26583.pdf#page=56",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Pasteral",
+      "period": "2021",
+      "value_hm3": 128.948,
+      "source": "https://www.atl.cat/memoria-2021_34202.pdf#page=45",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat surface",
+      "period": "2021",
+      "value_hm3": 63.673409,
+      "source": "https://www.atl.cat/memoria-2021_34202.pdf#page=45",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat groundwater",
+      "period": "2021",
+      "value_hm3": 0.027181,
+      "source": "https://www.atl.cat/memoria-2021_34202.pdf#page=45",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Cardener surface",
+      "period": "2021",
+      "value_hm3": 6.140599,
+      "source": "https://www.atl.cat/memoria-2021_34202.pdf#page=45",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Llobregat desalination",
+      "period": "2021",
+      "value_hm3": 10.731088,
+      "source": "https://www.atl.cat/memoria-2021_34202.pdf#page=45",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Tordera desalination",
+      "period": "2021",
+      "value_hm3": 6.760332,
+      "source": "https://www.atl.cat/memoria-2021_34202.pdf#page=45",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Pasteral",
+      "period": "2022",
+      "value_hm3": 116.5142,
+      "source": "https://www.atl.cat/memoria-d-activitats-2022_40702.pdf#page=48",
+      "note": "ATL only; raw water",
+      "verification": "page_image_checked"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat surface",
+      "period": "2022",
+      "value_hm3": 49.008854,
+      "source": "https://www.atl.cat/memoria-d-activitats-2022_40702.pdf#page=48",
+      "note": "ATL only; raw water",
+      "verification": "page_image_checked"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat groundwater",
+      "period": "2022",
+      "value_hm3": 0.100956,
+      "source": "https://www.atl.cat/memoria-d-activitats-2022_40702.pdf#page=48",
+      "note": "ATL only; raw water",
+      "verification": "page_image_checked"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Cardener surface",
+      "period": "2022",
+      "value_hm3": 4.906522,
+      "source": "https://www.atl.cat/memoria-d-activitats-2022_40702.pdf#page=48",
+      "note": "ATL only; raw water",
+      "verification": "page_image_checked"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Llobregat desalination",
+      "period": "2022",
+      "value_hm3": 49.68672,
+      "source": "https://www.atl.cat/memoria-d-activitats-2022_40702.pdf#page=48",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "page_image_checked"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Tordera desalination",
+      "period": "2022",
+      "value_hm3": 13.496298,
+      "source": "https://www.atl.cat/memoria-d-activitats-2022_40702.pdf#page=48",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "page_image_checked"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Pasteral",
+      "period": "2023",
+      "value_hm3": 95.4011,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat surface",
+      "period": "2023",
+      "value_hm3": 41.525523,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat groundwater",
+      "period": "2023",
+      "value_hm3": 4.808947,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Cardener surface",
+      "period": "2023",
+      "value_hm3": 5.256672,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Llobregat desalination",
+      "period": "2023",
+      "value_hm3": 57.442018,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Tordera desalination",
+      "period": "2023",
+      "value_hm3": 17.981719,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Pasteral",
+      "period": "2024",
+      "value_hm3": 91.4896,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat surface",
+      "period": "2024",
+      "value_hm3": 45.229684,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Llobregat groundwater",
+      "period": "2024",
+      "value_hm3": 4.207566,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "abstraction",
+      "site": "Cardener surface",
+      "period": "2024",
+      "value_hm3": 5.125853,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "ATL only; raw water",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Llobregat desalination",
+      "period": "2024",
+      "value_hm3": 53.69668,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_output",
+      "site": "Tordera desalination",
+      "period": "2024",
+      "value_hm3": 16.008203,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "Finished desalinated water, not raw seawater intake",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "treated_supply",
+      "site": "ATLL",
+      "period": "2007",
+      "value_hm3": 240.672582,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=397",
+      "note": "Operator distributed treated water; not directly comparable to total regional network scope",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "regional_supply",
+      "site": "Regional network",
+      "period": "2006",
+      "value_hm3": 312.42866,
+      "source": "https://www.gencat.cat/mediamb/publicacions/Memories/DMAH/dmah_2006.pdf#page=348",
+      "note": "Broader regional network including other operators",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007",
+      "value_hm3": 5.627448,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-01",
+      "value_hm3": 0.431113,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-02",
+      "value_hm3": 0.653944,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-03",
+      "value_hm3": 0.90487,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-04",
+      "value_hm3": 0.585725,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-05",
+      "value_hm3": 0.075753,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-06",
+      "value_hm3": 0,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-07",
+      "value_hm3": 0.044919,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-08",
+      "value_hm3": 0.263496,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-09",
+      "value_hm3": 0.144633,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-10",
+      "value_hm3": 0.892908,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-11",
+      "value_hm3": 0.729093,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "desalinated_supply",
+      "site": "Tordera desalination",
+      "period": "2007-12",
+      "value_hm3": 0.900994,
+      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "treated_output",
+      "site": "Llobregat — Abrera",
+      "period": "2023",
+      "value_hm3": 37.142939,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "2023 report prose has unit typo; annual production table context indicates m³",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "treated_output",
+      "site": "ETAP Cardener — Navès",
+      "period": "2023",
+      "value_hm3": 5.256672,
+      "source": "https://www.atl.cat/memoria-d-activitats-2023_50378.pdf#page=50",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "treated_output",
+      "site": "Llobregat — Abrera",
+      "period": "2024",
+      "value_hm3": 39.812333,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "2023 report prose has unit typo; annual production table context indicates m³",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "treated_output",
+      "site": "ETAP Cardener — Navès",
+      "period": "2024",
+      "value_hm3": 5.122956,
+      "source": "https://www.atl.cat/memoria-2024_58903.pdf#page=58",
+      "note": "",
+      "verification": "published_text_extracted"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sau",
+      "period": "2021",
+      "value_hm3": 119,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sau",
+      "period": "2021",
+      "value_hm3": 71,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-24",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Susqueda",
+      "period": "2021",
+      "value_hm3": 204,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Susqueda",
+      "period": "2021",
+      "value_hm3": 168,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-10",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Baells",
+      "period": "2021",
+      "value_hm3": 90,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Baells",
+      "period": "2021",
+      "value_hm3": 66,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2021",
+      "value_hm3": 63,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2021",
+      "value_hm3": 47,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sant Ponç",
+      "period": "2021",
+      "value_hm3": 22,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sant Ponç",
+      "period": "2021",
+      "value_hm3": 21,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202100",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2021-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sau",
+      "period": "2022",
+      "value_hm3": 68,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sau",
+      "period": "2022",
+      "value_hm3": 30,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-10-24",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Susqueda",
+      "period": "2022",
+      "value_hm3": 128,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Susqueda",
+      "period": "2022",
+      "value_hm3": 96,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Baells",
+      "period": "2022",
+      "value_hm3": 49,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Baells",
+      "period": "2022",
+      "value_hm3": 31,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-12",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2022",
+      "value_hm3": 32,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2022",
+      "value_hm3": 21,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-12",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sant Ponç",
+      "period": "2022",
+      "value_hm3": 16,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sant Ponç",
+      "period": "2022",
+      "value_hm3": 11,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202200",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2022-12-12",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sau",
+      "period": "2023",
+      "value_hm3": 28,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sau",
+      "period": "2023",
+      "value_hm3": 11,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-04-11",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Susqueda",
+      "period": "2023",
+      "value_hm3": 70,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Susqueda",
+      "period": "2023",
+      "value_hm3": 41,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-11-17",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Baells",
+      "period": "2023",
+      "value_hm3": 31,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Baells",
+      "period": "2023",
+      "value_hm3": 23,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2023",
+      "value_hm3": 19,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de la Llosa del Cavall",
+      "period": "2023",
+      "value_hm3": 14,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-12-31",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_mean",
+      "site": "Pantà de Sant Ponç",
+      "period": "2023",
+      "value_hm3": 8,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Rounded annual mean, not snapshot.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "storage_annual_minimum",
+      "site": "Pantà de Sant Ponç",
+      "period": "2023",
+      "value_hm3": 6,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15191&t=202300",
+      "note": "Individual minimum; not simultaneous with other reservoirs.",
+      "observation_date": "2023-10-14",
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2020",
+      "value_hm3": 745.3,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2020",
+      "value_hm3": 608.5,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria",
+      "period": "2020",
+      "value_hm3": 144.7,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2020",
+      "value_hm3": 209.2,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202000",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2022",
+      "value_hm3": 163.2,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2022",
+      "value_hm3": 214.3,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria",
+      "period": "2022",
+      "value_hm3": 60.2,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2022",
+      "value_hm3": 70.7,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202200",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2023",
+      "value_hm3": 128.5,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2023",
+      "value_hm3": 144.6,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Cardener — Súria",
+      "period": "2023",
+      "value_hm3": 40.4,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Besòs — Santa Coloma de Gramenet",
+      "period": "2023",
+      "value_hm3": 61.5,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15188&t=202300",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Ter — Masies de Roda",
+      "period": "2024",
+      "value_hm3": 227,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15189&t=202400",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    },
+    {
+      "metric": "river_annual_volume",
+      "site": "Llobregat — Castellbell i el Vilar",
+      "period": "2024",
+      "value_hm3": 172.3,
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15189&t=202400",
+      "note": "Published station annual volume; not abstraction.",
+      "observation_date": null,
+      "verification": "published_html_table"
+    }
+  ],
+  "notes": [
+    "Do not sum mixed metrics or overlapping releases. No historical quantities inferred from 2025.",
+    "Daily archives: https://analisi.transparenciacatalunya.cat/d/gn9e-3qhr ; https://analisi.transparenciacatalunya.cat/d/mmzz-keb8 ; https://analisi.transparenciacatalunya.cat/d/hprm-xuw7",
+    "PDF image verification unavailable except ATL 2022 page 48."
+  ]
+}
