@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "period": "2021-2023",
+      "location": "Osona, Ter basin",
+      "metric": "biological quality",
+      "value": null,
+      "finding": "CERM reports deterioration since 2021; widespread in sampled Ter reaches by 2023.",
+      "source": "https://www.uvic.cat/es/noticias/la-disminucion-del-caudal-de-los-rios-y-rieras-de-osona-en-2023-reduce-la-disponibilidad"
+    },
+    {
+      "period": "2024",
+      "location": "Ter, Ges, Riera Major",
+      "metric": "biological quality",
+      "value": null,
+      "finding": "CERM reports continued deterioration and fewer sensitive groups; reduced habitat and dilution associated with prolonged low discharge.",
+      "source": "https://www.uvic.cat/es/noticias/la-calidad-ecologica-de-los-rios-y-rieras-de-osona-se-mantiene-en-declive-en-el-2024-por"
+    },
+    {
+      "period": "2021-2024",
+      "location": "Catalonia",
+      "metric": "regional assessment",
+      "value": null,
+      "finding": "Prolonged drought reduces riparian cover and diversity and food inputs for aquatic fauna.",
+      "source": "https://www.creaf.cat/en/articles/creaf-report-assessment-effects-of-extreme-droughts-biodiversity-catalonia-observatory-natural-heritage-biodiversity"
+    }
+  ],
+  "notes": [
+    "No local causal percentage of richness loss extracted. CERM biological quality is not richness."
+  ]
+}
