@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "status": "source register; no new discharge, evaporation or abundance values extracted",
+  "periods": [
+    [
+      2005,
+      2009
+    ],
+    [
+      2020,
+      2025
+    ]
+  ],
+  "sources": [
+    {
+      "layer": "river_discharge",
+      "provider": "ACA",
+      "url": "https://analisi.transparenciacatalunya.cat/d/hprm-xuw7",
+      "resolution": "daily",
+      "unit": "m3/s",
+      "selection": "Ter, Llobregat, Cardener, Besòs; inspect gauge IDs, dates and quality flags",
+      "status": "download required"
+    },
+    {
+      "layer": "river_discharge",
+      "provider": "ACA",
+      "url": "https://analisi.transparenciacatalunya.cat/d/mmzz-keb8",
+      "resolution": "recording interval",
+      "coverage": "1996–2009",
+      "note": "Aggregate only with valid time coverage; no simple summing m3/s."
+    },
+    {
+      "layer": "river_discharge",
+      "provider": "ACA",
+      "url": "https://analisi.transparenciacatalunya.cat/d/3yr3-vq6y",
+      "resolution": "recording interval",
+      "coverage": "2020 onward"
+    },
+    {
+      "layer": "evaporation",
+      "provider": "GLEAM",
+      "url": "https://www.gleam.eu/#downloads",
+      "reference": "https://doi.org/10.1038/s41597-025-04610-y",
+      "resolution": "daily/monthly, 0.1 degree",
+      "variables": [
+        "E",
+        "Et",
+        "Eb",
+        "Ew",
+        "Ep",
+        "S"
+      ],
+      "note": "Model estimates. Select same product version for both periods, confirm 2025 availability. Total includes components. Spatially weight catchment cells; no invented values."
+    },
+    {
+      "layer": "evaporation",
+      "provider": "Copernicus ERA5-Land",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means?tab=download",
+      "resolution": "monthly, ~9 km",
+      "variables": [
+        "total evaporation",
+        "evaporation from vegetation transpiration",
+        "evaporation from bare soil",
+        "evaporation from open water surfaces excluding oceans",
+        "potential evaporation"
+      ],
+      "note": "Check accumulation convention, sign and documented swapped component labels before using; model estimates."
+    },
+    {
+      "layer": "fish",
+      "provider": "Generalitat fisheries",
+      "url": "https://agricultura.gencat.cat/ca/departament/observatori-agroambiental/detall/noticia/Nova-visualitzacio-interactiva-sobre-les-poblacions-de-truita-a-Catalunya",
+      "coverage": "2016–2025",
+      "metrics": [
+        "density",
+        "biomass"
+      ],
+      "note": "Trout only, not whole fish community. Match sites/effort."
+    },
+    {
+      "layer": "macroinvertebrates",
+      "provider": "ECOSTRIMED",
+      "url": "https://dataportal.ponderful.eu/en/dataset/ecostrimed-database",
+      "coverage": "1994–2009",
+      "note": "Data provider must be notified; check license before copying into public repo."
+    },
+    {
+      "layer": "macroinvertebrates",
+      "provider": "CARIMED",
+      "url": "https://ipt.gbif.es/resource?r=carimed&request_locale=en",
+      "note": "Inspect individualCount, sampling effort, eventID and completeness; occurrence frequency not abundance."
+    },
+    {
+      "layer": "macroinvertebrates",
+      "provider": "CARIMED",
+      "url": "https://www.ub.edu/barcelonarius/web/index.php/visor-2024",
+      "note": "Per-station download available; inspect field meanings."
+    },
+    {
+      "layer": "diatoms",
+      "provider": "ACA WDMA",
+      "url": "https://aplicacions.aca.gencat.cat/WDMA/",
+      "note": "Monitoring since 2007; availability of taxon counts unconfirmed. Relative abundance is composition, not absolute density."
+    }
+  ],
+  "rules": [
+    "Missing is not zero.",
+    "Use same units, sampling effort, sites and season for biological comparisons.",
+    "No inferred biological volume from water quantities.",
+    "No new measurements asserted by this register."
+  ]
+}
