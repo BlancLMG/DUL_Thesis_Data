@@ -867,49 +867,6 @@
       "note": "Historical main corridor; exact alignment/current configuration not proved."
     },
     {
-      "id": "C014",
-      "origin": "ETAP Estrella",
-      "destination": "Barcelona distribution network",
-      "reference_year": null,
-      "quantity_year": null,
-      "map_status": "schematic_endpoint_link",
-      "layer": "wellSupply",
-      "source_reference": "Aigües de Barcelona / Àrea Metropolitana de Barcelona (amb.cat)",
-      "coordinates": [
-        [
-          2.0329169,
-          41.3823283
-        ],
-        [
-          2.165,
-          41.397
-        ]
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
-      "id": "C015",
-      "origin": "ETAP Estrella",
-      "destination": "Baix Llobregat potable distribution network",
-      "reference_year": null,
-      "quantity_year": null,
-      "map_status": "not_mapped",
-      "layer": "wellSupply",
-      "source_reference": "Aigües de Barcelona / Àrea Metropolitana de Barcelona (amb.cat)",
-      "coordinates": [
-        [
-          2.0329169,
-          41.3823283
-        ],
-        null
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
       "id": "C016",
       "origin": "Besòs drinking water plant",
       "destination": "Northern Barcelona neighborhoods & Besòs corridor potable network",
@@ -1108,26 +1065,6 @@
         [
           2.0505132,
           41.3520258
-        ]
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
-      "id": "C025",
-      "origin": "Pla de Barcelona & Delta groundwater well network",
-      "destination": "ETAP Estrella",
-      "reference_year": null,
-      "quantity_year": null,
-      "map_status": "not_mapped",
-      "layer": "wellSupply",
-      "source_reference": "Ajuntament de Barcelona Open Data (opendata-ajuntament.barcelona.cat)",
-      "coordinates": [
-        null,
-        [
-          2.0329169,
-          41.3823283
         ]
       ],
       "status": "unknown",
@@ -1808,26 +1745,6 @@
           2.07541,
           41.37352
         ]
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
-      "id": "C059",
-      "origin": "ETAP Estrella",
-      "destination": "Metropolitan Cota 100 network",
-      "reference_year": "2023",
-      "quantity_year": null,
-      "map_status": "not_mapped",
-      "layer": "wellSupply",
-      "source_reference": "Viladecans drought emergency plan (September 2023), p. 13, hydraulic schematic",
-      "coordinates": [
-        [
-          2.0329169,
-          41.3823283
-        ],
-        null
       ],
       "status": "unknown",
       "first_operational_date": null,
@@ -3350,60 +3267,6 @@
       "id": "C132",
       "origin": "Montcada reservoir",
       "destination": "Montcada municipal distribution network",
-      "reference_year": null,
-      "quantity_year": null,
-      "map_status": "not_mapped",
-      "layer": "supply",
-      "source_reference": "User-supplied operational profiles and prior connectivity audit; institutional homepage references only",
-      "coordinates": [
-        null,
-        null
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
-      "id": "C133",
-      "origin": "Ter regional arterial network",
-      "destination": "Santa Maria de Montcada reservoir",
-      "reference_year": null,
-      "quantity_year": null,
-      "map_status": "not_mapped",
-      "layer": "supply",
-      "source_reference": "User-supplied operational profiles and prior connectivity audit; institutional homepage references only",
-      "coordinates": [
-        null,
-        null
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
-      "id": "C134",
-      "origin": "La Llagosta",
-      "destination": "Santa Maria de Montcada reservoir",
-      "reference_year": null,
-      "quantity_year": null,
-      "map_status": "not_mapped",
-      "layer": "supply",
-      "source_reference": "User-supplied operational profiles and prior connectivity audit; institutional homepage references only",
-      "coordinates": [
-        [
-          2.1970969,
-          41.5039974
-        ],
-        null
-      ],
-      "status": "unknown",
-      "first_operational_date": null,
-      "note": "Existing source retained; no historical opening date established. Reference year is not commissioning."
-    },
-    {
-      "id": "C135",
-      "origin": "Santa Maria de Montcada reservoir",
-      "destination": "Santa Maria de Montcada local distribution network",
       "reference_year": null,
       "quantity_year": null,
       "map_status": "not_mapped",

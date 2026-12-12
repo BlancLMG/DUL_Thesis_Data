@@ -1,0 +1,5 @@
+# Facility cleanup and flow estimation
+
+User-approved removal from active datasets: ETAP Estrella and Santa Maria de Montcada reservoir. Remove connection IDs C014, C015, C025, C059, C133, C134, C135. Retain all other facilities, including Gavà-Viladecans and Begues. Historical audit files intentionally preserved. Source CSV/JSON and historical register cleaned; embedded TypeScript/JavaScript still requires synchronization and build. Do not merge until this is done. New candidate figures in typescript-preview/data/facility-capacity-evidence.json are not measured 2025 flows.
+
+Next: synchronize embedded loader and cycle engine with cleaned source files, regenerate JS with npm run build, run npm run check and browser smoke test. Then create separate threads-flow-estimates.json using recorded route quantities first, compatible facility throughput second, capacity-weighted parallel allocations third, explicit turnover scenarios last. Preserve original values and leave unsupported flows null.

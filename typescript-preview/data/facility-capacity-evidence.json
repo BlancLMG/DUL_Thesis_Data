@@ -1,0 +1,53 @@
+{
+  "reference_year": 2025,
+  "status": "Provisional evidence register; historical figures not verified as 2025 throughput. PDF page image verification previously failed.",
+  "records": [
+    {
+      "facility": "Montjuïc Cota 70",
+      "metric": "storage_capacity_m3",
+      "value": 62750,
+      "components_m3": [
+        30750,
+        32000
+      ],
+      "source": "https://procediments-contractacio.aiguesdebarcelona.cat/document/downloadFile/1975#page=13",
+      "status": "historical operator inventory; verify page and current capacity"
+    },
+    {
+      "facility": "Finestrelles Cota 130",
+      "metric": "storage_capacity_m3",
+      "value": 16000,
+      "components_m3": [
+        8000,
+        8000
+      ],
+      "source": "https://procediments-contractacio.aiguesdebarcelona.cat/document/downloadFile/1975#page=13",
+      "status": "historical operator inventory; verify page and current capacity"
+    },
+    {
+      "facility": "Cerdanyola reservoir",
+      "metric": "storage_capacity_m3",
+      "value": 6000,
+      "source": "https://procediments-contractacio.aiguesdebarcelona.cat/document/downloadFile/1975#page=13",
+      "status": "provisional identity match; verify before use"
+    },
+    {
+      "facility": "ERA Montcada i Reixac",
+      "metric": "rated_treatment_m3_s",
+      "value": 0.2,
+      "status": "candidate AMB design figure from prior research; primary source link and verification still needed"
+    },
+    {
+      "facility": "ERA Montcada i Reixac",
+      "metric": "historical_environmental_reuse_hm3_year",
+      "value": 1,
+      "period": "2018–2022",
+      "status": "candidate historical figure from prior research; primary source link and verification still needed"
+    }
+  ],
+  "rules": [
+    "Do not populate annual measured flow from storage or rated capacity.",
+    "Use capacity as allocation weight or explicit turnover scenario only.",
+    "Preserve uncertainty and source year."
+  ]
+}

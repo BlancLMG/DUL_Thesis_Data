@@ -146,24 +146,6 @@
       "function_name": "Production & desalination"
     },
     {
-      "id": "C014",
-      "origin": "ETAP Estrella",
-      "destination": "Barcelona distribution network",
-      "step": 2,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
-      "function_step": 2,
-      "function_name": "Production & desalination"
-    },
-    {
-      "id": "C015",
-      "origin": "ETAP Estrella",
-      "destination": "Baix Llobregat potable distribution network",
-      "step": 2,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
-      "function_step": 2,
-      "function_name": "Production & desalination"
-    },
-    {
       "id": "C016",
       "origin": "Besòs drinking water plant",
       "destination": "Northern Barcelona neighborhoods & Besòs corridor potable network",
@@ -241,15 +223,6 @@
       "destination": "Sant Joan Despí",
       "step": 1,
       "display_exclusion": null,
-      "function_step": 1,
-      "function_name": "Natural water resources"
-    },
-    {
-      "id": "C025",
-      "origin": "Pla de Barcelona & Delta groundwater well network",
-      "destination": "ETAP Estrella",
-      "step": 1,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 1,
       "function_name": "Natural water resources"
     },
@@ -547,15 +520,6 @@
       "destination": "Relleu Cota 54",
       "step": 2,
       "display_exclusion": null,
-      "function_step": 2,
-      "function_name": "Production & desalination"
-    },
-    {
-      "id": "C059",
-      "origin": "ETAP Estrella",
-      "destination": "Metropolitan Cota 100 network",
-      "step": 2,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 2,
       "function_name": "Production & desalination"
     },
@@ -1213,33 +1177,6 @@
       "destination": "Montcada municipal distribution network",
       "step": 3,
       "display_exclusion": null,
-      "function_step": 4,
-      "function_name": "Local distribution"
-    },
-    {
-      "id": "C133",
-      "origin": "Ter regional arterial network",
-      "destination": "Santa Maria de Montcada reservoir",
-      "step": 3,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
-      "function_step": 4,
-      "function_name": "Local distribution"
-    },
-    {
-      "id": "C134",
-      "origin": "La Llagosta",
-      "destination": "Santa Maria de Montcada reservoir",
-      "step": 3,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
-      "function_step": 4,
-      "function_name": "Local distribution"
-    },
-    {
-      "id": "C135",
-      "origin": "Santa Maria de Montcada reservoir",
-      "destination": "Santa Maria de Montcada local distribution network",
-      "step": 3,
-      "display_exclusion": "User-requested 2025 map suppression; facility identity or commissioning unresolved",
       "function_step": 4,
       "function_name": "Local distribution"
     },
