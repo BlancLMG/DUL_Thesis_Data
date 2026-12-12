@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "sampling_year": 2008,
+  "publication_year": 2010,
+  "source": "https://doi.org/10.1016/j.jhydrol.2010.01.014",
+  "full_text": "https://invasiber.org/GarciaBerthou/docs/papers/Boix_etal_JH_10.pdf",
+  "verification": "published PDF text; screenshot failed",
+  "scope": "Ter permanent river reaches, four upstream and four downstream; April May July September, fish not sampled in May; no pre-drought samples",
+  "records": [
+    {
+      "metric": "SIMPER drought/post-drought dissimilarity",
+      "group": "diatoms",
+      "reach": "upstream",
+      "value": 63,
+      "unit": "percent",
+      "source_table": 3
+    },
+    {
+      "metric": "SIMPER drought/post-drought dissimilarity",
+      "group": "diatoms",
+      "reach": "downstream",
+      "value": 45,
+      "unit": "percent",
+      "source_table": 3
+    },
+    {
+      "metric": "SIMPER drought/post-drought dissimilarity",
+      "group": "macroinvertebrates",
+      "reach": "upstream",
+      "value": 45,
+      "unit": "percent",
+      "source_table": 3
+    },
+    {
+      "metric": "SIMPER drought/post-drought dissimilarity",
+      "group": "macroinvertebrates",
+      "reach": "downstream",
+      "value": 45,
+      "unit": "percent",
+      "source_table": 3
+    },
+    {
+      "metric": "SIMPER drought/post-drought dissimilarity",
+      "group": "fish",
+      "reach": "upstream",
+      "value": 55,
+      "unit": "percent",
+      "source_table": 3
+    },
+    {
+      "metric": "SIMPER drought/post-drought dissimilarity",
+      "group": "fish",
+      "reach": "downstream",
+      "value": 58,
+      "unit": "percent",
+      "source_table": 3
+    },
+    {
+      "group": "fish",
+      "reach": "upstream",
+      "taxon": "Phoxinus phoxinus",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 24.54,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    },
+    {
+      "group": "fish",
+      "reach": "upstream",
+      "taxon": "Barbus meridionalis",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 19.4,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    },
+    {
+      "group": "fish",
+      "reach": "downstream",
+      "taxon": "Barbus meridionalis",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 9.44,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    },
+    {
+      "group": "fish",
+      "reach": "downstream",
+      "taxon": "Lepomis gibbosus",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 19.92,
+      "unit": "percent",
+      "post_drought_direction": "decrease",
+      "source_table": 2
+    },
+    {
+      "group": "fish",
+      "reach": "downstream",
+      "taxon": "Carassius auratus",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 10.1,
+      "unit": "percent",
+      "post_drought_direction": "decrease",
+      "source_table": 2
+    },
+    {
+      "group": "macroinvertebrates",
+      "reach": "upstream",
+      "taxon": "Baetidae",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 3.9,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    },
+    {
+      "group": "macroinvertebrates",
+      "reach": "downstream",
+      "taxon": "Baetidae",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 6.1,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    },
+    {
+      "group": "macroinvertebrates",
+      "reach": "upstream",
+      "taxon": "Naididae",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 20.68,
+      "unit": "percent",
+      "post_drought_direction": "decrease",
+      "source_table": 2
+    },
+    {
+      "group": "macroinvertebrates",
+      "reach": "downstream",
+      "taxon": "Naididae",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 10.89,
+      "unit": "percent",
+      "post_drought_direction": "decrease",
+      "source_table": 2
+    },
+    {
+      "group": "macroinvertebrates",
+      "reach": "upstream",
+      "taxon": "Simuliidae",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 3.11,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    },
+    {
+      "group": "macroinvertebrates",
+      "reach": "downstream",
+      "taxon": "Simuliidae",
+      "metric": "SIMPER contribution to dissimilarity",
+      "value": 5.61,
+      "unit": "percent",
+      "post_drought_direction": "increase",
+      "source_table": 2
+    }
+  ],
+  "notes": [
+    "SIMPER dissimilarity is not richness loss or extinction. Taxon contribution percentages are not abundance change percentages. Do not assign reach summaries to individual sites."
+  ]
+}
