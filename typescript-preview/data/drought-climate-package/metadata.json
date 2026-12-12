@@ -1,0 +1,154 @@
+{
+  "periods": [
+    "2005–2009",
+    "2020–2025"
+  ],
+  "sources": [
+    "Meteocat BAIC daily and monthly uploaded archives",
+    "ACA uploaded daily reservoir archive"
+  ],
+  "stations": [
+    {
+      "station_id": "baic0073",
+      "name": "CAMPDEVÀNOL",
+      "region": "Ter",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: CAMPDEVÀNOL",
+        "Comarca: RIPOLLÈS",
+        "Codi sèrie: baic0073d",
+        "Variable: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "X UTM31: 431279 m",
+        "Y UTM31: 4674834 m",
+        "Z UTM31: 738 m",
+        " ",
+        "ANY\tMES\tDIA\tPPT"
+      ]
+    },
+    {
+      "station_id": "baic0069",
+      "name": "TORELLÓ",
+      "region": "Ter",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: TORELLÓ",
+        "Comarca: OSONA",
+        "Codi sèrie: baic0069d",
+        "Variable: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "X UTM31: 437113 m",
+        "Y UTM31: 4657362 m",
+        "Z UTM31: 508 m",
+        " ",
+        "ANY\tMES\tDIA\tPPT"
+      ]
+    },
+    {
+      "station_id": "baic0017",
+      "name": "VIC",
+      "region": "Ter",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: VIC",
+        "Comarca: OSONA",
+        "Codi sèrie: baic0017d",
+        "Variable1: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "Variable2: TEMPERATURA MÀXIMA DIÀRIA (TX, en ºC)",
+        "Variable3: TEMPERATURA MÍNIMA DIÀRIA (TN, en ºC)",
+        "X UTM31: 437077 m",
+        "Y UTM31: 4643040 m",
+        "Z UTM31: 499 m"
+      ]
+    },
+    {
+      "station_id": "baic0061",
+      "name": "BERGA",
+      "region": "Llobregat",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: BERGA",
+        "Comarca: BERGUEDÀ",
+        "Codi sèrie: baic0061d",
+        "Variable: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "X UTM31: 404203 m",
+        "Y UTM31: 4661652 m",
+        "Z UTM31: 704 m",
+        " ",
+        "ANY\tMES\tDIA\tPPT"
+      ]
+    },
+    {
+      "station_id": "baic0060",
+      "name": "PUIG-REIG",
+      "region": "Llobregat",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: PUIG-REIG",
+        "Comarca: BERGUEDÀ",
+        "Codi sèrie: baic0060d",
+        "Variable: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "X UTM31: 406818 m",
+        "Y UTM31: 4647462 m",
+        "Z UTM31: 455 m",
+        " ",
+        "ANY\tMES\tDIA\tPPT"
+      ]
+    },
+    {
+      "station_id": "baic0057",
+      "name": "BALSARENY",
+      "region": "Llobregat",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: BALSARENY",
+        "Comarca: BAGES",
+        "Codi sèrie: baic0057d",
+        "Variable: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "X UTM31: 406601 m",
+        "Y UTM31: 4635019 m",
+        "Z UTM31: 327 m",
+        " ",
+        "ANY\tMES\tDIA\tPPT"
+      ]
+    },
+    {
+      "station_id": "baic0008",
+      "name": "OBSERVATORI FABRA",
+      "region": "Barcelona",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: OBSERVATORI FABRA",
+        "Comarca: BARCELONÈS",
+        "Codi sèrie: baic0008d",
+        "Variable1: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "Variable2: TEMPERATURA MÀXIMA DIÀRIA (TX, en ºC)",
+        "Variable3: TEMPERATURA MÍNIMA DIÀRIA (TN, en ºC)",
+        "Variable4: INSOLACIÓ DIÀRIA (INS, en h)",
+        "X UTM31: 426879 m",
+        "Y UTM31: 4585783 m"
+      ]
+    },
+    {
+      "station_id": "baic0007",
+      "name": "AEROPORT DEL PRAT",
+      "region": "Barcelona",
+      "metadata": [
+        "SERVEI METEOROLÒGIC DE CATALUNYA",
+        "Nom de la sèrie: AEROPORT DEL PRAT",
+        "Comarca: BAIX LLOBREGAT",
+        "Codi sèrie: baic0007d",
+        "Variable1: PRECIPITACIÓ ACUMULADA DIÀRIA (PPT, en mm)",
+        "Variable2: TEMPERATURA MÀXIMA DIÀRIA (TX, en ºC)",
+        "Variable3: TEMPERATURA MÍNIMA DIÀRIA (TN, en ºC)",
+        "Variable4: INSOLACIÓ DIÀRIA (INS, en h)",
+        "X UTM31: 419544 m",
+        "Y UTM31: 4572631 m"
+      ]
+    }
+  ],
+  "notes": [
+    "Selected stations are point observations and equal-weight station means, NOT basin-wide precipitation estimates. Ter stations upstream of Sau; Llobregat stations include Berga near La Baells, Puig-reig and Balsareny downstream of La Baells; do not treat as reservoir inflow rainfall. Barcelona includes Fabra and airport El Prat, not municipal areal averages.",
+    "Monthly values taken directly from monthly archive, not calculated from daily. Daily rain_mm is accumulation, not event duration.",
+    "No fill or interpolation. Combined reservoir storage requires all five reservoirs measured on same date. Pasteral absent. Source reported fill percentages may use changing capacity reference; storage hm3 preferred.",
+    "Biological abundance remains independent of rainfall."
+  ]
+}
