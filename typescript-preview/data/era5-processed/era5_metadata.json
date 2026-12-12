@@ -1,0 +1,28 @@
+{
+  "source": "User-supplied Copernicus ERA5-Land monthly averaged reanalysis stream moda",
+  "documentation": "https://confluence.ecmwf.int/spaces/CKB/pages/140385202/ERA5-Land%2Bdata%2Bdocumentation",
+  "scope": "Entire downloaded rectangular grid, valid model cells only; cosine latitude weighted. NOT catchment or AMB means; no boundary masks applied.",
+  "periods": [
+    "2005–2009",
+    "2020–2025"
+  ],
+  "grid_degrees": 0.1,
+  "conversion": "Accumulations m/day × 1000 × calendar days; evaporation sign reversed (net upward positive); temperature K minus 273.15; LAI unchanged. Negative net evaporation retained.",
+  "field_mapping": {
+    "precipitation_mm": "tp",
+    "evapotranspiration_mm": "e",
+    "transpiration_mm": "evabs",
+    "bare_soil_evaporation_mm": "evaow",
+    "open_water_evaporation_mm": "evavt",
+    "canopy_evaporation_mm": "evatc",
+    "potential_evaporation_mm": "pev",
+    "snow_evaporation_mm": "es",
+    "runoff_mm": "ro",
+    "surface_runoff_mm": "sro",
+    "subsurface_runoff_mm": "ssro",
+    "temperature_c": "t2m",
+    "leaf_area_high": "lai_hv",
+    "leaf_area_low": "lai_lv"
+  },
+  "note": "Three swapped evaporation components corrected according to ECMWF documentation. Total evapotranspiration includes component fluxes; do not sum again. Potential evaporation is not actual water loss. Model estimates, not direct observations. Soil moisture absent."
+}
