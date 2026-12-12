@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "year": 2025,
+  "records": [
+    {
+      "metric": "programme aggregate macroinvertebrate family richness",
+      "value": 83,
+      "unit": "families",
+      "scope": "CARIMED all sampled sites",
+      "source": "https://www.ub.edu/barcelonarius/web/index.php/riquesa-2025"
+    },
+    {
+      "metric": "programme aggregate macroinvertebrate family richness",
+      "year": 2024,
+      "value": 88,
+      "unit": "families",
+      "scope": "CARIMED all sampled sites; effort may differ",
+      "source": "https://www.ub.edu/barcelonarius/web/index.php/riquesa-2025"
+    },
+    {
+      "metric": "sampled river reaches",
+      "value": 37,
+      "unit": "reaches",
+      "scope": "CERM Osona/Lluçanès",
+      "source": "https://mon.uvic.cat/fcte/millora-estat-ecologic-rius-osona-llucanes-2025/"
+    },
+    {
+      "metric": "biological quality",
+      "value": null,
+      "finding": "Stable or improving at most sampled points in 2025; Ter, Gurri, Meder and Rimentol improved.",
+      "source": "https://www.uvic.cat/es/noticias/en-2025-pone-fin-al-descenso-general-de-la-calidad-ecologica-de-los-rios-y-rieras-de-osona"
+    }
+  ],
+  "stations": [
+    {
+      "id": "Te3",
+      "river": "Rimentol",
+      "utm_x": 439652,
+      "utm_y": 4644681,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=75",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te5",
+      "river": "Gurri",
+      "utm_x": 439030,
+      "utm_y": 4640090,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=76",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te6",
+      "river": "Gurri",
+      "utm_x": 440719,
+      "utm_y": 4646838,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=77",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te7",
+      "river": "Gurri",
+      "utm_x": 440216,
+      "utm_y": 4645964,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=78",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te16",
+      "river": "Ter",
+      "utm_x": 438003,
+      "utm_y": 4649345,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=79",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te17",
+      "river": "Ter",
+      "utm_x": 440538,
+      "utm_y": 4649034,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=80",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te24",
+      "river": "Ter",
+      "utm_x": 438164,
+      "utm_y": 4653373,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=81",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    },
+    {
+      "id": "Te30",
+      "river": "Riera Major",
+      "utm_x": 446553,
+      "utm_y": 4633708,
+      "crs": null,
+      "coordinates": null,
+      "richness": null,
+      "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=83",
+      "verification": "PDF text; screenshot failed; CRS pending"
+    }
+  ],
+  "notes": [
+    "No station richness extracted yet. Programme totals not local map values. Station IDs are CERM-specific, not CARIMED."
+  ]
+}
