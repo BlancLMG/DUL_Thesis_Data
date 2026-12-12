@@ -1,0 +1,1325 @@
+{
+  "metadata": "metadata.json",
+  "months": [
+    {
+      "month": "2005-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 0,
+        "Llobregat": 0.03,
+        "Ter": 3.13
+      },
+      "reservoir_mean_hm3": 364.035,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2005-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 40.4,
+        "Llobregat": 14.77,
+        "Ter": 29
+      },
+      "reservoir_mean_hm3": 338.698,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2005-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 17.75,
+        "Llobregat": 15.43,
+        "Ter": 20.97
+      },
+      "reservoir_mean_hm3": 315.055,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2005-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 9.15,
+        "Llobregat": 7.87,
+        "Ter": 9.8
+      },
+      "reservoir_mean_hm3": 296.871,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2005-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 35.75,
+        "Llobregat": 52.7,
+        "Ter": 68.27
+      },
+      "reservoir_mean_hm3": 279.381,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2005-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 10.75,
+        "Llobregat": 31.43,
+        "Ter": 68.37
+      },
+      "reservoir_mean_hm3": 262.045,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2005-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 19.35,
+        "Llobregat": 52.23,
+        "Ter": 75.67
+      },
+      "reservoir_mean_hm3": 228.577,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2005-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 67.9,
+        "Llobregat": 72.07,
+        "Ter": 83.6
+      },
+      "reservoir_mean_hm3": 193.755,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2005-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 101.4,
+        "Llobregat": 84.17,
+        "Ter": 126
+      },
+      "reservoir_mean_hm3": 181.199,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2005-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 87.7,
+        "Llobregat": 112.47,
+        "Ter": 119.13
+      },
+      "reservoir_mean_hm3": 198.967,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2005-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 131.75,
+        "Llobregat": 43.6,
+        "Ter": 44.07
+      },
+      "reservoir_mean_hm3": 255.007,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2005-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 4.95,
+        "Llobregat": 20.37,
+        "Ter": 13.3
+      },
+      "reservoir_mean_hm3": 284.045,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 123.85,
+        "Llobregat": 96.1,
+        "Ter": 129.33
+      },
+      "reservoir_mean_hm3": 290.125,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 12.9,
+        "Llobregat": 5.87,
+        "Ter": 8.03
+      },
+      "reservoir_mean_hm3": 404.715,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2006-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 17.45,
+        "Llobregat": 27.93,
+        "Ter": 29.2
+      },
+      "reservoir_mean_hm3": 434.704,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 5.25,
+        "Llobregat": 38.57,
+        "Ter": 49.73
+      },
+      "reservoir_mean_hm3": 500.685,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2006-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 2.8,
+        "Llobregat": 21.9,
+        "Ter": 28.8
+      },
+      "reservoir_mean_hm3": 517.775,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 2.45,
+        "Llobregat": 16.87,
+        "Ter": 7.93
+      },
+      "reservoir_mean_hm3": 490.27,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2006-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 0.05,
+        "Llobregat": 83.47,
+        "Ter": 71.27
+      },
+      "reservoir_mean_hm3": 447.386,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 55.85,
+        "Llobregat": 54.77,
+        "Ter": 75.67
+      },
+      "reservoir_mean_hm3": 410.108,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 113.1,
+        "Llobregat": 108.27,
+        "Ter": 125.07
+      },
+      "reservoir_mean_hm3": 393.407,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2006-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 42.7,
+        "Llobregat": 33.27,
+        "Ter": 34.17
+      },
+      "reservoir_mean_hm3": 383.933,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2006-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 1.65,
+        "Llobregat": 7.6,
+        "Ter": 8.9
+      },
+      "reservoir_mean_hm3": 363.503,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2006-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 35.55,
+        "Llobregat": 18.23,
+        "Ter": 17.73
+      },
+      "reservoir_mean_hm3": 339.585,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 3.2,
+        "Llobregat": 8,
+        "Ter": 7.6
+      },
+      "reservoir_mean_hm3": 313.804,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 32.1,
+        "Llobregat": 17.37,
+        "Ter": 22.3
+      },
+      "reservoir_mean_hm3": 288.118,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2007-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 19.15,
+        "Llobregat": 31.73,
+        "Ter": 20.03
+      },
+      "reservoir_mean_hm3": 263.711,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 99.85,
+        "Llobregat": 110.27,
+        "Ter": 131.9
+      },
+      "reservoir_mean_hm3": 289.935,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2007-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 30,
+        "Llobregat": 51.7,
+        "Ter": 64.13
+      },
+      "reservoir_mean_hm3": 341.859,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 0.95,
+        "Llobregat": 32.9,
+        "Ter": 54.03
+      },
+      "reservoir_mean_hm3": 340.882,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2007-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 4.3,
+        "Llobregat": 4.3,
+        "Ter": 20.73
+      },
+      "reservoir_mean_hm3": 303.9,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 122.6,
+        "Llobregat": 72.63,
+        "Ter": 74.63
+      },
+      "reservoir_mean_hm3": 267.136,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 14.8,
+        "Llobregat": 20.5,
+        "Ter": 25.97
+      },
+      "reservoir_mean_hm3": 237.651,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2007-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 153.9,
+        "Llobregat": 46.07,
+        "Ter": 93.93
+      },
+      "reservoir_mean_hm3": 210.673,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2007-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 1.15,
+        "Llobregat": 23.03,
+        "Ter": 12.47
+      },
+      "reservoir_mean_hm3": 190.187,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2007-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 18.6,
+        "Llobregat": 1.3,
+        "Ter": 5.53
+      },
+      "reservoir_mean_hm3": 171.105,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 23.25,
+        "Llobregat": 29,
+        "Ter": 27.9
+      },
+      "reservoir_mean_hm3": 154.748,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 29.1,
+        "Llobregat": 20.2,
+        "Ter": 23.7
+      },
+      "reservoir_mean_hm3": 141.141,
+      "complete_storage_days": 29
+    },
+    {
+      "month": "2008-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 19.55,
+        "Llobregat": 30.13,
+        "Ter": 53.07
+      },
+      "reservoir_mean_hm3": 129.496,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 20.65,
+        "Llobregat": 79.93,
+        "Ter": 78.6
+      },
+      "reservoir_mean_hm3": 133.819,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2008-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 135.75,
+        "Llobregat": 180.23,
+        "Ter": 173.7
+      },
+      "reservoir_mean_hm3": 201.727,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 31.3,
+        "Llobregat": 209.27,
+        "Ter": 130.57
+      },
+      "reservoir_mean_hm3": 387.677,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2008-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 40.4,
+        "Llobregat": 58.87,
+        "Ter": 90.43
+      },
+      "reservoir_mean_hm3": 424.121,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 10.85,
+        "Llobregat": 80.43,
+        "Ter": 75.4
+      },
+      "reservoir_mean_hm3": 410.061,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 30.4,
+        "Llobregat": 61.53,
+        "Ter": 61.5
+      },
+      "reservoir_mean_hm3": 392.71,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2008-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 86.15,
+        "Llobregat": 121.6,
+        "Ter": 91.83
+      },
+      "reservoir_mean_hm3": 372.01,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2008-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 44.35,
+        "Llobregat": 67.47,
+        "Ter": 55.97
+      },
+      "reservoir_mean_hm3": 436.283,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2008-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 78.05,
+        "Llobregat": 32.67,
+        "Ter": 71.03
+      },
+      "reservoir_mean_hm3": 447.957,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 59.2,
+        "Llobregat": 42.83,
+        "Ter": 47.2
+      },
+      "reservoir_mean_hm3": 495.502,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 36.85,
+        "Llobregat": 33.7,
+        "Ter": 35.03
+      },
+      "reservoir_mean_hm3": 541.615,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2009-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 65.35,
+        "Llobregat": 55.67,
+        "Ter": 57.6
+      },
+      "reservoir_mean_hm3": 551.212,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 68.05,
+        "Llobregat": 100.37,
+        "Ter": 87.17
+      },
+      "reservoir_mean_hm3": 566.131,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2009-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 26.75,
+        "Llobregat": 21.07,
+        "Ter": 30.9
+      },
+      "reservoir_mean_hm3": 573.897,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 7.05,
+        "Llobregat": 47.1,
+        "Ter": 91.2
+      },
+      "reservoir_mean_hm3": 561.74,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2009-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 31.5,
+        "Llobregat": 44.83,
+        "Ter": 61.37
+      },
+      "reservoir_mean_hm3": 548.237,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 1.2,
+        "Llobregat": 47.97,
+        "Ter": 86.17
+      },
+      "reservoir_mean_hm3": 510.764,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 35.55,
+        "Llobregat": 65.87,
+        "Ter": 114.37
+      },
+      "reservoir_mean_hm3": 476.251,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2009-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 80.95,
+        "Llobregat": 61.2,
+        "Ter": 73
+      },
+      "reservoir_mean_hm3": 451.837,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2009-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 3.8,
+        "Llobregat": 5.53,
+        "Ter": 13.07
+      },
+      "reservoir_mean_hm3": 438.229,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2009-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 43.5,
+        "Llobregat": 72.67,
+        "Ter": 59.87
+      },
+      "reservoir_mean_hm3": 419.798,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 131.55,
+        "Llobregat": 100.67,
+        "Ter": 195.73
+      },
+      "reservoir_mean_hm3": 507.461,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 1.95,
+        "Llobregat": 0.13,
+        "Ter": 0.33
+      },
+      "reservoir_mean_hm3": 574.132,
+      "complete_storage_days": 29
+    },
+    {
+      "month": "2020-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 58.05,
+        "Llobregat": 44.5,
+        "Ter": 32.17
+      },
+      "reservoir_mean_hm3": 570.621,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 261.1,
+        "Llobregat": 92.47,
+        "Ter": 72.43
+      },
+      "reservoir_mean_hm3": 582.23,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2020-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 25.4,
+        "Llobregat": 88.7,
+        "Ter": 86.37
+      },
+      "reservoir_mean_hm3": 577.585,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 61.4,
+        "Llobregat": 151.6,
+        "Ter": 224.57
+      },
+      "reservoir_mean_hm3": 573.673,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2020-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 67.15,
+        "Llobregat": 118.27,
+        "Ter": 63.37
+      },
+      "reservoir_mean_hm3": 567.101,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 17.25,
+        "Llobregat": 119.97,
+        "Ter": 143.43
+      },
+      "reservoir_mean_hm3": 551.739,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 106.6,
+        "Llobregat": 47.83,
+        "Ter": 57.27
+      },
+      "reservoir_mean_hm3": 534.923,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2020-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 52.15,
+        "Llobregat": 27.23,
+        "Ter": 48.37
+      },
+      "reservoir_mean_hm3": 525.981,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2020-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 51.75,
+        "Llobregat": 54.9,
+        "Ter": 102.3
+      },
+      "reservoir_mean_hm3": 526.377,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2020-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 33.45,
+        "Llobregat": 9.23,
+        "Ter": 13.77
+      },
+      "reservoir_mean_hm3": 537.641,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 35.1,
+        "Llobregat": 34.83,
+        "Ter": 20.6
+      },
+      "reservoir_mean_hm3": 530.115,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 19.85,
+        "Llobregat": 30.83,
+        "Ter": 30.83
+      },
+      "reservoir_mean_hm3": 528.615,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2021-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 9,
+        "Llobregat": 9.23,
+        "Ter": 34.87
+      },
+      "reservoir_mean_hm3": 543.245,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 48,
+        "Llobregat": 109.2,
+        "Ter": 85.23
+      },
+      "reservoir_mean_hm3": 536.577,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2021-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 13.65,
+        "Llobregat": 30.4,
+        "Ter": 57.9
+      },
+      "reservoir_mean_hm3": 562.862,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 5.55,
+        "Llobregat": 100.27,
+        "Ter": 67.1
+      },
+      "reservoir_mean_hm3": 560.834,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2021-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 12.15,
+        "Llobregat": 23.03,
+        "Ter": 20.23
+      },
+      "reservoir_mean_hm3": 533.566,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 8.5,
+        "Llobregat": 45.2,
+        "Ter": 48.4
+      },
+      "reservoir_mean_hm3": 487.228,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 30.35,
+        "Llobregat": 185.57,
+        "Ter": 100.9
+      },
+      "reservoir_mean_hm3": 456.267,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2021-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 55.15,
+        "Llobregat": 29.77,
+        "Ter": 35.5
+      },
+      "reservoir_mean_hm3": 436.543,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2021-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 98.1,
+        "Llobregat": 49.6,
+        "Ter": 61.47
+      },
+      "reservoir_mean_hm3": 409.878,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2021-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 2.3,
+        "Llobregat": 0.6,
+        "Ter": 2.03
+      },
+      "reservoir_mean_hm3": 394.795,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 13.25,
+        "Llobregat": 2.8,
+        "Ter": 2.5
+      },
+      "reservoir_mean_hm3": 371.19,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 3.3,
+        "Llobregat": 9.37,
+        "Ter": 10.93
+      },
+      "reservoir_mean_hm3": 348.264,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2022-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 75.95,
+        "Llobregat": 80.67,
+        "Ter": 98.57
+      },
+      "reservoir_mean_hm3": 337.148,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 32.75,
+        "Llobregat": 46.93,
+        "Ter": 56.13
+      },
+      "reservoir_mean_hm3": 354.684,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2022-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 23.1,
+        "Llobregat": 61.3,
+        "Ter": 65.13
+      },
+      "reservoir_mean_hm3": 362.905,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 7,
+        "Llobregat": 40.07,
+        "Ter": 41.33
+      },
+      "reservoir_mean_hm3": 339.711,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2022-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 3.2,
+        "Llobregat": 29.93,
+        "Ter": 18
+      },
+      "reservoir_mean_hm3": 291.224,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 75.1,
+        "Llobregat": 113.47,
+        "Ter": 122.2
+      },
+      "reservoir_mean_hm3": 249.175,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 14.1,
+        "Llobregat": 85.37,
+        "Ter": 78.67
+      },
+      "reservoir_mean_hm3": 235.301,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2022-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 23.6,
+        "Llobregat": 15.33,
+        "Ter": 10.4
+      },
+      "reservoir_mean_hm3": 227.381,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2022-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 18.45,
+        "Llobregat": 16.07,
+        "Ter": 19.1
+      },
+      "reservoir_mean_hm3": 210.351,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2022-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 29.95,
+        "Llobregat": 37.6,
+        "Ter": 29.6
+      },
+      "reservoir_mean_hm3": 196.095,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 5.1,
+        "Llobregat": 8,
+        "Ter": 6.73
+      },
+      "reservoir_mean_hm3": 185.624,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 42.4,
+        "Llobregat": 32.1,
+        "Ter": 41.73
+      },
+      "reservoir_mean_hm3": 172.819,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2023-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 1.2,
+        "Llobregat": 1.43,
+        "Ter": 11.6
+      },
+      "reservoir_mean_hm3": 165.943,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 20.3,
+        "Llobregat": 40.1,
+        "Ter": 55.03
+      },
+      "reservoir_mean_hm3": 158.389,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2023-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 34.7,
+        "Llobregat": 91.2,
+        "Ter": 111.2
+      },
+      "reservoir_mean_hm3": 154.681,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 23.8,
+        "Llobregat": 109.7,
+        "Ter": 169.3
+      },
+      "reservoir_mean_hm3": 179.043,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2023-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 4.05,
+        "Llobregat": 37.4,
+        "Ter": 22.87
+      },
+      "reservoir_mean_hm3": 185.745,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 53.95,
+        "Llobregat": 30.2,
+        "Ter": 69.13
+      },
+      "reservoir_mean_hm3": 161.435,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 44.6,
+        "Llobregat": 49.83,
+        "Ter": 53.87
+      },
+      "reservoir_mean_hm3": 144.338,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2023-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 57.45,
+        "Llobregat": 30.9,
+        "Ter": 24.1
+      },
+      "reservoir_mean_hm3": 129.26,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2023-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 2.55,
+        "Llobregat": 7.03,
+        "Ter": 12.57
+      },
+      "reservoir_mean_hm3": 117.803,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2023-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 1.9,
+        "Llobregat": 12.97,
+        "Ter": 16.67
+      },
+      "reservoir_mean_hm3": 109.333,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 13.15,
+        "Llobregat": 34.63,
+        "Ter": 28.27
+      },
+      "reservoir_mean_hm3": 102.078,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 17.1,
+        "Llobregat": 11.17,
+        "Ter": 11.7
+      },
+      "reservoir_mean_hm3": 95.064,
+      "complete_storage_days": 29
+    },
+    {
+      "month": "2024-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 73.9,
+        "Llobregat": 105.7,
+        "Ter": 125.7
+      },
+      "reservoir_mean_hm3": 95.133,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 93.85,
+        "Llobregat": 68.7,
+        "Ter": 78.7
+      },
+      "reservoir_mean_hm3": 114.235,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2024-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 25.85,
+        "Llobregat": 62.83,
+        "Ter": 123.17
+      },
+      "reservoir_mean_hm3": 168.162,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 73.1,
+        "Llobregat": 105.53,
+        "Ter": 119.27
+      },
+      "reservoir_mean_hm3": 224.285,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2024-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 24.3,
+        "Llobregat": 42.13,
+        "Ter": 31.13
+      },
+      "reservoir_mean_hm3": 232.369,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 13.8,
+        "Llobregat": 99.43,
+        "Ter": 90.8
+      },
+      "reservoir_mean_hm3": 207.477,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 84.95,
+        "Llobregat": 73.93,
+        "Ter": 53.53
+      },
+      "reservoir_mean_hm3": 189.3,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2024-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 117.1,
+        "Llobregat": 126.53,
+        "Ter": 137.47
+      },
+      "reservoir_mean_hm3": 181.24,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2024-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 114.7,
+        "Llobregat": 40,
+        "Ter": 28.27
+      },
+      "reservoir_mean_hm3": 217.087,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2024-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 39.75,
+        "Llobregat": 15.5,
+        "Ter": 14.37
+      },
+      "reservoir_mean_hm3": 219.054,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-01",
+      "rain_station_mean_mm": {
+        "Barcelona": 4.8,
+        "Llobregat": 7,
+        "Ter": 10.4
+      },
+      "reservoir_mean_hm3": 211.081,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-02",
+      "rain_station_mean_mm": {
+        "Barcelona": 53,
+        "Llobregat": 34.1,
+        "Ter": 48
+      },
+      "reservoir_mean_hm3": 202.074,
+      "complete_storage_days": 28
+    },
+    {
+      "month": "2025-03",
+      "rain_station_mean_mm": {
+        "Barcelona": 121.2,
+        "Llobregat": 156.43,
+        "Ter": 152.13
+      },
+      "reservoir_mean_hm3": 286.8,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-04",
+      "rain_station_mean_mm": {
+        "Barcelona": 23.35,
+        "Llobregat": 73.3,
+        "Ter": 72.93
+      },
+      "reservoir_mean_hm3": 412.242,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2025-05",
+      "rain_station_mean_mm": {
+        "Barcelona": 58.55,
+        "Llobregat": 94.73,
+        "Ter": 91.57
+      },
+      "reservoir_mean_hm3": 482.987,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-06",
+      "rain_station_mean_mm": {
+        "Barcelona": 0,
+        "Llobregat": 10.07,
+        "Ter": 28.53
+      },
+      "reservoir_mean_hm3": 505.878,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2025-07",
+      "rain_station_mean_mm": {
+        "Barcelona": 44.9,
+        "Llobregat": 160.7,
+        "Ter": 138.67
+      },
+      "reservoir_mean_hm3": 482.668,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-08",
+      "rain_station_mean_mm": {
+        "Barcelona": 61.95,
+        "Llobregat": 60.23,
+        "Ter": 73.23
+      },
+      "reservoir_mean_hm3": 466.004,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-09",
+      "rain_station_mean_mm": {
+        "Barcelona": 51.85,
+        "Llobregat": 104.5,
+        "Ter": 119.87
+      },
+      "reservoir_mean_hm3": 457.091,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2025-10",
+      "rain_station_mean_mm": {
+        "Barcelona": 32.75,
+        "Llobregat": 45.4,
+        "Ter": 46.63
+      },
+      "reservoir_mean_hm3": 460.102,
+      "complete_storage_days": 31
+    },
+    {
+      "month": "2025-11",
+      "rain_station_mean_mm": {
+        "Barcelona": 42.65,
+        "Llobregat": 29.57,
+        "Ter": 35.53
+      },
+      "reservoir_mean_hm3": 449.435,
+      "complete_storage_days": 30
+    },
+    {
+      "month": "2025-12",
+      "rain_station_mean_mm": {
+        "Barcelona": 127.85,
+        "Llobregat": 76.87,
+        "Ter": 116.33
+      },
+      "reservoir_mean_hm3": 447.98,
+      "complete_storage_days": 31
+    }
+  ]
+}
