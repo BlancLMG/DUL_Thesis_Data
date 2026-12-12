@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "title": "Anatomy of a Drought",
+  "concept": "Rainfall sets the rhythm; water sets hydrological intensity; biodiversity creates the melody; infrastructure reconfigures the composition.",
+  "files": {
+    "climate": "historical-climate.json",
+    "hydrology": "historical-hydrology.json",
+    "infrastructure": "drought-history.json",
+    "biology_first": "drought-biodiversity-2008.json",
+    "biology_second": "drought-biodiversity-2021-2024.json",
+    "biology_2025": "biodiversity-monitoring-2025.json",
+    "living_system": "water-cycle-biology.json"
+  },
+  "layers": [
+    {
+      "id": "rain",
+      "sound": "percussion / rhythm",
+      "visual": "rain particles or rhythm over upper catchments",
+      "driver": "precipitation anomaly",
+      "mode": "data-informed",
+      "rules": "Use annual anomalies as relative rhythmic modulation around a neutral baseline, not actual rainy-day frequency. No fake monthly readings."
+    },
+    {
+      "id": "water",
+      "sound": "ambient intensity / depth",
+      "visual": "river flow thickness and reservoir stock markers",
+      "driver": "measured storage and discharge",
+      "mode": "measured",
+      "rules": "Stocks and flows use separate scales. Interpolate only visually between observed endpoints, never label intermediate values as measurements. Do not infer water surface extent without geometry."
+    },
+    {
+      "id": "fish",
+      "sound": "distinct melodic layer",
+      "visual": "abstract note dots, neutral colours",
+      "driver": "community composition",
+      "mode": "data-informed or interpretive",
+      "rules": "Fixed note identity across time; relative motif change informed by evidence, not literal percent of notes replaced. Dot count and loudness neutral unless comparable abundance data exist. No moral harmony/dissonance mapping; unknown does not mean zero."
+    },
+    {
+      "id": "macroinvertebrates",
+      "sound": "distinct melodic layer",
+      "visual": "abstract note dots, neutral colours",
+      "driver": "community composition",
+      "mode": "data-informed or interpretive",
+      "rules": "Fixed note identity across time; relative motif change informed by evidence, not literal percent of notes replaced. Dot count and loudness neutral unless comparable abundance data exist. No moral harmony/dissonance mapping; unknown does not mean zero."
+    },
+    {
+      "id": "diatoms",
+      "sound": "distinct melodic layer",
+      "visual": "abstract note dots, neutral colours",
+      "driver": "community composition",
+      "mode": "data-informed or interpretive",
+      "rules": "Fixed note identity across time; relative motif change informed by evidence, not literal percent of notes replaced. Dot count and loudness neutral unless comparable abundance data exist. No moral harmony/dissonance mapping; unknown does not mean zero."
+    },
+    {
+      "id": "infrastructure",
+      "sound": "optional separate structural motifs",
+      "visual": "existing map facility symbols and network links",
+      "driver": "operational milestones and production",
+      "mode": "measured or historically bounded",
+      "rules": "Appear on verified entry into service; unknown dates not invented. Existing facilities may increase output without capacity increase."
+    }
+  ],
+  "biology": {
+    "first": {
+      "scope": "Ter study reaches, upstream/downstream",
+      "comparison": "during versus post-drought 2008; no same-study pre-drought baseline",
+      "dissimilarity_pct": {
+        "fish": {
+          "upstream": 55,
+          "downstream": 58
+        },
+        "macroinvertebrates": {
+          "upstream": 45,
+          "downstream": 45
+        },
+        "diatoms": {
+          "upstream": 63,
+          "downstream": 45
+        }
+      },
+      "source_file": "drought-biodiversity-2008.json",
+      "verification": "prior text transcription, pending original table image verification",
+      "abundance": null
+    },
+    "second": {
+      "scope": "mixed local studies and regional programme; not equivalent to first drought",
+      "fish": {
+        "finding": "Brown trout became scarce and minnows dominant in monitored Riera Major reaches; drought and warming among pressures",
+        "source": "https://apunt.uvic.cat/la-sequera-i-lescalfament-de-laigua-posen-en-risc-el-poblament-de-truita-a-la-riera-major-segons-un",
+        "dissimilarity_pct": null,
+        "abundance": null
+      },
+      "macroinvertebrates": {
+        "finding": "Programme-wide family richness 87 in 2022, 88 in 2024; not population or matched site change",
+        "richness": [
+          {
+            "year": 2022,
+            "value": 87
+          },
+          {
+            "year": 2024,
+            "value": 88
+          }
+        ],
+        "source": "https://www.ub.edu/barcelonarius/web/index.php/visor-2024",
+        "verification": "prior research; verify annual reports before numeric display",
+        "dissimilarity_pct": null,
+        "abundance": null
+      },
+      "diatoms": {
+        "finding": "No comparable numeric transformation extracted",
+        "dissimilarity_pct": null,
+        "abundance": null,
+        "render": "neutral unresolved layer; no assigned magnitude"
+      }
+    },
+    "rules": "Do not use water reduction as organism mortality, or richness as abundance. No fabricated second-drought percentages."
+  },
+  "scenes": [
+    {
+      "id": "rain_first",
+      "period": "2005–2008",
+      "caption": "Rainfall becomes scarce.",
+      "layers": [
+        "rain"
+      ],
+      "scope": "Upper Ter and Llobregat",
+      "data": "historical-climate.json"
+    },
+    {
+      "id": "storage_first",
+      "period": "2007-01-01 to 2008-01-01",
+      "caption": "322 → 161 hm³",
+      "layers": [
+        "water"
+      ],
+      "metric": "storage",
+      "values": [
+        322.23,
+        161.22
+      ],
+      "unit": "hm³",
+      "scope": "five reservoirs, dated snapshots",
+      "data": "historical-hydrology.json"
+    },
+    {
+      "id": "life_first",
+      "period": "2008",
+      "caption": "Life reorganises.",
+      "layers": [
+        "fish",
+        "macroinvertebrates",
+        "diatoms"
+      ],
+      "data": "drought-biodiversity-2008.json",
+      "events": [
+        {
+          "location": "Colomers",
+          "date": "2008-01-25",
+          "finding": "Hundreds of fish reportedly died following reduced water discharge.",
+          "source": "https://observatoridelter.blogspot.com/2008/01/la-manca-daigua-mata-centenars-de.html"
+        },
+        {
+          "location": "Salt",
+          "date": "2008-05",
+          "finding": "Dead carp in dried pond and canal.",
+          "source": "https://www.vilaweb.cat/www/elpunt/noticia?p_idcmp=2863883"
+        }
+      ]
+    },
+    {
+      "id": "adapt_first",
+      "period": "2009–2011",
+      "caption": "10 → 80 hm³/year",
+      "layers": [
+        "infrastructure"
+      ],
+      "metric": "installed combined desalination capacity",
+      "values": [
+        10,
+        80
+      ],
+      "data": "drought-history.json"
+    },
+    {
+      "id": "rain_second",
+      "period": "2020–2023",
+      "caption": "The drought returns.",
+      "layers": [
+        "rain"
+      ],
+      "data": "historical-climate.json"
+    },
+    {
+      "id": "storage_second",
+      "period": "2021–2023",
+      "caption": "498 → 156 hm³",
+      "layers": [
+        "water"
+      ],
+      "metric": "combined annual mean storage, five reservoirs",
+      "values": [
+        498,
+        293,
+        156
+      ],
+      "data": "historical-hydrology.json"
+    },
+    {
+      "id": "life_second",
+      "period": "2022–2024",
+      "caption": "Life reorganises again.",
+      "layers": [
+        "fish",
+        "macroinvertebrates",
+        "diatoms"
+      ],
+      "data": "drought-biodiversity-2021-2024.json",
+      "events": [
+        {
+          "location": "Sau",
+          "date": "2023-03",
+          "finding": "Approximately 4,000 fish removed in initial emergency operation, not natural mortality count.",
+          "value": 4000,
+          "unit": "fish",
+          "source": "https://www.vilaweb.cat/noticies/pesquen-26-tones-peixos-sau-primers-quinze-dies-funcionament-dispositiu/"
+        },
+        {
+          "location": "Riera Major",
+          "period": "2022–2023",
+          "finding": "7–8 weeks above 22°C reported; trout scarce.",
+          "source": "https://apunt.uvic.cat/la-sequera-i-lescalfament-de-laigua-posen-en-risc-el-poblament-de-truita-a-la-riera-major-segons-un"
+        },
+        {
+          "location": "Catalonia",
+          "period": "2021–2023",
+          "finding": "More than half habitual amphibian breeding sites estimated dry; regional context only.",
+          "source": "https://observatorinatura.cat/avaluacions/avaluacio-sequera/"
+        }
+      ]
+    },
+    {
+      "id": "adapt_second",
+      "period": "2020–2024",
+      "caption": "20.9 → 75.4 hm³/year",
+      "layers": [
+        "infrastructure",
+        "water"
+      ],
+      "metric": "combined ATL desalinated output 2020 to 2023",
+      "values": [
+        20.910044,
+        75.423737
+      ],
+      "data": "historical-hydrology.json",
+      "additional": "Indirect potable reuse activation late 2022; see C028 historical register."
+    },
+    {
+      "id": "observe",
+      "period": "2008–2024",
+      "caption": "Learning to observe.",
+      "layers": [
+        "fish",
+        "macroinvertebrates",
+        "diatoms"
+      ],
+      "metric": "Catalonia river biological controls",
+      "values": [
+        208,
+        495
+      ],
+      "source": "https://www.idescat.cat/indicadors/?id=aec&n=15210&t=202400",
+      "verification": "prior research; compare definitions and sampling cycles before displaying",
+      "note": "Not individual locations or measures of abundance."
+    },
+    {
+      "id": "return",
+      "period": "2025",
+      "caption": "A transformed water system.",
+      "layers": [
+        "rain",
+        "water",
+        "fish",
+        "macroinvertebrates",
+        "diatoms",
+        "infrastructure"
+      ],
+      "data": "existing 2025 twin",
+      "note": "Return to baseline interface, not assertion of full ecological recovery."
+    }
+  ],
+  "presentation": {
+    "duration_seconds_suggestion": [
+      120,
+      180
+    ],
+    "visual_priority": "Existing map first; alternate territory, infrastructure, organism; use verified historical photographs with date/location/source; no dashboard.",
+    "caption_limit_words": 20,
+    "method_statement": "Water quantities and infrastructure follow historical records. Biological melodies interpret documented community transformations.",
+    "controls": "Pause, replay, mute, skip, sources; support reduced motion."
+  },
+  "gaps": [
+    {
+      "priority": "high",
+      "item": "monthly precipitation for upper Ter and Llobregat",
+      "needed_for": "more faithful rainfall rhythm",
+      "required_for_initial_prototype": false
+    },
+    {
+      "priority": "high",
+      "item": "dated reservoir storage series",
+      "needed_for": "continuous hydrological animation and recovery",
+      "required_for_initial_prototype": false
+    },
+    {
+      "priority": "optional",
+      "item": "matched biological abundance and taxon composition",
+      "needed_for": "literal organism counts, volume, and comparable dissimilarity",
+      "required_for_initial_prototype": false
+    },
+    {
+      "priority": "optional",
+      "item": "historical evapotranspiration and transpiration",
+      "needed_for": "additional climatic layers",
+      "required_for_initial_prototype": false
+    },
+    {
+      "priority": "implementation",
+      "item": "existing Claude sensorial prototype link or code",
+      "needed_for": "matching actual note/dot interface",
+      "required_for_initial_prototype": false
+    }
+  ]
+}
