@@ -9,7 +9,10 @@
     "biology_first": "drought-biodiversity-2008.json",
     "biology_second": "drought-biodiversity-2021-2024.json",
     "biology_2025": "biodiversity-monitoring-2025.json",
-    "living_system": "water-cycle-biology.json"
+    "living_system": "water-cycle-biology.json",
+    "monthly_observations": "drought-climate-package/monthly_sonification.json",
+    "observation_metadata": "drought-climate-package/metadata.json",
+    "additional_sources": "drought-additional-sources.json"
   },
   "layers": [
     {
@@ -302,18 +305,6 @@
   },
   "gaps": [
     {
-      "priority": "high",
-      "item": "monthly precipitation for upper Ter and Llobregat",
-      "needed_for": "more faithful rainfall rhythm",
-      "required_for_initial_prototype": false
-    },
-    {
-      "priority": "high",
-      "item": "dated reservoir storage series",
-      "needed_for": "continuous hydrological animation and recovery",
-      "required_for_initial_prototype": false
-    },
-    {
       "priority": "optional",
       "item": "matched biological abundance and taxon composition",
       "needed_for": "literal organism counts, volume, and comparable dissimilarity",
@@ -330,6 +321,23 @@
       "item": "existing Claude sensorial prototype link or code",
       "needed_for": "matching actual note/dot interface",
       "required_for_initial_prototype": false
+    },
+    {
+      "priority": "implementation",
+      "item": "import full daily CSV package into repository",
+      "needed_for": "daily rainfall and reservoir playback",
+      "required_for_initial_prototype": false
+    },
+    {
+      "priority": "high",
+      "item": "daily river discharge",
+      "needed_for": "moving-water sound",
+      "required_for_initial_prototype": false
     }
-  ]
+  ],
+  "observation_precedence": {
+    "monthly": "Use monthly_sonification.json for measured monthly station-average rainfall and reservoir statistics; older annual anomaly and published storage records remain provenance and context.",
+    "daily": "Processed daily CSV package exists locally but is not yet committed; do not assume available in repo. Import complete package before enabling daily playback.",
+    "scope": "Station means are not catchment area-weighted rainfall. Five-reservoir combined storage excludes Pasteral."
+  }
 }
