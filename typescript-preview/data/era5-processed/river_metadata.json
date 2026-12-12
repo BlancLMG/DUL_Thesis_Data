@@ -1,0 +1,8 @@
+{
+  "source": "User-supplied ACA Cabals dels rius a les conques internes de Catalunya CSV",
+  "scope": "16 selected river discharge series, not additive. Some include hydroelectric channels; inspect descriptions.",
+  "coverage": "2006 onward in input; requested 2005–2009 and 2020–2025. No 2005 measurements.",
+  "quality": "All original quality flags preserved; monthly summary excludes negative, null, non-m3/s, and duplicate station-variable dates. Incomplete months marked, not extrapolated.",
+  "units": "m³/s, daily source values; monthly arithmetic mean of valid daily observations, not volume.",
+  "coordinates": "Source UTM values retained without assuming CRS."
+}
