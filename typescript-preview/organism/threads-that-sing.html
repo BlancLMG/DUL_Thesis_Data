@@ -101,23 +101,30 @@ const BEAT=.55;
 const REG=[{b:0,sp:7},{b:1,sp:7},{b:2,sp:8},{b:0,sp:5},{b:3,sp:10}];
 const GAP=24*Math.PI/180,SPAN=(2*Math.PI-GAP)/5,TH0=-Math.PI/2+GAP/2;
 const AMP=[46,68,92,30,118];
-const th=DATA.map(d=>({s:d.s-1,d,ph:rnd()*6.28,ph2:rnd()*6.28,sp:.18+rnd()*.28,sp2:.1+rnd()*.22,k:1.2+rnd()*1.6,k2:2.4+rnd()*2.2,amp:.5+rnd()*.5,off:(rnd()-.5)*.5,pt:-99,vis:-99,next:0,per:0,oct:0,deg:0,pts:[]}));
+const th=DATA.map(d=>({s:d.s-1,d,ph:rnd()*6.28,ph2:rnd()*6.28,sp:.18+rnd()*.28,sp2:.1+rnd()*.22,k:1.2+rnd()*1.6,k2:2.4+rnd()*2.2,amp:.5+rnd()*.5,off:(rnd()-.5)*.5,pt:-99,vis:-99,next:0,per:0,oct:0,deg:0,pts:[],xS:1,xT:1,pa1:0,pa2:0}));
 for(let s=0;s<5;s++){th.filter(t=>t.s===s).forEach(t=>{t.n=CNT[s];t.deg=Math.floor(rnd()*(REG[s].sp+1));t.per=(s===3?9:s===4?6:s===0?10:7)+rnd()*7;t.next=rnd()*t.per;t.oct=REG[s].b})}
 // nine natural threads: closed loops through every stage
-const nat=[];for(let i=0;i<4;i++)nat.push({nat:true,s:5,i,m:2+(i%3),ph:rnd()*6.28,ph2:rnd()*6.28,sp:.12+rnd()*.2,sp2:.08+rnd()*.15,A:150+rnd()*40,off:0,pt:-99,vis:-99,next:rnd()*10,per:9+rnd()*8,oct:1,deg:Math.floor(rnd()*8),pts:[],bead:[rnd(),rnd()],dir:[rnd()<.5?1:-1,rnd()<.5?1:-1],flip:[rnd()*8,rnd()*8]});
+const nat=[];for(let i=0;i<4;i++)nat.push({nat:true,s:5,i,m:2+(i%3),ph:rnd()*6.28,ph2:rnd()*6.28,sp:.12+rnd()*.2,sp2:.08+rnd()*.15,A:150+rnd()*40,off:0,pt:-99,vis:-99,next:rnd()*10,per:9+rnd()*8,oct:1,deg:Math.floor(rnd()*8),pts:[],bead:[rnd(),rnd(),rnd(),rnd(),rnd(),rnd()],dir:[rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1],flip:[rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8],rq:.4,rqS:.4,ex:1,br:1,bph:0,qd:3,qv:1});
 th.forEach((t,i)=>{let sd=i*7919+13;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const sp=REG[t.s].sp;let d=Math.floor(r()*(sp+1));const n=4+Math.floor(r()*3),ph=[];for(let k=0;k<n;k++){d=Math.max(0,Math.min(sp,d+[-2,-1,-1,1,1,2][Math.floor(r()*6)]));ph.push([d,[1,1,2,2,3][Math.floor(r()*5)]])}t.phrase=ph;t.pi=0;t.tim=[2,3,4][i%3];t.wave=["sine","triangle","sine"][Math.floor(i/3)%3]});
 const ALL=[...th,...nat];
 function partDeg(t){const p=t.phrase;return p[t.pi%p.length][0]}
 function partBeats(t){const p=t.phrase;return p[t.pi%p.length][1]}
-function disp(t,u,time){const env=Math.pow(Math.sin(Math.PI*u),.9),A=AMP[t.s]*t.amp*env,sw=1+.12*Math.sin(time*.23+t.s*1.3);
- const f=Math.sin(u*6.283*t.k+t.ph+time*t.sp)*.75+Math.sin(u*6.283*t.k2+t.ph2-time*t.sp2)*.35;return t.off*AMP[t.s]*env+A*f*sw}
-function natD(t,p,time){const f=p*6.283185;return t.off+t.A*(Math.sin(t.m*f+t.ph+t.a1)*.7+Math.sin((t.m+3)*f+t.ph2-t.a2)*.4)}
+// xS = quantity factor (1 = neutral). Extension scales the offset path, oscillation amplitude scales the wobble; phases are accumulated so speed changes never jump.
+function disp(t,u,time){const x=t.xS,env=Math.pow(Math.sin(Math.PI*u),.9),A=AMP[t.s]*t.amp*env*Math.pow(x,1.3),sw=1+.12*Math.sin(time*.23+t.s*1.3);
+ const f=Math.sin(u*6.283*t.k+t.ph+t.pa1)*.75+Math.sin(u*6.283*t.k2+t.ph2-t.pa2)*.35;return t.off*AMP[t.s]*env*x+A*f*sw}
+function natD(t,p,time){const f=p*6.283185;return t.off+t.A*t.ex*t.br*(Math.sin(t.m*f+t.ph+t.a1)*.7+Math.sin((t.m+3)*f+t.ph2-t.a2)*.4)}
 const polar=(a,r)=>[CX+r*Math.cos(a),CY+r*Math.sin(a)];
 
 function compute(time){
  const cd=Math.min(.1,Math.max(0,time-(compute.p===undefined?time:compute.p)));compute.p=time;
  for(const t of nat){const k=1-Math.exp(-cd*3);t.rcS+=(t.rc-t.rcS)*k;t.rwS+=(t.rw-t.rwS)*k;const sf=.55+.9*t.rwS;t.a1+=cd*t.sp*sf;t.a2+=cd*t.sp2*sf;
-  t.gw=3.5+11*Math.sqrt(t.rcS);t.cw=.9+2.6*Math.sqrt(t.rcS);t.pul=t.i===2?1+.22*Math.sin(time*6.283*(.15+.45*t.rwS)):1}
+  t.gw=3.5+11*Math.sqrt(t.rcS);t.cw=.9+2.6*Math.sqrt(t.rcS);t.pul=t.i===2?1+.22*Math.sin(time*6.283*(.15+.45*t.rwS)):1;
+  // physical expression of the water quantity. rq = within-process share of the fixed 252-month maximum (ERA5-Land), eased slowly so monthly steps glide.
+  t.rqS+=(t.rq-t.rqS)*(1-Math.exp(-cd*1.6));const q=Math.sqrt(Math.max(0,Math.min(1,t.rqS)));
+  t.ex=.6+.8*q;                                   // spatial extension: contracted when dry, expansive when wet
+  t.bph+=cd*6.283*(.03+.1*q);t.br=1+(.02+.12*q)*Math.sin(t.bph+t.ph);   // oscillation amplitude: a slow breath whose depth follows the quantity
+  t.qd=1.5+4.5*q;t.qv=.5+1.1*q}                   // density of travelling lights (1.5..6) and their speed factor
+ for(const t of th){t.xS+=(t.xT-t.xS)*(1-Math.exp(-cd*1.6));const sfx=t.xS;t.pa1+=cd*t.sp*sfx;t.pa2+=cd*t.sp2*sfx;}
  for(const t of th){const N=48,a0=TH0+t.s*SPAN;t.pts.length=0;for(let j=0;j<=N;j++){const u=j/N;t.pts.push(polar(a0+u*SPAN,R+disp(t,u,time)))}}
  for(const t of nat){const N=200;t.pts.length=0;for(let j=0;j<=N;j++){const p=j/N;t.pts.push(polar(-Math.PI/2+p*6.283185,R+natD(t,p,time)))}}
 }
@@ -131,6 +138,7 @@ const QMAX=Math.max(...Object.values(FLOW).filter(f=>f.dq!=null&&!f.ex).map(f=>f
 const GW0=3.4,GW1=12.4,CW0=.8,CW1=3.2,GM0=.5,GM1=1.25;
 th.forEach(t=>{t.flow=FLOW[t.d.id]||null});
 function applyFlow(){th.forEach(t=>{const f=t.flow,on25=FLOWON()&&f&&f.dq!=null&&!f.ex&&f.dq>0,q=on25?f.dq/QMAX:0;
+ const sup=on25&&(flowCat(f)==='recorded'||flowCat(f)==='estimated');t.xT=sup?.6+.8*Math.pow(q,.3):1; // neutral (1) unless a recorded or labelled-estimate quantity exists; never from history
  t.gw=GW0+(GW1-GW0)*Math.sqrt(q);t.cw=CW0+(CW1-CW0)*Math.sqrt(q);t.gm=on25?GM0+(GM1-GM0)*Math.pow(q,.25):(FLOWON()?GM0:1);if(!FLOWON()){t.gw=5;t.cw=1}})}
 const CAT={recorded:["Recorded quantity","#4dffb0"],estimated:["Estimated quantity","#27d3f5"],scenario:["Capacity-based scenario","#ffb86b"],unknown:["Unknown quantity","#aab6d6"]};
 function flowCat(f){if(!f||f.dq==null&&f.eq==null&&f.m==="unresolved")return"unknown";const m=f.m;if(m==="recorded_quantity")return"recorded";if(["original_estimate","facility_throughput_proxy","aggregate_pathway_proxy","overlapping_pathway_proxy"].includes(m))return"estimated";if(m.endsWith("_scenario"))return"scenario";return"unknown"}
@@ -164,7 +172,7 @@ nat.forEach((g,i)=>{g.em=0;g.name=GN[i];g.tint=TINT[i];g.rc=.2;g.rw=.4;g.rcS=.2;
 // ---- climate (golden-threads-monthly.json): regional modelled land-surface exchange, fixed common scale, separate from the coloured threads' scale
 let GMODE="annual",GI=0;var GNONE=false;
 const gRec=()=>GMODE==="annual"?GOLDD.annual:GOLDD.months[GI];
-function setGold(snap){if(GNONE){nat.forEach(g=>{g.rc=.08;g.rw=.3;if(snap){g.rcS=g.rc;g.rwS=g.rw}});return}const r=gRec();nat.forEach((g,i)=>{g.rc=r.rc[PROC[i]];g.rw=r.rw[PROC[i]];if(snap){g.rcS=g.rc;g.rwS=g.rw}})}
+function setGold(snap){if(GNONE){nat.forEach(g=>{g.rc=.08;g.rw=.3;g.rq=.3;if(snap){g.rcS=g.rc;g.rwS=g.rw;g.rqS=g.rq}});return}const r=gRec();nat.forEach((g,i)=>{g.rc=r.rc[PROC[i]];g.rw=r.rw[PROC[i]];g.rq=r.rw[PROC[i]];if(snap){g.rcS=g.rc;g.rwS=g.rw;g.rqS=g.rq}})}
 const GG=rc=>.25+.9*Math.pow(rc,.4); // perceptually compressed gain
 setGold(true);
 function goldHTML(g){if(GNONE)return`<p>No monthly climate data exist between January 2010 and December 2019, so these threads rest at a neutral minimum and nothing is invented.</p>`;const r=gRec(),p=PROC[g.i],lab=GMODE==="annual"?"2025, annual mean":new Date(r.m+"-01T00:00:00Z").toLocaleString("en",{month:"long",year:"numeric",timeZone:"UTC"});
@@ -218,9 +226,9 @@ function draw(time){
   if(nt&&t.em>0){stroke(t,GOLD,.26*t.em,18);stroke(t,"#fff4cf",.7*t.em,2.6)}
   stroke(t,col,Math.min(1,(.3+.6*gg)*Math.max(m,.55)*dim)*ge,(t.cw+1.4*gg)*(nt?1:Math.max(ge,.3)));
   if(!nt&&bf<1){ctx.globalAlpha=(1-bf)*.8;ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(t.pts[0][0],t.pts[0][1],8+bf*60,0,6.283);ctx.stroke()}
-  if(gg>.02&&!nt){const p=t.pts[Math.round(Math.min(1,age/3.2)*48)];dot(p,gg*dim,col)}
-  if(nt){for(let b=0;b<2;b++){if(!reduce){t.bead[b]=(t.bead[b]+t.dir[b]*dt*.03*(.6+.9*t.rwS)*(t.i===3?1.7:1)+1)%1;t.flip[b]-=dt;if(t.flip[b]<0){t.dir[b]*=-1;t.flip[b]=5+Math.random()*10}}
-    dot(t.pts[Math.round(t.bead[b]*200)],(.55+gg)*dim,GOLD)}}
+  if(gg>.02&&!nt){const p=t.pts[Math.round(Math.min(1,age*t.xS/3.2)*48)];dot(p,gg*dim,col)}
+  if(nt){for(let b=0;b<6;b++){const wb=Math.max(0,Math.min(1,t.qd-b));if(wb<=0)continue;if(!reduce){t.bead[b]=(t.bead[b]+t.dir[b]*dt*.03*t.qv*(t.i===3?1.7:1)+1)%1;t.flip[b]-=dt;if(t.flip[b]<0){t.dir[b]*=-1;t.flip[b]=5+Math.random()*10}}
+    dot(t.pts[Math.round(t.bead[b]*200)],(.55+gg)*dim*wb,GOLD)}}
   const L=t.L;
   if(L&&L.arr!==undefined&&!nt){const ag=time-L.arr;if(ag>=0&&ag<1.5){const k=ag/1.5,p0=t.pts[0];ctx.globalAlpha=(1-k)*.85;ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(p0[0],p0[1],8+k*48,0,6.283);ctx.stroke();ctx.globalAlpha=(1-k)*.35;ctx.strokeStyle=col;ctx.lineWidth=8;ctx.stroke()}}
   if(L){
@@ -621,12 +629,12 @@ function monthApply(i,playing){const time=now();
  HC.playing=!!playing;if(i===HC.cur)return;
  const step=!!playing&&HC.cur>=0&&i-HC.cur>=1&&i-HC.cur<=2;
  HC.cur=i;HC.ph="m";GNONE=false;GMODE="monthly";GI=i;YEAR=+HD.months[i].m.slice(0,4);
- setThreadStates(HD.cs[i],time,step);applyFlow();setGold(!step);nat[0].rw=rainAct(i);riverAt(i);setFlows(true);reassign();bioPanel();histHUD(i);mapDraw(i,0);capEl.innerHTML=capText(i);evEl.innerHTML=evCards(i,0);
+ setThreadStates(HD.cs[i],time,step);applyFlow();setGold(false);nat[0].rw=rainAct(i);riverAt(i);setFlows(true);reassign();bioPanel();histHUD(i);mapDraw(i,0);capEl.innerHTML=capText(i);evEl.innerHTML=evCards(i,0);
  if(step){for(const id of HD.months[i].ev){if(!HC.fired.has(id)){HC.fired.add(id);evChime(EVS[id])}}}else HC.fired=new Set(HD.months[i].ev);
  hs.value=i;hl.textContent=readout(i);chipEl.textContent=mlabel(HD.months[i].m)}
 // external control: {mode:"contemporary"} or {mode:"historical",index:0..251,playing}
 function extApply(d){if(!d)return;if(d.mode==="contemporary"){if(MODE!=="contemporary")setMode("contemporary")}else if(d.mode==="historical"&&Number.isInteger(d.index)&&d.index>=0&&d.index<NM)monthApply(d.index,d.playing)}
-window.__organism={apply:extApply,state:()=>({mode:MODE,index:HC.cur,threads:th.map(t=>t.d.id+":"+(t.hc||"a")),active:th.filter(t=>t.act!==false).map(t=>t.d.id)})};
+window.__organism={apply:extApply,physics:()=>({gold:nat.map(g=>({rq:+g.rq.toFixed(3),rqS:+g.rqS.toFixed(3),ex:+g.ex.toFixed(3),br:+g.br.toFixed(3),qd:+g.qd.toFixed(2),qv:+g.qv.toFixed(3),gw:+g.gw.toFixed(2)})),infra:th.map(t=>({id:t.d.id,xS:+t.xS.toFixed(3),xT:+t.xT.toFixed(3)})),bio:Object.fromEntries(Object.entries(BP).map(([k,v])=>[k,v.length]))}),state:()=>({mode:MODE,index:HC.cur,threads:th.map(t=>t.d.id+":"+(t.hc||"a")),active:th.filter(t=>t.act!==false).map(t=>t.d.id)})};
 addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;const d=e.data;if(d&&d.type==="time-state")extApply(d)});
 const toParent=m=>{if(window.parent!==window)window.parent.postMessage(m,location.origin)};
 function evChime(e){if(!ac||!e||!HG.g||!LV.hydro[1])return;const T=ac.currentTime+.05,eco=e.type==="ecological_event",fs=eco?[hz(1,2),hz(1,4)]:[hz(2,0),hz(2,3),hz(2,5)];fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=eco?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,T+k*.18);g.gain.linearRampToValueAtTime(.035,T+k*.18+.03);g.gain.exponentialRampToValueAtTime(.0005,T+k*.18+(eco?2.2:1.6));o.connect(g);g.connect(HG.g);o.start(T+k*.18);o.stop(T+k*.18+2.4)})}
@@ -699,7 +707,7 @@ let t0=performance.now();const now=()=>(performance.now()-t0)/1000;
 function scheduleEnsemble(time){
  if(!on||!ac)return;
  const solo=J&&(J.phase==="main"||J.phase==="anchor"||J.phase==="nat");
- for(const t of ALL){if(t.nat)continue;if(!t.nat&&t.act===false){t.next=time+4;continue}if(solo){if(t.next<time+1)t.next=time+1+Math.random()*t.per;continue}while(t.next<=time+.05){if(t.next>time-.2){if(!t.nat){t.deg=partDeg(t);t.pi++}pluck(t,ac.currentTime+Math.max(0,t.next-time));t.pt=t.next}t.next+=t.per*(.85+Math.random()*.3)}}
+ for(const t of ALL){if(t.nat)continue;if(!t.nat&&t.act===false){t.next=time+4;continue}if(solo){if(t.next<time+1)t.next=time+1+Math.random()*t.per;continue}while(t.next<=time+.05){if(t.next>time-.2){if(!t.nat){t.deg=partDeg(t);t.pi++}pluck(t,ac.currentTime+Math.max(0,t.next-time));t.pt=t.next}t.next+=t.per/t.xS*(.85+Math.random()*.3)}}
 }
 function ensTo(v,tc){if(ac&&on)ensG.gain.setTargetAtTime(v,ac.currentTime,tc||.6)}
 // a random walk on the scale for the thread the light is in
@@ -723,16 +731,16 @@ function hist(){if(!J||!J.hist.length)return"";return`<p style="margin-top:10px"
 function clearLit(){ALL.forEach(t=>{t.L=null;t.jn=null})}
 function startJourney(t,u){if(MODE==="historical"&&HC.playing){HC.resume=true;if(EMBED){HC.playing=false;toParent({type:"request-pause"})}else hPause()}
  clearLit();
- if(t.nat){J={phase:"nat",cur:t,hist:[]};t.L={p0:u,w:0,lv:.8,rate:.03,max:.5};ensTo(0,.15);backB.disabled=false;showPanel();return}
+ if(t.nat){J={phase:"nat",cur:t,hist:[]};t.L={p0:u,w:0,lv:.8,rate:.03*t.qv,max:.5};ensTo(0,.15);backB.disabled=false;showPanel();return}
  if(t.act===false)return;
  J={phase:"main",cur:t,at:{thread:t},hist:[t],reached:[],anchors:[],visits:{[t.d.id]:1},nodeVisits:{},visited:new Set([t.d.id]),n:0,t0:now(),note:"",gnote:"",reason:"",lastAngle:TH0+(t.s+1)*SPAN};
- t.pi=0;t.jn=null;t.L={a:u,b:u,lv:1,rate:.18,main:true,next:now()};
+ t.pi=0;t.jn=null;t.L={a:u,b:u,lv:1,rate:.18*t.xS,main:true,next:now()};
  ensTo(0,.15);backB.disabled=false;showPanel();
 }
 function goldTouch(pt,time,quiet){
  let g=null,gi=0,bd=1e12;for(const t of nat){for(let j=0;j<t.pts.length;j++){const dx=t.pts[j][0]-pt[0],dy=t.pts[j][1]-pt[1],dd=dx*dx+dy*dy;if(dd<bd){bd=dd;g=t;gi=j}}}
  if(!g||(g.L&&g.L.w<.1))return;
- g.L={p0:gi/(g.pts.length-1),w:0,lv:1,rate:.07,max:.42,touch:[pt[0],pt[1]],t0:time,hold:0};g.pt=time;note(g,.12);
+ g.L={p0:gi/(g.pts.length-1),w:0,lv:1,rate:.07*g.qv,max:.42,touch:[pt[0],pt[1]],t0:time,hold:0};g.pt=time;note(g,.12);
  if(J&&!quiet){J.note="A little of the light slips into the natural water cycle here, and travels both ways.";showPanel()}
 }
 // ---- one onward move, chosen only from the routing records
@@ -771,7 +779,7 @@ function enterThread(t,p,time){
  const prev=J.at.thread;if(prev&&prev.L)prev.L.main=false;
  J.visits[t.d.id]=(J.visits[t.d.id]||0)+1;J.visited.add(t.d.id);J.hist.push(t);J.cur=t;J.at={thread:t};J.phase="main";
  J.note=p.note||(p.r.ty==="recorded"?"":"Conceptual link, not a recorded pipe.");J.lastAngle=TH0+(t.s+1)*SPAN;
- t.pi=0;t.jn=null;t.L={a:0,b:0,lv:1,rate:.18,main:true,next:time,arr:time};showPanel();
+ t.pi=0;t.jn=null;t.L={a:0,b:0,lv:1,rate:.18*t.xS,main:true,next:time,arr:time};showPanel();
 }
 function enterAnchor(n,p,time){
  const from=J.at.thread?J.at.thread.pts[48].slice():J.anchor.pos.slice();
