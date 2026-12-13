@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Threads that sing</title>
 <meta name="claude:search" content="A dark, glowing animated ring of 128 water connections drawn as threads that sway like algae, plus nine pale threads of the natural water cycle that run through every stage. Tap a thread to hear its own improvised melody, or release a drop that wanders at random. Generative music, data art, Kirell Benzi style.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -211,7 +212,7 @@ function activeAt(id){const t=byId[id];return !!t&&t.act!==false}
 function stateTo(t,ch){t.hc=ch;t.hs="abc".includes(ch)?"on":"efgh".includes(ch)?"win":"im".includes(ch)?"unk":"off";t.act=t.hs==="on"}
 // em = journey illumination (routing golden_emphasis). rc/rw = climate baseline. The two never feed each other.
 const TINT=["#ffeeb8","#ffd6a8","#e4efae","#c4e6ff"],GMIX=[1,.85,.9,.9];
-nat.forEach((g,i)=>{g.em=0;g.name=GN[i];g.tint=TINT[i];g.rc=.2;g.rw=.4;g.rcS=.2;g.rwS=.4;g.a1=0;g.a2=0;g.gw=7;g.cw=1.8;g.pul=1});
+nat.forEach((g,i)=>{g.em=0;g.emT=0;g.name=GN[i];g.tint=TINT[i];g.rc=.2;g.rw=.4;g.rcS=.2;g.rwS=.4;g.a1=0;g.a2=0;g.gw=7;g.cw=1.8;g.pul=1});
 // ---- climate (golden-threads-monthly.json): regional modelled land-surface exchange, fixed common scale, separate from the coloured threads' scale
 let GMODE="annual",GI=0;var GNONE=false;
 const gRec=()=>GMODE==="annual"?GOLDD.annual:GOLDD.months[GI];
@@ -266,7 +267,7 @@ function draw(time){
   const m=nt?(1+Math.sqrt(t.rcS))*t.pul:Math.min(1,4.2/Math.sqrt(t.n));
   const gg=act?0:g;
   stroke(t,col,Math.min(1,(.07+.5*gg)*m*dim)*ge,(nt?t.gw+3*gg:t.gw+5*gg)*(nt?1:ge));
-  if(nt&&t.em>0){stroke(t,GOLD,.34*t.em,22);stroke(t,"#fff4cf",.85*t.em,3)}
+  if(nt&&t.em>0){stroke(t,GOLD,.15*t.em,15);stroke(t,"#fff4cf",.38*t.em,2.2)}
   stroke(t,col,Math.min(1,(.3+.6*gg)*Math.max(m,.55)*dim)*ge,(t.cw+1.4*gg)*(nt?1:Math.max(ge,.3)));
   if(!nt&&bf<1){ctx.globalAlpha=(1-bf)*.8;ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(t.pts[0][0],t.pts[0][1],8+bf*60,0,6.283);ctx.stroke()}
   if(gg>.02&&!nt){const p=t.pts[Math.round(Math.min(1,age*t.xS/3.2)*48)];dot(p,gg*dim,col)}
@@ -643,12 +644,12 @@ function showPanel(){
 function hist(){if(!J||!J.hist.length)return"";return`<p style="margin-top:10px"><b style="color:var(--ink)">Where the light has been</b><br>${J.hist.slice(-6).map(h=>h.d?esc(h.d.o)+" → "+esc(h.d.d):"· "+esc(h.label)).join("<br>")}</p>`}
 function clearLit(){ALL.forEach(t=>{t.L=null;t.jn=null});BEAMS.length=0}
 // the website highlights this connection on its map and moves the camera to it; cleared when the journey ends
-const focusMap=id=>{if(EMBED)toParent(id?{type:"thread-focus",id}:{type:"thread-focus-clear"})};
-function startJourney(t,u){if(MODE==="historical"&&HC.playing){HC.resume=true;if(EMBED){HC.playing=false;toParent({type:"request-pause"})}else hPause()}
+const jmsg=m=>{if(EMBED)toParent(m)}; // journey -> website: the map lights each connection and its facilities as the light reaches them
+function startJourney(t,u,zoom){if(MODE==="historical"&&HC.playing){HC.resume=true;if(EMBED){HC.playing=false;toParent({type:"request-pause"})}else hPause()}
  clearLit();
  if(t.nat){J={phase:"nat",cur:t,hist:[]};t.L={p0:u,w:0,lv:.8,rate:.03*t.qv,max:.5};ensTo(0,.15);backB.disabled=false;showPanel();return}
  if(t.act===false)return;
- focusMap(t.d.id);
+ jmsg({type:"journey-start",id:t.d.id,zoom:!!zoom});jmsg({type:"journey-step",id:t.d.id,dur:(1-u)/(.18*t.xS),from:u});
  J={phase:"main",cur:t,at:{thread:t},hist:[t],reached:[],anchors:[],visits:{[t.d.id]:1},nodeVisits:{},visited:new Set([t.d.id]),n:0,t0:now(),note:"",gnote:"",reason:"",lastAngle:TH0+(t.s+1)*SPAN};
  t.pi=0;t.jn=null;t.L={a:u,b:u,lv:1,rate:.18*t.xS,main:true,next:now()};
  ensTo(0,.15);backB.disabled=false;showPanel();
@@ -687,33 +688,38 @@ function passThrough(n,p,time){
  endJourney("catch",time)}
 // A visible hand-over: when the routing records say a step interacts with a golden thread, a spark leaves the light, crosses to the nearest point of that golden thread,
 // lights it in both directions and names the process. Only the records trigger this; nothing is drawn for a step without a golden interaction.
-const BEAMS=[],BEAM_T=1.3,BEAM_LIFE=4.6;
+const BEAMS=[],BEAM_T=1.7,BEAM_LIFE=6.5;
 function headPos(){if(!J)return[CX,CY];if(J.at&&J.at.thread){const P=J.at.thread.pts;return P[P.length-1]}return J.anchor?J.anchor.pos:[CX,CY]}
-function launchBeam(i,time){const g=nat[i],H=headPos().slice();let bj=0,bd=1e12;for(let j=0;j<g.pts.length;j++){const dx=g.pts[j][0]-H[0],dy=g.pts[j][1]-H[1],dd=dx*dx+dy*dy;if(dd<bd){bd=dd;bj=j}}
+function launchBeam(i,time,why){const g=nat[i],H=headPos().slice();let bj=0,bd=1e12;for(let j=0;j<g.pts.length;j++){const dx=g.pts[j][0]-H[0],dy=g.pts[j][1]-H[1],dd=dx*dx+dy*dy;if(dd<bd){bd=dd;bj=j}}
  const to=g.pts[bj].slice(),c=[(H[0]+to[0])/2*.7+CX*.3,(H[1]+to[1])/2*.7+CY*.3];
- BEAMS.push({i,from:H,to,c,bj,t0:time,done:false});if(BEAMS.length>12)BEAMS.shift()}
+ BEAMS.push({i,from:H,to,c,bj,t0:time,done:false,why});if(BEAMS.length>12)BEAMS.shift()}
 const bez=(b,k)=>{const u=1-k;return[u*u*b.from[0]+2*u*k*b.c[0]+k*k*b.to[0],u*u*b.from[1]+2*u*k*b.c[1]+k*k*b.to[1]]};
 function drawBeams(time){
+ const used={up:0,down:0};
  for(let n=BEAMS.length-1;n>=0;n--){const b=BEAMS[n],age=time-b.t0;if(age<0)continue;if(age>BEAM_LIFE){BEAMS.splice(n,1);continue}
   const g=nat[b.i],k=Math.min(1,age/BEAM_T);
-  if(k>=1&&!b.done){b.done=true;g.em=1;g.pt=time;g.L={p0:b.bj/(g.pts.length-1),w:0,lv:1,rate:.09*g.qv,max:.45,touch:b.to,t0:time,hold:0};note(g,.14)}
+  if(k>=1&&!b.done){b.done=true;g.emT=Math.min(.8,(g.emT||0)+.6);g.pt=time;g.L={p0:b.bj/(g.pts.length-1),w:0,lv:1,rate:.09*g.qv,max:.45,touch:b.to,t0:time,hold:0};note(g,.14)}
   if(k<1){ctx.save();ctx.globalAlpha=.45;ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(b.from[0],b.from[1]);ctx.quadraticCurveTo(b.c[0],b.c[1],b.to[0],b.to[1]);ctx.stroke();ctx.restore();
    for(let q=0;q<7;q++){const kk=Math.max(0,k-q*.035),p=bez(b,kk);ctx.globalAlpha=(1-q/7)*.95;ctx.fillStyle=q?GOLD:"#ffffff";ctx.beginPath();ctx.arc(p[0],p[1],(q?4.5:7)*(1-q*.09),0,6.283);ctx.fill()}}
-  const la=age<.5?0:age>BEAM_LIFE-1.4?(BEAM_LIFE-age)/1.4:1;
-  if(la>0){ctx.font="700 15px Montserrat,system-ui,sans-serif";ctx.textAlign="center";ctx.lineWidth=5;ctx.strokeStyle="#050d26";ctx.globalAlpha=la;const ty=b.to[1]<CY?b.to[1]-22:b.to[1]+30;ctx.strokeText(GN[b.i],b.to[0],ty);ctx.fillStyle="#fff4cf";ctx.fillText(GN[b.i],b.to[0],ty)}
+  const la=age<.4?0:Math.min(1,(age-.4)/.6)*(age>BEAM_LIFE-1.5?(BEAM_LIFE-age)/1.5:1);
+  if(la>0){const below=b.to[1]>=CY,ty=below?b.to[1]+34+used.down++*36:b.to[1]-34-used.up++*36;ctx.textAlign="center";ctx.lineWidth=5;ctx.strokeStyle="#050d26";ctx.globalAlpha=la;
+   ctx.font="700 15px Montserrat,system-ui,sans-serif";ctx.strokeText(GN[b.i],b.to[0],ty);ctx.fillStyle="#fff4cf";ctx.fillText(GN[b.i],b.to[0],ty);
+   if(b.why){const w=b.why.length>46?b.why.slice(0,44)+"...":b.why;ctx.font="500 12px Montserrat,system-ui,sans-serif";ctx.lineWidth=4;ctx.strokeText(w,b.to[0],ty+16);ctx.fillStyle="#e8dcae";ctx.fillText(w,b.to[0],ty+16)}}
  }
  ctx.globalAlpha=1}
-function golden(r,time){ // interaction glow on the gold threads, independent of their measured baseline
- if(!r.ge||!r.ge.length)return;const hit=new Set();
- r.ge.forEach(pr=>(GOLD_MAP[pr]||[]).forEach(i=>hit.add(i)));
- hit.forEach(i=>{const g=nat[i];g.em=Math.min(1,g.em+.5);g.pt=time;launchBeam(i,time)});
+function golden(r,time){ // interaction with the natural cycle: one golden thread after another, each with a spark, a name and the place where the light is
+ if(!r.ge||!r.ge.length)return;const hit=[];
+ r.ge.forEach(pr=>(GOLD_MAP[pr]||[]).forEach(i=>{if(!hit.includes(i))hit.push(i)}));
+ const where=r.tn&&NODE[r.tn]?NODE[r.tn].label:r.tc&&byId[r.tc]?byId[r.tc].d.d:"";
+ const why=r.ty==="natural_return"?"Water returns to the landscape at "+where:"Water use at "+where+" exchanges with the natural cycle";
+ hit.forEach((i,n)=>{nat[i].pt=time;launchBeam(i,time+n*.9,why)});
  J.gnote=r.ge.map(x=>x[0].toUpperCase()+x.slice(1)).join(", ")+" light up the natural water cycle.";
 }
 function enterThread(t,p,time){
  const prev=J.at.thread;if(prev&&prev.L)prev.L.main=false;
  J.visits[t.d.id]=(J.visits[t.d.id]||0)+1;J.visited.add(t.d.id);J.hist.push(t);J.cur=t;J.at={thread:t};J.phase="main";
  J.note=p.note||(p.r.ty==="recorded"?"":"Conceptual link, not a recorded pipe.");J.lastAngle=TH0+(t.s+1)*SPAN;
- t.pi=0;t.jn=null;t.L={a:0,b:0,lv:1,rate:.18*t.xS,main:true,next:time,arr:time};showPanel();
+ t.pi=0;t.jn=null;t.L={a:0,b:0,lv:1,rate:.18*t.xS,main:true,next:time,arr:time};jmsg({type:"journey-step",id:t.d.id,dur:1/(.18*t.xS),from:0});showPanel();
 }
 function enterAnchor(n,p,time){
  const from=J.at.thread?J.at.thread.pts[48].slice():J.anchor.pos.slice();
@@ -727,7 +733,7 @@ const AT={nat:false,s:3,wave:"sine",tim:3};
 function endJourney(reason,time){J.phase="fade";J.reason=reason;J.fadeAt=time;ensTo(1,4);showPanel()}
 function updateJourney(time,dt){
  const hold=J&&J.phase!=="fade";
- for(const g of nat){if(g.em>0){g.em*=Math.exp(-dt/3.2);if(g.em<.01)g.em=0}} // each interaction is a pulse that fades, so the next one reads as a new event
+ for(const g of nat){if(g.emT>0){g.emT*=Math.exp(-dt/4);if(g.emT<.01)g.emT=0}g.em+=(g.emT-g.em)*(1-Math.exp(-dt/.9));if(g.em<.005&&!g.emT)g.em=0} // em follows its target: it swells over about a second and fades over several, never jumps
  if(!J)return;
  for(const t of ALL){const L=t.L;if(!L)continue;
   if(t.nat){if(L.w<L.max)L.w=Math.min(L.max,L.w+L.rate*dt);else{L.hold=(L.hold||0)+dt;if(L.hold>4)L.lv=Math.max(0,L.lv-dt*.18);if(L.lv<=0)t.L=null}}
@@ -749,7 +755,7 @@ function updateJourney(time,dt){
  if(J.phase==="nat"){if(now()>J.cur.next+0)soloNat(time);return}
  if(J.phase==="main"){const L=J.cur.L;if(L.b>=1){if(!L.done){L.done=time;J.reached.push({t:J.cur,at:time})}if(time-L.done>.45)advance(time)}return}
  if(J.phase==="anchor"){if(time>=J.anchor.t0+J.anchor.dur)advance(time);return}
- if(J.phase==="fade"){const lit=th.filter(x=>x.L);if(time-J.fadeAt>5&&lit.every(x=>x.L.lv<.04)&&nat.every(g=>!g.L)){clearLit();J=null;focusMap(null);backB.disabled=true;showPanel()}}
+ if(J.phase==="fade"){const lit=th.filter(x=>x.L);if(time-J.fadeAt>5&&lit.every(x=>x.L.lv<.04)&&nat.every(g=>!g.L)){clearLit();J=null;jmsg({type:"journey-end"});backB.disabled=true;showPanel()}}
 }
 let natNext=0;function soloNat(time){if(time>=natNext){note(J.cur,.13);J.cur.pt=time;natNext=time+[.6,1,1.5,2.2][Math.floor(Math.random()*4)]}}
 // ---------- input
@@ -758,8 +764,8 @@ function hit(ev){const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.wi
  return best?{t:best,u:bj/(best.pts.length-1)}:null}
 cv.addEventListener("pointermove",e=>{const h=hit(e);hover=e.pointerType==="mouse"&&h?h.t:null;cv.style.cursor=h||(EMBED&&stepAt(e))?"pointer":"default"});
 cv.addEventListener("pointerleave",()=>hover=null);
-cv.addEventListener("click",e=>{if(EMBED){const n=stepAt(e);if(n){toParent({type:"step-select",n});return}}const h=hit(e);if(h)startJourney(h.t,h.u)});
-function stop(){focusMap(null);if(HC.resume){HC.resume=false;if(EMBED)toParent({type:"request-play"});else hPlay()}clearLit();J=null;backB.disabled=true;ensTo(1,.8);showPanel()}
+cv.addEventListener("click",e=>{if(EMBED){const n=stepAt(e);if(n){toParent({type:"step-select",n});return}}const h=hit(e);if(h)startJourney(h.t,h.u,true)});
+function stop(){jmsg({type:"journey-end"});if(HC.resume){HC.resume=false;if(EMBED)toParent({type:"request-play"});else hPlay()}clearLit();J=null;backB.disabled=true;ensTo(1,.8);showPanel()}
 backB.onclick=stop;
 document.getElementById("rand").onclick=()=>{const pool=th.filter(x=>x.act!==false);if(!pool.length)return;const t=pool[Math.floor(Math.random()*pool.length)];startJourney(t,Math.random()*.9)};
 addEventListener("keydown",e=>{if(e.key==="Escape")stop()});

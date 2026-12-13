@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time, loadTimeline, timelineData } from './shared.js?v=a9f7ef80d9';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=a9f7ef80d9';
+import { time, loadTimeline, timelineData } from './shared.js?v=1ebf04d3a5';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=1ebf04d3a5';
 const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213', import.meta.url);
 function el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
@@ -121,14 +121,21 @@ export function installTimeDock() {
             if (b)
                 b.click();
         }
-        else if (type === 'thread-focus') {
-            const id = d.id;
-            if (typeof id === 'string' && /^C\d{3}$/.test(id) && window.__focusConnection)
-                window.__focusConnection(id);
+        else if (type === 'journey-start') {
+            const id = d.id, zoom = d.zoom === true;
+            if (window.__journeyReset)
+                window.__journeyReset();
+            if (zoom && typeof id === 'string' && /^C\d{3}$/.test(id) && window.__zoomToConnection)
+                window.__zoomToConnection(id);
         }
-        else if (type === 'thread-focus-clear') {
-            if (window.__clearConnectionFocus)
-                window.__clearConnectionFocus();
+        else if (type === 'journey-step') {
+            const m = d;
+            if (typeof m.id === 'string' && /^C\d{3}$/.test(m.id) && typeof m.dur === 'number' && typeof m.from === 'number' && window.__journeyStep)
+                window.__journeyStep(m.id, m.dur, m.from);
+        }
+        else if (type === 'journey-end') {
+            if (window.__journeyReset)
+                window.__journeyReset();
         }
         else if (type === 'request-pause')
             time.hold();

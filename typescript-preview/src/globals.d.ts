@@ -35,8 +35,9 @@ declare global {
     __goCity?: () => boolean;
     /** time/ui.ts: width in px the floating organism card takes at the right edge (0 when collapsed). */
     __rightInset?: () => number;
-    __focusConnection?: (id: string) => boolean;
-    __clearConnectionFocus?: () => void;
+    __journeyStep?: (id: string, dur: number, from: number) => boolean;
+    __zoomToConnection?: (id: string) => boolean;
+    __journeyReset?: () => void;
     /** time/ui.ts: height in px the organism takes at the bottom on narrow screens. */
     __bottomInset?: () => number;
     /** markers.ts */

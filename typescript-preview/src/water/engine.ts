@@ -189,40 +189,67 @@ map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layo
 map.setPaintProperty('water-pipes-layer','line-opacity',0);map.setPaintProperty('water-pipes-rv-layer','line-opacity',0); // every pipe is drawn by the flow canvas
 const PR={hold:false,done:new Set<string>(),sig: null as string | null,had:false,shifted:new Set<number>()};
 window.__pipeHold=(v: boolean)=>{PR.hold=!!v};
-/* ===== one highlighted connection, driven by the organism card: a glowing line on top of everything, and the camera moves to it ===== */
-map.addSource('conn-focus',{type:'geojson',data:fc([])});
-const focusPaint=(color: string,width: number,opacity: number,blur: number)=>({'line-color':color,'line-width':width,'line-opacity':opacity,'line-blur':blur});
-map.addLayer({id:'conn-focus-glow',type:'line',source:'conn-focus',layout:{'line-cap':'round','line-join':'round'},paint:focusPaint('#ffc933',16,.45,5)});
-map.addLayer({id:'conn-focus-core',type:'line',source:'conn-focus',layout:{'line-cap':'round','line-join':'round'},paint:focusPaint('#fff6c4',4,.95,0)});
-map.addLayer({id:'conn-focus-dot-glow',type:'circle',source:'conn-focus',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':22,'circle-color':'#ffc933','circle-opacity':.4,'circle-blur':.7}});
-map.addLayer({id:'conn-focus-dot',type:'circle',source:'conn-focus',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':'#fff6c4','circle-opacity':.95,'circle-stroke-width':2,'circle-stroke-color':'#ffc933'}});
-let focused=false;
-/** A route if the connection is drawn on the map; otherwise the facilities at its ends that do have a location (many destinations are areas, uses or rivers with no geometry). */
-function focusGeometry(id: string): {features: Feature[]; points: LngLat[]} | null{
+/* ===== the organism's journey on the map: connections and facilities light up one by one as the light reaches them ===== */
+map.addSource('journey-lit',{type:'geojson',data:fc([])});
+const cur=(a: number,b: number): ExpressionSpecification=>['case',['get','cur'],a,b];
+const lineLayout={'line-cap':'round' as const,'line-join':'round' as const};
+map.addLayer({id:'journey-glow',type:'line',source:'journey-lit',filter:['!=',['geometry-type'],'Point'],layout:lineLayout,paint:{'line-color':'#ffc933','line-width':cur(18,10),'line-opacity':cur(.5,.28),'line-blur':5}});
+map.addLayer({id:'journey-core',type:'line',source:'journey-lit',filter:['!=',['geometry-type'],'Point'],layout:lineLayout,paint:{'line-color':'#fff6c4','line-width':cur(4.5,2.6),'line-opacity':cur(.95,.7)}});
+map.addLayer({id:'journey-dot-glow',type:'circle',source:'journey-lit',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':cur(28,20),'circle-color':'#ffc933','circle-opacity':cur(.5,.3),'circle-blur':.7}});
+map.addLayer({id:'journey-dot',type:'circle',source:'journey-lit',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':cur(7,5),'circle-color':'#fff6c4','circle-opacity':.95,'circle-stroke-width':2,'circle-stroke-color':'#ffc933'}});
+interface Lit { id: string; lines: LngLat[]; len: number[]; ends: LngLat[]; from: number; t0: number; dur: number; }
+const JL: {items: Lit[]; raf: number; zoomed: boolean}={items:[],raf:0,zoomed:false};
+/** The connection's route if it is drawn on the map; otherwise the facilities at its ends that have a location (many destinations are areas, uses or rivers with no geometry). */
+function connectionGeometry(id: string): {lines: LngLat[]; ends: LngLat[]} | null{
   const r=routes.find(x=>x.connectionId===id);
-  if(r&&r.coords.length>=2){
-    const parts: LngLat[][]=[];let cur: LngLat[]=[];
-    r.coords.forEach((c,i)=>{if(r.breaks?.has(i)&&cur.length){parts.push(cur);cur=[]}cur.push(c)});if(cur.length)parts.push(cur);
-    return{features:[{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:parts}}],points:r.coords};
-  }
+  if(r&&r.coords.length>=2)return{lines:r.coords,ends:[r.coords[0],r.coords[r.coords.length-1]]};
   const c=waterConnectionData.find(x=>x.id===id);if(!c)return null;
-  const pts: LngLat[]=[];for(const n of [c.origin,c.destination]){const f=facilityData.find(x=>x.name===n&&x.coordinates);if(f&&f.coordinates)pts.push(f.coordinates)}
-  if(!pts.length)return null;
-  return{features:pts.map(p=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:p}}) as Feature),points:pts};
+  const ends: LngLat[]=[];for(const n of [c.origin,c.destination]){const f=facilityData.find(x=>x.name===n&&x.coordinates);if(f&&f.coordinates)ends.push(f.coordinates)}
+  return ends.length?{lines:[],ends}:null;
 }
-window.__focusConnection=(id: string)=>{
-  const g=focusGeometry(id);
-  if(!g){window.__clearConnectionFocus?.();return false}
-  (map.getSource('conn-focus') as GeoJSONSource).setData(fc(g.features));
-  for(const l of ['conn-focus-glow','conn-focus-core','conn-focus-dot-glow','conn-focus-dot'])map.moveLayer(l);focused=true;
-  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const c of g.points){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1])}
-  const pad=FIT_PAD(),room=Math.min(map.getContainer().clientWidth-pad.left-pad.right,map.getContainer().clientHeight-pad.top-pad.bottom);
-  if(room>80){map.fitBounds([[x0,y0],[x1,y1]],{padding:{...pad,left:pad.left+30,right:pad.right+30,top:pad.top+30,bottom:pad.bottom+30},maxZoom:12.5,duration:1100});map.once('moveend',()=>{if(window.__flowRefit)window.__flowRefit()})}
+function litFeatures(now: number): Feature[]{
+  const out: Feature[]=[];
+  JL.items.forEach((it,n)=>{
+    const latest=n===JL.items.length-1,p=Math.min(1,it.from+(1-it.from)*(now-it.t0)/(it.dur*1000)),done=p>=1;
+    const props={cur:latest&&!done};
+    if(it.lines.length>1){
+      const total=it.len[it.len.length-1],upto=total*p,pts: LngLat[]=[it.lines[0]];
+      for(let i=1;i<it.lines.length;i++){
+        if(it.len[i]<=upto){pts.push(it.lines[i]);continue}
+        const f=(upto-it.len[i-1])/((it.len[i]-it.len[i-1])||1),a=it.lines[i-1],b=it.lines[i];pts.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);break;
+      }
+      if(pts.length>1)out.push({type:'Feature',properties:props,geometry:{type:'LineString',coordinates:pts}});
+    }
+    // the origin lights when the light enters, the destination when it arrives
+    it.ends.forEach((e,i)=>{if(i===0||done||it.ends.length===1)out.push({type:'Feature',properties:props,geometry:{type:'Point',coordinates:e}})});
+  });
+  return out;
+}
+function litFrame(): void{
+  const now=performance.now();(map.getSource('journey-lit') as GeoJSONSource).setData(fc(litFeatures(now)));
+  const running=JL.items.some(it=>now-it.t0<it.dur*1000);
+  JL.raf=running?requestAnimationFrame(litFrame):0;
+}
+window.__journeyStep=(id: string,dur: number,from: number)=>{
+  const g=connectionGeometry(id);if(!g)return false;
+  const len=[0];for(let i=1;i<g.lines.length;i++)len.push(len[i-1]+Math.hypot((g.lines[i][0]-g.lines[i-1][0])*.75,g.lines[i][1]-g.lines[i-1][1]));
+  JL.items.push({id,lines:g.lines,len,ends:g.ends,from:Math.max(0,Math.min(1,from)),t0:performance.now(),dur:Math.max(.5,Math.min(30,dur)),});
+  for(const l of ['journey-glow','journey-core','journey-dot-glow','journey-dot'])map.moveLayer(l);
+  if(!JL.raf)litFrame();
   return true;
 };
-window.__clearConnectionFocus=()=>{
-  if(!focused)return;focused=false;(map.getSource('conn-focus') as GeoJSONSource).setData(fc([]));
-  // return to the current scale's view: work out where it is, then ease there from where the camera is now
+/** Camera only: fit the connection inside the space left of the organism card. */
+window.__zoomToConnection=(id: string)=>{
+  const g=connectionGeometry(id);if(!g)return false;
+  const pts=g.lines.length?g.lines:g.ends;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const c of pts){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1])}
+  const pad=FIT_PAD(),room=Math.min(map.getContainer().clientWidth-pad.left-pad.right,map.getContainer().clientHeight-pad.top-pad.bottom);
+  if(room>80){JL.zoomed=true;map.fitBounds([[x0,y0],[x1,y1]],{padding:{...pad,left:pad.left+30,right:pad.right+30,top:pad.top+30,bottom:pad.bottom+30},maxZoom:12.5,duration:1100});map.once('moveend',()=>{if(window.__flowRefit)window.__flowRefit()})}
+  return true;
+};
+window.__journeyReset=()=>{
+  JL.items=[];if(JL.raf){cancelAnimationFrame(JL.raf);JL.raf=0}(map.getSource('journey-lit') as GeoJSONSource).setData(fc([]));
+  if(!JL.zoomed)return;JL.zoomed=false;
+  // back to the current scale's view: work out where it is, then ease there from where the camera is now
   const here={center:map.getCenter(),zoom:map.getZoom()};fitCurrentView(map);const to={center:map.getCenter(),zoom:map.getZoom()};
   map.jumpTo(here);map.easeTo({...to,duration:900});map.once('moveend',()=>{if(window.__flowRefit)window.__flowRefit()});
 };

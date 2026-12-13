@@ -117,11 +117,16 @@ export function installTimeDock(): void {
       const b = Number.isInteger(n) && n >= 1 && n <= 5 ? document.querySelector<HTMLElement>(`#scale-ring .rn[data-i="${n - 1}"]`) : null;
       if (b) b.click();
     }
-    else if (type === 'thread-focus') {
-      const id = (d as { id?: unknown }).id;
-      if (typeof id === 'string' && /^C\d{3}$/.test(id) && window.__focusConnection) window.__focusConnection(id);
+    else if (type === 'journey-start') {
+      const id = (d as { id?: unknown }).id, zoom = (d as { zoom?: unknown }).zoom === true;
+      if (window.__journeyReset) window.__journeyReset();
+      if (zoom && typeof id === 'string' && /^C\d{3}$/.test(id) && window.__zoomToConnection) window.__zoomToConnection(id);
     }
-    else if (type === 'thread-focus-clear') { if (window.__clearConnectionFocus) window.__clearConnectionFocus(); }
+    else if (type === 'journey-step') {
+      const m = d as { id?: unknown; dur?: unknown; from?: unknown };
+      if (typeof m.id === 'string' && /^C\d{3}$/.test(m.id) && typeof m.dur === 'number' && typeof m.from === 'number' && window.__journeyStep) window.__journeyStep(m.id, m.dur, m.from);
+    }
+    else if (type === 'journey-end') { if (window.__journeyReset) window.__journeyReset(); }
     else if (type === 'request-pause') time.hold();
     else if (type === 'request-play') time.release();
   });
