@@ -18,7 +18,7 @@ button:disabled{opacity:.4;cursor:default}
 input[type=range]{accent-color:#27d3f5;width:100px}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
-canvas{display:block;width:100%;height:auto;aspect-ratio:13/10;touch-action:manipulation;cursor:crosshair}
+canvas{display:block;width:100%;height:auto;aspect-ratio:13/10;touch-action:manipulation;cursor:default}
 .panel{border:1px solid rgba(120,170,255,.25);border-radius:14px;padding:16px;background:rgba(8,20,60,.55);min-height:200px}
 .panel h2{font-size:16px;margin:0 0 6px;line-height:1.35}
 .panel p{margin:0 0 8px;font-size:13px;line-height:1.55;color:var(--mute)}
@@ -55,8 +55,11 @@ body.embed .layers{grid-column:1;grid-row:2;margin:0;display:flex;flex-direction
 body.embed .layers .lr{padding:2px 8px!important;gap:5px!important}body.embed .bar{gap:4px}body.embed .bar button{padding:4px 10px}
 body.embed .main{display:contents}
 body.embed .main>div:nth-child(2){grid-column:2;grid-row:1/3;min-height:0;display:flex;align-items:center;justify-content:center}
-body.embed .main>div:nth-child(2)>div{position:relative;height:100%;aspect-ratio:13/10;max-width:100%}
-body.embed canvas{height:100%;width:100%;aspect-ratio:13/10}
+body.embed .main>div:nth-child(2){position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate;container-type:size}
+body.embed .bar{position:relative;z-index:10;min-width:0}
+body.embed .main>div:last-child{position:relative;z-index:2;min-width:0}
+body.embed #cq{height:auto;max-height:100%;pointer-events:none}
+body.embed canvas{flex:none;display:block;width:min(100cqw,130cqh);height:auto;max-width:100%;max-height:100%;aspect-ratio:13/10;position:relative;z-index:0}
 body.embed .main>div:last-child{grid-column:3;grid-row:1/3;min-height:0;overflow:auto}
 body.embed .main>div:last-child{display:block!important}body.embed .panel{min-height:0;padding:12px}body.embed #bio{margin-top:8px!important}
 /* card mode (narrow iframe, e.g. the floating card over the sea): controls row | ring | text, layers behind a button */
@@ -66,12 +69,12 @@ body.embed .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto min
 body.embed .bar{grid-column:1;grid-row:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
 body.embed .bar .vol{display:flex;align-items:center;gap:6px;font-size:11px}body.embed .bar .vol input{width:80px}
 body.embed #lyrbtn{display:inline-block}
-body.embed .layers{display:none;position:absolute;z-index:5;left:0;right:0;top:44px;background:rgba(5,13,38,.96);border:1px solid rgba(120,170,255,.3);border-radius:12px;padding:10px;flex-direction:row;flex-wrap:wrap;gap:6px 10px;grid-column:1;grid-row:auto}
-body.embed.lyr-open .layers{display:flex}
+body.embed .layers{display:none;position:absolute;z-index:5;left:0;right:0;top:0;background:rgba(5,13,38,.96);border:1px solid rgba(120,170,255,.3);border-radius:12px;padding:10px;flex-direction:row;flex-wrap:wrap;gap:6px 10px;grid-column:1;grid-row:auto}
+body.embed.lyr-open .layers{display:flex;position:relative;grid-column:1;grid-row:2;align-self:start;z-index:20;max-height:100%;overflow:auto}
 body.embed .main>div:nth-child(2){grid-column:1;grid-row:2}
 body.embed .main>div:nth-child(2){container-type:size}
-body.embed .main>div:nth-child(2)>div{height:auto!important;width:min(100cqw,130cqh);aspect-ratio:13/10;max-width:none}
-body.embed canvas{width:100%;height:auto;aspect-ratio:13/10}
+body.embed .main>div:nth-child(2)>div#cq{width:100%;height:auto;max-height:100%;pointer-events:none}
+body.embed canvas{width:min(100cqw,130cqh);height:auto;max-width:100%;max-height:100%;aspect-ratio:13/10}
 body.embed .main>div:last-child{grid-column:1;grid-row:3}
 body.embed #bio{display:none}
 }
@@ -153,7 +156,7 @@ function compute(time){
 }
 function stroke(t,col,a,w){const p=new Path2D();t.pts.forEach((q,j)=>j?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));ctx.strokeStyle=col;ctx.globalAlpha=a;ctx.lineWidth=w;ctx.stroke(p)}
 let hover=null,J=null,STEP=0; // STEP = the website's selected water step (0 none), set by the parent; only highlights its group label
-const stepAt=ev=>{const r=cv.getBoundingClientRect(),k=W/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;ctx.font="600 17px Montserrat,system-ui,sans-serif";for(let s=0;s<5;s++){const p=polar(TH0+(s+.5)*SPAN,470),w=ctx.measureText(NAMES[s]).width/2+10;if(Math.abs(x-p[0])<=w&&Math.abs(y-p[1]-(-6))<=16)return s+1}return 0}; // J = the journey of one drop of light
+const stepAt=ev=>{const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;ctx.font="600 17px Montserrat,system-ui,sans-serif";for(let s=0;s<5;s++){const p=polar(TH0+(s+.5)*SPAN,470),w=ctx.measureText(NAMES[s]).width/2+10;if(Math.abs(x-p[0])<=w&&Math.abs(y-p[1]-(-6))<=16)return s+1}return 0}; // J = the journey of one drop of light
 const nameOf=t=>t.d;
 
 // ---------- 2025 flow estimates (threads-flow-estimates.json), keyed by connection id
@@ -708,10 +711,10 @@ function updateJourney(time,dt){
 }
 let natNext=0;function soloNat(time){if(time>=natNext){note(J.cur,.13);J.cur.pt=time;natNext=time+[.6,1,1.5,2.2][Math.floor(Math.random()*4)]}}
 // ---------- input
-function hit(ev){const r=cv.getBoundingClientRect(),k=W/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;let best=null,bj=0,bd=(r.width<500?24:16)**2;
+function hit(ev){const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;let best=null,bj=0,bd=(r.width<500?24:16)**2;
  for(const t of ALL){if(!t.nat&&t.act===false)continue;const P=t.pts;for(let j=0;j<P.length;j++){const dx=P[j][0]-x,dy=P[j][1]-y,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=t;bj=j}}}
  return best?{t:best,u:bj/(best.pts.length-1)}:null}
-cv.addEventListener("pointermove",e=>{const h=hit(e);hover=e.pointerType==="mouse"&&h?h.t:null;cv.style.cursor=h||(EMBED&&stepAt(e))?"pointer":"crosshair"});
+cv.addEventListener("pointermove",e=>{const h=hit(e);hover=e.pointerType==="mouse"&&h?h.t:null;cv.style.cursor=h||(EMBED&&stepAt(e))?"pointer":"default"});
 cv.addEventListener("pointerleave",()=>hover=null);
 cv.addEventListener("click",e=>{if(EMBED){const n=stepAt(e);if(n){toParent({type:"step-select",n});return}}const h=hit(e);if(h)startJourney(h.t,h.u)});
 function stop(){if(HC.resume){HC.resume=false;if(EMBED)toParent({type:"request-play"});else hPlay()}clearLit();J=null;backB.disabled=true;ensTo(1,.8);showPanel()}
