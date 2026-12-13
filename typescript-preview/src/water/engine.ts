@@ -52,6 +52,8 @@ function streetRoute(coords: LngLat[]): LngLat[]{
   return [coords[0],...path,coords[coords.length-1]];
 }
 export function installWater(map: MlMap): void{
+// Declared first: natureUpdate() reads NV during the first update() below, before the nature-visuals section is reached.
+const NV: NatureViz={ready:false,pts:null,sprite:null,xs:null,xc:null,err:false,q:0,pt:0,lo:{},ema:0,gema:0,n:0,lc:0,fc:null,fx:null,fk:''};
  byId('hydrocanvas').style.visibility='visible';
 const hub=[2.068649,41.3707374], besos=[2.2222904,41.4095042], prat=[2.1262935,41.3124769], desal=[2.1342235,41.306637];
 const groups: [string,string[][]][]=[['City-wide natural water circulation',[['rain','Precipitation · estimate','68.475'],['mist','Evapotranspiration · estimate','71.477'],['runoff','Surface runoff · estimate','1.016'],['subrun','Subsurface runoff · estimate','0.206'],['infiltration','Groundwater infiltration','9.5']]],['Human water consumption',[['domestic','Domestic use','62.764']]],['Water supply and distribution',[['supply','Drinking water supply','106.9'],['surface','Surface supply · shared','131.9'],['desal','Desalination · shared','20.1'],['wellSupply','Groundwater supply · shared','31.8'],['loss','Non-billed water','14.3']]],['Groundwater circulation',[['leak','Pipe leakage to aquifer','6.4'],['wells','Private wells','0.4'],['munwell','Municipal groundwater','0.899'],['metro','Metro extraction · 2024 reference only','5.9'],['temporary','Temporary extraction','2.2']]],['Wastewater and discharge',[['waste','Wastewater to treatment','108.8'],['reuse','Regeneration · shared','26.9'],['discharge','Sea discharge · shared','174.0']]]];
@@ -655,7 +657,6 @@ function selectedPoint(p: readonly number[]){if(selection==='all')return true;co
 /** A film-cell point: [lon, lat, weight, jitter] plus a cached per-selection visibility flag. */
 type NvPt=[number,number,number,number]&{sk?:string;sv?:boolean};
 interface NatureViz { ready: boolean; pts: NvPt[] | null; sprite: HTMLCanvasElement | null; xs: HTMLElement | null; xc: CanvasRenderingContext2D | null; err: boolean; q: number; pt: number; lo: Record<string,number>; ema: number; gema: number; n: number; lc: number; fc: HTMLCanvasElement | null; fx: CanvasRenderingContext2D | null; fk: string }
-const NV: NatureViz={ready:false,pts:null,sprite:null,xs:null,xc:null,err:false,q:0,pt:0,lo:{},ema:0,gema:0,n:0,lc:0,fc:null,fx:null,fk:''};
 const CAPCLS={major:['motorway','trunk','primary'],mid:['secondary','tertiary'],minor:['minor','service']};
 function nvH(ix: number,iy: number,s: number){let h=Math.imul(ix,374761393)^Math.imul(iy,668265263)^Math.imul(s,1274126177);h=Math.imul(h^(h>>>13),1103515245);return((h^(h>>>16))>>>0)/4294967296}
 function nvN(x: number,y: number,s: number){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=nvH(ix,iy,s),b=nvH(ix+1,iy,s),c=nvH(ix,iy+1,s),d=nvH(ix+1,iy+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}

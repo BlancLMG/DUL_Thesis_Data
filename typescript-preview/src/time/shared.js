@@ -1,5 +1,5 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { browserScheduler, createController } from './controller.js?v=05b1f38914';
+import { browserScheduler, createController } from './controller.js?v=ce0d0c9b50';
 let loaded = null;
 const made = createController(browserScheduler);
 /** The one temporal state of the page. The map, the organism and the controls all read and drive this object. */

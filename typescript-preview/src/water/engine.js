@@ -1,10 +1,10 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { byId, maybeId, qs } from '../dom.js?v=05b1f38914';
+import { byId, maybeId, qs } from '../dom.js?v=ce0d0c9b50';
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=05b1f38914';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=05b1f38914';
-import { flowColor } from './flow-color.js?v=05b1f38914';
-import { time } from '../time/shared.js?v=05b1f38914';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=ce0d0c9b50';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=ce0d0c9b50';
+import { flowColor } from './flow-color.js?v=ce0d0c9b50';
+import { time } from '../time/shared.js?v=ce0d0c9b50';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES = await fetch(new URL('../data/water_osrm_routes.geojson?v=20261211b', import.meta.url)).then(r => { if (!r.ok)
@@ -96,6 +96,8 @@ function streetRoute(coords) {
     return [coords[0], ...path, coords[coords.length - 1]];
 }
 export function installWater(map) {
+    // Declared first: natureUpdate() reads NV during the first update() below, before the nature-visuals section is reached.
+    const NV = { ready: false, pts: null, sprite: null, xs: null, xc: null, err: false, q: 0, pt: 0, lo: {}, ema: 0, gema: 0, n: 0, lc: 0, fc: null, fx: null, fk: '' };
     byId('hydrocanvas').style.visibility = 'visible';
     const hub = [2.068649, 41.3707374], besos = [2.2222904, 41.4095042], prat = [2.1262935, 41.3124769], desal = [2.1342235, 41.306637];
     const groups = [['City-wide natural water circulation', [['rain', 'Precipitation · estimate', '68.475'], ['mist', 'Evapotranspiration · estimate', '71.477'], ['runoff', 'Surface runoff · estimate', '1.016'], ['subrun', 'Subsurface runoff · estimate', '0.206'], ['infiltration', 'Groundwater infiltration', '9.5']]], ['Human water consumption', [['domestic', 'Domestic use', '62.764']]], ['Water supply and distribution', [['supply', 'Drinking water supply', '106.9'], ['surface', 'Surface supply · shared', '131.9'], ['desal', 'Desalination · shared', '20.1'], ['wellSupply', 'Groundwater supply · shared', '31.8'], ['loss', 'Non-billed water', '14.3']]], ['Groundwater circulation', [['leak', 'Pipe leakage to aquifer', '6.4'], ['wells', 'Private wells', '0.4'], ['munwell', 'Municipal groundwater', '0.899'], ['metro', 'Metro extraction · 2024 reference only', '5.9'], ['temporary', 'Temporary extraction', '2.2']]], ['Wastewater and discharge', [['waste', 'Wastewater to treatment', '108.8'], ['reuse', 'Regeneration · shared', '26.9'], ['discharge', 'Sea discharge · shared', '174.0']]]];
@@ -1477,7 +1479,6 @@ export function installWater(map) {
     }
     function selectedPoint(p) { if (selection === 'all')
         return true; const g = districts[+selection].geometry; return (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(r => insideRing(p, r[0]) && !r.slice(1).some(h => insideRing(p, h))); }
-    const NV = { ready: false, pts: null, sprite: null, xs: null, xc: null, err: false, q: 0, pt: 0, lo: {}, ema: 0, gema: 0, n: 0, lc: 0, fc: null, fx: null, fk: '' };
     const CAPCLS = { major: ['motorway', 'trunk', 'primary'], mid: ['secondary', 'tertiary'], minor: ['minor', 'service'] };
     function nvH(ix, iy, s) { let h = Math.imul(ix, 374761393) ^ Math.imul(iy, 668265263) ^ Math.imul(s, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
     function nvN(x, y, s) { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), a = nvH(ix, iy, s), b = nvH(ix + 1, iy, s), c = nvH(ix, iy + 1, s), d = nvH(ix + 1, iy + 1, s); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
