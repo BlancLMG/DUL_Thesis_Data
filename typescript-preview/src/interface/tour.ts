@@ -38,4 +38,5 @@ function draw(){
 }
 export function startTour(){if(i>=0)return;document.addEventListener('keydown',onKey);window.addEventListener('resize',draw);go(0)}
 const rb=document.createElement('button');rb.type='button';rb.id='tour-replay';rb.textContent='Take the tour';rb.onclick=startTour;document.body.append(rb);
-if(!seen())window.addEventListener('load',()=>setTimeout(startTour,1800));
+// The tour dims and blocks the whole page, including the organism card, so it is not started automatically while the card is docked.
+if(!seen())window.addEventListener('load',()=>setTimeout(()=>{if(!document.documentElement.classList.contains('has-dock'))startTour()},1800));
