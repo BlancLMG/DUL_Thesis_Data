@@ -16,7 +16,10 @@
     "era5_monthly_region": "era5-processed/era5_monthly_region.json",
     "era5_metadata": "era5-processed/era5_metadata.json",
     "river_monthly": "era5-processed/river_monthly_sonification.json",
-    "river_metadata": "era5-processed/river_metadata.json"
+    "river_metadata": "era5-processed/river_metadata.json",
+    "master_timeline": "drought-master-timeline.json",
+    "golden_threads": "golden-threads-monthly.json",
+    "living_particles": "threads-living-particles.json"
   },
   "layers": [
     {
@@ -374,10 +377,15 @@
     }
   ],
   "observation_precedence": {
-    "monthly": "Prefer uploaded-data monthly files for timeline: station-mean rainfall and reservoir storage from drought-climate-package/monthly_sonification.json; river discharge from era5-processed/river_monthly_sonification.json; modeled land fluxes from era5-processed/era5_monthly_region.json. Published annual anomalies remain context and should not be mixed with actual rainfall totals.",
+    "monthly": "Prefer uploaded-data monthly files for timeline: station-mean rainfall and reservoir storage from drought-climate-package/monthly_sonification.json; river discharge from era5-processed/river_monthly_sonification.json; modeled land fluxes from era5-processed/era5_monthly_region.json. Published annual anomalies remain context and should not be mixed with actual rainfall totals. ERA5 and golden threads cover all 252 months in 2005–2025; observed rainfall, reservoir storage and river discharge remain unavailable in processed files for 2010–2019.",
     "daily": "Complete daily rainfall, storage and river CSVs and ERA5 spatial grid are in separate local processed ZIP packages, not committed to this branch. Monthly prototype can run from committed files. No fake daily values.",
     "scope": "Station means are not catchment area-weighted rainfall. Five-reservoir combined storage excludes Pasteral.",
     "climate_scope": "ERA5 valid cells in downloaded rectangle, cosine-latitude weighted; not catchment/AMB average. Do not mix observed station mean and regional modeled rainfall as the same series.",
     "river_scope": "16 specific gauge-variable series, 1605 observed monthly means, 1491 complete months. Missing dates 2005 and some later months; no invented values. Some gauges include tunnels or canals. Do not sum successive gauges."
+  },
+  "interlude": {
+    "period": "2010–2019",
+    "focus": "Infrastructure commissioning and expansion, continuous modelled water cycle and vegetation activity; neutral animal motifs without invented population changes.",
+    "missing_observations": "Observed station rainfall, reservoir and river monthly series not yet processed for these years. Do not equate ERA5 modelled precipitation with Meteocat observations."
   }
 }
