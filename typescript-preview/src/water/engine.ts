@@ -4,7 +4,7 @@ import { byId, maybeId, qs } from '../dom.js';
 import type { LngLat, Px, CityGeometry } from '../types.js';
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS, FIT_PAD, fitCurrentView } from '../map/camera.js';
 import { flowColor } from './flow-color.js';
 import { time } from '../time/shared.js';
 /** A route to draw (one connection, or one of the synthetic city routes). */
@@ -189,6 +189,43 @@ map.addLayer({id:'water-pipes-rv-layer',type:'line',source:'water-pipes-rv',layo
 map.setPaintProperty('water-pipes-layer','line-opacity',0);map.setPaintProperty('water-pipes-rv-layer','line-opacity',0); // every pipe is drawn by the flow canvas
 const PR={hold:false,done:new Set<string>(),sig: null as string | null,had:false,shifted:new Set<number>()};
 window.__pipeHold=(v: boolean)=>{PR.hold=!!v};
+/* ===== one highlighted connection, driven by the organism card: a glowing line on top of everything, and the camera moves to it ===== */
+map.addSource('conn-focus',{type:'geojson',data:fc([])});
+const focusPaint=(color: string,width: number,opacity: number,blur: number)=>({'line-color':color,'line-width':width,'line-opacity':opacity,'line-blur':blur});
+map.addLayer({id:'conn-focus-glow',type:'line',source:'conn-focus',layout:{'line-cap':'round','line-join':'round'},paint:focusPaint('#ffc933',16,.45,5)});
+map.addLayer({id:'conn-focus-core',type:'line',source:'conn-focus',layout:{'line-cap':'round','line-join':'round'},paint:focusPaint('#fff6c4',4,.95,0)});
+map.addLayer({id:'conn-focus-dot-glow',type:'circle',source:'conn-focus',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':22,'circle-color':'#ffc933','circle-opacity':.4,'circle-blur':.7}});
+map.addLayer({id:'conn-focus-dot',type:'circle',source:'conn-focus',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':7,'circle-color':'#fff6c4','circle-opacity':.95,'circle-stroke-width':2,'circle-stroke-color':'#ffc933'}});
+let focused=false;
+/** A route if the connection is drawn on the map; otherwise the facilities at its ends that do have a location (many destinations are areas, uses or rivers with no geometry). */
+function focusGeometry(id: string): {features: Feature[]; points: LngLat[]} | null{
+  const r=routes.find(x=>x.connectionId===id);
+  if(r&&r.coords.length>=2){
+    const parts: LngLat[][]=[];let cur: LngLat[]=[];
+    r.coords.forEach((c,i)=>{if(r.breaks?.has(i)&&cur.length){parts.push(cur);cur=[]}cur.push(c)});if(cur.length)parts.push(cur);
+    return{features:[{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:parts}}],points:r.coords};
+  }
+  const c=waterConnectionData.find(x=>x.id===id);if(!c)return null;
+  const pts: LngLat[]=[];for(const n of [c.origin,c.destination]){const f=facilityData.find(x=>x.name===n&&x.coordinates);if(f&&f.coordinates)pts.push(f.coordinates)}
+  if(!pts.length)return null;
+  return{features:pts.map(p=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:p}}) as Feature),points:pts};
+}
+window.__focusConnection=(id: string)=>{
+  const g=focusGeometry(id);
+  if(!g){window.__clearConnectionFocus?.();return false}
+  (map.getSource('conn-focus') as GeoJSONSource).setData(fc(g.features));
+  for(const l of ['conn-focus-glow','conn-focus-core','conn-focus-dot-glow','conn-focus-dot'])map.moveLayer(l);focused=true;
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const c of g.points){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1])}
+  const pad=FIT_PAD(),room=Math.min(map.getContainer().clientWidth-pad.left-pad.right,map.getContainer().clientHeight-pad.top-pad.bottom);
+  if(room>80){map.fitBounds([[x0,y0],[x1,y1]],{padding:{...pad,left:pad.left+30,right:pad.right+30,top:pad.top+30,bottom:pad.bottom+30},maxZoom:12.5,duration:1100});map.once('moveend',()=>{if(window.__flowRefit)window.__flowRefit()})}
+  return true;
+};
+window.__clearConnectionFocus=()=>{
+  if(!focused)return;focused=false;(map.getSource('conn-focus') as GeoJSONSource).setData(fc([]));
+  // return to the current scale's view: work out where it is, then ease there from where the camera is now
+  const here={center:map.getCenter(),zoom:map.getZoom()};fitCurrentView(map);const to={center:map.getCenter(),zoom:map.getZoom()};
+  map.jumpTo(here);map.easeTo({...to,duration:900});map.once('moveend',()=>{if(window.__flowRefit)window.__flowRefit()});
+};
 /* pipe endpoints follow the facility icon: while a facility is folded into a cluster counter, its pipes end at the counter */
 const SITE_TOL=.004,siteAt=(c: LngLat)=>{const f=facilityData.find(f=>f.coordinates&&Math.hypot((f.coordinates[0]-c[0])*.75,f.coordinates[1]-c[1])<SITE_TOL);return f&&f.coordinates?f.coordinates.join(','):null};
 window.__setSiteShifts=function(list){

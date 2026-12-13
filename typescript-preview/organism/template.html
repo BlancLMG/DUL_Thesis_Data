@@ -65,7 +65,7 @@ body.embed .main>div:last-child{display:block!important}body.embed .panel{min-he
 /* card mode (narrow iframe, e.g. the floating card over the sea): controls row | ring | text, layers behind a button */
 #lyrbtn{display:none}
 @media(max-width:700px){
-body.embed .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) minmax(70px,28%);height:100%;gap:6px;position:relative}
+body.embed .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%;gap:6px;position:relative}
 body.embed .bar{grid-column:1;grid-row:1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px}
 body.embed .bar .vol{display:flex;align-items:center;gap:6px;font-size:11px}body.embed .bar .vol input{width:80px}
 body.embed #lyrbtn{display:inline-block}
@@ -75,9 +75,9 @@ body.embed .main>div:nth-child(2){grid-column:1;grid-row:2}
 body.embed .main>div:nth-child(2){container-type:size}
 body.embed .main>div:nth-child(2)>div#cq{width:100%;height:auto;max-height:100%;pointer-events:none}
 body.embed canvas{width:min(100cqw,130cqh);height:auto;max-width:100%;max-height:100%;aspect-ratio:13/10}
-body.embed .main>div:last-child{grid-column:1;grid-row:3}
-body.embed #bio{display:none}
 }
+/* the explanation panel is not shown on the website (it becomes a step of the website's guided tour) */
+body.embed .main>div:last-child{display:none!important}
 </style>
 <div class="wrap">
 <h1>One thread, five lives</h1>
@@ -131,7 +131,15 @@ const th=DATA.map(d=>({s:d.s-1,d,ph:rnd()*6.28,ph2:rnd()*6.28,sp:.18+rnd()*.28,s
 for(let s=0;s<5;s++){th.filter(t=>t.s===s).forEach(t=>{t.n=CNT[s];t.deg=Math.floor(rnd()*(REG[s].sp+1));t.per=(s===3?9:s===4?6:s===0?10:7)+rnd()*7;t.next=rnd()*t.per;t.oct=REG[s].b})}
 // nine natural threads: closed loops through every stage
 const nat=[];for(let i=0;i<4;i++)nat.push({nat:true,s:5,i,m:2+(i%3),ph:rnd()*6.28,ph2:rnd()*6.28,sp:.12+rnd()*.2,sp2:.08+rnd()*.15,A:150+rnd()*40,off:0,pt:-99,vis:-99,next:rnd()*10,per:9+rnd()*8,oct:1,deg:Math.floor(rnd()*8),pts:[],bead:[rnd(),rnd(),rnd(),rnd(),rnd(),rnd()],dir:[rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1],flip:[rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8],rq:.4,rqS:.4,ex:1,br:1,bph:0,qd:3,qv:1});
-th.forEach((t,i)=>{let sd=i*7919+13;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};const sp=REG[t.s].sp;let d=Math.floor(r()*(sp+1));const n=4+Math.floor(r()*3),ph=[];for(let k=0;k<n;k++){d=Math.max(0,Math.min(sp,d+[-2,-1,-1,1,1,2][Math.floor(r()*6)]));ph.push([d,[1,1,2,2,3][Math.floor(r()*5)]])}t.phrase=ph;t.pi=0;t.tim=[2,3,4][i%3];t.wave=["sine","triangle","sine"][Math.floor(i/3)%3]});
+// Each thread gets its own signature phrase. Within a group the phrases are chosen greedily so that every new one is as unlike the ones already given as possible (melodic shape, rhythm and length), which makes any two threads of a group audibly different. Timbre differs too.
+const phraseDist=(a,b)=>{let d=Math.abs(a.length-b.length)*1.5;const n=Math.min(a.length,b.length);for(let k=0;k<n;k++)d+=Math.abs(a[k][0]-b[k][0])*.6+(a[k][1]!==b[k][1]?1:0);return d};
+const SIG_MIN={};
+for(let s=0;s<5;s++){const given=[];th.filter(t=>t.s===s).forEach((t,k)=>{const sp=REG[s].sp;let best=null,bs=-1;
+ for(let c=0;c<60;c++){let sd=(k*7919+s*104729+c*15485863+13)%2147483647||13;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+  let d=Math.floor(r()*(sp+1));const n=4+Math.floor(r()*3),ph=[];for(let q=0;q<n;q++){d=Math.max(0,Math.min(sp,d+[-3,-2,-1,-1,1,1,2,3][Math.floor(r()*8)]));ph.push([d,[1,1,2,2,3][Math.floor(r()*5)]])}
+  const m=given.length?Math.min(...given.map(g=>phraseDist(ph,g))):99;if(m>bs){bs=m;best=ph}}
+ t.phrase=best;given.push(best);SIG_MIN[s]=Math.min(SIG_MIN[s]??99,bs)})}
+th.forEach((t,i)=>{t.pi=0;t.tim=[2,3,4][i%3];t.wave=["sine","triangle","sine"][Math.floor(i/3)%3]});
 const ALL=[...th,...nat];
 function partDeg(t){const p=t.phrase;return p[t.pi%p.length][0]}
 function partBeats(t){const p=t.phrase;return p[t.pi%p.length][1]}
@@ -250,7 +258,7 @@ function draw(time){
   const m=nt?(1+Math.sqrt(t.rcS))*t.pul:Math.min(1,4.2/Math.sqrt(t.n));
   const gg=act?0:g;
   stroke(t,col,Math.min(1,(.07+.5*gg)*m*dim)*ge,(nt?t.gw+3*gg:t.gw+5*gg)*(nt?1:ge));
-  if(nt&&t.em>0){stroke(t,GOLD,.26*t.em,18);stroke(t,"#fff4cf",.7*t.em,2.6)}
+  if(nt&&t.em>0){stroke(t,GOLD,.34*t.em,22);stroke(t,"#fff4cf",.85*t.em,3)}
   stroke(t,col,Math.min(1,(.3+.6*gg)*Math.max(m,.55)*dim)*ge,(t.cw+1.4*gg)*(nt?1:Math.max(ge,.3)));
   if(!nt&&bf<1){ctx.globalAlpha=(1-bf)*.8;ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(t.pts[0][0],t.pts[0][1],8+bf*60,0,6.283);ctx.stroke()}
   if(gg>.02&&!nt){const p=t.pts[Math.round(Math.min(1,age*t.xS/3.2)*48)];dot(p,gg*dim,col)}
@@ -267,7 +275,7 @@ function draw(time){
      if(L.b<1&&L.lv>.1)dot(t.pts[Math.round(L.b*48)],L.lv,col)}
   }
  }
- ctx.globalAlpha=1;bioStep(time,dt);drawBio(time);ctx.globalCompositeOperation="lighter";
+ drawBeams(time);ctx.globalAlpha=1;bioStep(time,dt);drawBio(time);ctx.globalCompositeOperation="lighter";
  for(let s=0;s<5;s++)joint(TH0+s*SPAN);joint(TH0+5*SPAN);
  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
  ctx.font="600 17px Montserrat,system-ui,sans-serif";
@@ -621,11 +629,14 @@ function showPanel(){
  panel.innerHTML=`<span class="chip" style="color:${COL[t.s]}">${NAMES[t.s]}</span><h2>${esc(d.o)} → …</h2><p>The destination appears when the light reaches it.</p><p>${esc(d.w||"water type not recorded")}<br>Connection ${esc(d.id)}, step ${t.s+1} of 5</p>${flowHTML(t)}${J.note?`<p style="color:${GOLD}">${esc(J.note)}</p>`:""}${J.gnote?`<p style="color:${GOLD}">${J.gnote}</p>`:""}${hist()}`;
 }
 function hist(){if(!J||!J.hist.length)return"";return`<p style="margin-top:10px"><b style="color:var(--ink)">Where the light has been</b><br>${J.hist.slice(-6).map(h=>h.d?esc(h.d.o)+" → "+esc(h.d.d):"· "+esc(h.label)).join("<br>")}</p>`}
-function clearLit(){ALL.forEach(t=>{t.L=null;t.jn=null})}
+function clearLit(){ALL.forEach(t=>{t.L=null;t.jn=null});BEAMS.length=0}
+// the website highlights this connection on its map and moves the camera to it; cleared when the journey ends
+const focusMap=id=>{if(EMBED)toParent(id?{type:"thread-focus",id}:{type:"thread-focus-clear"})};
 function startJourney(t,u){if(MODE==="historical"&&HC.playing){HC.resume=true;if(EMBED){HC.playing=false;toParent({type:"request-pause"})}else hPause()}
  clearLit();
  if(t.nat){J={phase:"nat",cur:t,hist:[]};t.L={p0:u,w:0,lv:.8,rate:.03*t.qv,max:.5};ensTo(0,.15);backB.disabled=false;showPanel();return}
  if(t.act===false)return;
+ focusMap(t.d.id);
  J={phase:"main",cur:t,at:{thread:t},hist:[t],reached:[],anchors:[],visits:{[t.d.id]:1},nodeVisits:{},visited:new Set([t.d.id]),n:0,t0:now(),note:"",gnote:"",reason:"",lastAngle:TH0+(t.s+1)*SPAN};
  t.pi=0;t.jn=null;t.L={a:u,b:u,lv:1,rate:.18*t.xS,main:true,next:now()};
  ensTo(0,.15);backB.disabled=false;showPanel();
@@ -662,10 +673,28 @@ function passThrough(n,p,time){
   const nx=NODE[q.r.tn];if(!isPass(nx))return enterAnchor(nx,q,time);
   node=nx;pp=q}
  endJourney("catch",time)}
+// A visible hand-over: when the routing records say a step interacts with a golden thread, a spark leaves the light, crosses to the nearest point of that golden thread,
+// lights it in both directions and names the process. Only the records trigger this; nothing is drawn for a step without a golden interaction.
+const BEAMS=[],BEAM_T=1.3,BEAM_LIFE=4.6;
+function headPos(){if(!J)return[CX,CY];if(J.at&&J.at.thread){const P=J.at.thread.pts;return P[P.length-1]}return J.anchor?J.anchor.pos:[CX,CY]}
+function launchBeam(i,time){const g=nat[i],H=headPos().slice();let bj=0,bd=1e12;for(let j=0;j<g.pts.length;j++){const dx=g.pts[j][0]-H[0],dy=g.pts[j][1]-H[1],dd=dx*dx+dy*dy;if(dd<bd){bd=dd;bj=j}}
+ const to=g.pts[bj].slice(),c=[(H[0]+to[0])/2*.7+CX*.3,(H[1]+to[1])/2*.7+CY*.3];
+ BEAMS.push({i,from:H,to,c,bj,t0:time,done:false});if(BEAMS.length>12)BEAMS.shift()}
+const bez=(b,k)=>{const u=1-k;return[u*u*b.from[0]+2*u*k*b.c[0]+k*k*b.to[0],u*u*b.from[1]+2*u*k*b.c[1]+k*k*b.to[1]]};
+function drawBeams(time){
+ for(let n=BEAMS.length-1;n>=0;n--){const b=BEAMS[n],age=time-b.t0;if(age<0)continue;if(age>BEAM_LIFE){BEAMS.splice(n,1);continue}
+  const g=nat[b.i],k=Math.min(1,age/BEAM_T);
+  if(k>=1&&!b.done){b.done=true;g.em=1;g.pt=time;g.L={p0:b.bj/(g.pts.length-1),w:0,lv:1,rate:.09*g.qv,max:.45,touch:b.to,t0:time,hold:0};note(g,.14)}
+  if(k<1){ctx.save();ctx.globalAlpha=.45;ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(b.from[0],b.from[1]);ctx.quadraticCurveTo(b.c[0],b.c[1],b.to[0],b.to[1]);ctx.stroke();ctx.restore();
+   for(let q=0;q<7;q++){const kk=Math.max(0,k-q*.035),p=bez(b,kk);ctx.globalAlpha=(1-q/7)*.95;ctx.fillStyle=q?GOLD:"#ffffff";ctx.beginPath();ctx.arc(p[0],p[1],(q?4.5:7)*(1-q*.09),0,6.283);ctx.fill()}}
+  const la=age<.5?0:age>BEAM_LIFE-1.4?(BEAM_LIFE-age)/1.4:1;
+  if(la>0){ctx.font="700 15px Montserrat,system-ui,sans-serif";ctx.textAlign="center";ctx.lineWidth=5;ctx.strokeStyle="#050d26";ctx.globalAlpha=la;const ty=b.to[1]<CY?b.to[1]-22:b.to[1]+30;ctx.strokeText(GN[b.i],b.to[0],ty);ctx.fillStyle="#fff4cf";ctx.fillText(GN[b.i],b.to[0],ty)}
+ }
+ ctx.globalAlpha=1}
 function golden(r,time){ // interaction glow on the gold threads, independent of their measured baseline
  if(!r.ge||!r.ge.length)return;const hit=new Set();
  r.ge.forEach(pr=>(GOLD_MAP[pr]||[]).forEach(i=>hit.add(i)));
- hit.forEach(i=>{const g=nat[i];g.em=Math.min(1,g.em+.34);g.pt=time;note(g,.07)});
+ hit.forEach(i=>{const g=nat[i];g.em=Math.min(1,g.em+.5);g.pt=time;launchBeam(i,time)});
  J.gnote=r.ge.map(x=>x[0].toUpperCase()+x.slice(1)).join(", ")+" light up the natural water cycle.";
 }
 function enterThread(t,p,time){
@@ -686,7 +715,7 @@ const AT={nat:false,s:3,wave:"sine",tim:3};
 function endJourney(reason,time){J.phase="fade";J.reason=reason;J.fadeAt=time;ensTo(1,4);showPanel()}
 function updateJourney(time,dt){
  const hold=J&&J.phase!=="fade";
- for(const g of nat){if(g.em>0){if(!hold)g.em*=Math.exp(-dt/5);if(g.em<.01)g.em=0}}
+ for(const g of nat){if(g.em>0){g.em*=Math.exp(-dt/3.2);if(g.em<.01)g.em=0}} // each interaction is a pulse that fades, so the next one reads as a new event
  if(!J)return;
  for(const t of ALL){const L=t.L;if(!L)continue;
   if(t.nat){if(L.w<L.max)L.w=Math.min(L.max,L.w+L.rate*dt);else{L.hold=(L.hold||0)+dt;if(L.hold>4)L.lv=Math.max(0,L.lv-dt*.18);if(L.lv<=0)t.L=null}}
@@ -698,7 +727,8 @@ function updateJourney(time,dt){
    if(t.jn===undefined||t.jn===null)t.jn=time;
    if(time>=t.jn){
     const cur=J.phase==="main"&&t===J.cur;
-    if(on&&ac)pluck(t,ac.currentTime+.02,{solo:true,deg:partDeg(t),oct:t.oct,v:(cur?.17:k)*(J.phase==="fade"?t.L.lv:1),dec:cur?4.5:3});
+    // only the thread the light is in sounds, with its own phrase; threads it has already passed stay lit but silent, so the phrase you hear is the thread you see
+    if(on&&ac&&cur)pluck(t,ac.currentTime+.02,{solo:true,deg:partDeg(t),oct:t.oct,v:.2,dec:4.5});
     const b=partBeats(t);t.pi++;t.pt=time;
     t.jn=time+b*BEAT+(t.pi%t.phrase.length===0?(cur?1.2:5+Math.random()*10):0);
    }
@@ -707,7 +737,7 @@ function updateJourney(time,dt){
  if(J.phase==="nat"){if(now()>J.cur.next+0)soloNat(time);return}
  if(J.phase==="main"){const L=J.cur.L;if(L.b>=1){if(!L.done){L.done=time;J.reached.push({t:J.cur,at:time})}if(time-L.done>.45)advance(time)}return}
  if(J.phase==="anchor"){if(time>=J.anchor.t0+J.anchor.dur)advance(time);return}
- if(J.phase==="fade"){const lit=th.filter(x=>x.L);if(time-J.fadeAt>5&&lit.every(x=>x.L.lv<.04)&&nat.every(g=>!g.L)){clearLit();J=null;backB.disabled=true;showPanel()}}
+ if(J.phase==="fade"){const lit=th.filter(x=>x.L);if(time-J.fadeAt>5&&lit.every(x=>x.L.lv<.04)&&nat.every(g=>!g.L)){clearLit();J=null;focusMap(null);backB.disabled=true;showPanel()}}
 }
 let natNext=0;function soloNat(time){if(time>=natNext){note(J.cur,.13);J.cur.pt=time;natNext=time+[.6,1,1.5,2.2][Math.floor(Math.random()*4)]}}
 // ---------- input
@@ -717,7 +747,7 @@ function hit(ev){const r=cv.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.wi
 cv.addEventListener("pointermove",e=>{const h=hit(e);hover=e.pointerType==="mouse"&&h?h.t:null;cv.style.cursor=h||(EMBED&&stepAt(e))?"pointer":"default"});
 cv.addEventListener("pointerleave",()=>hover=null);
 cv.addEventListener("click",e=>{if(EMBED){const n=stepAt(e);if(n){toParent({type:"step-select",n});return}}const h=hit(e);if(h)startJourney(h.t,h.u)});
-function stop(){if(HC.resume){HC.resume=false;if(EMBED)toParent({type:"request-play"});else hPlay()}clearLit();J=null;backB.disabled=true;ensTo(1,.8);showPanel()}
+function stop(){focusMap(null);if(HC.resume){HC.resume=false;if(EMBED)toParent({type:"request-play"});else hPlay()}clearLit();J=null;backB.disabled=true;ensTo(1,.8);showPanel()}
 backB.onclick=stop;
 document.getElementById("rand").onclick=()=>{const pool=th.filter(x=>x.act!==false);if(!pool.length)return;const t=pool[Math.floor(Math.random()*pool.length)];startJourney(t,Math.random()*.9)};
 addEventListener("keydown",e=>{if(e.key==="Escape")stop()});

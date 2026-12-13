@@ -117,6 +117,11 @@ export function installTimeDock(): void {
       const b = Number.isInteger(n) && n >= 1 && n <= 5 ? document.querySelector<HTMLElement>(`#scale-ring .rn[data-i="${n - 1}"]`) : null;
       if (b) b.click();
     }
+    else if (type === 'thread-focus') {
+      const id = (d as { id?: unknown }).id;
+      if (typeof id === 'string' && /^C\d{3}$/.test(id) && window.__focusConnection) window.__focusConnection(id);
+    }
+    else if (type === 'thread-focus-clear') { if (window.__clearConnectionFocus) window.__clearConnectionFocus(); }
     else if (type === 'request-pause') time.hold();
     else if (type === 'request-play') time.release();
   });
