@@ -1,0 +1,135 @@
+{
+  "year": 2025,
+  "rain_mm_station_group_totals": {
+    "Ter": 622.85,
+    "Llobregat": 852.9,
+    "Barcelona": 933.8199999999999
+  },
+  "rain_rhythm_index": 0.41005860970429664,
+  "reservoir_mean_hm3": 406.47598356164383,
+  "reservoir_observed_days": 365,
+  "river_reaches": {
+    "Ter": {
+      "index": 0.20226116973052793,
+      "gauges": [
+        {
+          "name": "Aforament - Sant Joan de les Abadesses",
+          "complete_months": 12,
+          "days": 365,
+          "mean_m3_s": 5.093106849315069,
+          "index": 0.33666756010808224
+        },
+        {
+          "name": "Aforament - Ripoll",
+          "complete_months": 1,
+          "days": 31,
+          "mean_m3_s": 12.058,
+          "index": 0.3164829396325459
+        },
+        {
+          "name": "Aforament - Girona (Ter)",
+          "complete_months": 8,
+          "days": 242,
+          "mean_m3_s": 5.873061983471074,
+          "index": 0.07703588739829316
+        },
+        {
+          "name": "Aforament - la Cellera de Ter (Pasteral I)",
+          "complete_months": 2,
+          "days": 61,
+          "mean_m3_s": 4.33744262295082,
+          "index": 0.07885829178319036
+        }
+      ],
+      "total_gauges": 5
+    },
+    "Riera Major": {
+      "index": 0.05446946780397231,
+      "gauges": [
+        {
+          "name": "Aforament - Vilanova de Sau (riera Major)",
+          "complete_months": 11,
+          "days": 334,
+          "mean_m3_s": 0.7370808383233532,
+          "index": 0.05446946780397231
+        }
+      ],
+      "total_gauges": 1
+    },
+    "Llobregat": {
+      "index": 0.21143817038624285,
+      "gauges": [
+        {
+          "name": "Aforament - Berga",
+          "complete_months": 11,
+          "days": 334,
+          "mean_m3_s": 4.9031167664670665,
+          "index": 0.2334372865390909
+        },
+        {
+          "name": "Aforament - Balsareny",
+          "complete_months": 11,
+          "days": 334,
+          "mean_m3_s": 7.134997005988024,
+          "index": 0.25607425639694303
+        },
+        {
+          "name": "Aforament - Castellbell i el Vilar",
+          "complete_months": 11,
+          "days": 334,
+          "mean_m3_s": 12.793032934131736,
+          "index": 0.28865146512030093
+        },
+        {
+          "name": "Aforament - Sant Joan Desp\u00ed",
+          "complete_months": 8,
+          "days": 242,
+          "mean_m3_s": 15.802636363636363,
+          "index": 0.1593634227532635
+        },
+        {
+          "name": "Aforament - Guardiola de Bergued\u00e0",
+          "complete_months": 2,
+          "days": 61,
+          "mean_m3_s": 1.6283934426229507,
+          "index": 0.11966442112161602
+        }
+      ],
+      "total_gauges": 6
+    },
+    "Cardener": {
+      "index": 0.241662532834757,
+      "gauges": [
+        {
+          "name": "Aforament - S\u00faria",
+          "complete_months": 5,
+          "days": 153,
+          "mean_m3_s": 2.3252091503267973,
+          "index": 0.19641908686659887
+        },
+        {
+          "name": "Aforament - Cardona (t\u00fanel)",
+          "complete_months": 8,
+          "days": 242,
+          "mean_m3_s": 2.864756198347108,
+          "index": 0.28690597880291513
+        }
+      ],
+      "total_gauges": 2
+    },
+    "Bes\u00f2s": {
+      "index": 0.26193211197633903,
+      "gauges": [
+        {
+          "name": "Aforament - Santa Coloma de Gramenet",
+          "complete_months": 9,
+          "days": 273,
+          "mean_m3_s": 5.03407326007326,
+          "index": 0.26193211197633903
+        }
+      ],
+      "total_gauges": 1
+    }
+  },
+  "notes": "Derived from bundled hist_compact.json. River indices average per-gauge day-weighted means over available complete months, normalized by each gauge historical maximum; not annual discharge estimates where coverage incomplete. Rain index uses mean monthly station-group rainfall divided by the existing historical maximum monthly value. Reservoirs are five combined stocks, not flow."
+}

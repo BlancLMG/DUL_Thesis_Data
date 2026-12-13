@@ -1,9 +1,10 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { byId, maybeId, qs } from '../dom.js?v=6b15472958';
+import { byId, maybeId, qs } from '../dom.js?v=27da4e45ff';
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=6b15472958';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=6b15472958';
-import { flowColor } from './flow-color.js?v=6b15472958';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=27da4e45ff';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=27da4e45ff';
+import { flowColor } from './flow-color.js?v=27da4e45ff';
+import { time } from '../time/shared.js?v=27da4e45ff';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES = await fetch(new URL('../data/water_osrm_routes.geojson?v=20261211b', import.meta.url)).then(r => { if (!r.ok)
@@ -142,7 +143,12 @@ export function installWater(map) {
     const NON_RECORD_STAGE = { domestic: 3, loss: 3, leak: 3, wells: 1, temporary: 1, metro: 1, runoff: 1 };
     const ZERO_FLOW_IDS = new Set(["C080", "C083", "C085", "C088", "C089"]);
     const SUPPRESSED_ROUTE_IDS = new Set(["C014", "C015", "C025", "C033", "C059", "C133", "C134", "C135"]);
-    const stageAllows = (r) => r.connectionId ? (!SUPPRESSED_ROUTE_IDS.has(r.connectionId) && !ZERO_FLOW_IDS.has(r.connectionId) && CONNECTION_STAGE[r.connectionId] === waterStage()) : NON_RECORD_STAGE[r.key] === waterStage();
+    const historical = () => time.getState().mode === 'historical';
+    /** Historical months: only connections the master timeline lists, and never those confirmed absent. Routes without a
+        connection record are 2025 context and are not shown. */
+    const histAllows = (r) => { const id = r.connectionId; if (!id || SUPPRESSED_ROUTE_IDS.has(id) || CONNECTION_STAGE[id] !== waterStage())
+        return false; const c = time.connectionClass(id); return c !== null && c !== 'absent'; };
+    const stageAllows = (r) => historical() ? histAllows(r) : r.connectionId ? (!SUPPRESSED_ROUTE_IDS.has(r.connectionId) && !ZERO_FLOW_IDS.has(r.connectionId) && CONNECTION_STAGE[r.connectionId] === waterStage()) : NON_RECORD_STAGE[r.key] === waterStage();
     const routeVisible = (r) => CONNECTION_ROUTES_VISIBLE && stageAllows(r) && active(r.key);
     // Route geometries are retained, but all network-route displays are disabled during connectivity audit.
     const CONNECTION_ROUTES_VISIBLE = true;
@@ -570,6 +576,7 @@ export function installWater(map) {
         const reason = (id && routeReasons[id]) || (id && /^C0(?:6[7-9]|7[0-6])$/.test(id) ? 'Shows a registered wastewater discharge relationship.' : layerWhy[p.key] || 'Represents a selected water-flow layer.');
         return reason + ' Assigned exclusively to this cycle step.';
     }
+    const HIST_NOTE = { on: 'Documented as operating in this month. No flow quantity is shown for past months.', window: 'Within a documented activation window; the exact date is not confirmed.', unknown: 'Historical status unknown; this is not evidence that it was absent.', absent: '' };
     function hideRouteTip() { routeTip.hidden = true; }
     function showRouteTip(e, items) {
         routeTip.replaceChildren();
@@ -582,6 +589,11 @@ export function installWater(map) {
             heading.textContent = rec ? rec.origin + (rec.direction === 'reversible' ? ' ↔ ' : ' → ') + rec.destination : (p.key === 'runoff' ? 'Surface runoff' : (layerWhy[p.key] || p.key).replace(/^Represents /, '').replace(/\.$/, ''));
             why.textContent = routeHoverReason(p, step);
             routeTip.append(heading, why);
+            if (historical() && p.connectionId) {
+                const st = document.createElement('em');
+                st.textContent = HIST_NOTE[time.connectionClass(p.connectionId) ?? 'unknown'];
+                routeTip.append(st);
+            }
         }
         routeTip.hidden = false;
         const x = Math.min(e.clientX + 13, window.innerWidth - routeTip.offsetWidth - 8), y = e.clientY + 15 + routeTip.offsetHeight > window.innerHeight ? e.clientY - routeTip.offsetHeight - 10 : e.clientY + 15;
@@ -1242,7 +1254,7 @@ export function installWater(map) {
         updateAreaLegend([]);
         if (!CONNECTION_ROUTES_VISIBLE)
             return;
-        const keys = [...new Set(routes.filter(routeVisible).map(r => r.key))].sort().join(','), k = keys + '|' + selection + '|' + waterStage();
+        const keys = [...new Set(routes.filter(routeVisible).map(r => r.key))].sort().join(','), k = keys + '|' + selection + '|' + waterStage() + '|' + (historical() ? 'h' : 'c');
         if (k === FV.key)
             return;
         FV.key = k;
@@ -1295,6 +1307,30 @@ export function installWater(map) {
         FV.key = null;
         flowSync();
     };
+    /** The shared clock changed: restyle the lines for past months (unknown colour, no 2025 amounts) and redraw. */
+    let lastMode = '';
+    time.subscribe(() => {
+        const h = historical(), mode = h ? 'h' : 'c', changed = mode !== lastMode;
+        lastMode = mode;
+        for (const l of pipeLines) {
+            if (l.color25 === undefined) {
+                l.color25 = l.color;
+                l.pale25 = l.pale;
+                l.unknown25 = l.unknown;
+            }
+            const c = h && l.connectionId ? time.connectionClass(l.connectionId) : null;
+            l.color = h ? flowColor(null) : l.color25;
+            l.unknown = h ? true : !!l.unknown25;
+            l.pale = h ? c !== 'on' : !!l.pale25;
+        }
+        // a mode change redraws everything; a month change only adds or removes the connections whose state changed
+        if (changed) {
+            PR.done.clear();
+            PR.sig = null;
+            FV.key = null;
+        }
+        flowSync();
+    });
     if (CONNECTION_ROUTES_VISIBLE)
         requestAnimationFrame(fvFrame);
     function updatePipes() { flowSync(); }

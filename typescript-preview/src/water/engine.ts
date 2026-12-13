@@ -6,6 +6,7 @@ const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js';
 import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js';
 import { flowColor } from './flow-color.js';
+import { time } from '../time/shared.js';
 /** A route to draw (one connection, or one of the synthetic city routes). */
 interface Route {
   key: string; coords: LngLat[]; amount: number | null;
@@ -18,6 +19,8 @@ interface PipeLine {
   rid: number; key: string; district: number; coords: LngLat[]; cum: number[]; total: number; color: string;
   pale: boolean; schematic: boolean; roadProxy: boolean; riverProxy?: boolean; breaks?: Set<number>;
   connectionId?: string; unknown: boolean; reversible: boolean; born: number;
+  /** 2025 values kept so the line can return from a historical month. */
+  color25?: string; pale25?: boolean; unknown25?: boolean;
   /** Site keys of the two end facilities, their original endpoints, and cached reveal state. */
   sb?: (string | null)[]; o0?: LngLat; o1?: LngLat;
   /** Projected-pixel cache (valid while `pv` equals the view version). */
@@ -76,7 +79,11 @@ const waterStage=()=>Number(window.__cycleStep??1);
 const NON_RECORD_STAGE: Record<string,number>={domestic:3,loss:3,leak:3,wells:1,temporary:1,metro:1,runoff:1};
 const ZERO_FLOW_IDS=new Set(["C080","C083","C085","C088","C089"]);
 const SUPPRESSED_ROUTE_IDS=new Set(["C014","C015","C025","C033","C059","C133","C134","C135"]);
-const stageAllows=(r: Pick<Route,'key'|'connectionId'>)=>r.connectionId?(!SUPPRESSED_ROUTE_IDS.has(r.connectionId)&&!ZERO_FLOW_IDS.has(r.connectionId)&&CONNECTION_STAGE[r.connectionId]===waterStage()):NON_RECORD_STAGE[r.key]===waterStage();
+const historical=()=>time.getState().mode==='historical';
+/** Historical months: only connections the master timeline lists, and never those confirmed absent. Routes without a
+    connection record are 2025 context and are not shown. */
+const histAllows=(r: Pick<Route,'key'|'connectionId'>)=>{const id=r.connectionId;if(!id||SUPPRESSED_ROUTE_IDS.has(id)||CONNECTION_STAGE[id]!==waterStage())return false;const c=time.connectionClass(id);return c!==null&&c!=='absent'};
+const stageAllows=(r: Pick<Route,'key'|'connectionId'>)=>historical()?histAllows(r):r.connectionId?(!SUPPRESSED_ROUTE_IDS.has(r.connectionId)&&!ZERO_FLOW_IDS.has(r.connectionId)&&CONNECTION_STAGE[r.connectionId]===waterStage()):NON_RECORD_STAGE[r.key]===waterStage();
 const routeVisible=(r: Pick<Route,'key'|'connectionId'>)=>CONNECTION_ROUTES_VISIBLE&&stageAllows(r)&&active(r.key);
 // Route geometries are retained, but all network-route displays are disabled during connectivity audit.
 const CONNECTION_ROUTES_VISIBLE=true;
@@ -336,6 +343,7 @@ function routeHoverReason(p: { connectionId?: string; key: string },_step: numbe
  const reason=(id&&routeReasons[id])||(id&&/^C0(?:6[7-9]|7[0-6])$/.test(id)?'Shows a registered wastewater discharge relationship.':layerWhy[p.key]||'Represents a selected water-flow layer.');
  return reason+' Assigned exclusively to this cycle step.';
 }
+const HIST_NOTE: Record<string,string>={on:'Documented as operating in this month. No flow quantity is shown for past months.',window:'Within a documented activation window; the exact date is not confirmed.',unknown:'Historical status unknown; this is not evidence that it was absent.',absent:''};
 function hideRouteTip(){routeTip.hidden=true}
 function showRouteTip(e: MouseEvent,items: { connectionId?: string; key: string }[]){
  routeTip.replaceChildren();
@@ -345,6 +353,7 @@ function showRouteTip(e: MouseEvent,items: { connectionId?: string; key: string 
   const rec=routeHoverIndex.get(p.connectionId??''),heading=document.createElement('strong'),why=document.createElement('span');
   heading.textContent=rec?rec.origin+(rec.direction==='reversible'?' ↔ ':' → ')+rec.destination:(p.key==='runoff'?'Surface runoff':(layerWhy[p.key]||p.key).replace(/^Represents /,'').replace(/\.$/,''));
   why.textContent=routeHoverReason(p,step);routeTip.append(heading,why);
+  if(historical()&&p.connectionId){const st=document.createElement('em');st.textContent=HIST_NOTE[time.connectionClass(p.connectionId)??'unknown'];routeTip.append(st)}
  }
  routeTip.hidden=false;
  const x=Math.min(e.clientX+13,window.innerWidth-routeTip.offsetWidth-8),y=e.clientY+15+routeTip.offsetHeight>window.innerHeight?e.clientY-routeTip.offsetHeight-10:e.clientY+15;
@@ -575,7 +584,7 @@ async function fvBuild(){
 function flowSync(){
   hideRouteTip();routeHoverPaths.length=0;areaHits=[];areaPulseStarts.clear();updateAreaLegend([]);
   if(!CONNECTION_ROUTES_VISIBLE)return;
-  const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage();if(k===FV.key)return;FV.key=k;
+  const keys=[...new Set(routes.filter(routeVisible).map(r=>r.key))].sort().join(','),k=keys+'|'+selection+'|'+waterStage()+'|'+(historical()?'h':'c');if(k===FV.key)return;FV.key=k;
   FV.A=performance.now();FV.bp=0;FV.order=null;fvSize();lctx.setTransform(1,0,0,1,0,0);lctx.clearRect(0,0,fvLayer.width,fvLayer.height);
   fctx.setTransform(1,0,0,1,0,0);fctx.clearRect(0,0,fvFx.width,fvFx.height);FV.blank=true;
 }
@@ -589,6 +598,19 @@ window.__flowRefit=async()=>{if(!CONNECTION_ROUTES_VISIBLE)return;FV.ver++;FV.W=
       FV.polys=await fvCollect();FV.collZ=map.getZoom();FV.S=null;await fvProject();FV.readyAt=performance.now()}catch(e){console.error(e)}
     FV.building=false}
   else if(FV.polys&&!FV.building){FV.building=true;FV.S=null;try{await fvProject()}catch(e){console.error(e)}FV.building=false}FV.key=null;flowSync()};
+/** The shared clock changed: restyle the lines for past months (unknown colour, no 2025 amounts) and redraw. */
+let lastMode='';
+time.subscribe(()=>{
+  const h=historical(),mode=h?'h':'c',changed=mode!==lastMode;lastMode=mode;
+  for(const l of pipeLines){
+    if(l.color25===undefined){l.color25=l.color;l.pale25=l.pale;l.unknown25=l.unknown}
+    const c=h&&l.connectionId?time.connectionClass(l.connectionId):null;
+    l.color=h?flowColor(null):l.color25;l.unknown=h?true:!!l.unknown25;l.pale=h?c!=='on':!!l.pale25;
+  }
+  // a mode change redraws everything; a month change only adds or removes the connections whose state changed
+  if(changed){PR.done.clear();PR.sig=null;FV.key=null}
+  flowSync();
+});
 if(CONNECTION_ROUTES_VISIBLE)requestAnimationFrame(fvFrame);
 
 function updatePipes(){flowSync()}

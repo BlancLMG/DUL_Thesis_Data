@@ -1,0 +1,110 @@
+// Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
+import { time, loadTimeline, timelineData } from './shared.js?v=27da4e45ff';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=27da4e45ff';
+const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213', import.meta.url);
+function el(tag, props = {}, ...kids) {
+    const e = document.createElement(tag);
+    const { class: cls, ...rest } = props;
+    if (cls)
+        e.className = cls;
+    Object.assign(e, rest);
+    e.append(...kids);
+    return e;
+}
+/** Plain-language description of the month's environmental inputs. Missing values are said to be missing, never shown as zero. */
+function environmentLine(i) {
+    const t = timelineData();
+    if (!t)
+        return '';
+    const m = t.months[i];
+    const rain = m.rain_station_mean_mm;
+    const obs = rain ? Object.values(rain).filter((v) => typeof v === 'number') : [];
+    const rainText = obs.length
+        ? `Rain: observed station mean ${(obs.reduce((a, b) => a + b, 0) / obs.length).toFixed(0)} mm (Meteocat, monthly total)`
+        : `Rain: ERA5-Land modelled ${m.modelled_precipitation_mm.toFixed(0)} mm (not observed, monthly total)`;
+    const res = m.reservoir_mean_hm3;
+    const resText = typeof res === 'number' ? `Reservoirs: ${res.toFixed(0)} hm³ mean` : 'Reservoirs: no data (missing, not empty)';
+    return `${rainText} · ${resText}`;
+}
+function statusLine(s) {
+    if (s.tour === 'intro')
+        return 'Tour: the 2025 reference system, then back to January 2005';
+    if (s.tour === 'outro')
+        return 'Tour: December 2025, returning to the 2025 reference';
+    if (s.mode === 'contemporary' || s.monthIndex === null)
+        return 'Showing the 2025 annual reference system (not December 2025)';
+    const t = timelineData();
+    if (!t)
+        return '';
+    const c = countStates(t.months[s.monthIndex].connection_states);
+    return `${c.on} connections documented · ${c.window} in an activation window · ${c.unknown} unknown · ${c.absent} not yet operating`;
+}
+/** Builds the dock under the map: the shared controls and the embedded organism. Both read the one controller. */
+export function installTimeDock() {
+    const dock = el('section', { id: 'organism-dock' });
+    dock.setAttribute('aria-label', 'Threads that Sing and the historical time controls');
+    const bar = el('div', { id: 'time-bar' });
+    const reference = el('button', { type: 'button', id: 'time-reference', textContent: '2025 reference' });
+    const play = el('button', { type: 'button', id: 'time-play', textContent: 'Play' });
+    const tour = el('button', { type: 'button', id: 'time-tour', textContent: 'Guided tour' });
+    const slider = el('input', { type: 'range', id: 'time-slider', min: '0', max: String(MONTH_COUNT - 1), step: '1', value: '0', disabled: true });
+    slider.setAttribute('aria-label', 'Historical month, January 2005 to December 2025');
+    const label = el('output', { id: 'time-label' });
+    label.setAttribute('role', 'status');
+    const env = el('span', { id: 'time-env' });
+    const info = el('span', { id: 'time-info' });
+    bar.append(reference, play, tour, slider, label, info, env);
+    const frame = el('iframe', { id: 'organism-frame', title: 'Threads that Sing: an interactive musical organism of the water cycle' });
+    frame.setAttribute('allow', 'autoplay');
+    frame.src = ORGANISM_URL.href;
+    dock.append(bar, frame);
+    document.body.append(dock);
+    document.documentElement.classList.add('has-dock');
+    let ready = false;
+    const post = (s) => {
+        if (!ready || !frame.contentWindow)
+            return;
+        frame.contentWindow.postMessage({ type: 'time-state', mode: s.mode, index: s.monthIndex ?? 0, playing: s.playing }, location.origin);
+    };
+    const render = (s) => {
+        const hist = s.mode === 'historical' && s.monthIndex !== null;
+        slider.value = String(s.monthIndex ?? slider.value);
+        label.textContent = hist ? monthLabel(monthName(s.monthIndex)) : '2025 reference';
+        play.textContent = s.playing ? 'Pause' : 'Play';
+        play.setAttribute('aria-pressed', String(s.playing));
+        tour.textContent = s.tour === 'idle' ? 'Guided tour' : 'Stop tour';
+        reference.setAttribute('aria-pressed', String(!hist));
+        info.textContent = statusLine(s);
+        env.textContent = hist ? environmentLine(s.monthIndex) : '';
+        dock.dataset.mode = s.mode;
+        post(s);
+    };
+    slider.addEventListener('input', () => time.selectMonth(Number(slider.value)));
+    reference.addEventListener('click', () => time.setContemporary());
+    play.addEventListener('click', () => (time.getState().playing ? time.pause() : time.play()));
+    tour.addEventListener('click', () => (time.getState().tour === 'idle' ? time.startTour() : time.stopTour()));
+    window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || e.source !== frame.contentWindow)
+            return;
+        const d = e.data;
+        const type = typeof d === 'object' && d !== null ? d.type : null;
+        if (type === 'organism-ready') {
+            ready = true;
+            post(time.getState());
+        }
+        else if (type === 'request-pause')
+            time.hold();
+        else if (type === 'request-play')
+            time.release();
+    });
+    time.subscribe(render);
+    render(time.getState());
+    void loadTimeline().then((ok) => {
+        slider.disabled = !ok;
+        play.disabled = !ok;
+        tour.disabled = !ok;
+        if (!ok)
+            info.textContent = 'Historical data could not be loaded; the 2025 reference is shown.';
+        window.dispatchEvent(new Event('resize'));
+    });
+}

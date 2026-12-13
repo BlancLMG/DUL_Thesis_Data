@@ -1,0 +1,31 @@
+{
+ "organism_threads": 128,
+ "master_connections": 143,
+ "matched": 128,
+ "organism_ids_missing_from_master": [],
+ "master_ids_without_a_thread": [
+  "C033",
+  "C047",
+  "C048",
+  "C049",
+  "C050",
+  "C051",
+  "C052",
+  "C053",
+  "C080",
+  "C083",
+  "C085",
+  "C088",
+  "C089",
+  "C111",
+  "C112"
+ ],
+ "facilities_in_master": 42,
+ "facilities_without_coordinates": [
+  "Gavà-Viladecans",
+  "Begues",
+  "Trinitat Cota 130 (provisional tier)",
+  "Trinitat lower chambers (unspecified)"
+ ],
+ "months": 252
+}
