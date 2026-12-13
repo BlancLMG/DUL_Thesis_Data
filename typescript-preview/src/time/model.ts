@@ -47,11 +47,10 @@ export const LAST_MONTH = '2025-12';
 export const MONTH_COUNT = 252;
 
 export type TimeMode = 'contemporary' | 'historical';
-/** Guided tour stage: idle, holding the contemporary state, running through the months, or holding the last month. */
-export type TourStage = 'idle' | 'intro' | 'running' | 'principle' | 'outro';
-/** The tour holds here (January 2025, after the second drought) to state the methodological principle on ecological observation. */
-export const PRINCIPLE_MONTH_INDEX = 240;
-export const TOUR_PRINCIPLE_MS = 22000;
+/** Film (guided tour) stage: idle, holding the contemporary state, running through the months, or holding the last month. */
+export type TourStage = 'idle' | 'intro' | 'running' | 'outro';
+/** A pause in the film: the clock holds at month `at` for `ms` while a narration card is read. */
+export interface TourBeat { at: number; ms: number }
 
 export interface TimeState {
   mode: TimeMode;
@@ -60,9 +59,11 @@ export interface TimeState {
   month: string | null;
   playing: boolean;
   tour: TourStage;
+  /** Index of the film beat being narrated while the clock holds, else null. */
+  beat: number | null;
 }
 
-export const CONTEMPORARY: TimeState = { mode: 'contemporary', monthIndex: null, month: null, playing: false, tour: 'idle' };
+export const CONTEMPORARY: TimeState = { mode: 'contemporary', monthIndex: null, month: null, playing: false, tour: 'idle', beat: null };
 
 const NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function monthLabel(month: string): string {

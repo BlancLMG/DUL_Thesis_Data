@@ -1,10 +1,10 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { browserScheduler, createController } from './controller.js?v=cc9b1b3b8f';
+import { browserScheduler, createController } from './controller.js?v=8000158161';
 let loaded = null;
 const made = createController(browserScheduler);
 /** The one temporal state of the page. The map, the organism and the controls all read and drive this object. */
 export const time = made.controller;
-const TIMELINE_URL = new URL('../../data/drought-master-timeline.json?v=20261213c', import.meta.url);
+const TIMELINE_URL = new URL('../../data/drought-master-timeline.json?v=20261213f', import.meta.url);
 /** Loads the authoritative 252-month master timeline once. Resolves to false if it cannot be loaded. */
 export async function loadTimeline() {
     try {
@@ -21,7 +21,7 @@ export async function loadTimeline() {
     }
 }
 export function timelineData() { return loaded; }
-const HISTORY_URL = new URL('../../data/drought-history.json?v=20261213c', import.meta.url);
+const HISTORY_URL = new URL('../../data/drought-history.json?v=20261213f', import.meta.url);
 let history = new Map();
 /** Loads the facility evidence file (construction, commissioning, upgrades, operating periods, sources). The panels fall back to the facility inventory if it is unavailable. */
 export async function loadHistory() {

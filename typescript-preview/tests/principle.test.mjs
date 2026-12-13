@@ -14,3 +14,9 @@ test('the principle wording matches the permanent reference exactly (website tou
 test('the organism carries the same wording in its biodiversity panel (template and generated file)', () => {
   for (const p of [...PRINCIPLE, PRINCIPLE_NOTE]) { assert.ok(template.includes(p)); assert.ok(generated.includes(p)); }
 });
+
+test('the film script carries the principle card at January 2025', async () => {
+  const film = readFileSync(new URL('../src/time/film.ts', import.meta.url), 'utf8');
+  assert.match(film, /at: idx\('2025-01'\)[^\n]*kind: 'principle'/);
+  assert.match(film, /\.\.\.PRINCIPLE, PRINCIPLE_NOTE/);
+});

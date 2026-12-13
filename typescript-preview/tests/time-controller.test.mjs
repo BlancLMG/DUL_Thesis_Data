@@ -81,7 +81,7 @@ test('tour: contemporary, 2005-01, through 2025-12, back to contemporary', () =>
   const seen = new Set(); let months = 0, last = -1;
   c.subscribe((st) => { seen.add(st.tour); if (st.monthIndex !== null && st.monthIndex !== last) { months++; last = st.monthIndex; } });
   c.startTour(); assert.equal(c.getState().tour, 'intro'); assert.equal(c.getState().mode, 'contemporary');
-  s.advance(1600); assert.equal(c.getState().monthIndex, 0);
+  s.advance(6100); assert.equal(c.getState().monthIndex, 0);
   s.advance(10 * 60 * 1000);
   assert.equal(c.getState().mode, 'contemporary'); assert.equal(c.getState().tour, 'idle');
   assert.ok(months >= MONTH_COUNT); assert.ok(seen.has('running') && seen.has('outro'));
@@ -92,25 +92,25 @@ test('stopping the tour restores contemporary and clears timers', () => {
   c.startTour(); s.advance(5000); c.stopTour();
   assert.equal(c.getState().mode, 'contemporary'); assert.equal(s.pending(), 0);
 });
-test('tour pauses on the observation principle at January 2025, then resumes; Continue and the timeout both work', () => {
-  for (const skip of [false, true]) {
+test('film beats hold the clock at their month, resume after their time or on Continue, and the tour still ends contemporary', () => {
+  for (const early of [false, true]) {
     const { c, s } = make();
-    c.startTour(); s.advance(1600);
-    const stages = [];
-    c.subscribe((st) => stages.push(st.tour));
-    for (let k = 0; k < 600 && c.getState().tour !== 'principle'; k++) s.advance(500);
-    if (c.getState().tour !== 'principle') assert.fail('tour never paused on the principle');
-    assert.equal(c.getState().monthIndex, 240); assert.equal(c.getState().playing, false);
-    if (skip) c.continueTour(); else s.advance(23000);
-    assert.equal(c.getState().tour, 'running'); assert.equal(c.getState().playing, true);
+    c.setBeats([{ at: 0, ms: 5000 }, { at: 240, ms: 9000 }]);
+    c.startTour(); s.advance(6100);
+    assert.equal(c.getState().beat, 0); assert.equal(c.getState().monthIndex, 0); assert.equal(c.getState().playing, false);
+    s.advance(5100); assert.equal(c.getState().beat, null); assert.equal(c.getState().playing, true);
+    for (let k = 0; k < 900 && c.getState().beat !== 1; k++) s.advance(500);
+    assert.equal(c.getState().beat, 1); assert.equal(c.getState().monthIndex, 240);
+    if (early) c.continueTour(); else s.advance(9100);
+    assert.equal(c.getState().beat, null); assert.equal(c.getState().playing, true);
     s.advance(10 * 60 * 1000);
-    assert.equal(c.getState().tour, 'idle'); assert.equal(c.getState().mode, 'contemporary');
+    assert.equal(c.getState().tour, 'idle'); assert.equal(c.getState().mode, 'contemporary'); assert.equal(s.pending(), 0);
   }
 });
-test('selecting a month during the principle pause ends the tour', () => {
+test('selecting a month during a film beat ends the film', () => {
   const { c, s } = make();
-  c.startTour(); s.advance(1600);
-  for (let k = 0; k < 600 && c.getState().tour !== 'principle'; k++) s.advance(500);
-  assert.equal(c.getState().tour, 'principle'); c.selectMonth(10);
-  assert.equal(c.getState().tour, 'idle'); assert.equal(s.pending(), 0);
+  c.setBeats([{ at: 0, ms: 5000 }]);
+  c.startTour(); s.advance(6100);
+  assert.equal(c.getState().beat, 0); c.selectMonth(10);
+  assert.equal(c.getState().tour, 'idle'); assert.equal(c.getState().beat, null); assert.equal(s.pending(), 0);
 });

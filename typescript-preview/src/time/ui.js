@@ -1,9 +1,9 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { waterConnectionData } from '../data/loader.js?v=cc9b1b3b8f';
-import { time, loadTimeline, loadHistory, timelineData } from './shared.js?v=cc9b1b3b8f';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=cc9b1b3b8f';
-import { PRINCIPLE, PRINCIPLE_NOTE } from './principle.js?v=cc9b1b3b8f';
-const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213c', import.meta.url);
+import { waterConnectionData } from '../data/loader.js?v=8000158161';
+import { time, loadTimeline, loadHistory, timelineData } from './shared.js?v=8000158161';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=8000158161';
+import { installFilm } from './film.js?v=8000158161';
+const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213f', import.meta.url);
 function el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
     const { class: cls, ...rest } = props;
@@ -45,8 +45,6 @@ function environmentLine(i) {
 function statusLine(s) {
     if (s.tour === 'intro')
         return 'Tour: the 2025 reference system, then back to January 2005';
-    if (s.tour === 'principle')
-        return 'Tour: a pause on what observation can and cannot tell us';
     if (s.tour === 'outro')
         return 'Tour: December 2025, returning to the 2025 reference';
     if (s.mode === 'contemporary' || s.monthIndex === null)
@@ -66,7 +64,6 @@ export function installTimeDock() {
     const bar = el('div', { id: 'time-bar' });
     const reference = el('button', { type: 'button', id: 'time-reference', textContent: '2025 reference' });
     const play = el('button', { type: 'button', id: 'time-play', textContent: 'Play' });
-    const tour = el('button', { type: 'button', id: 'time-tour', textContent: 'Guided tour' });
     const slider = el('input', { type: 'range', id: 'time-slider', min: '0', max: String(MONTH_COUNT - 1), step: '1', value: '0', disabled: true });
     slider.setAttribute('aria-label', 'Historical month, January 2005 to December 2025');
     const label = el('output', { id: 'time-label' });
@@ -75,18 +72,11 @@ export function installTimeDock() {
     const info = el('span', { id: 'time-info' });
     const fold = el('button', { type: 'button', id: 'dock-toggle', textContent: 'Hide organism' });
     fold.setAttribute('aria-expanded', 'true');
-    bar.append(reference, play, tour, fold, slider, label, info, env);
+    bar.append(reference, play, fold, slider, label, info, env);
     const frame = el('iframe', { id: 'organism-frame', title: 'Threads that Sing: an interactive musical organism of the water cycle' });
     frame.setAttribute('allow', 'autoplay');
     frame.src = ORGANISM_URL.href;
-    const card = el('div', { id: 'principle-card' });
-    card.hidden = true;
-    card.setAttribute('role', 'note');
-    card.append(el('h3', { textContent: 'The limits of observation' }), ...PRINCIPLE.map((t) => el('p', { textContent: t })), el('p', { class: 'note', textContent: PRINCIPLE_NOTE }));
-    const cont = el('button', { type: 'button', id: 'principle-continue', textContent: 'Continue the tour' });
-    cont.addEventListener('click', () => time.continueTour());
-    card.append(cont);
-    dock.append(bar, frame, card);
+    dock.append(bar, frame);
     document.body.append(dock);
     document.documentElement.classList.add('has-dock');
     // Wide screens: a card at the right. Narrow screens: a sheet at the bottom. The map is always fitted to what is left.
@@ -104,13 +94,16 @@ export function installTimeDock() {
         syncVars();
         window.dispatchEvent(new Event('resize'));
     });
-    installChrome();
+    let film = null;
+    installChrome(() => film?.start());
     let ready = false;
     const post = (s) => {
         if (!ready || !frame.contentWindow)
             return;
         frame.contentWindow.postMessage({ type: 'time-state', mode: s.mode, index: s.monthIndex ?? 0, playing: s.playing }, location.origin);
     };
+    film = installFilm(() => { if (ready && frame.contentWindow)
+        frame.contentWindow.postMessage({ type: 'listen' }, location.origin); });
     /** The website's selected water step (0 = none) is mirrored in the organism, which only highlights that group's label. */
     const postStep = () => { if (ready && frame.contentWindow)
         frame.contentWindow.postMessage({ type: 'step', n: Number(window.__cycleStep ?? 0) }, location.origin); };
@@ -121,18 +114,15 @@ export function installTimeDock() {
         label.textContent = hist ? monthLabel(monthName(s.monthIndex)) : '2025 reference';
         play.textContent = s.playing ? 'Pause' : 'Play';
         play.setAttribute('aria-pressed', String(s.playing));
-        tour.textContent = s.tour === 'idle' ? 'Guided tour' : 'Stop tour';
         reference.setAttribute('aria-pressed', String(!hist));
         info.textContent = statusLine(s);
         env.textContent = hist ? environmentLine(s.monthIndex) + ' · ' + biologyLine(2005 + Math.floor(s.monthIndex / 12)) : '';
-        card.hidden = s.tour !== 'principle';
         dock.dataset.mode = s.mode;
         post(s);
     };
     slider.addEventListener('input', () => time.selectMonth(Number(slider.value)));
     reference.addEventListener('click', () => time.setContemporary());
     play.addEventListener('click', () => (time.getState().playing ? time.pause() : time.play()));
-    tour.addEventListener('click', () => (time.getState().tour === 'idle' ? time.startTour() : time.stopTour()));
     window.addEventListener('message', (e) => {
         if (e.origin !== location.origin || e.source !== frame.contentWindow)
             return;
@@ -184,7 +174,6 @@ export function installTimeDock() {
     void loadTimeline().then((ok) => {
         slider.disabled = !ok;
         play.disabled = !ok;
-        tour.disabled = !ok;
         if (!ok)
             info.textContent = 'Historical data could not be loaded; the 2025 reference is shown.';
         window.dispatchEvent(new Event('resize'));
@@ -194,16 +183,23 @@ export function installTimeDock() {
  * Top-left row (Information, Full territory, connections, Anatomy of a Drought) and a bottom-left legend dock.
  * The existing elements are moved, not recreated, so their handlers keep working.
  */
-function installChrome() {
+function installChrome(startFilm) {
     const row = el('div', { id: 'toprow' });
     const info = el('button', { type: 'button', id: 'info-open', textContent: 'Information' });
     info.setAttribute('aria-expanded', 'false');
     row.append(info);
-    for (const sel of ['#territory-home', '#connections-toggle', 'a[href="./drought-history.html"]']) {
+    for (const sel of ['#territory-home', '#connections-toggle']) {
         const e = document.querySelector(sel);
         if (e)
             row.append(e);
     }
+    // Anatomy of a Drought is a locked-screen film on this page (the old separate preview page is no longer linked)
+    const old = document.querySelector('a[href="./drought-history.html"]');
+    if (old)
+        old.hidden = true;
+    const anatomy = el('button', { type: 'button', id: 'anatomy-open', textContent: 'Anatomy of a Drought' });
+    anatomy.addEventListener('click', startFilm);
+    row.append(anatomy);
     document.body.append(row);
     const board = document.getElementById('waterboard');
     const open = document.getElementById('wateropen');

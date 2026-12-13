@@ -1,5 +1,5 @@
-import { CONTEMPORARY, MONTH_COUNT, PRINCIPLE_MONTH_INDEX, TOUR_PRINCIPLE_MS, classifyState, monthDurationMs, monthName } from './model.js';
-import type { MasterTimeline, StateClass, TimeState, TourStage } from './model.js';
+import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js';
+import type { MasterTimeline, StateClass, TimeState, TourBeat } from './model.js';
 
 /** Timer functions are injected so the clock can be tested without real time. */
 export interface Scheduler {
@@ -13,8 +13,8 @@ export const browserScheduler: Scheduler = {
 };
 
 /** Hold time on the contemporary state before the tour moves to January 2005, and on December 2025 before returning. */
-export const TOUR_INTRO_MS = 1500;
-export const TOUR_OUTRO_MS = 2000;
+export const TOUR_INTRO_MS = 6000;
+export const TOUR_OUTRO_MS = 6000;
 
 export interface TimeController {
   getState(): TimeState;
@@ -26,7 +26,9 @@ export interface TimeController {
   play(): void;
   pause(): void;
   startTour(): void;
-  /** Ends the pause on the observation principle and resumes the tour. */
+  /** Declares the narration beats of the film; the clock holds at each one while the tour runs. */
+  setBeats(beats: readonly TourBeat[]): void;
+  /** Ends the current film beat early and resumes. */
   continueTour(): void;
   stopTour(): void;
   /** A visitor action (an interactive journey) holds the clock, then gives it back. */
@@ -45,6 +47,8 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
   let state: TimeState = CONTEMPORARY;
   let timer: number | null = null;
   let held = false;
+  let beats: readonly TourBeat[] = [];
+  const shown = new Set<number>();
   let connIndex = new Map<string, number>();
   let facIndex = new Map<string, number>();
   const listeners = new Set<(s: TimeState) => void>();
@@ -63,15 +67,20 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
       if (!state.playing || state.monthIndex !== i) return;
       if (i >= MONTH_COUNT - 1) { finish(); return; }
       set(at(i + 1));
-      if (state.tour === 'running' && i + 1 === PRINCIPLE_MONTH_INDEX) { holdPrinciple(); return; }
+      if (state.tour === 'running' && beginBeat(i + 1)) return;
       schedule();
     });
   }
 
-  function holdPrinciple(): void {
+  /** Holds the clock if a film beat starts at this month. Returns true when it did. */
+  function beginBeat(index: number): boolean {
+    const k = beats.findIndex((b, n) => b.at === index && !shown.has(n));
+    if (k < 0) return false;
+    shown.add(k);
     clearTimer();
-    set({ playing: false, tour: 'principle' });
-    timer = scheduler.after(TOUR_PRINCIPLE_MS, () => { timer = null; controller.continueTour(); });
+    set({ playing: false, beat: k });
+    timer = scheduler.after(beats[k].ms, () => { timer = null; controller.continueTour(); });
+    return true;
   }
 
   function finish(): void {
@@ -88,8 +97,7 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
     selectMonth(index) {
       if (!timeline || !Number.isInteger(index) || index < 0 || index >= MONTH_COUNT) return;
       clearTimer();
-      const tour: TourStage = state.tour === 'running' ? 'running' : 'idle';
-      set({ ...at(index), playing: false, tour });
+      set({ ...at(index), playing: false, tour: 'idle', beat: null });
     },
     play() {
       if (!timeline) return;
@@ -103,12 +111,13 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
       if (!timeline) return;
       clearTimer();
       state = { ...CONTEMPORARY, tour: 'intro' }; emit();
-      timer = scheduler.after(TOUR_INTRO_MS, () => { timer = null; set({ ...at(0), playing: true, tour: 'running' }); schedule(); });
+      timer = scheduler.after(TOUR_INTRO_MS, () => { timer = null; shown.clear(); set({ ...at(0), playing: true, tour: 'running', beat: null }); if (!beginBeat(0)) schedule(); });
     },
+    setBeats(b) { beats = b; },
     continueTour() {
-      if (state.tour !== 'principle') return;
+      if (state.tour !== 'running' || state.beat === null) return;
       clearTimer();
-      set({ playing: true, tour: 'running' });
+      set({ playing: true, beat: null });
       schedule();
     },
     stopTour() { controller.setContemporary(); },

@@ -22,10 +22,7 @@ export function classifyState(state) {
 export const FIRST_MONTH = '2005-01';
 export const LAST_MONTH = '2025-12';
 export const MONTH_COUNT = 252;
-/** The tour holds here (January 2025, after the second drought) to state the methodological principle on ecological observation. */
-export const PRINCIPLE_MONTH_INDEX = 240;
-export const TOUR_PRINCIPLE_MS = 22000;
-export const CONTEMPORARY = { mode: 'contemporary', monthIndex: null, month: null, playing: false, tour: 'idle' };
+export const CONTEMPORARY = { mode: 'contemporary', monthIndex: null, month: null, playing: false, tour: 'idle', beat: null };
 const NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function monthLabel(month) {
     const m = Number(month.slice(5, 7));
