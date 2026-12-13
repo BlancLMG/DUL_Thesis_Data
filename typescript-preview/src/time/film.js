@@ -1,7 +1,7 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time, timelineData } from './shared.js?v=e8262bff70';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=e8262bff70';
-import { PRINCIPLE, PRINCIPLE_NOTE } from './principle.js?v=e8262bff70';
+import { time, timelineData } from './shared.js?v=3b9490765f';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=3b9490765f';
+import { PRINCIPLE, PRINCIPLE_NOTE } from './principle.js?v=3b9490765f';
 const idx = (ym) => (Number(ym.slice(0, 4)) - 2005) * 12 + Number(ym.slice(5, 7)) - 1;
 export const FILM = [
     { at: idx('2005-01'), ms: 8000, title: 'Where the records begin', body: [
@@ -59,7 +59,7 @@ function el(tag, props = {}, ...kids) {
     e.append(...kids);
     return e;
 }
-const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261213g', import.meta.url);
+const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261213h', import.meta.url);
 const PHOTO_BASE = new URL('../../', import.meta.url);
 const PHOTO_MS = 5500;
 async function loadPhotos() {

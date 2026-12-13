@@ -96,6 +96,10 @@ Gotchas learned the hard way:
 * OSM tiles and routing services are unreachable from some sandboxes; road routing cannot be verified there.
 * There is a known harmless console warning from `natureUpdate` ("Cannot access 'NV' before initialization") on first load.
 
+### Sound design (organism audio)
+
+Each infrastructure group has its own instrument and stereo zone (`GINST`, `GPAN` in `organism/template.html`: cello, flute, marimba, reed, bell). A new thread plays a two-note arrival signature (`arrive`, interval per group in `ARR`) only when a month is reached by playback. Rain is a dedicated drop voice whose rate follows the rain index (`rainSchedule`). The reservoir is a five-note chord that loses notes from the top as storage falls (`HG.ch`, driven by `stoC` in `histAudio`); an unobserved month holds a neutral half-full chord. Keep layers in separate registers and timbres so each stays identifiable, and never invent data for the sound.
+
 ## 5. Data and science: do not change unless explicitly asked
 
 Facility, layer, route and connection data, units (hm³ per year unless stated), study year (2025) and the meaning of `null`/empty (**unknown, not zero**) are authoritative. Do not alter quantities, colours' meaning, display policy, labels of evidence status, or the visual behaviour and animations as a side effect of refactoring. Facility figures are full service-area figures, not allocations to Barcelona. Do not invent connections; unmapped ones are listed, not drawn (a straight line is used only when both endpoints are located facilities).

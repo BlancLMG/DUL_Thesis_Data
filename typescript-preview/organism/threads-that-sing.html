@@ -129,7 +129,7 @@ const REG=[{b:0,sp:7},{b:1,sp:7},{b:2,sp:8},{b:0,sp:5},{b:3,sp:10}];
 const GAP=24*Math.PI/180,SPAN=(2*Math.PI-GAP)/5,TH0=-Math.PI/2+GAP/2;
 const AMP=[46,68,92,30,118];
 const th=DATA.map(d=>({s:d.s-1,d,ph:rnd()*6.28,ph2:rnd()*6.28,sp:.18+rnd()*.28,sp2:.1+rnd()*.22,k:1.2+rnd()*1.6,k2:2.4+rnd()*2.2,amp:.5+rnd()*.5,off:(rnd()-.5)*.5,pt:-99,vis:-99,next:0,per:0,oct:0,deg:0,pts:[],xS:1,xT:1,pa1:0,pa2:0}));
-for(let s=0;s<5;s++){th.filter(t=>t.s===s).forEach(t=>{t.n=CNT[s];t.deg=Math.floor(rnd()*(REG[s].sp+1));t.per=(s===3?9:s===4?6:s===0?10:7)+rnd()*7;t.next=rnd()*t.per;t.oct=REG[s].b})}
+for(let s=0;s<5;s++){th.filter(t=>t.s===s).forEach(t=>{t.n=CNT[s];t.deg=Math.floor(rnd()*(REG[s].sp+1));t.per=1.7*((s===3?9:s===4?6:s===0?10:7)+rnd()*7);t.next=rnd()*t.per;t.oct=REG[s].b})}
 // nine natural threads: closed loops through every stage
 const nat=[];for(let i=0;i<4;i++)nat.push({nat:true,s:5,i,m:2+(i%3),ph:rnd()*6.28,ph2:rnd()*6.28,sp:.12+rnd()*.2,sp2:.08+rnd()*.15,A:150+rnd()*40,off:0,pt:-99,vis:-99,next:rnd()*10,per:9+rnd()*8,oct:1,deg:Math.floor(rnd()*8),pts:[],bead:[rnd(),rnd(),rnd(),rnd(),rnd(),rnd()],dir:[rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1],flip:[rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8],rq:.4,rqS:.4,ex:1,br:1,bph:0,qd:3,qv:1});
 // Each thread has its own voice, built to be told apart by ear: (1) a home pitch spread across its group's range, so no two threads of a group sit on the same notes;
@@ -139,6 +139,9 @@ const phraseDist=(a,b)=>{let d=Math.abs(a.length-b.length)*1.5;const n=Math.min(
 const TIMB=[ // w: oscillator, r: overtone ratio, lp: low-pass (Hz, 0 = none), at: attack s, dc: decay s, vb: vibrato depth (cents), g: loudness trim
  {w:"sine",r:2,lp:0,at:.10,dc:4.2,vb:0,g:1},{w:"triangle",r:3,lp:0,at:.06,dc:3.2,vb:0,g:1},{w:"sawtooth",r:2,lp:1500,at:.03,dc:2.4,vb:0,g:.55},{w:"square",r:1.5,lp:900,at:.04,dc:2.0,vb:0,g:.5},
  {w:"sine",r:4,lp:0,at:.18,dc:5.0,vb:14,g:1},{w:"triangle",r:5,lp:0,at:.01,dc:1.5,vb:0,g:.9},{w:"sawtooth",r:3,lp:700,at:.12,dc:4.0,vb:8,g:.55},{w:"sine",r:2.5,lp:0,at:.005,dc:.9,vb:0,g:1.1}];
+// One instrument and one place in the stereo field per group, so the ear can tell the groups apart.
+const GINST=[{w:"sawtooth",r:2,lp:650,at:.2,dc:4.6,vb:6,g:.62},{w:"sine",r:3,lp:0,at:.09,dc:2.4,vb:14,g:1.15},{w:"triangle",r:4,lp:0,at:.004,dc:.9,vb:0,g:1.3},{w:"square",r:1.5,lp:800,at:.05,dc:2.2,vb:5,g:.5},{w:"sine",r:2.76,lp:0,at:.003,dc:5.2,vb:0,g:1.05}]; // cello, flute, marimba, reed, bell
+const GPAN=[-.75,-.38,0,.38,.75];
 const SIG={};
 for(let s=0;s<5;s++){const given=[],G=th.filter(t=>t.s===s),n=G.length,sp=REG[s].sp;
  // a seeded shuffle gives every thread its own slot along the group's pitch range
@@ -147,7 +150,7 @@ for(let s=0;s<5;s++){const given=[],G=th.filter(t=>t.s===s),n=G.length,sp=REG[s]
   for(let q=0;q<80;q++){let sd=(k*7919+s*104729+q*15485863+13)%2147483647||13;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
    let d=Math.max(0,Math.min(sp,Math.round(c+(r()-.5)*2)));const len=4+Math.floor(r()*3),ph=[];for(let z=0;z<len;z++){d=Math.max(0,Math.min(sp,d+[-2,-1,-1,1,1,2][Math.floor(r()*6)]));ph.push([d,[1,1,2,2,3][Math.floor(r()*5)]])}
    const m=given.length?Math.min(...given.map(g=>phraseDist(ph,g))):99;if(m>bs){bs=m;best=ph}}
-  t.phrase=best;given.push(best);t.bs=.8+(slot[(k+3)%n]/Math.max(1,n-1))*.7;t.pan=n>1?-.85+1.7*slot[(k+7)%n]/(n-1):0;t.timb=TIMB[(k*3+s)%TIMB.length];SIG[t.d.id]=bs;t.tim=t.timb.r;t.wave=t.timb.w})}
+  t.phrase=best;given.push(best);t.bs=.8+(slot[(k+3)%n]/Math.max(1,n-1))*.7;t.pan=GPAN[s]+(n>1?(slot[(k+7)%n]/(n-1)-.5)*.2:0);t.timb=GINST[s];SIG[t.d.id]=bs;t.tim=t.timb.r;t.wave=t.timb.w})}
 th.forEach(t=>{t.pi=0})
 const ALL=[...th,...nat];
 function partDeg(t){const p=t.phrase;return p[t.pi%p.length][0]}
@@ -624,9 +627,11 @@ const EVS={};HD.ev.forEach(e=>EVS[e.id]=e);
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const mlabel=m=>MON[+m.slice(5)-1]+" "+m.slice(0,4);
 // ---- thread states from the master controller ----
+const ARR=[3,2,1,4,5]; // scale steps up from the thread\'s own note: a fifth, a fourth, a third, a seventh, an octave
+function arrive(t){const T=ac.currentTime+.05,d=t.deg;pluck(t,T,{solo:true,deg:d,v:.34,dec:5});pluck(t,T+.22,{solo:true,deg:d+ARR[t.s],v:.34,dec:5.5})}
 function setThreadStates(str,time,grow,stagger){
  th.forEach((t,k)=>{const ch=str[k],was=t.act!==false;stateTo(t,ch);const on=t.act;
-  if(on&&!was&&grow){t.born=time+(stagger?Math.random()*stagger:0);t.pt=t.born;if(ac&&on&&!stagger&&LV.infra[1])pluck(t,ac.currentTime+.05,{solo:true,v:.17,dec:4.2})}
+  if(on&&!was&&grow){t.born=time+(stagger?Math.random()*stagger:0);t.pt=t.born;if(ac&&on&&!stagger&&LV.infra[1])arrive(t)}
   if(!on)t.born=undefined});}
 const FLOWON=()=>YEAR>=2025&&(MODE==="contemporary"||HC.ph==="c");
 const DAYM=new Set(HD.ev.filter(e=>e.precision==="day"&&e.type==="facility_service").map(e=>e.date.slice(0,7)));
@@ -705,11 +710,14 @@ function hPause(){HC.playing=false;hplay.textContent="Play"}
 let HG={};
 function setupHist(){if(!NOISE){setTimeout(setupHist,60);return}const g=ac.createGain();g.gain.value=1;g.connect(master);HG.g=g;
  const d=ac.createGain();d.gain.value=0;const a=ac.createOscillator(),b=ac.createOscillator();a.type="sine";b.type="sine";a.frequency.value=hz(0,0);b.frequency.value=hz(0,3)*1.002;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500;a.connect(lp);b.connect(lp);lp.connect(d);d.connect(g);a.start();b.start();
- const n=ac.createBufferSource();n.buffer=NOISE;n.loop=true;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.frequency.value=900;bp.Q.value=.7;const ng=ac.createGain();ng.gain.value=0;n.connect(bp);bp.connect(ng);ng.connect(g);n.start();HG.d=d;HG.n=ng;HG.bp=bp}
+ const n=ac.createBufferSource();n.buffer=NOISE;n.loop=true;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.frequency.value=900;bp.Q.value=.7;const ng=ac.createGain();ng.gain.value=0;n.connect(bp);bp.connect(ng);ng.connect(g);n.start();HG.d=d;HG.n=ng;HG.bp=bp;
+ // reservoir chord: five notes stacked from the bottom. A full reservoir sounds all five, an emptying one loses them from the top.
+ HG.ch=[hz(0,0),hz(0,3),hz(1,0),hz(1,1),hz(1,3)].map(f=>{const og=ac.createGain();og.gain.value=0;const a=ac.createOscillator(),b=ac.createOscillator(),bg=ac.createGain();a.type="sine";b.type="triangle";a.frequency.value=f;b.frequency.value=f*1.003;bg.gain.value=.3;b.connect(bg);const l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=1100;a.connect(l);bg.connect(l);l.connect(og);og.connect(g);a.start();b.start();return og})}
 function histAudio(){if(!ac||!on||!HG.g)return;const T=ac.currentTime;HG.g.gain.setTargetAtTime(LV.hydro[1]?1:0,T,.15);
- let sto=0,riv=0;if(MODE==="historical"&&HC.cur>=0){const m=HD.months[HC.cur];sto=m.res==null?.35:Math.pow(Math.min(1,m.res/HD.resCap),.7); /* no observation: a neutral level, never an empty reservoir */const vs=Object.values(RIV).filter(v=>v.i!=null).map(v=>v.i);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
- if(reference25()){sto=Math.pow(Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap),.7);const vs=Object.values(BASE25.river_reaches).filter(v=>v.index!=null).map(v=>v.index);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
- HG.d.gain.setTargetAtTime(.02*sto,T,1);HG.n.gain.setTargetAtTime(.012*riv,T,1);HG.bp.frequency.setTargetAtTime(500+900*riv,T,1)}
+ let sto=0,riv=0,stoC=0;if(MODE==="historical"&&HC.cur>=0){const m=HD.months[HC.cur];stoC=m.res==null?.5:Math.min(1,m.res/HD.resCap); /* unknown: a neutral half-full chord, never silence */sto=m.res==null?.35:Math.pow(Math.min(1,m.res/HD.resCap),.7); /* no observation: a neutral level, never an empty reservoir */const vs=Object.values(RIV).filter(v=>v.i!=null).map(v=>v.i);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
+ if(reference25()){stoC=Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap);sto=Math.pow(Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap),.7);const vs=Object.values(BASE25.river_reaches).filter(v=>v.index!=null).map(v=>v.index);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
+ HG.d.gain.setTargetAtTime(.01*sto,T,1);HG.n.gain.setTargetAtTime(.03*riv,T,1);
+ if(HG.ch)HG.ch.forEach((og,k)=>og.gain.setTargetAtTime(.05*Math.max(0,Math.min(1,(stoC-k*.18)/.12)),T,1.2));HG.bp.frequency.setTargetAtTime(500+900*riv,T,1)}
 setInterval(histAudio,300);
 // ---- mode, controls, journeys ----
 function setMode(m){const time=now();
@@ -752,7 +760,13 @@ function evapEvent(when,v,dest){const o1=ac.createOscillator(),o2=ac.createOscil
  lp.type="lowpass";lp.frequency.setValueAtTime(2800,when);lp.frequency.exponentialRampToValueAtTime(380,when+5);g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(v,when+.7);g.gain.exponentialRampToValueAtTime(.0004,when+6);
  const bg=ac.createGain();bg.gain.value=.3;o2.connect(bg);bg.connect(lp);o1.connect(lp);lp.connect(g);g.connect(dest||GA.bus);o1.start(when);o2.start(when);o1.stop(when+6.5);o2.stop(when+6.5)}
 const GS={pn:0,en:2};
-function goldSchedule(time){const P=nat[0],E=nat[1];
+const RN={t:0,d:9};
+function rainDrop(when,v){const deg=RN.d=Math.max(7,Math.min(13,RN.d+[-2,-1,0,1,2][Math.floor(Math.random()*5)])),f=hz(2,deg),o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),b=ac.createGain(),pn=ac.createStereoPanner?ac.createStereoPanner():null;o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*3.01;b.gain.value=.18;o2.connect(b);b.connect(g);o.connect(g);g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(v,when+.004);g.gain.exponentialRampToValueAtTime(.0005,when+.42);if(pn){pn.pan.value=(Math.random()-.5)*1.4;g.connect(pn);pn.connect(GA.bus)}else g.connect(GA.bus);o.start(when);o2.start(when);o.stop(when+.5);o2.stop(when+.5)}
+function rainSchedule(time){const P=nat[0];if(!on||!ac||!GA.bus||!LV.gold[1])return;
+ // dry month: a slow drop every second or so. Wet month: a patter of several drops a second.
+ const rate=.8+9*Math.pow(Math.max(0,Math.min(1,P.rwS)),.9);
+ while(RN.t<time){RN.t+=(1/rate)*(.6+.8*Math.random());if(RN.t>time-.3)rainDrop(ac.currentTime+Math.max(0,RN.t-time),.075)}}
+function goldSchedule(time){const P=nat[0],E=nat[1];rainSchedule(time);
  if(time>=GS.pn){GS.pn=time+.2;if(Math.random()<.05+.55*P.rwS){P.pt=time;if(on&&ac&&GA.bus)hitPrecip(ac.currentTime+.02,.04*GG(P.rcS)*GMIX[0])}}
  if(time>=GS.en){GS.en=time+(9-6*E.rwS)*(.8+.4*Math.random());E.pt=time;if(on&&ac&&GA.bus)evapEvent(ac.currentTime+.03,.05*GG(E.rcS)*GMIX[1])}}
 // interaction emphasis voices (solo bus): separate from the climate baseline above
