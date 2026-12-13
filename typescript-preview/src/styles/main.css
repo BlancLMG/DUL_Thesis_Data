@@ -332,3 +332,15 @@ html.has-dock #waterboard{left:18px!important;top:60px!important;bottom:auto!imp
 #legend-dock .flow-key i{width:9px;height:9px;display:inline-block;border:1px solid #8796a2;border-radius:2px;box-sizing:border-box}
 #legend-dock .flowlegend{padding:8px 10px}
 #waterboard[hidden]{display:none!important}
+
+/* everything on the map keeps clear of the organism card (--card-w is set by time/ui.ts) */
+html.has-dock{--card-w:0px}
+html.has-dock #tools{right:calc(24px + var(--card-w))}
+html.has-dock #landscape-toggle{top:18px;right:calc(18px + var(--card-w))}
+html.has-dock #landscape{left:18px;right:calc(18px + var(--card-w))}
+html.has-dock #tour-replay{right:calc(76px + var(--card-w))}
+@media(max-width:760px){
+ #organism-dock{top:auto;bottom:0;right:0;left:0;transform:none;width:auto;height:48vh;border-radius:14px 14px 0 0}
+ html.has-dock #scale-chips{bottom:calc(48vh + 12px)}
+ html.has-dock #legend-dock{bottom:calc(48vh + 64px)}
+}

@@ -61,11 +61,19 @@ export function installTimeDock(): void {
   dock.append(bar, frame);
   document.body.append(dock);
   document.documentElement.classList.add('has-dock');
-  window.__rightInset = () => (dock.classList.contains('collapsed') ? 0 : dock.offsetWidth + 18);
+  // Wide screens: a card at the right. Narrow screens: a sheet at the bottom. The map is always fitted to what is left.
+  const narrow = (): boolean => window.innerWidth < 760;
+  const free = (): boolean => dock.classList.contains('collapsed');
+  window.__rightInset = () => (free() || narrow() ? 0 : dock.offsetWidth + 18);
+  window.__bottomInset = () => (free() || !narrow() ? 0 : dock.offsetHeight);
+  const syncVars = (): void => document.documentElement.style.setProperty('--card-w', window.__rightInset!() + 'px');
+  syncVars();
+  window.addEventListener('resize', syncVars);
   fold.addEventListener('click', () => {
     const c = dock.classList.toggle('collapsed');
     fold.textContent = c ? 'Show organism' : 'Hide organism';
     fold.setAttribute('aria-expanded', String(!c));
+    syncVars();
     window.dispatchEvent(new Event('resize'));
   });
   installChrome();

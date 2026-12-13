@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time, loadTimeline, timelineData } from './shared.js?v=96a4cf3712';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=96a4cf3712';
+import { time, loadTimeline, timelineData } from './shared.js?v=7e5eb33ef0';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=7e5eb33ef0';
 const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213', import.meta.url);
 function el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
@@ -62,11 +62,19 @@ export function installTimeDock() {
     dock.append(bar, frame);
     document.body.append(dock);
     document.documentElement.classList.add('has-dock');
-    window.__rightInset = () => (dock.classList.contains('collapsed') ? 0 : dock.offsetWidth + 18);
+    // Wide screens: a card at the right. Narrow screens: a sheet at the bottom. The map is always fitted to what is left.
+    const narrow = () => window.innerWidth < 760;
+    const free = () => dock.classList.contains('collapsed');
+    window.__rightInset = () => (free() || narrow() ? 0 : dock.offsetWidth + 18);
+    window.__bottomInset = () => (free() || !narrow() ? 0 : dock.offsetHeight);
+    const syncVars = () => document.documentElement.style.setProperty('--card-w', window.__rightInset() + 'px');
+    syncVars();
+    window.addEventListener('resize', syncVars);
     fold.addEventListener('click', () => {
         const c = dock.classList.toggle('collapsed');
         fold.textContent = c ? 'Show organism' : 'Hide organism';
         fold.setAttribute('aria-expanded', String(!c));
+        syncVars();
         window.dispatchEvent(new Event('resize'));
     });
     installChrome();

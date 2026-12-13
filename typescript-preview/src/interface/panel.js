@@ -1,9 +1,9 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=96a4cf3712';
-import { byId, maybeId, qs } from '../dom.js?v=96a4cf3712';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=96a4cf3712';
-import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=96a4cf3712';
-import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=96a4cf3712';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=7e5eb33ef0';
+import { byId, maybeId, qs } from '../dom.js?v=7e5eb33ef0';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, CITY_FIT_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=7e5eb33ef0';
+import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js?v=7e5eb33ef0';
+import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js?v=7e5eb33ef0';
 export function installScalePanel() {
     (() => {
         // ---- scale -> camera: each stage frames the area its facilities occupy, reached by an animated zoom ----
@@ -24,7 +24,7 @@ export function installScalePanel() {
         function viewTarget(map, view) {
             let b, pad, cap = Infinity;
             if (view === 'city') {
-                b = CITY_BOUNDS;
+                b = CITY_FIT_BOUNDS;
                 pad = FIT_PAD();
             }
             else if (view === 'territory') {

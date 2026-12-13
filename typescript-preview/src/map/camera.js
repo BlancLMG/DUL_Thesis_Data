@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { city, facilityData } from '../data/loader.js?v=96a4cf3712';
-import { byId } from '../dom.js?v=96a4cf3712';
+import { city, facilityData } from '../data/loader.js?v=7e5eb33ef0';
+import { byId } from '../dom.js?v=7e5eb33ef0';
 export const status = byId('status');
 export const initial = { center: [2.1755, 41.7007], zoom: 8, pitch: 0, bearing: 0 };
 export function insideRing(p, r) { let yes = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
@@ -21,12 +21,15 @@ export const CITY_BOUNDS = (() => { let a = 1e9, b = 1e9, c = -1e9, e = -1e9; fo
             e = q[1];
     } return [[a, b], [c, e]]; })();
 /** The organism card floats over the sea on the right; the map is fitted to the space left of it. */
-export const FIT_PAD = () => ({ left: 36, top: 40, right: 44 + (window.__rightInset ? window.__rightInset() : 0), bottom: 70 });
+export const FIT_PAD = () => ({ left: 36, top: 40, right: 44 + (window.__rightInset ? window.__rightInset() : 0), bottom: 70 + (window.__bottomInset ? window.__bottomInset() : 0) });
 const TERRITORY_POINTS = facilityData.flatMap(f => f.coordinates ? [f.coordinates] : []);
 export const TERRITORY_BOUNDS = (() => { const p = [...CITY_BOUNDS, ...TERRITORY_POINTS]; return [[Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1]))], [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]]; })();
+/** Facilities that were visible in the city view before the organism card took space on the right. The city fit includes them so none of them moves to an off-screen arrow. */
+const CITY_VIEW_FACILITIES = new Set(["Baix Llobregat", "Besòs", "Besòs drinking water plant", "Central Cornellà Cota 10", "ERA Baix Llobregat", "ERA Sant Feliu de Llobregat", "ETAP Estrella", "Esplugues Cota 100", "Finestrelles Cota 130", "Finestrelles Cota 200", "Fontsanta", "Fontsanta Cota 55", "Relleu Cota 54", "Sant Feliu de Llobregat", "Sant Joan Despí", "Sant Pere Màrtir Cota 300", "Trinitat", "Trinitat Cota 100", "Trinitat Cota 200", "Trinitat Cota 70", "Vallvidrera"]);
+export const CITY_FIT_BOUNDS = (() => { const p = [...CITY_BOUNDS, ...facilityData.flatMap(f => f.coordinates && CITY_VIEW_FACILITIES.has(f.name) ? [f.coordinates] : [])]; return [[Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1]))], [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]]; })();
 export const TERRITORY_PAD = () => { const p = FIT_PAD(); return { left: p.left + 30, right: p.right + 30, top: p.top + 30, bottom: p.bottom + 30 }; };
 export const cameraState = { view: 'territory', override: null };
-export function baseFitCurrentView(map) { const territory = cameraState.view === 'territory'; const padding = territory ? TERRITORY_PAD() : FIT_PAD(); map.jumpTo({ padding: { left: 0, right: 0, top: 0, bottom: 0 }, bearing: 0, pitch: 0 }); const camera = map.cameraForBounds(territory ? TERRITORY_BOUNDS : CITY_BOUNDS, { padding, bearing: 0 }); if (camera && camera.zoom !== undefined && Number.isFinite(camera.zoom)) {
+export function baseFitCurrentView(map) { const territory = cameraState.view === 'territory'; const padding = territory ? TERRITORY_PAD() : FIT_PAD(); map.jumpTo({ padding: { left: 0, right: 0, top: 0, bottom: 0 }, bearing: 0, pitch: 0 }); const camera = map.cameraForBounds(territory ? TERRITORY_BOUNDS : CITY_FIT_BOUNDS, { padding, bearing: 0 }); if (camera && camera.zoom !== undefined && Number.isFinite(camera.zoom)) {
     map.jumpTo({ center: camera.center, zoom: territory ? Math.min(camera.zoom, 8.5) : camera.zoom, bearing: 0, pitch: 0, padding: { left: 0, right: 0, top: 0, bottom: 0 } });
 }
 else if (territory) {

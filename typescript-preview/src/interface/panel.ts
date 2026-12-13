@@ -3,7 +3,7 @@ import type { Map as MlMap, LngLatBoundsLike } from 'maplibre-gl';
 import { byId, maybeId, qs } from '../dom.js';
 import type { Facility, LngLat } from '../types.js';
 import type { ViewName } from '../map/camera.js';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, CITY_FIT_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js';
 import { facilityIcon, facilityPopup, studyClass, studyIncluded } from '../facilities/markers.js';
 import { flowColor, annualThroughput, facilityDisplayColor } from '../water/flow-color.js';
 export function installScalePanel(){
@@ -26,7 +26,7 @@ const Z0={left:0,right:0,top:0,bottom:0};
 interface ViewTarget { center: { lng: number; lat: number }; zoom: number; cb?: () => void }
 function viewTarget(map: MlMap,view: string): ViewTarget | null{
   let b: LngLatBoundsLike,pad,cap=Infinity;
-  if(view==='city'){b=CITY_BOUNDS;pad=FIT_PAD()}
+  if(view==='city'){b=CITY_FIT_BOUNDS;pad=FIT_PAD()}
   else if(view==='territory'){b=TERRITORY_BOUNDS;pad=TERRITORY_PAD();cap=8.5}
   else{b=stageBounds(+view.slice(6));pad=TERRITORY_PAD();cap=11}
   map.jumpTo({padding:Z0});
