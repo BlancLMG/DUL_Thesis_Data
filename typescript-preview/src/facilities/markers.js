@@ -1,10 +1,11 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time } from '../time/shared.js?v=1ebf04d3a5';
+import { time, historyFacility } from '../time/shared.js?v=f29b491f45';
+import { summariseFacility } from '../time/history.js?v=f29b491f45';
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=1ebf04d3a5';
-import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=1ebf04d3a5';
-import { byId, maybeId, qs } from '../dom.js?v=1ebf04d3a5';
-import { flowColor, annualThroughput, INACTIVE_COLOR, UNKNOWN_COLOR, CONTEXT_COLOR, distributionStorage, storageColor, facilityDisplayColor, reservoirStorage, reservoirStorageColor } from '../water/flow-color.js?v=1ebf04d3a5';
+import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js?v=f29b491f45';
+import { cameraState, fitCurrentView, baseFitCurrentView, CITY_BOUNDS, TERRITORY_BOUNDS, FIT_PAD, TERRITORY_PAD } from '../map/camera.js?v=f29b491f45';
+import { byId, maybeId, qs } from '../dom.js?v=f29b491f45';
+import { flowColor, annualThroughput, INACTIVE_COLOR, UNKNOWN_COLOR, CONTEXT_COLOR, distributionStorage, storageColor, facilityDisplayColor, reservoirStorage, reservoirStorageColor } from '../water/flow-color.js?v=f29b491f45';
 const operational2025 = { "Pantà de Sau": { "operational_year": 2025, "source": ["https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"], "note": "ACA inventory updated July 2025, identifies operating reservoir system.", "quantity_status": "unknown" }, "Pantà de Susqueda": { "operational_year": 2025, "source": ["https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"], "note": "ACA inventory updated July 2025, identifies operating reservoir system.", "quantity_status": "unknown" }, "Pantà del Pasteral": { "operational_year": 2025, "source": ["https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"], "note": "ACA inventory updated July 2025, identifies operating reservoir system.", "quantity_status": "unknown" }, "Pantà de la Baells": { "operational_year": 2025, "source": ["https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"], "note": "ACA inventory updated July 2025, identifies operating reservoir system.", "quantity_status": "unknown" }, "Pantà de la Llosa del Cavall": { "operational_year": 2025, "source": ["https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"], "note": "ACA inventory updated July 2025, identifies operating reservoir system.", "quantity_status": "unknown" }, "Pantà de Sant Ponç": { "operational_year": 2025, "source": ["https://aca.gencat.cat/ca/laigua/infraestructures/preses-i-embassaments/"], "note": "ACA inventory updated July 2025, identifies operating reservoir system.", "quantity_status": "unknown" }, "Fontsanta Cota 55": { "operational_year": 2025, "source": ["https://www.atl.cat/ca/estacio-distribuidora-de-fontsanta_3537"], "note": "January 2025 operator description confirms storage complex, not separate tank identity.", "quantity_status": "unknown" }, "Trinitat Cota 70": { "operational_year": 2025, "source": ["https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498"], "note": "January 2025 operator description confirms pressure tiers and pumping complex; separate chamber activity not measured.", "quantity_status": "unknown" }, "Trinitat Cota 100": { "operational_year": 2025, "source": ["https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498"], "note": "January 2025 operator description confirms pressure tiers and pumping complex; separate chamber activity not measured.", "quantity_status": "unknown" }, "Trinitat Cota 200": { "operational_year": 2025, "source": ["https://www.atl.cat/es/estacion-distribuidora-de-la-trinitat_3498"], "note": "January 2025 operator description confirms pressure tiers and pumping complex; separate chamber activity not measured.", "quantity_status": "unknown" }, "Masquefa reservoir": { "operational_year": 2025, "source": ["https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=39"], "note": "2025 annual report network diagram identifies operating system; individual throughput unknown.", "quantity_status": "unknown" }, "Cota 250 reservoirs": { "operational_year": 2025, "source": ["https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=39"], "note": "2025 annual report network diagram identifies operating system; individual throughput unknown.", "quantity_status": "unknown" }, "Sant Quirze pumping station": { "operational_year": 2025, "source": ["https://www.atl.cat/memoria-d-activitats-2025_64751.pdf#page=39"], "note": "2025 annual report network diagram identifies operating system; individual throughput unknown.", "quantity_status": "unknown" }, "Relleu Cota 54": { "operational_year": 2025, "source": ["https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.", "quantity_status": "unknown" }, "Central Cornellà Cota 10": { "operational_year": 2025, "source": ["https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.", "quantity_status": "unknown" }, "Finestrelles Cota 130": { "operational_year": 2025, "source": ["https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.", "quantity_status": "unknown" }, "Finestrelles Cota 200": { "operational_year": 2025, "source": ["https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.", "quantity_status": "unknown" }, "Santa Maria de Montcada reservoir": { "operational_year": 2025, "source": ["https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "Existing assets in 2025 operator maintenance procurement; continuity at named complex level, not proof of daily operation or individual chamber identity.", "quantity_status": "unknown" }, "Esplugues Cota 100": { "operational_year": 2025, "source": ["https://www.esplugues.cat/wp-content/uploads/2025/07/Duprocim-Ajuntament-Esplugues-Juliol-2025-lq.pdf#page=20", "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "July 2025 municipal protection plan identifies supply system; operator maintenance inventory corroborates existing assets; individual chamber activity unknown.", "quantity_status": "unknown" }, "Sant Pere Màrtir Cota 300": { "operational_year": 2025, "source": ["https://www.esplugues.cat/wp-content/uploads/2025/07/Duprocim-Ajuntament-Esplugues-Juliol-2025-lq.pdf#page=20", "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=56882", "https://contractacio.aiguesdebarcelona.cat/licitacion/fichaExpte.do?idExpediente=3435"], "note": "July 2025 municipal protection plan identifies supply system; operator maintenance inventory corroborates existing assets; individual chamber activity unknown.", "quantity_status": "unknown" } };
 export function studyClass(f) { if (f.research_update_20261210?.display_status === 'grey')
     return 'Grey context — review pending'; if (f.name === 'Pantà de la Llosa del Cavall')
@@ -19,16 +20,6 @@ const escPopup = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&l
 const popupNumber = (v) => Number(v).toLocaleString('en-US', { maximumFractionDigits: 6 });
 const popupLine = (label, value) => value == null || value === '' ? '' : '<p><b>' + escPopup(label) + ':</b> ' + escPopup(value) + '</p>';
 // Dates identify construction/commissioning only, never the study year or a reference date.
-const popupDates = {
-    'Sant Pere Màrtir Cota 300': 'Built in 1909',
-    'Central Cornellà Cota 10': 'Complex inaugurated in 1909',
-    'Besòs pumping station': 'Built in 1891',
-    'Begues': 'Current plant inaugurated in 2005',
-    'Vallvidrera': 'Built in 1971 · rebuilt in 2008',
-    'Besòs': 'Opened in 1979 · biological upgrade 2004–2005',
-    'Baix Llobregat': 'Opened in 2002',
-    'Trinitat': 'Opened in 1989'
-};
 const reservoirDownstream = {
     'Pantà de Sant Ponç': 'Releases water through a turbine into the Cardener River, not direct potable pipes. The river path leads toward Cardona, Manresa, Abrera and its ETAP, Sant Joan Despí and its ETAP, and other irrigation systems.',
     'Pantà de Sau': 'Releases water through its 55 MW hydroelectric station into the Ter River toward Susqueda and El Pasteral, serving the ETAP del Ter, Girona/Costa Brava intakes and irrigation systems.',
@@ -131,7 +122,7 @@ export function connectionInfo(f) {
 function popupReferences(f) {
     const p = f.research_update_20261210 || {}, a = f.additional_operational_profile || {}, d = f.reported_discharge_activity_2025 || {};
     const connectionRefs = [...popupConnections(f, true), ...popupConnections(f, false)].flatMap(r => [r.sourceReference, r.sourceDataset]);
-    const raw = [f.source, f.technical_source_url, f.barcelona_only_source_url, f.wastewater_scope_source_url, f.official_reference_url, f.location_source, ...(operational2025[f.name]?.source || []), ...(p.sources || []), ...(a.sources || []), ...(d.sources || []), ...connectionRefs];
+    const raw = [f.source, ...summariseFacility(f, historyFacility(f.name), null).sources, f.technical_source_url, f.barcelona_only_source_url, f.wastewater_scope_source_url, f.official_reference_url, f.location_source, ...(operational2025[f.name]?.source || []), ...(p.sources || []), ...(a.sources || []), ...(d.sources || []), ...connectionRefs];
     const refs = new Map();
     for (const entry of raw) {
         if (typeof entry !== 'string' || !entry.trim())
@@ -150,10 +141,24 @@ function popupReferences(f) {
         return '';
     return '<details class="popup-references"><summary>References (' + refs.size + ')</summary><ul>' + [...refs.values()].map(s => '<li>' + (/^https?:\/\/[^\s]+$/i.test(s) ? '<a href="' + escPopup(s) + '" target="_blank" rel="noopener noreferrer">' + escPopup(s) + '</a>' : escPopup(s)) + '</li>').join('') + '</ul></details>';
 }
+/** Dates, availability, upgrades, operating periods, evidence and sources: each kept distinct, from the facility inventory and data/drought-history.json. */
+function historySection(f) {
+    const sum = summariseFacility(f, historyFacility(f.name), time.facilityState(f.name));
+    const row = (r) => '<div class="hist-row"><dt>' + escPopup(r.label) + '</dt><dd>' + escPopup(r.value) + '</dd></div>';
+    let out = '<details class="popup-history" open><summary>History and evidence</summary><dl>' + sum.rows.map(row).join('');
+    if (sum.upgrades.length)
+        out += row({ label: 'Upgrades', value: sum.upgrades.join('; ') });
+    out += row({ label: 'Operating periods', value: sum.periods.length ? sum.periods.join('; ') : 'no inactive or reactivation periods documented' });
+    out += row({ label: 'Evidence status', value: sum.evidence });
+    out += '</dl>';
+    if (sum.note)
+        out += '<p class="popup-muted">' + escPopup(sum.note) + '</p>';
+    return out + '</details>';
+}
 export function facilityContent(f) {
     const p = f.research_update_20261210 || {}, a = f.additional_operational_profile || {}, d = f.reported_discharge_activity_2025 || {}, s = f.adopted_technical_specs || {}, ad = f.adopted_research_20261210 || {};
-    const date = f.construction_date || f.commissioning_date || popupDates[f.name] || (f.kind === 'Registered discharge' ? 'Registered in 2026' : f.name === 'ETAP Estrella' ? 'Under construction in 2025' : 'Construction date not recorded');
-    let out = '<div class="facility-popup"><strong class="popup-facility-name">' + escPopup(f.name) + '</strong><p class="popup-muted">' + escPopup(f.kind) + ' · ' + escPopup(date) + '</p>';
+    const date = f.kind === 'Registered discharge' ? 'Registered in 2026' : '';
+    let out = '<div class="facility-popup"><strong class="popup-facility-name">' + escPopup(f.name) + '</strong><p class="popup-muted">' + escPopup(f.kind) + (date ? ' · ' + escPopup(date) : '') + '</p>' + historySection(f);
     const description = conciseProfiles[f.name] || f.role;
     if (description)
         out += '<p>' + escPopup(description) + '</p>';
@@ -192,8 +197,6 @@ export function facilityContent(f) {
     let follow = p.review_note || '';
     if (d.reconciliation_note)
         follow += (follow ? ' ' : '') + d.reconciliation_note;
-    if (!popupDates[f.name] && !f.construction_date && !f.commissioning_date && f.kind !== 'Registered discharge' && f.name !== 'ETAP Estrella')
-        follow += (follow ? ' ' : '') + 'Confirm construction or commissioning date.';
     if (follow)
         out += '<p class="popup-followup"><i><b>Follow-up:</b> ' + escPopup(follow) + '</i></p>';
     return out + '</div>';
@@ -243,11 +246,13 @@ export function installFacilities(map) {
     function close() { clearTimeout(timer); popup.hidden = true; pinned = false; selected = null; window.dispatchEvent(new CustomEvent('facility-selected', { detail: [] })); }
     function hideLater() { clearTimeout(timer); if (!pinned)
         timer = window.setTimeout(close, 300); }
+    /** Records at a shared coordinate that exist in the selected month (all of them in the 2025 reference). */
+    function availRecs(f) { return (siteGroups.get(f.coordinates.join(',')) || [f]).filter(r => { const c = time.facilityClass(r.name); return c === null || c === 'on'; }); }
     function show(f, anchor, pin = false) { clearTimeout(timer); if (pinned && !pin && selected !== f)
         return; if (pin && pinned && selected === f) {
         close();
         return;
-    } pinned = pin || pinned; selected = f; window.dispatchEvent(new CustomEvent('facility-selected', { detail: (siteGroups.get(f.coordinates.join(',')) || [f]).map(r => r.name) })); popup.innerHTML = '<button class="facility-close" type="button" aria-label="Close facility information">×</button>' + (siteGroups.get(f.coordinates.join(',')) || [f]).map(r => facilityPopup(r)).join('<hr>'); qs(popup, 'button').onclick = close; popup.hidden = false; const ls = document.getElementById('landscape'), lr = ls && !ls.hidden ? ls.getBoundingClientRect() : null; popup.style.left = 'auto'; popup.style.top = 'auto'; popup.style.right = (18 + (window.__rightInset ? window.__rightInset() : 0)) + 'px'; popup.style.bottom = (lr ? Math.round(innerHeight - lr.top + 10) : 84) + 'px'; }
+    } pinned = pin || pinned; selected = f; window.dispatchEvent(new CustomEvent('facility-selected', { detail: availRecs(f).map(r => r.name) })); popup.innerHTML = '<button class="facility-close" type="button" aria-label="Close facility information">×</button>' + availRecs(f).map(r => facilityPopup(r)).join('<hr>'); qs(popup, 'button').onclick = close; popup.hidden = false; const ls = document.getElementById('landscape'), lr = ls && !ls.hidden ? ls.getBoundingClientRect() : null; popup.style.left = 'auto'; popup.style.top = 'auto'; popup.style.right = (18 + (window.__rightInset ? window.__rightInset() : 0)) + 'px'; popup.style.bottom = (lr ? Math.round(innerHeight - lr.top + 10) : 84) + 'px'; }
     popup.addEventListener('mouseenter', () => clearTimeout(timer));
     popup.addEventListener('mouseleave', hideLater);
     document.addEventListener('keydown', e => { if (e.key === 'Escape')
@@ -368,12 +373,29 @@ export function installFacilities(map) {
             node.style.setProperty('--facility-flow-color', color);
         }
     } clusterPass(); }
-    /** Historical month: a site is hidden only when every record there is confirmed absent; unknown or windowed status stays visible but faded. */
+    /** Historical month, default network: a site shows only while at least one of its records is documented or provisionally operational that month.
+        Absent, unresolved and uncertain-window records are not drawn as operational (unknown never means "did not exist", it means "not shown"). */
     function histSite(f) { if (time.getState().mode !== 'historical')
         return null; const cls = (siteGroups.get(f.coordinates.join(',')) || [f]).map(r => time.facilityClass(r.name)).filter((c) => c !== null); if (!cls.length)
-        return null; if (cls.every(c => c === 'absent'))
-        return 'absent'; return cls.some(c => c === 'on') ? null : 'unsure'; }
-    time.subscribe(() => { refresh(); });
+        return null; return cls.some(c => c === 'on') ? null : 'absent'; }
+    time.subscribe(() => {
+        // an open facility panel follows the shared month: unavailable sites clear the selection, the rest re-read their state
+        if (selected && !popup.hidden) {
+            const f = selected;
+            if (histSite(f) === 'absent')
+                close();
+            else {
+                const body = availRecs(f).map(r => facilityPopup(r)).join('<hr>');
+                window.dispatchEvent(new CustomEvent('facility-selected', { detail: availRecs(f).map(r => r.name) }));
+                const btn = popup.querySelector('button');
+                popup.innerHTML = '';
+                if (btn)
+                    popup.append(btn);
+                popup.insertAdjacentHTML('beforeend', body);
+            }
+        }
+        refresh();
+    });
     function refreshBase() {
         const rect = map.getContainer().getBoundingClientRect(), board = byId('waterboard'), br = board.getBoundingClientRect(), cb = (maybeId('scale-chips') || board).getBoundingClientRect();
         const L = rect.left + 22, R = rect.right - 22 - (window.__rightInset ? window.__rightInset() : 0), T = rect.top + 22, B = rect.bottom - 22 - (window.__bottomInset ? window.__bottomInset() : 0), cx = (L + R) / 2, cy = (T + B) / 2, used = [];
@@ -381,6 +403,7 @@ export function installFacilities(map) {
             const p = map.project(f.coordinates), x = p.x + rect.left, y = p.y + rect.top;
             const off = x < L || x > R || y < T || y > B;
             const hs = histSite(f);
+            e.setAttribute('aria-label', availRecs(f).map(r => r.name + ' — ' + r.kind).join(' / '));
             e.style.display = toggle.checked && !off && hs !== 'absent' ? '' : 'none';
             e.classList.toggle('fac-hist-unsure', hs === 'unsure');
             arrow.hidden = !toggle.checked || !off || hs === 'absent';

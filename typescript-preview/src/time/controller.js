@@ -1,5 +1,5 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js?v=1ebf04d3a5';
+import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js?v=f29b491f45';
 export const browserScheduler = {
     after: (ms, fn) => window.setTimeout(fn, ms),
     cancel: (h) => window.clearTimeout(h),
@@ -101,6 +101,18 @@ export function createController(scheduler) {
                 return null;
             const k = facIndex.get(name);
             return k === undefined ? null : classifyState(timeline.months[state.monthIndex].facility_states[k] ?? 'unknown');
+        },
+        facilityState(name) {
+            if (state.mode !== 'historical' || state.monthIndex === null || !timeline)
+                return null;
+            const k = facIndex.get(name);
+            return k === undefined ? null : (timeline.months[state.monthIndex].facility_states[k] ?? 'unknown');
+        },
+        connectionState(id) {
+            if (state.mode !== 'historical' || state.monthIndex === null || !timeline)
+                return null;
+            const k = connIndex.get(id);
+            return k === undefined ? null : (timeline.months[state.monthIndex].connection_states[k] ?? 'unknown');
         },
         hasTimeline: () => timeline !== null,
     };

@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { city, facilityData } from '../data/loader.js?v=1ebf04d3a5';
-import { byId } from '../dom.js?v=1ebf04d3a5';
+import { city, facilityData } from '../data/loader.js?v=f29b491f45';
+import { byId } from '../dom.js?v=f29b491f45';
 export const status = byId('status');
 export const initial = { center: [2.1755, 41.7007], zoom: 8, pitch: 0, bearing: 0 };
 export function insideRing(p, r) { let yes = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
@@ -25,7 +25,7 @@ export const FIT_PAD = () => ({ left: 36, top: 40, right: 44 + (window.__rightIn
 const TERRITORY_POINTS = facilityData.flatMap(f => f.coordinates ? [f.coordinates] : []);
 export const TERRITORY_BOUNDS = (() => { const p = [...CITY_BOUNDS, ...TERRITORY_POINTS]; return [[Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1]))], [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]]; })();
 /** Facilities that were visible in the city view before the organism card took space on the right. The city fit includes them so none of them moves to an off-screen arrow. */
-const CITY_VIEW_FACILITIES = new Set(["Baix Llobregat", "Besòs", "Besòs drinking water plant", "Central Cornellà Cota 10", "ERA Baix Llobregat", "ERA Sant Feliu de Llobregat", "ETAP Estrella", "Esplugues Cota 100", "Finestrelles Cota 130", "Finestrelles Cota 200", "Fontsanta", "Fontsanta Cota 55", "Relleu Cota 54", "Sant Feliu de Llobregat", "Sant Joan Despí", "Sant Pere Màrtir Cota 300", "Trinitat", "Trinitat Cota 100", "Trinitat Cota 200", "Trinitat Cota 70", "Vallvidrera"]);
+const CITY_VIEW_FACILITIES = new Set(["Baix Llobregat", "Besòs", "Besòs drinking water plant", "Central Cornellà Cota 10", "ERA Baix Llobregat", "ERA Sant Feliu de Llobregat", "Esplugues Cota 100", "Finestrelles Cota 130", "Finestrelles Cota 200", "Fontsanta", "Fontsanta Cota 55", "Relleu Cota 54", "Sant Feliu de Llobregat", "Sant Joan Despí", "Sant Pere Màrtir Cota 300", "Trinitat", "Trinitat Cota 100", "Trinitat Cota 200", "Trinitat Cota 70", "Vallvidrera"]);
 export const CITY_FIT_BOUNDS = (() => { const p = [...CITY_BOUNDS, ...facilityData.flatMap(f => f.coordinates && CITY_VIEW_FACILITIES.has(f.name) ? [f.coordinates] : [])]; return [[Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1]))], [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]]; })();
 export const TERRITORY_PAD = () => { const p = FIT_PAD(); return { left: p.left + 30, right: p.right + 30, top: p.top + 30, bottom: p.bottom + 30 }; };
 export const cameraState = { view: 'territory', override: null };

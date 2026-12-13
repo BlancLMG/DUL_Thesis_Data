@@ -1,7 +1,7 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
 // First-visit guided tour: a dimmed screen, one highlighted element and one pop-up at a time.
 const KEY = 'dtTourSeen';
-import { qs } from '../dom.js?v=1ebf04d3a5';
+import { qs } from '../dom.js?v=f29b491f45';
 const STEPS = [
     { sel: null, title: 'Welcome to this digital twin', body: 'It shows the flows of water that sustain everyday life in Barcelona: from the rivers and reservoirs that feed the city, through treatment, distribution and use, to the sea and rivers it returns to.', next: 'Start the tour' },
     { sel: '#scale-ring', side: 'right', title: 'Follow the water', body: 'Choose a step of the cycle that brings water to the city and returns it to nature. Each step shows its facilities, routes and figures.' },

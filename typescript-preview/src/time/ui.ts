@@ -1,8 +1,9 @@
-import { time, loadTimeline, timelineData } from './shared.js';
+import { waterConnectionData } from '../data/loader.js';
+import { time, loadTimeline, loadHistory, timelineData } from './shared.js';
 import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js';
 import type { TimeState } from './model.js';
 
-const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213', import.meta.url);
+const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213b', import.meta.url);
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -34,8 +35,10 @@ function statusLine(s: TimeState): string {
   if (s.mode === 'contemporary' || s.monthIndex === null) return 'Showing the 2025 annual reference system (not December 2025)';
   const t = timelineData();
   if (!t) return '';
-  const c = countStates(t.months[s.monthIndex].connection_states);
-  return `${c.on} connections documented · ${c.window} in an activation window · ${c.unknown} unknown · ${c.absent} not yet operating`;
+  const mo = t.months[s.monthIndex];
+  const c = countStates(mo.connection_states);
+  const f = countStates(mo.facility_states);
+  return `${f.on} of ${mo.facility_states.length} facility records operating · ${c.on} connections documented · ${c.window} in an activation window · ${c.unknown} unknown · ${c.absent} not yet operating`;
 }
 
 /** Builds the dock under the map: the shared controls and the embedded organism. Both read the one controller. */
@@ -131,8 +134,16 @@ export function installTimeDock(): void {
     else if (type === 'request-play') time.release();
   });
 
+  // a facility selected on the map lights the organism threads of its mapped connections (conceptual nodes are never mapped)
+  window.addEventListener('facility-selected', (e) => {
+    if (!ready || !frame.contentWindow) return;
+    const names = new Set(e.detail);
+    const ids = names.size ? waterConnectionData.filter((c) => names.has(c.origin) || names.has(c.destination)).map((c) => c.id) : [];
+    frame.contentWindow.postMessage({ type: 'focus-connections', ids }, location.origin);
+  });
   time.subscribe(render);
   render(time.getState());
+  void loadHistory();
   void loadTimeline().then((ok) => {
     slider.disabled = !ok; play.disabled = !ok; tour.disabled = !ok;
     if (!ok) info.textContent = 'Historical data could not be loaded; the 2025 reference is shown.';

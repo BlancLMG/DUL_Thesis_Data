@@ -1,10 +1,10 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { byId, maybeId, qs } from '../dom.js?v=1ebf04d3a5';
+import { byId, maybeId, qs } from '../dom.js?v=f29b491f45';
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=1ebf04d3a5';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS, FIT_PAD, fitCurrentView } from '../map/camera.js?v=1ebf04d3a5';
-import { flowColor } from './flow-color.js?v=1ebf04d3a5';
-import { time } from '../time/shared.js?v=1ebf04d3a5';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=f29b491f45';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS, FIT_PAD, fitCurrentView } from '../map/camera.js?v=f29b491f45';
+import { flowColor } from './flow-color.js?v=f29b491f45';
+import { time } from '../time/shared.js?v=f29b491f45';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES = await fetch(new URL('../data/water_osrm_routes.geojson?v=20261211b', import.meta.url)).then(r => { if (!r.ok)
@@ -148,8 +148,16 @@ export function installWater(map) {
     const historical = () => time.getState().mode === 'historical';
     /** Historical months: only connections the master timeline lists, and never those confirmed absent. Routes without a
         connection record are 2025 context and are not shown. */
+    /** No connection operates before, or while, either mapped endpoint is unavailable: both facilities that appear in the master must be operational that month. */
+    const endpointsAvailable = (id) => { const rec = waterConnectionData.find(x => x.id === id); if (!rec)
+        return true; for (const n of [rec.origin, rec.destination]) {
+        const c = time.facilityClass(n);
+        if (c !== null && c !== 'on')
+            return false;
+    } return true; };
     const histAllows = (r) => { const id = r.connectionId; if (!id || SUPPRESSED_ROUTE_IDS.has(id) || CONNECTION_STAGE[id] !== waterStage())
-        return false; const c = time.connectionClass(id); return c !== null && c !== 'absent'; };
+        return false; const c = time.connectionClass(id); if (c === null || c === 'absent')
+        return false; return endpointsAvailable(id); };
     const stageAllows = (r) => historical() ? histAllows(r) : r.connectionId ? (!SUPPRESSED_ROUTE_IDS.has(r.connectionId) && !ZERO_FLOW_IDS.has(r.connectionId) && CONNECTION_STAGE[r.connectionId] === waterStage()) : NON_RECORD_STAGE[r.key] === waterStage();
     const routeVisible = (r) => CONNECTION_ROUTES_VISIBLE && stageAllows(r) && active(r.key);
     // Route geometries are retained, but all network-route displays are disabled during connectivity audit.

@@ -54,9 +54,18 @@ export interface Facility {
   official_reference_url?: string;
   user_supplied_technical_notes?: string;
   reported_discharge_activity_2025?: JsonRecord;
-  /** Not present in the current dataset; read by the popup when a record supplies it. */
-  construction_date?: string;
-  commissioning_date?: string;
+  /** Construction start or completion as documented (YYYY, YYYY-MM or YYYY-MM-DD). Year-only values carry no invented month. */
+  construction_date?: string | null;
+  /** Commissioning or commencement of operation as documented. */
+  commissioning_date?: string | null;
+  /** Earliest documented operation, which can precede or equal the commissioning date. */
+  first_operational_date?: string | null;
+  /** Provisional activation threshold used by the historical model; not necessarily a confirmed commissioning date. */
+  historical_activation_threshold?: string | null;
+  historical_activation_note?: string | null;
+  /** operator, prior_research, provisional, parent_inference, excluded_duplicate, ... */
+  historical_activation_evidence?: string | null;
+  historical_activation_parent?: string | null;
 }
 
 export type PolygonCoords = number[][][];

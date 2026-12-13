@@ -209,7 +209,7 @@ const OUT={};ROUTING.tr.forEach(r=>{const k=r.fc?"C:"+r.fc:"N:"+r.fn;(OUT[k]=OUT
 // hidden and zero-flow records have no thread, so they can never be entered. Before 2025 a record must have a documented or bounded start year.
 // One source of truth: a thread is available to journeys, sound and movement only while its state is in service (t.act). Unknown status is not absence, and is not played.
 function activeAt(id){const t=byId[id];return !!t&&t.act!==false}
-function stateTo(t,ch){t.hc=ch;t.hs="abc".includes(ch)?"on":"efgh".includes(ch)?"win":"im".includes(ch)?"unk":"off";t.act=t.hs==="on"}
+function stateTo(t,ch){t.hc=ch;t.hs="abcd".includes(ch)?"on":"efgh".includes(ch)?"win":"im".includes(ch)?"unk":"off";t.act=t.hs==="on"}
 // em = journey illumination (routing golden_emphasis). rc/rw = climate baseline. The two never feed each other.
 const TINT=["#ffeeb8","#ffd6a8","#e4efae","#c4e6ff"],GMIX=[1,.85,.9,.9];
 nat.forEach((g,i)=>{g.em=0;g.emT=0;g.name=GN[i];g.tint=TINT[i];g.rc=.2;g.rw=.4;g.rcS=.2;g.rwS=.4;g.a1=0;g.a2=0;g.gw=7;g.cw=1.8;g.pul=1});
@@ -262,7 +262,8 @@ function draw(time){
   const nt=t.nat,col=nt?t.tint:COL[t.s];if(!LV[nt?"gold":"infra"][0])continue;
   if(!nt&&t.act===false){if(t.hs==="win"){ctx.save();ctx.setLineDash([2,9]);stroke(t,col,.17+.08*Math.sin(time*.9+t.ph),1.7);ctx.restore()}else if(t.hs==="unk"){ctx.save();ctx.setLineDash([1,15]);stroke(t,col,.12,1.4);ctx.restore()}else stroke(t,col,.05,2);continue}
   const bf=!nt&&t.born!==undefined?Math.max(0,Math.min(1,(time-t.born)/5)):1,ge=bf>=1?1:.12+.88*bf*bf*(3-2*bf);if(!nt&&bf<=0)continue;
-  const age=time-t.pt,g=age>=0&&age<6?Math.exp(-age*(nt&&t.i===0?5:.7)):0;
+  if(!nt&&t.fx!==undefined){const q=1-(time-t.fx)/6;if(q>0)stroke(t,col,.6*q,3.2);else t.fx=undefined}
+ const age=time-t.pt,g=age>=0&&age<6?Math.exp(-age*(nt&&t.i===0?5:.7)):0;
   let dim=act?(nt?.55:.1):1;if(!act&&t===hover)dim=1.7;if(t===hover)dim=Math.max(dim,1.4);
   const m=nt?(1+Math.sqrt(t.rcS))*t.pul:Math.min(1,4.2/Math.sqrt(t.n));
   const gg=act?0:g;
@@ -547,7 +548,7 @@ function monthApply(i,playing){const time=now();
 // external control: {mode:"contemporary"} or {mode:"historical",index:0..251,playing}
 function extApply(d){if(!d)return;if(d.mode==="contemporary"){if(MODE!=="contemporary")setMode("contemporary")}else if(d.mode==="historical"&&Number.isInteger(d.index)&&d.index>=0&&d.index<NM)monthApply(d.index,d.playing)}
 window.__organism={apply:extApply,physics:()=>({gold:nat.map(g=>({rq:+g.rq.toFixed(3),rqS:+g.rqS.toFixed(3),ex:+g.ex.toFixed(3),br:+g.br.toFixed(3),qd:+g.qd.toFixed(2),qv:+g.qv.toFixed(3),gw:+g.gw.toFixed(2)})),infra:th.map(t=>({id:t.d.id,xS:+t.xS.toFixed(3),xT:+t.xT.toFixed(3)})),bio:Object.fromEntries(Object.entries(BP).map(([k,v])=>[k,v.length]))}),state:()=>({mode:MODE,index:HC.cur,threads:th.map(t=>t.d.id+":"+(t.hc||"a")),active:th.filter(t=>t.act!==false).map(t=>t.d.id)})};
-addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;const d=e.data;if(d&&d.type==="time-state")extApply(d);else if(d&&d.type==="step"&&Number.isInteger(d.n)&&d.n>=0&&d.n<=5)STEP=d.n});
+addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;const d=e.data;if(d&&d.type==="time-state")extApply(d);else if(d&&d.type==="step"&&Number.isInteger(d.n)&&d.n>=0&&d.n<=5)STEP=d.n;else if(d&&d.type==="focus-connections"&&Array.isArray(d.ids)){const ids=new Set(d.ids.filter(x=>typeof x==="string"));const at=(performance.now()-t0)/1000;th.forEach(t=>{t.fx=ids.has(t.d.id)?at:undefined})}});
 const toParent=m=>{if(window.parent!==window)window.parent.postMessage(m,location.origin)};
 function evChime(e){if(!ac||!e||!HG.g||!LV.hydro[1])return;const T=ac.currentTime+.05,eco=e.type==="ecological_event",fs=eco?[hz(1,2),hz(1,4)]:[hz(2,0),hz(2,3),hz(2,5)];fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=eco?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,T+k*.18);g.gain.linearRampToValueAtTime(.035,T+k*.18+.03);g.gain.exponentialRampToValueAtTime(.0005,T+k*.18+(eco?2.2:1.6));o.connect(g);g.connect(HG.g);o.start(T+k*.18);o.stop(T+k*.18+2.4)})}
 function readout(i){const m=HD.months[i],c=chapterOf(i);return mlabel(m.m)+(c?" · "+c.c:"")}

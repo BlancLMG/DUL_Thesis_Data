@@ -1,4 +1,5 @@
-import { time } from '../time/shared.js';
+import { time, historyFacility } from '../time/shared.js';
+import { summariseFacility } from '../time/history.js';
 import type { Map as MlMap } from 'maplibre-gl';
 const maplibregl = window.maplibregl;
 import { facilityData, waterConnectionData, connectionRoutes, city, districts } from '../data/loader.js';
@@ -21,16 +22,6 @@ const escPopup=(v: unknown): string=>String(v??'').replace(/&/g,'&amp;').replace
 const popupNumber=(v: unknown): string=>Number(v).toLocaleString('en-US',{maximumFractionDigits:6});
 const popupLine=(label: string,value: unknown): string=>value==null||value===''?'':'<p><b>'+escPopup(label)+':</b> '+escPopup(value)+'</p>';
 // Dates identify construction/commissioning only, never the study year or a reference date.
-const popupDates: Record<string,string>={
- 'Sant Pere Màrtir Cota 300':'Built in 1909',
- 'Central Cornellà Cota 10':'Complex inaugurated in 1909',
- 'Besòs pumping station':'Built in 1891',
- 'Begues':'Current plant inaugurated in 2005',
- 'Vallvidrera':'Built in 1971 · rebuilt in 2008',
- 'Besòs':'Opened in 1979 · biological upgrade 2004–2005',
- 'Baix Llobregat':'Opened in 2002',
- 'Trinitat':'Opened in 1989'
-};
 const reservoirDownstream: Record<string,string>={
  'Pantà de Sant Ponç':'Releases water through a turbine into the Cardener River, not direct potable pipes. The river path leads toward Cardona, Manresa, Abrera and its ETAP, Sant Joan Despí and its ETAP, and other irrigation systems.',
  'Pantà de Sau':'Releases water through its 55 MW hydroelectric station into the Ter River toward Susqueda and El Pasteral, serving the ETAP del Ter, Girona/Costa Brava intakes and irrigation systems.',
@@ -111,16 +102,28 @@ export function connectionInfo(f: Facility): string{
 function popupReferences(f: Facility): string{
  const p=f.research_update_20261210||{},a=f.additional_operational_profile||{},d=f.reported_discharge_activity_2025||{};
  const connectionRefs=[...popupConnections(f,true),...popupConnections(f,false)].flatMap(r=>[r.sourceReference,r.sourceDataset]);
- const raw=[f.source,f.technical_source_url,f.barcelona_only_source_url,f.wastewater_scope_source_url,f.official_reference_url,f.location_source,...(operational2025[f.name]?.source||[]),...(p.sources||[]),...(a.sources||[]),...(d.sources||[]),...connectionRefs];
+ const raw=[f.source,...summariseFacility(f,historyFacility(f.name),null).sources,f.technical_source_url,f.barcelona_only_source_url,f.wastewater_scope_source_url,f.official_reference_url,f.location_source,...(operational2025[f.name]?.source||[]),...(p.sources||[]),...(a.sources||[]),...(d.sources||[]),...connectionRefs];
  const refs=new Map();
  for(const entry of raw){if(typeof entry!=='string'||!entry.trim())continue;const bits=entry.split(/\s+;\s+/);for(let item of bits){item=item.trim();if(!item)continue;const key=item.replace(/\/$/,'');if(!refs.has(key))refs.set(key,item);}}
  if(!refs.size)return '';
  return '<details class="popup-references"><summary>References ('+refs.size+')</summary><ul>'+[...refs.values()].map(s=>'<li>'+(/^https?:\/\/[^\s]+$/i.test(s)?'<a href="'+escPopup(s)+'" target="_blank" rel="noopener noreferrer">'+escPopup(s)+'</a>':escPopup(s))+'</li>').join('')+'</ul></details>';
 }
+/** Dates, availability, upgrades, operating periods, evidence and sources: each kept distinct, from the facility inventory and data/drought-history.json. */
+function historySection(f: Facility): string{
+ const sum=summariseFacility(f,historyFacility(f.name),time.facilityState(f.name));
+ const row=(r: {label: string; value: string})=>'<div class="hist-row"><dt>'+escPopup(r.label)+'</dt><dd>'+escPopup(r.value)+'</dd></div>';
+ let out='<details class="popup-history" open><summary>History and evidence</summary><dl>'+sum.rows.map(row).join('');
+ if(sum.upgrades.length)out+=row({label:'Upgrades',value:sum.upgrades.join('; ')});
+ out+=row({label:'Operating periods',value:sum.periods.length?sum.periods.join('; '):'no inactive or reactivation periods documented'});
+ out+=row({label:'Evidence status',value:sum.evidence});
+ out+='</dl>';
+ if(sum.note)out+='<p class="popup-muted">'+escPopup(sum.note)+'</p>';
+ return out+'</details>';
+}
 export function facilityContent(f: Facility): string{
  const p=f.research_update_20261210||{},a=f.additional_operational_profile||{},d=f.reported_discharge_activity_2025||{},s=f.adopted_technical_specs||{},ad=f.adopted_research_20261210||{};
- const date=f.construction_date||f.commissioning_date||popupDates[f.name]||(f.kind==='Registered discharge'?'Registered in 2026':f.name==='ETAP Estrella'?'Under construction in 2025':'Construction date not recorded');
- let out='<div class="facility-popup"><strong class="popup-facility-name">'+escPopup(f.name)+'</strong><p class="popup-muted">'+escPopup(f.kind)+' · '+escPopup(date)+'</p>';
+ const date=f.kind==='Registered discharge'?'Registered in 2026':'';
+ let out='<div class="facility-popup"><strong class="popup-facility-name">'+escPopup(f.name)+'</strong><p class="popup-muted">'+escPopup(f.kind)+(date?' · '+escPopup(date):'')+'</p>'+historySection(f);
  const description=conciseProfiles[f.name]||f.role;
  if(description)out+='<p>'+escPopup(description)+'</p>';
  if(f.kind==='Reservoir'&&Number.isFinite(f.reservoir_capacity_hm3))out+=popupLine('Storage capacity',f.name==='Pantà del Pasteral'?'1.4–2 hm³':popupNumber(f.reservoir_capacity_hm3)+' hm³');
@@ -140,7 +143,6 @@ export function facilityContent(f: Facility): string{
  if(d.receiving_water_body)out+=popupLine('Reported receiving water',d.receiving_water_body);
  let follow=p.review_note||'';
  if(d.reconciliation_note)follow+=(follow?' ':'')+d.reconciliation_note;
- if(!popupDates[f.name]&&!f.construction_date&&!f.commissioning_date&&f.kind!=='Registered discharge'&&f.name!=='ETAP Estrella')follow+=(follow?' ':'')+'Confirm construction or commissioning date.';
  if(follow)out+='<p class="popup-followup"><i><b>Follow-up:</b> '+escPopup(follow)+'</i></p>';
  return out+'</div>';
 }
@@ -158,7 +160,9 @@ function recMatch(r: Facility): boolean{if(!focusN)return true;if(focusN===3)ret
 window.__layerFocus=(n: number)=>{focusN=n||0;applyFocus()};
 function close(){clearTimeout(timer);popup.hidden=true;pinned=false;selected=null;window.dispatchEvent(new CustomEvent('facility-selected',{detail:[]}))}
 function hideLater(){clearTimeout(timer);if(!pinned)timer=window.setTimeout(close,300)}
-function show(f: Located,anchor: HTMLElement,pin=false){clearTimeout(timer);if(pinned&&!pin&&selected!==f)return;if(pin&&pinned&&selected===f){close();return}pinned=pin||pinned;selected=f;window.dispatchEvent(new CustomEvent('facility-selected',{detail:(siteGroups.get(f.coordinates.join(','))||[f]).map(r=>r.name)}));popup.innerHTML='<button class="facility-close" type="button" aria-label="Close facility information">×</button>'+ (siteGroups.get(f.coordinates.join(','))||[f]).map(r=>facilityPopup(r)).join('<hr>');qs<HTMLElement>(popup,'button').onclick=close;popup.hidden=false;const ls=document.getElementById('landscape'),lr=ls&&!ls.hidden?ls.getBoundingClientRect():null;popup.style.left='auto';popup.style.top='auto';popup.style.right=(18+(window.__rightInset?window.__rightInset():0))+'px';popup.style.bottom=(lr?Math.round(innerHeight-lr.top+10):84)+'px'}
+/** Records at a shared coordinate that exist in the selected month (all of them in the 2025 reference). */
+function availRecs(f: Located): Located[]{return(siteGroups.get(f.coordinates.join(','))||[f]).filter(r=>{const c=time.facilityClass(r.name);return c===null||c==='on'})}
+function show(f: Located,anchor: HTMLElement,pin=false){clearTimeout(timer);if(pinned&&!pin&&selected!==f)return;if(pin&&pinned&&selected===f){close();return}pinned=pin||pinned;selected=f;window.dispatchEvent(new CustomEvent('facility-selected',{detail:availRecs(f).map(r=>r.name)}));popup.innerHTML='<button class="facility-close" type="button" aria-label="Close facility information">×</button>'+ availRecs(f).map(r=>facilityPopup(r)).join('<hr>');qs<HTMLElement>(popup,'button').onclick=close;popup.hidden=false;const ls=document.getElementById('landscape'),lr=ls&&!ls.hidden?ls.getBoundingClientRect():null;popup.style.left='auto';popup.style.top='auto';popup.style.right=(18+(window.__rightInset?window.__rightInset():0))+'px';popup.style.bottom=(lr?Math.round(innerHeight-lr.top+10):84)+'px'}
 popup.addEventListener('mouseenter',()=>clearTimeout(timer));popup.addEventListener('mouseleave',hideLater);document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const siteGroups=new Map<string,Located[]>();for(const f of facilityData){if(!f.coordinates||!studyIncluded(f))continue;const k=f.coordinates.join(',');if(!siteGroups.has(k))siteGroups.set(k,[]);(siteGroups.get(k) as Located[]).push(f as Located)}
 function facilityZoom(f: Located): number{
@@ -185,11 +189,16 @@ const arrow=document.createElement('button');arrow.type='button';arrow.className
 function recordColor(f: Facility): string{if(f.research_update_20261210?.display_status==='grey')return CONTEXT_COLOR;return focusN&&recMatch(f)?facilityDisplayColor(f):INACTIVE_COLOR}
 function siteColor(records: Facility[]): string{if(records.every(f=>f.research_update_20261210?.display_status==='grey'))return CONTEXT_COLOR;const active=focusN?records.filter(f=>recMatch(f)&&f.research_update_20261210?.display_status!=='grey'):[];if(!active.length)return INACTIVE_COLOR;if(active.length===1)return recordColor(active[0]);const natural=active.map(reservoirStorage).filter(v=>v!==null);if(natural.length)return reservoirStorageColor(Math.max(...natural));const capacities=active.map(distributionStorage).filter(v=>v!==null);if(capacities.length)return storageColor(Math.max(...capacities));const colors=new Set(active.map(recordColor));return colors.size===1?[...colors][0]:UNKNOWN_COLOR}
 function applyFocus(){for(const {f,e,arrow} of entries){const recs=siteGroups.get(f.coordinates.join(','))||[f],color=siteColor(recs);const uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(facilityIcon(f,color));for(const node of [e,arrow]){node.classList.remove('fac-faded');const img=node.querySelector('img');if(img&&img.getAttribute('src')!==uri)img.src=uri;node.style.setProperty('--facility-flow-color',color)}}clusterPass()}
-/** Historical month: a site is hidden only when every record there is confirmed absent; unknown or windowed status stays visible but faded. */
-function histSite(f: Located): 'absent' | 'unsure' | null{if(time.getState().mode!=='historical')return null;const cls=(siteGroups.get(f.coordinates.join(','))||[f]).map(r=>time.facilityClass(r.name)).filter((c): c is NonNullable<typeof c>=>c!==null);if(!cls.length)return null;if(cls.every(c=>c==='absent'))return 'absent';return cls.some(c=>c==='on')?null:'unsure'}
-time.subscribe(()=>{refresh()});
+/** Historical month, default network: a site shows only while at least one of its records is documented or provisionally operational that month.
+    Absent, unresolved and uncertain-window records are not drawn as operational (unknown never means "did not exist", it means "not shown"). */
+function histSite(f: Located): 'absent' | 'unsure' | null{if(time.getState().mode!=='historical')return null;const cls=(siteGroups.get(f.coordinates.join(','))||[f]).map(r=>time.facilityClass(r.name)).filter((c): c is NonNullable<typeof c>=>c!==null);if(!cls.length)return null;return cls.some(c=>c==='on')?null:'absent'}
+time.subscribe(()=>{
+ // an open facility panel follows the shared month: unavailable sites clear the selection, the rest re-read their state
+ if(selected&&!popup.hidden){const f=selected as Located;if(histSite(f)==='absent')close();else{const body=availRecs(f).map(r=>facilityPopup(r)).join('<hr>');window.dispatchEvent(new CustomEvent('facility-selected',{detail:availRecs(f).map(r=>r.name)}));const btn=popup.querySelector('button');popup.innerHTML='';if(btn)popup.append(btn);popup.insertAdjacentHTML('beforeend',body)}}
+ refresh();
+});
 function refreshBase(){const rect=map.getContainer().getBoundingClientRect(),board=byId('waterboard'),br=board.getBoundingClientRect(),cb=(maybeId('scale-chips')||board).getBoundingClientRect();const L=rect.left+22,R=rect.right-22-(window.__rightInset?window.__rightInset():0),T=rect.top+22,B=rect.bottom-22-(window.__bottomInset?window.__bottomInset():0),cx=(L+R)/2,cy=(T+B)/2,used: Px[]=[];
-for(const {f,e,arrow} of entries){const p=map.project(f.coordinates),x=p.x+rect.left,y=p.y+rect.top;const off=x<L||x>R||y<T||y>B;const hs=histSite(f);e.style.display=toggle.checked&&!off&&hs!=='absent'?'':'none';e.classList.toggle('fac-hist-unsure',hs==='unsure');arrow.hidden=!toggle.checked||!off||hs==='absent';arrow.classList.toggle('fac-hist-unsure',hs==='unsure');if(arrow.hidden)continue;const dx=x-cx,dy=y-cy,t=Math.min(dx>0?(R-cx)/dx:dx<0?(L-cx)/dx:Infinity,dy>0?(B-cy)/dy:dy<0?(T-cy)/dy:Infinity);let ax=cx+dx*t,ay=cy+dy*t;const vertical=Math.abs(ax-L)<1||Math.abs(ax-R)<1;const blocked=(xx: number,yy: number)=>(!board.hidden&&xx>br.left-20&&xx<br.right+20&&yy>br.top-20&&yy<br.bottom+20)||(xx>cb.left-24&&xx<cb.right+24&&yy>cb.top-24&&yy<cb.bottom+24);const free=(xx: number,yy: number)=>!blocked(xx,yy)&&used.every(q=>Math.hypot(xx-q[0],yy-q[1])>=36);
+for(const {f,e,arrow} of entries){const p=map.project(f.coordinates),x=p.x+rect.left,y=p.y+rect.top;const off=x<L||x>R||y<T||y>B;const hs=histSite(f);e.setAttribute('aria-label',availRecs(f).map(r=>r.name+' — '+r.kind).join(' / '));e.style.display=toggle.checked&&!off&&hs!=='absent'?'':'none';e.classList.toggle('fac-hist-unsure',hs==='unsure');arrow.hidden=!toggle.checked||!off||hs==='absent';arrow.classList.toggle('fac-hist-unsure',hs==='unsure');if(arrow.hidden)continue;const dx=x-cx,dy=y-cy,t=Math.min(dx>0?(R-cx)/dx:dx<0?(L-cx)/dx:Infinity,dy>0?(B-cy)/dy:dy<0?(T-cy)/dy:Infinity);let ax=cx+dx*t,ay=cy+dy*t;const vertical=Math.abs(ax-L)<1||Math.abs(ax-R)<1;const blocked=(xx: number,yy: number)=>(!board.hidden&&xx>br.left-20&&xx<br.right+20&&yy>br.top-20&&yy<br.bottom+20)||(xx>cb.left-24&&xx<cb.right+24&&yy>cb.top-24&&yy<cb.bottom+24);const free=(xx: number,yy: number)=>!blocked(xx,yy)&&used.every(q=>Math.hypot(xx-q[0],yy-q[1])>=36);
 let best=null;for(let i=0;i<80;i++){const delta=(i===0?0:Math.ceil(i/2)*38*(i%2?1:-1));let xx=vertical?ax:Math.max(L,Math.min(R,ax+delta)),yy=vertical?Math.max(T,Math.min(B,ay+delta)):ay;if(free(xx,yy)){best=[xx,yy];break}}if(!best){for(let i=0;i<80;i++){let xx=R,yy=T+i*38;if(yy>B)break;if(free(xx,yy)){best=[xx,yy];break}}}if(best){[ax,ay]=best}used.push([ax,ay]);arrow.style.left=ax+'px';arrow.style.top=ay+'px';qs<HTMLElement>(arrow,'.dir').style.transform='rotate('+Math.atan2(y-ay,x-ax)*180/Math.PI+'deg)';}}
 
 /* ===== clusters: facilities too close to show separately merge into a counter that opens as you zoom in ===== */

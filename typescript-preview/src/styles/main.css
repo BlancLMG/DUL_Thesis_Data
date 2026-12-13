@@ -344,3 +344,5 @@ html.has-dock #tour-replay{right:calc(76px + var(--card-w))}
  html.has-dock #scale-chips{bottom:calc(48vh + 12px)}
  html.has-dock #legend-dock{bottom:calc(48vh + 64px)}
 }
+
+.popup-history{border:1px solid #dce5eb;border-radius:6px;margin:8px 0;padding:6px 8px;font-size:11px;color:#40576a}.popup-history summary{cursor:pointer;font-weight:600}.popup-history dl{margin:6px 0 2px}.popup-history .hist-row{display:grid;grid-template-columns:42% 1fr;gap:6px;margin:3px 0}.popup-history dt{color:#697987}.popup-history dd{margin:0;overflow-wrap:anywhere}

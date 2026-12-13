@@ -32,6 +32,9 @@ export interface TimeController {
   release(): void;
   connectionClass(id: string): StateClass | null;
   facilityClass(name: string): StateClass | null;
+  /** The raw master state string for the selected month (null outside the historical mode or when the record is not in the master). */
+  facilityState(name: string): string | null;
+  connectionState(id: string): string | null;
   hasTimeline(): boolean;
 }
 
@@ -105,6 +108,16 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
       if (state.mode !== 'historical' || state.monthIndex === null || !timeline) return null;
       const k = facIndex.get(name);
       return k === undefined ? null : classifyState(timeline.months[state.monthIndex].facility_states[k] ?? 'unknown');
+    },
+    facilityState(name) {
+      if (state.mode !== 'historical' || state.monthIndex === null || !timeline) return null;
+      const k = facIndex.get(name);
+      return k === undefined ? null : (timeline.months[state.monthIndex].facility_states[k] ?? 'unknown');
+    },
+    connectionState(id) {
+      if (state.mode !== 'historical' || state.monthIndex === null || !timeline) return null;
+      const k = connIndex.get(id);
+      return k === undefined ? null : (timeline.months[state.monthIndex].connection_states[k] ?? 'unknown');
     },
     hasTimeline: () => timeline !== null,
   };
