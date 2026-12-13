@@ -1,10 +1,10 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { byId, maybeId, qs } from '../dom.js?v=58d81c6273';
+import { byId, maybeId, qs } from '../dom.js?v=5b3e30d075';
 const maplibregl = window.maplibregl;
-import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=58d81c6273';
-import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=58d81c6273';
-import { flowColor } from './flow-color.js?v=58d81c6273';
-import { time } from '../time/shared.js?v=58d81c6273';
+import { facilityData, waterConnectionData, connectionRoutes, straightConnectionRoutes, city, districts } from '../data/loader.js?v=5b3e30d075';
+import { initial, inside, insideRing, nearest, polygons, CITY_BOUNDS } from '../map/camera.js?v=5b3e30d075';
+import { flowColor } from './flow-color.js?v=5b3e30d075';
+import { time } from '../time/shared.js?v=5b3e30d075';
 // Barcelona street graph (Ajuntament de Barcelona, Graf viari)
 // Uploaded, precomputed OSM road proxies; never fall back to invented regional lines.
 const OSRM_ROUTES = await fetch(new URL('../data/water_osrm_routes.geojson?v=20261211b', import.meta.url)).then(r => { if (!r.ok)

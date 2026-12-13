@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { city, facilityData } from '../data/loader.js?v=58d81c6273';
-import { byId } from '../dom.js?v=58d81c6273';
+import { city, facilityData } from '../data/loader.js?v=5b3e30d075';
+import { byId } from '../dom.js?v=5b3e30d075';
 export const status = byId('status');
 export const initial = { center: [2.1755, 41.7007], zoom: 8, pitch: 0, bearing: 0 };
 export function insideRing(p, r) { let yes = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
@@ -20,7 +20,8 @@ export const CITY_BOUNDS = (() => { let a = 1e9, b = 1e9, c = -1e9, e = -1e9; fo
         if (q[1] > e)
             e = q[1];
     } return [[a, b], [c, e]]; })();
-export const FIT_PAD = () => ({ left: 36, top: 40, right: 44, bottom: 70 });
+/** The organism card floats over the sea on the right; the map is fitted to the space left of it. */
+export const FIT_PAD = () => ({ left: 36, top: 40, right: 44 + (window.__rightInset ? window.__rightInset() : 0), bottom: 70 });
 const TERRITORY_POINTS = facilityData.flatMap(f => f.coordinates ? [f.coordinates] : []);
 export const TERRITORY_BOUNDS = (() => { const p = [...CITY_BOUNDS, ...TERRITORY_POINTS]; return [[Math.min(...p.map(q => q[0])), Math.min(...p.map(q => q[1]))], [Math.max(...p.map(q => q[0])), Math.max(...p.map(q => q[1]))]]; })();
 export const TERRITORY_PAD = () => { const p = FIT_PAD(); return { left: p.left + 30, right: p.right + 30, top: p.top + 30, bottom: p.bottom + 30 }; };

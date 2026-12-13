@@ -9,7 +9,8 @@ export const initial={center:[2.1755,41.7007] as LngLat,zoom:8,pitch:0,bearing:0
 export function insideRing(p: readonly number[], r: number[][]): boolean{let yes=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;}
 export const polygons: PolygonCoords[]=city.type==='Polygon'?[city.coordinates]:city.coordinates;
 export const CITY_BOUNDS: [LngLat,LngLat]=(()=>{let a=1e9,b=1e9,c=-1e9,e=-1e9;for(const P of polygons)for(const q of P[0]){if(q[0]<a)a=q[0];if(q[0]>c)c=q[0];if(q[1]<b)b=q[1];if(q[1]>e)e=q[1]}return[[a,b],[c,e]]})();
-export const FIT_PAD=():Required<PaddingOptions>=>({left:36,top:40,right:44,bottom:70});
+/** The organism card floats over the sea on the right; the map is fitted to the space left of it. */
+export const FIT_PAD=():Required<PaddingOptions>=>({left:36,top:40,right:44+(window.__rightInset?window.__rightInset():0),bottom:70});
 const TERRITORY_POINTS=facilityData.flatMap(f=>f.coordinates?[f.coordinates]:[]);
 export const TERRITORY_BOUNDS: [LngLat,LngLat]=(()=>{const p=[...CITY_BOUNDS,...TERRITORY_POINTS];return [[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1]))],[Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))]]})();
 export const TERRITORY_PAD=():Required<PaddingOptions>=>{const p=FIT_PAD();return{left:p.left+30,right:p.right+30,top:p.top+30,bottom:p.bottom+30}};

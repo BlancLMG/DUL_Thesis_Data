@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time, loadTimeline, timelineData } from './shared.js?v=58d81c6273';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=58d81c6273';
+import { time, loadTimeline, timelineData } from './shared.js?v=5b3e30d075';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=5b3e30d075';
 const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213', import.meta.url);
 function el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
@@ -53,13 +53,23 @@ export function installTimeDock() {
     label.setAttribute('role', 'status');
     const env = el('span', { id: 'time-env' });
     const info = el('span', { id: 'time-info' });
-    bar.append(reference, play, tour, slider, label, info, env);
+    const fold = el('button', { type: 'button', id: 'dock-toggle', textContent: 'Hide organism' });
+    fold.setAttribute('aria-expanded', 'true');
+    bar.append(reference, play, tour, fold, slider, label, info, env);
     const frame = el('iframe', { id: 'organism-frame', title: 'Threads that Sing: an interactive musical organism of the water cycle' });
     frame.setAttribute('allow', 'autoplay');
     frame.src = ORGANISM_URL.href;
     dock.append(bar, frame);
     document.body.append(dock);
     document.documentElement.classList.add('has-dock');
+    window.__rightInset = () => (dock.classList.contains('collapsed') ? 0 : dock.offsetWidth + 18);
+    fold.addEventListener('click', () => {
+        const c = dock.classList.toggle('collapsed');
+        fold.textContent = c ? 'Show organism' : 'Hide organism';
+        fold.setAttribute('aria-expanded', String(!c));
+        window.dispatchEvent(new Event('resize'));
+    });
+    installChrome();
     let ready = false;
     const post = (s) => {
         if (!ready || !frame.contentWindow)
@@ -118,4 +128,58 @@ export function installTimeDock() {
             info.textContent = 'Historical data could not be loaded; the 2025 reference is shown.';
         window.dispatchEvent(new Event('resize'));
     });
+}
+/**
+ * Top-left row (Information, Full territory, connections, Anatomy of a Drought) and a bottom-left legend dock.
+ * The existing elements are moved, not recreated, so their handlers keep working.
+ */
+function installChrome() {
+    const row = el('div', { id: 'toprow' });
+    const info = el('button', { type: 'button', id: 'info-open', textContent: 'Information' });
+    info.setAttribute('aria-expanded', 'false');
+    row.append(info);
+    for (const sel of ['#territory-home', '#connections-toggle', 'a[href="./drought-history.html"]']) {
+        const e = document.querySelector(sel);
+        if (e)
+            row.append(e);
+    }
+    document.body.append(row);
+    const board = document.getElementById('waterboard');
+    const open = document.getElementById('wateropen');
+    const hide = document.getElementById('hidewater');
+    if (board)
+        board.hidden = true;
+    const sync = () => info.setAttribute('aria-expanded', String(!!board && !board.hidden));
+    info.addEventListener('click', () => {
+        if (!board)
+            return;
+        if (board.hidden) {
+            if (open)
+                open.click();
+            else
+                board.hidden = false;
+        }
+        else if (hide)
+            hide.click();
+        else
+            board.hidden = true;
+        sync();
+    });
+    hide?.addEventListener('click', sync);
+    // The legends belong to the map, not to the panel: they sit bottom left above the scale selector.
+    const dock = el('div', { id: 'legend-dock' });
+    document.body.append(dock);
+    let tries = 0;
+    const timer = window.setInterval(() => {
+        const flow = document.querySelector('#waterboard .flowlegend');
+        const area = document.getElementById('area-endpoint-legend');
+        if (flow && document.getElementById('scale-ring')) {
+            dock.append(flow);
+            if (area)
+                dock.append(area);
+            window.clearInterval(timer);
+        }
+        else if (++tries > 200)
+            window.clearInterval(timer);
+    }, 150);
 }
