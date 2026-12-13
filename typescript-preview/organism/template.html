@@ -632,7 +632,7 @@ function note(t,v){if(t.nat){if(on&&ac&&GA.bus)emph(t.i,v);return}if(on&&ac)pluc
 const panel=document.getElementById("panel"),backB=document.getElementById("back");
 function rnd1(a){return a[Math.floor(Math.random()*a.length)]}
 function showPanel(){
- if(!J){const n=th.filter(t=>t.act!==false).length;panel.innerHTML=`<span class="chip" style="color:var(--mute)">The whole ensemble</span><h2>Touch any thread</h2><p>Touch a thread at any point. A drop of light starts there and flows along it, then follows the routing records: the next recorded connection, or a conceptual stop such as a river, the sea or the landscape. Distribution and urban use are not stops: the light passes straight through them into wastewater collection where the records support it. It jumps to the start of each next thread, and threads it has visited stay lit.</p><p>Where the records give no continuation, the light fades. It never jumps to an unrelated facility.</p><p>In the 2025 network, thickness follows the square root of each thread's display quantity and loudness a gentler fourth-root curve. Unknown quantities keep a neutral minimum.</p>${YEAR<2025?`<p style="color:${GOLD}">Network in ${YEAR}: ${n} of ${th.length} threads are in service by facility dates or documented connection dates. ${th.filter(t=>t.hs==="unk").length} have an unknown status (faint dots) and ${th.filter(t=>t.hs==="off").length} are confirmed not yet in service. Activation is not a flow quantity.</p>`:""}`;return}
+ if(!J){const n=th.filter(t=>t.act!==false).length;panel.innerHTML=`<span class="chip" style="color:var(--mute)">The whole ensemble</span><h2>Touch any thread</h2><p>Touch a thread at any point. A drop of light starts there and flows along it, then follows the routing records: the next recorded connection, or a conceptual stop such as a river, the sea or the landscape. Distribution and urban use are not stops: the light passes straight through them into wastewater collection where the records support it. It jumps to the start of each next thread, and threads it has visited stay lit.</p><p>Provisional conceptual routes carry unresolved distribution and reuse through generic wastewater treatment and natural return. A natural-cycle restart is illustrative, not a verified transfer. No specific missing pipe or flow quantity is invented.</p><p>In the 2025 network, thickness follows the square root of each thread's display quantity and loudness a gentler fourth-root curve. Unknown quantities keep a neutral minimum.</p>${YEAR<2025?`<p style="color:${GOLD}">Network in ${YEAR}: ${n} of ${th.length} threads are in service by facility dates or documented connection dates. ${th.filter(t=>t.hs==="unk").length} have an unknown status (faint dots) and ${th.filter(t=>t.hs==="off").length} are confirmed not yet in service. Activation is not a flow quantity.</p>`:""}`;return}
  if(J.phase==="nat"){panel.innerHTML=`<span class="chip" style="color:${GOLD}">Natural water cycle</span><h2>${GN[J.cur.i]}: a thread through every stage</h2><p>Without people, water evaporates, condenses, falls as rain and runs or soaks back. On these threads it can move forward or backward, so any stage can reach any other.</p>${goldHTML(J.cur)}`;return}
  if(J.phase==="fade"){const why={unknown:"The records give no continuation here, so the light fades instead of guessing.",unspecified:"The receiving environment is not specified in the records, so the light fades.",natural:"The water has returned to the landscape. The records show no pathway back into the managed system from here, so the light fades.",catch:"The light has passed through distribution and urban use, but no unambiguous catchment-to-treatment link is recorded for this area. It fades rather than guessing a treatment plant.",reuse:"Used water from here may become wastewater, evaporate or return in other ways. The records name no recipient or fraction, so the light fades rather than inventing a connection. Not all distributed water returns as wastewater.",limit:"The journey reached its limit of "+MAX_TRANS+" moves, so the light fades.",time:"The journey reached its time limit, so the light fades."}[J.reason]||"";
   panel.innerHTML=`<span class="chip" style="color:${GOLD}">The light fades</span><h2>Where does the water go?</h2><p>${why}</p>${J.gnote?`<p style="color:${GOLD}">${J.gnote}</p>`:""}${hist()}`;return}
@@ -673,7 +673,7 @@ function advance(time){
 }
 // Distribution, urban use and wastewater collection are steps 3 and 4 of one cycle, not stops. The light passes through them without
 // pausing and enters the next recorded wastewater thread. Where the records name none, it fades and says so; nothing is invented.
-const isPass=n=>!!n&&(n.kind==="consumption"||n.kind==="wastewater");
+const isPass=n=>!!n&&n.id!=="N_PROV_WASTE"&&(n.kind==="consumption"||n.kind==="wastewater");
 function passThrough(n,p,time){
  const via=[];let node=n,pp=p;
  for(let g=0;g<6;g++){
@@ -718,15 +718,15 @@ function golden(r,time){ // interaction with the natural cycle: one golden threa
 function enterThread(t,p,time){
  const prev=J.at.thread;if(prev&&prev.L)prev.L.main=false;
  J.visits[t.d.id]=(J.visits[t.d.id]||0)+1;J.visited.add(t.d.id);J.hist.push(t);J.cur=t;J.at={thread:t};J.phase="main";
- J.note=p.note||(p.r.ty==="recorded"?"":"Conceptual link, not a recorded pipe.");J.lastAngle=TH0+(t.s+1)*SPAN;
+ J.note=p.r.ty==="provisional_cycle"?"Illustrative continuation of the water cycle, not a verified transfer or the same parcel of water.":p.note||(p.r.ty==="recorded"?"":"Conceptual link, not a recorded pipe.");J.lastAngle=TH0+(t.s+1)*SPAN;
  t.pi=0;t.jn=null;t.L={a:0,b:0,lv:1,rate:.18*t.xS,main:true,next:time,arr:time};jmsg({type:"journey-step",id:t.d.id,dur:1/(.18*t.xS),from:0});showPanel();
 }
 function enterAnchor(n,p,time){
- const from=J.at.thread?J.at.thread.pts[48].slice():J.anchor.pos.slice();
- const ang=n.kind==="wastewater"?TH0+3*SPAN+.04:J.lastAngle;
+ const from=J.at.thread?J.at.thread.pts[48].slice():J.anchor?J.anchor.pos.slice():J.cur.pts[J.cur.pts.length-1].slice();
+ const ang=n.kind==="wastewater"?TH0+3*SPAN+.04:n.id==="N_PROV_NATURE"?TH0+.04:J.lastAngle;
  const a={node:n,t0:time,dur:3.6,from,pos:polar(ang,R-70)};
  J.nodeVisits[n.id]=(J.nodeVisits[n.id]||0)+1;J.anchors.push(a);J.hist.push({label:n.label});J.anchor=a;J.at={node:n.id};J.phase="anchor";
- J.note=p.note||(p.r.ty==="natural_return"?"Water returns to the landscape here.":"");J.lastAngle=ang;
+ J.note=p.note||(p.r.ty==="provisional_cycle"?"Provisional conceptual continuation: no specific facility, pipe or water quantity is established.":p.r.ty==="natural_return"?"Water returns to the landscape here.":"");J.lastAngle=ang;
  if(on&&ac)pluck(AT,ac.currentTime+.05,{solo:true,deg:n.kind==="consumption"?4:n.kind==="wastewater"?2:6,oct:n.kind==="natural_resource"?1:0,v:.12,dec:3.4});showPanel();
 }
 const AT={nat:false,s:3,wave:"sine",tim:3};

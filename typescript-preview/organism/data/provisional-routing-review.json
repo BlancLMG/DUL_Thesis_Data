@@ -1,0 +1,665 @@
+{
+  "status": "provisional_user_approved_for_prototype",
+  "date": "2026-12-13",
+  "policy": "User-approved provisional conceptual cycle, 2026-12-13; no specific pipe, allocation or parcel identity established.",
+  "notes": [
+    "Generic wastewater stage has no mapped facility or volume.",
+    "Natural restart is a conceptual cycle, not physical connectivity. Existing documented paths retained; urban reuse redirected provisionally.",
+    "Historical activation gates remain in force. Journey time and visit limits remain."
+  ],
+  "records": [
+    {
+      "connection_id": "C012",
+      "origin": "Llobregat — Abrera",
+      "destination": "Regional arterial potable network",
+      "category": "supply",
+      "provisional_path": [
+        "N_ARTERIAL_USE",
+        "N_ARTERIAL_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C016",
+      "origin": "Besòs drinking water plant",
+      "destination": "Northern Barcelona neighborhoods & Besòs corridor potable network",
+      "category": "supply",
+      "provisional_path": [
+        "N_NORTH_USE",
+        "N_NORTH_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C019",
+      "origin": "Tordera desalination",
+      "destination": "Maresme & northern Ter-Llobregat arterial network",
+      "category": "supply",
+      "provisional_path": [
+        "N_MARESME_USE",
+        "N_MARESME_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C060",
+      "origin": "Besòs drinking water plant",
+      "destination": "Metropolitan Cota 100 network",
+      "category": "supply",
+      "provisional_path": [
+        "N_COTA100_USE",
+        "N_COTA100_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C061",
+      "origin": "La Llagosta",
+      "destination": "Metropolitan bulk supply network",
+      "category": "supply",
+      "provisional_path": [
+        "N_BULK_USE",
+        "N_BULK_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C065",
+      "origin": "Esplugues Cota 100",
+      "destination": "Metropolitan Cota 100 network",
+      "category": "supply",
+      "provisional_path": [
+        "N_COTA100_USE",
+        "N_COTA100_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C066",
+      "origin": "Central Cornellà Cota 10",
+      "destination": "Metropolitan bulk supply network",
+      "category": "supply",
+      "provisional_path": [
+        "N_BULK_USE",
+        "N_BULK_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C099",
+      "origin": "La Llagosta",
+      "destination": "Northern metropolitan arterial network",
+      "category": "supply",
+      "provisional_path": [
+        "N_NORTH_ARTERIAL_USE",
+        "N_NORTH_ARTERIAL_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C123",
+      "origin": "Sant Quirze pumping station",
+      "destination": "Vallès Occidental regional distribution network",
+      "category": "supply",
+      "provisional_path": [
+        "N_VALLES_USE",
+        "N_VALLES_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C124",
+      "origin": "Masquefa reservoir",
+      "destination": "Penedès–Garraf and Anoia regional distribution network",
+      "category": "supply",
+      "provisional_path": [
+        "N_MASQUEFA_USE",
+        "N_MASQUEFA_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C127",
+      "origin": "Finestrelles Cota 130",
+      "destination": "Finestrelles Cota 130 local pressure zone",
+      "category": "supply",
+      "provisional_path": [
+        "N_BAIX_USE",
+        "N_BAIX_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C128",
+      "origin": "Finestrelles Cota 200",
+      "destination": "Finestrelles Cota 200 local pressure zone",
+      "category": "supply",
+      "provisional_path": [
+        "N_BAIX_USE",
+        "N_BAIX_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C130",
+      "origin": "Sant Pere Màrtir Cota 300",
+      "destination": "High-elevation local pressure zone",
+      "category": "supply",
+      "provisional_path": [
+        "N_BAIX_USE",
+        "N_BAIX_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C137",
+      "origin": "Cerdanyola reservoir",
+      "destination": "Cerdanyola municipal distribution network",
+      "category": "supply",
+      "provisional_path": [
+        "N_CERDANYOLA_USE",
+        "N_CERDANYOLA_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C149",
+      "origin": "ETAP Cardener — Navès",
+      "destination": "Solsonès, Anoia and Bages municipal tanks",
+      "category": "supply",
+      "provisional_path": [
+        "N_CARDENER_USE",
+        "N_CARDENER_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C150",
+      "origin": "Cota 250 reservoirs",
+      "destination": "Vallès Occidental regional distribution network",
+      "category": "supply",
+      "provisional_path": [
+        "N_VALLES_USE",
+        "N_VALLES_WW",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C067",
+      "origin": "Begues",
+      "destination": "Begues registered discharge D01",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C068",
+      "origin": "Vallvidrera",
+      "destination": "Vallvidrera registered discharge D02",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C069",
+      "origin": "Montcada i Reixac",
+      "destination": "Montcada i Reixac registered discharge D03",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C070",
+      "origin": "Sant Feliu de Llobregat",
+      "destination": "Sant Feliu de Llobregat registered discharge D04",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C071",
+      "origin": "Gavà-Viladecans",
+      "destination": "Gavà-Viladecans registered discharge D05",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C072",
+      "origin": "Besòs",
+      "destination": "Besòs registered discharge D06",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C073",
+      "origin": "Baix Llobregat",
+      "destination": "Baix Llobregat registered discharge D07",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C074",
+      "origin": "Baix Llobregat",
+      "destination": "Baix Llobregat registered discharge D08",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C075",
+      "origin": "Baix Llobregat",
+      "destination": "Baix Llobregat registered discharge D09",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C076",
+      "origin": "Baix Llobregat",
+      "destination": "Baix Llobregat registered discharge D10",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C078",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Environmental reuse (aggregate)",
+      "category": "discharge",
+      "provisional_path": [
+        "N_RECEIVING_WATER_UNKNOWN",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C031",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Industry",
+      "category": "industry",
+      "provisional_path": [
+        "N_C031_REUSE",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C040",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Industrial cooling",
+      "category": "industry",
+      "provisional_path": [
+        "N_C040_REUSE",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C081",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Industrial reuse (aggregate)",
+      "category": "industry",
+      "provisional_path": [
+        "N_C081_REUSE",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C086",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Industrial reuse (aggregate)",
+      "category": "industry",
+      "provisional_path": [
+        "N_C086_REUSE",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C091",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Industrial reuse (aggregate)",
+      "category": "industry",
+      "provisional_path": [
+        "N_C091_REUSE",
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C027",
+      "origin": "Pla de Barcelona & Delta groundwater well network",
+      "destination": "Municipal non-potable tank trucks & irrigation",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C030",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Agriculture",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C034",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Park irrigation",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C036",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Agricultural canals",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C037",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Wetlands in southern metro area",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_WETLAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C038",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Municipal green spaces",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C041",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Agricultural reuse",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C043",
+      "origin": "ERA Montcada i Reixac",
+      "destination": "Municipal irrigation",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C077",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Agricultural reuse (aggregate)",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C082",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Agricultural reuse (aggregate)",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C087",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Agricultural reuse (aggregate)",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C090",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Recreational reuse (aggregate)",
+      "category": "agriculture",
+      "provisional_path": [
+        "N_LAND",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C035",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Street cleaning",
+      "category": "urban",
+      "provisional_path": [
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C039",
+      "origin": "ERA Sant Feliu de Llobregat",
+      "destination": "Street cleaning",
+      "category": "urban",
+      "provisional_path": [
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C044",
+      "origin": "ERA Montcada i Reixac",
+      "destination": "Street cleaning",
+      "category": "urban",
+      "provisional_path": [
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C079",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Urban reuse (aggregate)",
+      "category": "urban",
+      "provisional_path": [
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C084",
+      "origin": "ERA Gavà-Viladecans",
+      "destination": "Urban reuse (aggregate)",
+      "category": "urban",
+      "provisional_path": [
+        "N_PROV_WASTE",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific wastewater catchment, facility and return fraction"
+    },
+    {
+      "connection_id": "C029",
+      "origin": "ERA Baix Llobregat",
+      "destination": "Aquifer seawater barrier",
+      "category": "natural",
+      "provisional_path": [
+        "N_AQUIFER",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C042",
+      "origin": "ERA Montcada i Reixac",
+      "destination": "Besòs River environmental flows",
+      "category": "natural",
+      "provisional_path": [
+        "N_BESOS",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C138",
+      "origin": "ERA Montcada i Reixac",
+      "destination": "Besòs River environmental return",
+      "category": "natural",
+      "provisional_path": [
+        "N_BESOS",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C143",
+      "origin": "Begues",
+      "destination": "Riera de Begues",
+      "category": "natural",
+      "provisional_path": [
+        "N_C143_STREAM",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C144",
+      "origin": "Vallvidrera",
+      "destination": "Riera de Vallvidrera",
+      "category": "natural",
+      "provisional_path": [
+        "N_C144_STREAM",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C145",
+      "origin": "Sant Feliu de Llobregat",
+      "destination": "Llobregat River",
+      "category": "natural",
+      "provisional_path": [
+        "N_LLOBREGAT",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    },
+    {
+      "connection_id": "C146",
+      "origin": "Montcada i Reixac",
+      "destination": "Besòs River",
+      "category": "natural",
+      "provisional_path": [
+        "N_BESOS",
+        "N_PROV_NATURE"
+      ],
+      "verification_needed": "Specific receiving environment and hydrological pathway"
+    }
+  ]
+}
