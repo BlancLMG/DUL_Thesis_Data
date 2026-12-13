@@ -221,12 +221,12 @@ function stateTo(t,ch){t.hc=ch;t.hs="abcd".includes(ch)?"on":"efgh".includes(ch)
 const TINT=["#ffeeb8","#ffd6a8","#e4efae","#c4e6ff"],GMIX=[1,.85,.9,.9];
 nat.forEach((g,i)=>{g.em=0;g.emT=0;g.name=GN[i];g.tint=TINT[i];g.rc=.2;g.rw=.4;g.rcS=.2;g.rwS=.4;g.bq=.3;g.a1=0;g.a2=0;g.gw=7;g.cw=1.8;g.pul=1});
 // ---- climate (golden-threads-monthly.json): regional modelled land-surface exchange, fixed common scale, separate from the coloured threads' scale
-let GMODE="annual",GI=0;var GNONE=false;
+let GMODE="annual",GI=0;
 const gRec=()=>GMODE==="annual"?GOLDD.annual:GOLDD.months[GI];
-function setGold(snap){if(GNONE){nat.forEach(g=>{g.rc=.08;g.rw=.3;g.rq=.3;if(snap){g.rcS=g.rc;g.rwS=g.rw;g.rqS=g.rq}});return}const r=gRec();nat.forEach((g,i)=>{g.rc=r.rc[PROC[i]];g.rw=r.rw[PROC[i]];g.rq=r.rw[PROC[i]];if(snap){g.rcS=g.rc;g.rwS=g.rw;g.rqS=g.rq}})}
+function setGold(snap){const r=gRec();nat.forEach((g,i)=>{g.rc=r.rc[PROC[i]];g.rw=r.rw[PROC[i]];g.rq=r.rw[PROC[i]];if(snap){g.rcS=g.rc;g.rwS=g.rw;g.rqS=g.rq}})}
 const GG=rc=>.25+.9*Math.pow(rc,.4); // perceptually compressed gain
 setGold(true);
-function goldHTML(g){if(GNONE)return`<p>No monthly climate data exist between January 2010 and December 2019, so these threads rest at a neutral minimum and nothing is invented.</p>`;const r=gRec(),p=PROC[g.i],lab=GMODE==="annual"?"2025, annual mean":new Date(r.m+"-01T00:00:00Z").toLocaleString("en",{month:"long",year:"numeric",timeZone:"UTC"});
+function goldHTML(g){const r=gRec(),p=PROC[g.i],lab=GMODE==="annual"?"2025, annual mean":new Date(r.m+"-01T00:00:00Z").toLocaleString("en",{month:"long",year:"numeric",timeZone:"UTC"});
  return`<p><b style="color:var(--ink)">${GN[g.i]}</b> · ${lab}<br>${r.mm[p].toFixed(1)} mm ${GMODE==="annual"?"a year":"in the month"} · ${r.mr[p].toFixed(2)} mm a day<br>Common scale ${r.rc[p].toFixed(3)} (thickness uses its square root) · ${p==="precipitation"&&reference25()?"Observed rainfall rhythm index "+BASE25.rain_rhythm_index.toFixed(3):"within this process "+r.rw[p].toFixed(3)}</p><p style="font-size:12px">Regional modelled land-surface exchange (ERA5-Land), not a facility measurement and not ocean evaporation. It is on its own scale and is not comparable with the coloured threads' hm³. ${p==="precipitation"?"A monthly total is not a count of rain events; the rhythm is artistic. ":""}${p==="runoff"?"Runoff is not river discharge. ":""}Journey glow is separate from this baseline.</p>`}
 function condOK(r,J){const c=r.cond;if(!c)return{ok:true,note:""};
  if(c.startsWith("Optional only"))return{ok:OPTIONAL_ALIASES,note:""};
@@ -404,7 +404,7 @@ function bioStep(time,dt){
    f.x+=f.vx*dt;f.y+=f.vy*dt;f.fl*=Math.exp(-dt*1.6);if(f.pop<1)f.pop=Math.min(1,f.pop+dt*.7)}}
  for(const m of BP.macro){m.nx+=(-m.nx*3+(brnd()-.5)*90*(.7+.6*(m.h.flow??.5))*Math.sqrt(dt)*3)*dt;m.ny+=(-m.ny*3+(brnd()-.5)*90*(.7+.6*(m.h.flow??.5))*Math.sqrt(dt)*3)*dt;m.fl*=Math.exp(-dt*3);if(m.pop<1)m.pop=Math.min(1,m.pop+dt*.7)}
 }
-const vegState=()=>{if(GNONE)return{h:0,l:0};const r=gRec(),L=GOLDD.lai;return{h:(r.lh-L.hMin)/(L.hMax-L.hMin),l:(r.ll-L.lMin)/(L.lMax-L.lMin)}};
+const vegState=()=>{const r=gRec(),L=GOLDD.lai;return{h:(r.lh-L.hMin)/(L.hMax-L.hMin),l:(r.ll-L.lMin)/(L.lMax-L.lMin)}};
 function drawBio(time){
  const ve=vegState(),tr=nat[2],rwT=tr.rwS,pulF=.15+.45*rwT;
  ctx.save();ctx.globalCompositeOperation="source-over";ctx.lineCap="round";
@@ -418,7 +418,7 @@ function drawBio(time){
    ctx.globalAlpha=.92*a;ctx.fillStyle=S.c;{const an=Math.atan2(uy,ux);ctx.beginPath();ctx.ellipse(f.x,f.y,r*1.45,r*.78,an,0,6.283);ctx.fill();const bx=f.x-ux*r*1.2,by=f.y-uy*r*1.2,tw=r*.95,tl=r*1.1;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-ux*tl-uy*tw,by-uy*tl+ux*tw);ctx.lineTo(bx-ux*tl+uy*tw,by-uy*tl-ux*tw);ctx.closePath();ctx.fill()}
    ctx.globalAlpha=(.08+.22*f.fl)*a*(1+.6*e);ctx.beginPath();ctx.arc(f.x,f.y,r*2.1+f.fl*4,0,6.283);ctx.fill();if(f.h.id===BIO.rieraMajor.display.anchor){ctx.globalAlpha=.95*a;ctx.strokeStyle=S.c;ctx.lineWidth=1.5;if(rmState()==='last_documented')ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(f.x,f.y,r*1.45+3,0,6.283);ctx.stroke();ctx.setLineDash([])}}}
  if(LV.veg[0]){for(const v of BP.veg){const t=v.h.t,e=v.h.em,q=tp(t,v.p,v.off+t.gw*.5,v.side),nx=-q[3]*v.side,ny=q[2]*v.side; // outward normal
-   const pul=1+.16*Math.sin(time*6.283*pulF+v.ph*.35)*(.3+.7*rwT),sw=Math.sin(time*(.35+.5*rwT)+v.ph)*(.12+.2*rwT),vk=GNONE?.5:Math.max(0,Math.min(1,v.tall?ve.h:ve.l)),len=v.len*pul*(1+.2*e)*(.65+.8*vk); // fixed timeline normalisation: tall = high vegetation leaf area, low = low vegetation leaf area (modelled, not a species count or cover)
+   const pul=1+.16*Math.sin(time*6.283*pulF+v.ph*.35)*(.3+.7*rwT),sw=Math.sin(time*(.35+.5*rwT)+v.ph)*(.12+.2*rwT),vk=Math.max(0,Math.min(1,v.tall?ve.h:ve.l)),len=v.len*pul*(1+.2*e)*(.65+.8*vk); // fixed timeline normalisation: tall = high vegetation leaf area, low = low vegetation leaf area (modelled, not a species count or cover)
    
    const col=v.tall?VEG_HI:VEG_LO;ctx.strokeStyle=col;ctx.lineWidth=v.tall?1.1:.8;ctx.globalAlpha=Math.min(1,(.4+.3*vk+.3*e)*dim);
    const ang0=Math.atan2(ny,nx)+sw;
@@ -563,7 +563,7 @@ function monthApply(i,playing){const time=now();setMood(i,playing);
  if(MODE!=="historical")enterHist();
  HC.playing=!!playing;if(i===HC.cur)return;
  const step=!!playing&&HC.cur>=0&&i-HC.cur>=1&&i-HC.cur<=2;
- HC.cur=i;HC.ph="m";GNONE=false;GMODE="monthly";GI=i;YEAR=+HD.months[i].m.slice(0,4);
+ HC.cur=i;HC.ph="m";GMODE="monthly";GI=i;YEAR=+HD.months[i].m.slice(0,4);
  setThreadStates(HD.cs[i],time,step);applyFlow();setGold(false);nat[0].rw=rainAct(i);riverAt(i);setFlows(true);reassign();bioPanel();histHUD(i);mapDraw(i,0);capEl.innerHTML=capText(i);evEl.innerHTML=evCards(i,0);
  if(step){for(const id of HD.months[i].ev){if(!HC.fired.has(id)){HC.fired.add(id);evChime(EVS[id])}}}else HC.fired=new Set(HD.months[i].ev);
  hs.value=i;hl.textContent=readout(i);chipEl.textContent=mlabel(HD.months[i].m)}
@@ -588,7 +588,7 @@ function setupHist(){if(!NOISE){setTimeout(setupHist,60);return}const g=ac.creat
  // reservoir chord: five notes stacked from the bottom. A full reservoir sounds all five, an emptying one loses them from the top.
  HG.ch=[];HG.ch.f=[];HG.ch.n=[[0,0],[0,3],[1,0],[1,1],[1,3]];HG.ch.n.map(([o_,d_])=>hz(o_,d_)).map(f=>{const og=ac.createGain();og.gain.value=0;const a=ac.createOscillator(),b=ac.createOscillator(),bg=ac.createGain();a.type="sine";b.type="triangle";a.frequency.value=f;b.frequency.value=f*1.003;bg.gain.value=.3;b.connect(bg);const l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=1100;a.connect(l);bg.connect(l);l.connect(og);og.connect(g);a.start();b.start();HG.ch.f.push([a,b]);HG.ch.push(og);return og})}
 function histAudio(){if(!ac||!on||!HG.g)return;const T=ac.currentTime;HG.g.gain.setTargetAtTime(LV.hydro[1]?1:0,T,.15);
- let sto=0,riv=0,stoC=0;if(MODE==="historical"&&HC.cur>=0){const m=HD.months[HC.cur];stoC=m.res==null?.5:Math.min(1,m.res/HD.resCap); /* unknown: a neutral half-full chord, never silence */sto=m.res==null?.35:Math.pow(Math.min(1,m.res/HD.resCap),.7); /* no observation: a neutral level, never an empty reservoir */const vs=Object.values(RIV).filter(v=>v.i!=null).map(v=>v.i);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
+ let sto=0,riv=0,stoC=0;if(MODE==="historical"&&HC.cur>=0){const m=HD.months[HC.cur];stoC=m.res==null?.5:Math.min(1,m.res/HD.resCap); /* a month with no reservoir value (none at present) would hold a neutral chord, never silence */sto=m.res==null?.35:Math.pow(Math.min(1,m.res/HD.resCap),.7); /* no observation: a neutral level, never an empty reservoir */const vs=Object.values(RIV).filter(v=>v.i!=null).map(v=>v.i);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
  if(reference25()){stoC=Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap);sto=Math.pow(Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap),.7);const vs=Object.values(BASE25.river_reaches).filter(v=>v.index!=null).map(v=>v.index);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
  HG.d.gain.setTargetAtTime(.01*sto,T,1);HG.n.gain.setTargetAtTime(.03*riv,T,1);
  if(HG.ch)HG.ch.forEach((og,k)=>og.gain.setTargetAtTime(.05*Math.max(0,Math.min(1,(stoC-k*.18)/.12)),T,1.2));HG.bp.frequency.setTargetAtTime(500+900*riv,T,1)}
@@ -596,7 +596,7 @@ setInterval(histAudio,300);
 // ---- mode, controls, journeys ----
 function setMode(m){const time=now();
  if(m==="historical"){document.getElementById("mode").value="historical";enterHist();document.getElementById("hc").hidden=EMBED;if(!EMBED){hPlay();monthApply(0,true)}}
- else{MODE="contemporary";document.body.classList.remove("hist");document.getElementById("mode").value="contemporary";hPause();HC.cur=-1;HC.ph="";document.getElementById("cq").style.opacity=0;document.getElementById("hc").hidden=true;YEAR=2025;GNONE=false;GMODE="annual";yrSel.value="2025";th.forEach(t=>{t.act=true;t.hs="on";t.hc="a";t.born=undefined});applyFlow();setGold(true);applyReference25();reassign();bioPanel();stop();mapDraw(0,0,true);capEl.innerHTML="";evEl.innerHTML=""}}
+ else{MODE="contemporary";document.body.classList.remove("hist");document.getElementById("mode").value="contemporary";hPause();HC.cur=-1;HC.ph="";document.getElementById("cq").style.opacity=0;document.getElementById("hc").hidden=true;YEAR=2025;GMODE="annual";yrSel.value="2025";th.forEach(t=>{t.act=true;t.hs="on";t.hc="a";t.born=undefined});applyFlow();setGold(true);applyReference25();reassign();bioPanel();stop();mapDraw(0,0,true);capEl.innerHTML="";evEl.innerHTML=""}}
 document.getElementById("lyrbtn").onclick=e=>{const o=document.body.classList.toggle("lyr-open");e.currentTarget.setAttribute("aria-expanded",o)};
 document.getElementById("mode").onchange=e=>setMode(e.target.value);
 hplay.onclick=()=>{if(HC.playing)hPause();else hPlay()};

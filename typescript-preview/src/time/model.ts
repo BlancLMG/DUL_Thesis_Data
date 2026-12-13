@@ -77,7 +77,7 @@ export function monthName(index: number): string {
 
 /**
  * Milliseconds each month is held during guided playback: slower through the two droughts (2005–2008, 2021–2024),
- * a little faster around them, fastest through the intervening decade 2010–2019.
+ * a little faster around them, fastest through 2010–2019. The speed is a narrative choice; hydrological data are continuous across the whole timeline.
  */
 export function monthDurationMs(index: number): number {
   const year = 2005 + Math.floor(index / 12);

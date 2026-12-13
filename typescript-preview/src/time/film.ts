@@ -14,7 +14,7 @@ export const FILM: readonly FilmBeat[] = [
     'This is the earliest month in our records. Only the facilities documented as operating in this month are drawn; anything that did not exist yet, or whose status is unknown, is left out.',
     'The organism sounds the same system: every thread is a connection and has its own voice.'] },
   { at: idx('2006-01'), ms: 6500, title: 'The first drought: rainfall becomes scarce', body: [
-    'From 2005 to 2008 rainfall is scarce. The four golden threads of the natural water cycle follow modelled rainfall, evaporation and transpiration, month by month.'] },
+    'From 2005 to 2008 rainfall is scarce. The four golden threads of the natural water cycle follow observed rainfall and modelled evaporation and transpiration, month by month.'] },
   { at: idx('2007-01'), ms: 6500, title: 'The reservoirs fall', body: [
     'In five reservoirs, dated snapshots show storage falling from 322 hm³ in January 2007 to 161 hm³ in January 2008.'] },
   { at: idx('2008-01'), ms: 10000, title: 'Life reorganises', body: [
@@ -26,12 +26,12 @@ export const FILM: readonly FilmBeat[] = [
     'The Gavà-Viladecans regeneration line is documented as entering service in 2010. The source gives no month, so the map shows it from January 2011.'] },
   { at: idx('2011-01'), ms: 6500, title: 'Tordera desalination restored and expanded', body: [
     'The operator dates the plant’s expansion and its connection towards Cardedeu to 2011.'] },
-  { at: idx('2012-01'), ms: 7500, title: 'Ten quiet years in the record', body: [
-    'For 2010 to 2019 our files hold no comparable station observations of rain, reservoirs or rivers, so the film speeds up. The modelled water cycle and vegetation continue, and infrastructure milestones appear in order.'] },
+  { at: idx('2012-01'), ms: 7500, title: 'A decade of consolidation', body: [
+    'Observed rainfall, reservoir storage and river flow continue through 2010 to 2019, and the water cycle keeps moving. The film speeds up here as a storytelling choice. Biological observation is not continuous across these years.'] },
   { at: idx('2019-07'), ms: 5500, title: 'July 2019: ETAP Cardener starts', body: [
     'The operator gives 5 July 2019 as the start of the Cardener treatment plant.'] },
   { at: idx('2020-01'), ms: 6000, title: 'The second drought', body: [
-    'From 2020 to 2023 the drought returns. The music slows with the months, and the water cycle again follows modelled rainfall, evaporation and transpiration.'] },
+    'From 2020 to 2023 the drought returns. The music slows with the months, and the water cycle again follows observed rainfall and modelled evaporation and transpiration.'] },
   { at: idx('2021-01'), ms: 6500, title: 'The reservoirs fall again', body: [
     'In the same five reservoirs, storage falls from 498 hm³ to 156 hm³ over 2021 to 2023.'] },
   { at: idx('2022-11'), ms: 7500, title: 'Late 2022: indirect potable reuse', body: [
@@ -59,7 +59,7 @@ interface Photo {
   id: string; path: string; caption: string; source_url: string | null; source_label: string; credit_display: string;
   width: number; height: number; prototype_display?: boolean; narrative_window: { from: string; to: string };
 }
-const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261213j', import.meta.url);
+const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261213k', import.meta.url);
 const PHOTO_BASE = new URL('../../', import.meta.url);
 const PHOTO_MS = 5500;
 

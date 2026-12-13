@@ -104,6 +104,8 @@ Mood of the year (`setMood`): drought windows (2005-2008, 2021-2024) use the dar
 
 Golden threads: brightness (`t.bq`) follows each process's own quantity share (`rqS`), so a dry month is faint and a wet month is bright; extension (`t.ex`, .3 to 1.4) retracts strongly when dry; thickness still follows the common scale (`rcS`).
 
+Continuous hydrology (Dec 13): rainfall, reservoir storage, river discharge and ERA5-Land cover January 2005 to December 2025. Guided playback is fast across 2010-2019 as a narrative choice only (`monthDurationMs`), not because data are missing. River gaps stay null (never interpolated). Biological observation is independent: continuous hydrology does not imply continuous biodiversity monitoring, so `biologyLine` still says when no comparable observation exists.
+
 ## 5. Data and science: do not change unless explicitly asked
 
 Facility, layer, route and connection data, units (hm³ per year unless stated), study year (2025) and the meaning of `null`/empty (**unknown, not zero**) are authoritative. Do not alter quantities, colours' meaning, display policy, labels of evidence status, or the visual behaviour and animations as a side effect of refactoring. Facility figures are full service-area figures, not allocations to Barcelona. Do not invent connections; unmapped ones are listed, not drawn (a straight line is used only when both endpoints are located facilities).

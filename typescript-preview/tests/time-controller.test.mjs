@@ -66,7 +66,7 @@ test('playback advances, pauses and does not duplicate timers', () => {
   c.pause(); assert.equal(s.pending(), 0);
   s.advance(100000); assert.equal(c.getState().monthIndex, 1);
 });
-test('pacing is slower in droughts than in 2010-2019', () => {
+test('pacing is slower in droughts than in the narrative-fast 2010-2019 stretch', () => {
   assert.ok(monthDurationMs(0) > monthDurationMs(12 * 8));
   assert.ok(monthDurationMs(12 * 17) > monthDurationMs(12 * 8));
 });
