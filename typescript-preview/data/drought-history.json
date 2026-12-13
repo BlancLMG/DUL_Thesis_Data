@@ -56,7 +56,7 @@
         41.306637
       ],
       "first_operational_date": "2009-07-20",
-      "source": "https://www.atl.cat/es/desalinizadora-del-llobregat_2458",
+      "source": "https://www.atl.cat/ca/dessalinitzadora-del-llobregat_2458",
       "notes": "Operator explicitly states start",
       "evidence_status": "operator",
       "capacity_history": [
@@ -65,7 +65,30 @@
           "hm3_year": 60,
           "source": "https://www.atl.cat/es/desalinizadora-del-llobregat_2458"
         }
-      ]
+      ],
+      "research_followup": {
+        "reported_first_operational_date": "2009-07-20",
+        "reported_documented_by": "2009-07-20",
+        "construction_started": "2007-07",
+        "construction_completed": "2009-07",
+        "inauguration_date": "2009-07-20",
+        "reported_operational_periods": [
+          {
+            "start": "2009-07-20",
+            "end": "2025-12",
+            "status": "confirmed_commissioning"
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/ca/dessalinitzadora-del-llobregat_2458",
+          "https://www.3cat.cat/3catinfo/comenca-la-collocacio-de-la-primera-canonada-que-portara-aigua-a-la-dessalinitzadora-del-prat/noticia/294529/"
+        ],
+        "limitations": null,
+        "archive": null
+      },
+      "activation_threshold": "2009-07-20",
+      "activation_evidence": "operator",
+      "activation_note": "Confirmed operational date."
     },
     {
       "name": "Besòs drinking water plant",
@@ -74,10 +97,34 @@
         2.18976,
         41.45719
       ],
-      "first_operational_date": "2004",
-      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments",
+      "first_operational_date": null,
+      "source": "https://govern.cat/govern/docs/2010/11/02/15/51/d71fc603-a308-48ff-977d-a228d73ff873.pdf",
       "notes": "Earlier audit; identity needs confirmation",
-      "evidence_status": "provisional"
+      "evidence_status": "provisional",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2004",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2004",
+            "end": "2025-12",
+            "status": "pre-2005 established",
+            "evidence": "Operational by 2004 (0.5 m3/s); upgraded with nanofiltration and reverse osmosis during the 2007-2008 drought emergency."
+          }
+        ],
+        "source_urls": [
+          "https://govern.cat/govern/docs/2010/11/02/15/51/d71fc603-a308-48ff-977d-a228d73ff873.pdf",
+          "https://ddd.uab.cat/pub/infanu/189133/isAGBARa2023icat.pdf"
+        ],
+        "limitations": "Provisional 2004 bound is well supported prior to 2005; exact month of 2007-2008 membrane commissioning lies in Aigües de Barcelona drought reports.",
+        "archive": "Aigües de Barcelona / ACA — 2007-2008 drought emergency commissioning log for NF/RO lines."
+      },
+      "activation_threshold": "2004",
+      "activation_evidence": "provisional",
+      "activation_note": "Prior reported bound; 2007 drought report establishes operation by 2007."
     },
     {
       "name": "La Llagosta",
@@ -87,11 +134,36 @@
         41.5039974
       ],
       "first_operational_date": null,
-      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/etap-de-la-llagosta/349326/11818",
+      "source": "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-SOSTENIBILITAT-2022-ESP.pdf",
       "notes": "Built 2008; prior research reports operating by 2023; exact start unknown",
       "evidence_status": "provisional",
-      "operating_by": "2023",
-      "not_operational_in_2007": true
+      "operating_by": "2023-03",
+      "not_operational_in_2007": true,
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2023-03",
+        "construction_started": null,
+        "construction_completed": "2008",
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2023-03",
+            "end": "2025-12",
+            "status": "intermittent/contingency operation",
+            "evidence": "ATAB bulletin El Torreón núm. 575 (Feb 2023, p. 1) confirms open shift implementation to reactivate ETAP de la Llagosta during the 2021-2024 drought emergency; active mechanical works tender 2026-005 confirms continued maintenance."
+          }
+        ],
+        "source_urls": [
+          "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-SOSTENIBILITAT-2022-ESP.pdf",
+          "https://www.atab.cat/wp-content/uploads/Torrreon-575-02-2023.pdf",
+          "https://contractacio.aiguesdebarcelona.cat/licitacion/descargaAdjuntoPub?idAdjunto=70441"
+        ],
+        "limitations": "Constructed in 2008 and reactivated in early 2023; exact 2008-2009 emergency commissioning month and subsequent shutdown date are not published in open PDFs.",
+        "archive": "Aigües de Barcelona (Direcció d'Operacions / Producció) and ATL — request ETAP de la Llagosta 2008-2009 commissioning act and historical monthly production logs."
+      },
+      "activation_threshold": "2023-03",
+      "activation_evidence": "provisional",
+      "activation_note": "Contingency availability from reactivation; earlier operation uncertain, construction completed 2008."
     },
     {
       "name": "Besòs",
@@ -161,10 +233,33 @@
         41.3707374
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
+      "source": "https://www.atl.cat/ca/gestio-de-l-aigua_550",
       "notes": "1999 statute explicitly names Abrera–Fontsanta artery and distribution centre; modern pumping equipment separate.",
       "evidence_status": "historical_inventory",
-      "documented_by": "1999"
+      "documented_by": "1990-03-09",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1990-03-09",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/ca/gestio-de-l-aigua_550",
+          "https://www.atl.cat/memoria-d-activitats-2025_64751.pdf"
+        ],
+        "limitations": "Pre-2005 operation is firmly established; exact 1970s/1980s initial commissioning date is in pre-ATL SGAB/Ministerio de Obras Públicas archives.",
+        "archive": null
+      },
+      "activation_threshold": "1990-03-09",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning."
     },
     {
       "name": "Trinitat",
@@ -185,8 +280,8 @@
         2.7666081,
         41.668515
       ],
-      "first_operational_date": "2003-02-01",
-      "source": "https://www.idescat.cat/serveis/biblioteca/docs/bib/pec/paae2008/gi06072007.pdf#page=326",
+      "first_operational_date": "2003-07-01",
+      "source": "https://www.atl.cat/ca/dessalinitzadora-de-la-tordera_3406",
       "notes": "Contemporary 2007 report explicitly dates first potable supply; supersedes later anniversary date.",
       "evidence_status": "operator",
       "capacity_history": [
@@ -200,7 +295,32 @@
           "hm3_year": 20,
           "source": "https://www.atl.cat/es/el-consejero-de-territorio-y-sostenibilidad-ha-visitado-hoy-la-recta-final-de-las-obras-de-emergencia-para-restituir-el-funcionamiento-de-la-itam-tordera_19821"
         }
-      ]
+      ],
+      "research_followup": {
+        "reported_first_operational_date": "2003-07-01",
+        "reported_documented_by": "2003-07-01",
+        "construction_started": null,
+        "construction_completed": "2002",
+        "inauguration_date": "2002",
+        "reported_operational_periods": [
+          {
+            "start": "2003-07-01",
+            "end": "2025-12",
+            "status": "confirmed operational from date",
+            "evidence": "Official ATL technical sheet and 22nd anniversary notice (2025-07-02) confirm regular service started on 2003-07-01, following 2002 construction/inauguration; capacity doubled to 20 hm3/year in 2010-2011."
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/ca/dessalinitzadora-de-la-tordera_3406",
+          "https://www.atl.cat/ca/fa-22-anys-comen%C3%A7ava-una-nova-etapa-per-a-la-gestio-de-l-aigua-a-catalunya_54701",
+          "https://blogs.amb.cat/educacioambiental/2024/07/01/la-dessalinitzacio-daigua-de-mar-a-aigua-potable/"
+        ],
+        "limitations": "Database date 2003-02-01 is unsupported by institutional records; 2003-07-01 is definitively established.",
+        "archive": "None required; date conflict resolved."
+      },
+      "activation_threshold": "2003-07-01",
+      "activation_evidence": "operator",
+      "activation_note": "ATL operational date; 2002 inauguration distinct."
     },
     {
       "name": "ERA Baix Llobregat",
@@ -226,7 +346,30 @@
       "notes": "Regeneration incorporated in 2008–2010 upgrade; 2010 used at year precision, exact service day unknown.",
       "evidence_status": "operator",
       "activation_window_start": "2008",
-      "activation_window_end": "2010"
+      "activation_window_end": "2010",
+      "research_followup": {
+        "reported_first_operational_date": "2010",
+        "reported_documented_by": "2010",
+        "construction_started": "2008",
+        "construction_completed": "2010",
+        "inauguration_date": "2010",
+        "reported_operational_periods": [
+          {
+            "start": "2010",
+            "end": "2025-12",
+            "status": "confirmed operational from date",
+            "evidence": "AMB official sheet confirms the water reclamation line (ERA) was incorporated and put into service in 2010 following 2008-2010 remodeling works."
+          }
+        ],
+        "source_urls": [
+          "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-gava-i-viladecans/269712/11818"
+        ],
+        "limitations": "AMB's official sheet provides the year 2010 without specifying the exact month.",
+        "archive": "Àrea Metropolitana de Barcelona (AMB, Direcció de Serveis del Cicle de l'Aigua) — request 2010 commissioning act of the ERA line."
+      },
+      "activation_threshold": "2010",
+      "activation_evidence": "operator",
+      "activation_note": "Commissioning year, month unknown."
     },
     {
       "name": "ERA Sant Feliu de Llobregat",
@@ -250,8 +393,33 @@
       "first_operational_date": null,
       "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/era-de-montcada-i-reixac/369732/11818",
       "notes": "Wetlands operating by 2001 in earlier research; excluded from drought narration",
-      "evidence_status": "provisional",
-      "operating_by": "2001"
+      "evidence_status": "parent_inference",
+      "operating_by": "2001",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2005-01",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2005-01",
+            "end": "2025-12",
+            "status": "documented operational by date (not commissioning)",
+            "evidence": "Conservative bound from 2005-01; parent EDAR Montcada i Reixac opened Phase 1 in 2002 and biological Phase 2 in 2003."
+          }
+        ],
+        "source_urls": [
+          "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/era-de-montcada-i-reixac/369732/11818",
+          "https://aiguaregenerada.cat/wp-content/uploads/2022/09/SUGGEREIX_MEMORIA_Guia-reutilitzacio_DEF.pdf"
+        ],
+        "limitations": "Database claim of 2001 conflicts with parent EDAR Montcada i Reixac opening dates (2002 primary / 2003 biological), and AMB's official facility sheet omits an opening year.",
+        "archive": "Àrea Metropolitana de Barcelona (AMB, Direcció de Serveis del Cicle de l'Aigua) — request acta de posada en marxa of the ERA / aiguamoll de Montcada i Reixac."
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional reconstruction, not established commissioning; research conflict retained.",
+      "model_assumed_operational_by": "2005-01"
     },
     {
       "name": "Pantà de Sau",
@@ -399,9 +567,34 @@
         41.371278
       ],
       "first_operational_date": null,
-      "evidence_status": "unknown",
-      "source": null,
-      "notes": "No commissioning date verified"
+      "evidence_status": "parent_inference",
+      "source": "https://www.copate.cat/sites/default/files/2021-07/Decret%203-2003%20%28DOGC%29.pdf",
+      "notes": "No commissioning date verified",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2003-11-04",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2003-11-04",
+            "end": "2025-12",
+            "status": "parent inference only",
+            "evidence": "Decret Legislatiu 3/2003 (2003-11-04) inventories Artèria cota 70/55 D 2400 terminating at Fontsanta; UPC doctoral thesis (TRVB2de6.pdf) identifies the 116,000 m2 Fontsanta reservoir at Cota 54."
+          }
+        ],
+        "source_urls": [
+          "https://www.copate.cat/sites/default/files/2021-07/Decret%203-2003%20%28DOGC%29.pdf",
+          "https://tdx.cat/bitstream/handle/10803/323901/TRVB2de6.pdf?sequence=9&isAllowed=y"
+        ],
+        "limitations": "Statutory texts name the Cota 70/55 arterial pipe into Fontsanta while technical theses refer to the Fontsanta reservoir at Cota 54.",
+        "archive": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL) — confirm reservoir cell nomenclature and commissioning date at Fontsanta."
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "parent_inference",
+      "activation_note": "Parent hydraulic tier inference.",
+      "model_assumed_operational_by": "2005-01"
     },
     {
       "name": "Relleu Cota 54",
@@ -412,9 +605,33 @@
       ],
       "first_operational_date": null,
       "evidence_status": "provisional",
-      "source": "https://acanet.gencat.cat/traspasfiles/conselladmin/18_MS4gQWN0YSBDWEFUTCAxOA==.pdf",
+      "source": "https://www.aiguesdebarcelona.cat/documents/42802/4174597/pla_inversions2024_document3_transport_annex1.pdf",
       "notes": "Gemini reports Central Relleu operational by 2013; exact Cota 54 versus Cota 50 identity and source date require verification. 1990 plan does not establish commissioning.",
-      "documented_by": "2013"
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2013-03-26",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2013-03-26",
+            "end": "2025-12",
+            "status": "identity unresolved",
+            "evidence": "Documented in CXATL Acta 18 (2013-03-26) and Aigües de Barcelona Pla d'Inversions 2024 (p. 54)."
+          }
+        ],
+        "source_urls": [
+          "https://www.aiguesdebarcelona.cat/documents/42802/4174597/pla_inversions2024_document3_transport_annex1.pdf",
+          "https://www.aiguesdebarcelona.cat/blog-aigues/-/blogs/la-planta-potabilizadora-de-sant-joan-despi",
+          "https://tdx.cat/bitstream/handle/10803/323901/TRVB2de6.pdf?sequence=9&isAllowed=y"
+        ],
+        "limitations": "Technical sources consistently place Central de Relleu at Cota 50 (2,600 l/s), whereas Cota 54 corresponds to the Fontsanta reservoir / FON54 sector.",
+        "archive": "Aigües de Barcelona (Planificació i Xarxa de Transport) — request hydraulic schematic mapping nodes FON54, DIPC54, and Central de Relleu."
+      },
+      "activation_threshold": "2013-03",
+      "activation_evidence": "provisional",
+      "activation_note": "Candidate identity uncertain; provisional threshold only."
     },
     {
       "name": "Esplugues Cota 100",
@@ -424,10 +641,32 @@
         41.38184
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
+      "source": "https://participa.gencat.cat/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBaThLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0d3a7e196c41154648da689cf0cf1ce97aa4e20c/TRLMAC.pdf",
       "notes": "Historical network inventory; exact modern component identity/commissioning uncertain",
       "evidence_status": "historical_inventory",
-      "documented_by": "1999"
+      "documented_by": "1990-03-09",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1990-03-09",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://participa.gencat.cat/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBaThLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0d3a7e196c41154648da689cf0cf1ce97aa4e20c/TRLMAC.pdf"
+        ],
+        "limitations": "Pre-2005 bound confirmed; original mid-20th-century construction year is in historical SGAB archives.",
+        "archive": null
+      },
+      "activation_threshold": "1990-03-09",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning."
     },
     {
       "name": "Central Cornellà Cota 10",
@@ -437,10 +676,34 @@
         41.355685
       ],
       "first_operational_date": null,
-      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/etap-de-sant-joan-despi/348966/11818",
+      "source": "https://acanet.gencat.cat/traspasfiles/conselladmin/18_MS4gQWN0YSBDWEFUTCAxOA==.pdf",
       "notes": "AMB confirms hydraulic route; Gemini reports 2017 evidence, original dated study still to verify.",
-      "evidence_status": "provisional",
-      "documented_by": "2017"
+      "evidence_status": "parent_inference",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2013-03-26",
+        "construction_started": "1905",
+        "construction_completed": "1909",
+        "inauguration_date": "1909",
+        "reported_operational_periods": [
+          {
+            "start": "2005-01",
+            "end": "2025-12",
+            "status": "parent inference only",
+            "evidence": "Inferred operational across 2005-2025 as the terminus of ETAP Sant Joan Despí Sala 1 (Cota 10) pumping main; Cota 10 pipework explicitly documented in CXATL Acta 18 (2013-03-26)."
+          }
+        ],
+        "source_urls": [
+          "https://acanet.gencat.cat/traspasfiles/conselladmin/18_MS4gQWN0YSBDWEFUTCAxOA==.pdf",
+          "https://upcommons.upc.edu/bitstreams/00f02f05-a7e3-4296-94ff-59ab9be58c53/download"
+        ],
+        "limitations": "1909 inauguration applies to the historic pumping complex and 1954 to the museum tank; exact construction date of the modern Cota 10 chamber requires Aigües de Barcelona blueprints.",
+        "archive": "Aigües de Barcelona / Fundació Agbar (Arxiu Històric) — request Central Cornellà Cota 10 suction chamber as-built plans."
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "parent_inference",
+      "activation_note": "Historic parent complex; chamber documented 2013.",
+      "model_assumed_operational_by": "2005-01"
     },
     {
       "name": "Trinitat Cota 70",
@@ -454,7 +717,30 @@
       "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
       "evidence_status": "parent_inference",
       "parent_facility": "Trinitat",
-      "model_assumed_operational_by": "2005"
+      "model_assumed_operational_by": "2005-01",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2005-01",
+            "end": "2025-12",
+            "status": "parent inference only",
+            "evidence": "Inferred operational pre-2005 from parent Estació Distribuïdora de la Trinitat statutory inventory (Llei 4/1990)."
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498"
+        ],
+        "limitations": "Public ATL texts describe the Cota 130 tier explicitly while Cota 70 is inferred from parent complex operation and multi-tier EDT design.",
+        "archive": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL, Àrea d'Enginyeria) — request Estació Distribuïdora de la Trinitat Phase I-IV hydraulic schematics."
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "parent_inference",
+      "activation_note": "Parent complex inference."
     },
     {
       "name": "Trinitat Cota 100",
@@ -464,11 +750,33 @@
         41.451532
       ],
       "first_operational_date": null,
-      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "source": "https://participa.gencat.cat/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBaThLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0d3a7e196c41154648da689cf0cf1ce97aa4e20c/TRLMAC.pdf",
       "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
-      "evidence_status": "parent_inference",
+      "evidence_status": "historical_inventory",
       "parent_facility": "Trinitat",
-      "model_assumed_operational_by": "2005"
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1990-03-09",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://participa.gencat.cat/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBaThLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0d3a7e196c41154648da689cf0cf1ce97aa4e20c/TRLMAC.pdf"
+        ],
+        "limitations": "Pre-2005 operational bound verified via Artèria C 100 statutory description.",
+        "archive": null
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Pre-study statutory network evidence.",
+      "documented_by": "2005-01"
     },
     {
       "name": "Trinitat Cota 200",
@@ -478,11 +786,34 @@
         41.451532
       ],
       "first_operational_date": null,
-      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "source": "https://govern.cat/salapremsa/notes-premsa/305269/surt-informacio-publica-millora-estacio-distribuidora-aigua-trinitat",
       "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
       "evidence_status": "parent_inference",
       "parent_facility": "Trinitat",
-      "model_assumed_operational_by": "2005"
+      "model_assumed_operational_by": "2005-01",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2018-03-16",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2005-01",
+            "end": "2025-12",
+            "status": "parent inference only",
+            "evidence": "2018-03-16 Govern.cat upgrade notice confirms the Cota 200 reservoir and its branch pipeline already existed prior to the 2018 EDT improvement works."
+          }
+        ],
+        "source_urls": [
+          "https://govern.cat/salapremsa/notes-premsa/305269/surt-informacio-publica-millora-estacio-distribuidora-aigua-trinitat"
+        ],
+        "limitations": "Confirmed pre-existing before 2018; exact commissioning date requires ATL EDT Phase I-III engineering records.",
+        "archive": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL, Àrea d'Enginyeria) — request Cota 200 reservoir and pumping branch commissioning record."
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "parent_inference",
+      "activation_note": "Parent inference; specific branch evidenced 2018."
     },
     {
       "name": "ETAP Cardener — Navès",
@@ -504,10 +835,33 @@
         41.499433
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
+      "source": "https://www.atl.cat/es/gestion-del-agua_550",
       "notes": "Historical network inventory; exact modern component identity/commissioning uncertain",
       "evidence_status": "historical_inventory",
-      "documented_by": "1999"
+      "documented_by": "1999-08-10",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1999-08-10",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1999-08-10",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/es/gestion-del-agua_550",
+          "https://upcommons.upc.edu/bitstreams/1d417bad-769f-4388-8338-1efbc2515136/download"
+        ],
+        "limitations": "Pre-2005 operation confirmed; must not be confused with the 2019 Masquefa local distribution tank (4,000 m3).",
+        "archive": null
+      },
+      "activation_threshold": "1999-08-10",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning."
     },
     {
       "name": "Cota 250 reservoirs",
@@ -517,10 +871,32 @@
         41.536422
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
+      "source": "https://contractaciopublica.cat/portal-api/descarrega-document/300828461/4BE856D48892678E0077E973BEAF58F6",
       "notes": "Historical network inventory; exact modern component identity/commissioning uncertain",
       "evidence_status": "historical_inventory",
-      "documented_by": "1999"
+      "documented_by": "1999-08-10",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1999-08-10",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1999-08-10",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://contractaciopublica.cat/portal-api/descarrega-document/300828461/4BE856D48892678E0077E973BEAF58F6"
+        ],
+        "limitations": "Pre-2005 operational bound verified; exact number of individual cells/tanks in the Cota 250 group requires ATL schematic review.",
+        "archive": null
+      },
+      "activation_threshold": "1999-08-10",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning."
     },
     {
       "name": "Sant Quirze pumping station",
@@ -530,11 +906,33 @@
         41.536422
       ],
       "first_operational_date": null,
-      "evidence_status": "parent_inference",
-      "source": "https://www.boe.es/buscar/act.php?id=DOGC-f-2003-90008",
+      "evidence_status": "historical_inventory",
+      "source": "https://www.atl.cat/ca/gestio-de-l-aigua_550",
       "notes": "Gemini identifies Abrera–Sant Quirze Cota 250 transmission in 2003 legislation; exact pumping station identity remains uncertain. Model assumption, not confirmed commissioning.",
-      "model_assumed_operational_by": "2005",
-      "research_reported_by": "2003"
+      "research_reported_by": "2003",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2003-11-04",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2003-11-04",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/ca/gestio-de-l-aigua_550"
+        ],
+        "limitations": "Confirmed operational prior to 2005 via Decret Legislatiu 3/2003 and ATL network records.",
+        "archive": null
+      },
+      "activation_threshold": "2003-11-04",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning.",
+      "documented_by": "2003-11-04"
     },
     {
       "name": "Finestrelles Cota 130",
@@ -544,10 +942,32 @@
         41.38541
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
+      "source": "https://participa.gencat.cat/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBaThLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0d3a7e196c41154648da689cf0cf1ce97aa4e20c/TRLMAC.pdf",
       "notes": "Historical network inventory; exact modern component identity/commissioning uncertain",
       "evidence_status": "historical_inventory",
-      "documented_by": "1999"
+      "documented_by": "1990-03-09",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1990-03-09",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://participa.gencat.cat/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBaThLIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--0d3a7e196c41154648da689cf0cf1ce97aa4e20c/TRLMAC.pdf"
+        ],
+        "limitations": "Pre-2005 operational bound verified.",
+        "archive": null
+      },
+      "activation_threshold": "1990-03-09",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning."
     },
     {
       "name": "Finestrelles Cota 200",
@@ -560,8 +980,33 @@
       "evidence_status": "historical_inventory",
       "source": "https://www.esplugues.cat/wp-content/uploads/2023/03/Pla-sequera-aprovat-Esplugues.pdf",
       "notes": "Municipal drought plan supports existence; Gemini proposes 2018 but date not independently established.",
-      "documented_by": "2023",
-      "research_reported_by": "2018"
+      "documented_by": "2018-06",
+      "research_reported_by": "2018",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2018-06-19",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2018-06-19",
+            "end": "2025-12",
+            "status": "documented operational by date (not commissioning)",
+            "evidence": "Documented in CECBLL itinerary (2018-06-19), Aigües de Barcelona Pla d'Inversions 2023 (Finestrelles B rehabilitation in 2022), and Esplugues Drought Plan (2023-03-30)."
+          }
+        ],
+        "source_urls": [
+          "https://www.esplugues.cat/wp-content/uploads/2023/03/Pla-sequera-aprovat-Esplugues.pdf",
+          "https://www.cecbll.cat/primer-itinerari-el-baix-llobregat-font-de-larea-metropolitana/",
+          "https://www.aiguesdebarcelona.cat/documents/42802/3702626/Pla+d%27Inversions+2023.+Document+3.Transport+Annex.pdf"
+        ],
+        "limitations": "Not listed in Llei 4/1990 / Decret 3/2003 because it belongs to Aigües de Barcelona's local distribution network rather than ATL's regional trunk network.",
+        "archive": "Aigües de Barcelona (Gestió d'Actius / Xarxa de Distribució) — request commissioning year of Dipòsit de Finestrelles Cota 200."
+      },
+      "activation_threshold": "2018-06",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Earliest reported evidence, not commissioning."
     },
     {
       "name": "Sant Pere Màrtir Cota 300",
@@ -597,7 +1042,37 @@
       "aliases": [
         "EDAR Begues"
       ],
-      "coordinates": null
+      "coordinates": null,
+      "research_followup": {
+        "reported_first_operational_date": "1965",
+        "reported_documented_by": "1965",
+        "construction_started": null,
+        "construction_completed": "2005",
+        "inauguration_date": "2005",
+        "reported_operational_periods": [
+          {
+            "start": "1965",
+            "end": "2005",
+            "status": "confirmed operational from date",
+            "evidence": "Original EDAR de Begues commissioned in 1965 (oldest in AMB)."
+          },
+          {
+            "start": "2005",
+            "end": "2025-12",
+            "status": "confirmed operational from date",
+            "evidence": "Replacement EDAR de Begues inaugurated in 2005, providing uninterrupted municipal wastewater treatment."
+          }
+        ],
+        "source_urls": [
+          "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-begues/263709/11818"
+        ],
+        "limitations": "AMB's official technical sheet provides the year 2005 without specifying the exact month of handover.",
+        "archive": "Àrea Metropolitana de Barcelona (AMB, Direcció de Serveis del Cicle de l'Aigua) — request 2005 handover certificate if month-level transition metadata is required."
+      },
+      "activation_threshold": "1965",
+      "activation_evidence": "operator",
+      "activation_note": "Municipal treatment service continuity; current plant replacement in 2005, exact month unknown.",
+      "predecessor_service_start": "1965"
     },
     {
       "name": "Trinitat Cota 130 (provisional tier)",
@@ -606,24 +1081,465 @@
       "evidence_status": "parent_inference",
       "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
       "parent_facility": "Trinitat",
-      "model_assumed_operational_by": "2005",
+      "model_assumed_operational_by": "2005-01",
       "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
       "aliases": [
         "Trinitat Cota 130"
       ],
-      "coordinates": null
+      "coordinates": null,
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2005-01",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2005-01",
+            "end": "2025-12",
+            "status": "pre-2005 established",
+            "evidence": "ATL official facility page confirms Cota 130 is a physical distribution floor ('pis de cota 130') directly linked to ETAP del Ter reservoirs."
+          }
+        ],
+        "source_urls": [
+          "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498"
+        ],
+        "limitations": "Exact 1960s/1970s Ter-system commissioning date lies in pre-ATL archival records.",
+        "archive": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL) — optional pre-1990 historical commissioning lookup."
+      },
+      "activation_threshold": "2005-01",
+      "activation_evidence": "parent_inference",
+      "activation_note": "Parent inference; present-day source does not prove 2005."
     },
     {
       "name": "Trinitat lower chambers (unspecified)",
       "kind": "Distribution",
       "first_operational_date": null,
-      "evidence_status": "unknown",
-      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "evidence_status": "excluded_duplicate",
+      "source": "https://cido.diba.cat/contractacio/9904918/obres-del-projecte-dadequacio-i-millora-de-lestacio-distribuidora-de-la-trinitat-fase-iv-generalitat-de-catalunya-ens-dabastament-daigua-ter-llobregat-atl",
       "notes": "Identity unresolved; no separate commissioning date established.",
       "aliases": [
         "Trinitat lower chambers"
       ],
-      "coordinates": null
+      "coordinates": null,
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "2005-01",
+            "end": "2025-12",
+            "status": "parent inference only",
+            "evidence": "Umbrella designation overlapping Trinitat Cota 70 and Trinitat Cota 100; structural upgrades documented in EDT Fase IV tender (2020-03-04)."
+          }
+        ],
+        "source_urls": [
+          "https://cido.diba.cat/contractacio/9904918/obres-del-projecte-dadequacio-i-millora-de-lestacio-distribuidora-de-la-trinitat-fase-iv-generalitat-de-catalunya-ens-dabastament-daigua-ter-llobregat-atl"
+        ],
+        "limitations": "Unspecified chamber naming overlaps with explicit Cota 70 and Cota 100 tier records.",
+        "archive": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL) — EDT Fase IV project memory (EC19/000228)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "excluded_duplicate",
+      "activation_note": "Umbrella record overlaps separately represented tiers."
+    },
+    {
+      "name": "Begues registered discharge D01",
+      "kind": "Registered discharge",
+      "coordinates": [
+        1.892302,
+        41.336819
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Begues",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://www.amb.cat/web/medi-ambient/aigua/cicle-de-l-aigua/sanejament",
+          "https://datos.gob.es/ca/catalogo/a09002970-censo-de-vertidos-de-aguas-residuales"
+        ],
+        "limitations": "Individual ACA authorization codes and resolution dates are stored inside the downloadable ACA Cens d'abocaments dataset rather than indexed HTML pages.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor) and AMB."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/cicle-de-l-aigua/sanejament"
+    },
+    {
+      "name": "Vallvidrera registered discharge D02",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.089274,
+        41.42815
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Vallvidrera",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://servein.net/wp-content/uploads/2015/10/ReglamentAbocamentaiguesBOPB8juny2011.pdf"
+        ],
+        "limitations": "Exact ACA authorization code and date are not exposed in open web text.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://servein.net/wp-content/uploads/2015/10/ReglamentAbocamentaiguesBOPB8juny2011.pdf"
+    },
+    {
+      "name": "Montcada i Reixac registered discharge D03",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.19046,
+        41.475666
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Montcada i Reixac",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://govern.cat/salapremsa/notes-premsa/668923/el-govern-aprova-el-segon-conveni-amb-l-amb-per-garantir-el-financament-de-les-depuradores"
+        ],
+        "limitations": "Exact ACA authorization code and original resolution date require inspection of the ACA census table.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://govern.cat/salapremsa/notes-premsa/668923/el-govern-aprova-el-segon-conveni-amb-l-amb-per-garantir-el-financament-de-les-depuradores"
+    },
+    {
+      "name": "Sant Feliu de Llobregat registered discharge D04",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.034488,
+        41.377739
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Sant Feliu de Llobregat",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-sant-feliu-de-llobregat/274395/11818"
+        ],
+        "limitations": "Exact ACA authorization code and original resolution date require inspection of the ACA census table.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-sant-feliu-de-llobregat/274395/11818"
+    },
+    {
+      "name": "Gavà-Viladecans registered discharge D05",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.039908,
+        41.275929
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Gavà-Viladecans",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-gava-i-viladecans/269712/11818"
+        ],
+        "limitations": "Exact ACA authorization code and original resolution date require inspection of the ACA census table.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-gava-i-viladecans/269712/11818"
+    },
+    {
+      "name": "Besòs registered discharge D06",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.222384,
+        41.409913
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Besòs",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://govern.cat/salapremsa/notes-premsa/668923/el-govern-aprova-el-segon-conveni-amb-l-amb-per-garantir-el-financament-de-les-depuradores"
+        ],
+        "limitations": "Exact ACA authorization code and original resolution date require inspection of the ACA census table.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://govern.cat/salapremsa/notes-premsa/668923/el-govern-aprova-el-segon-conveni-amb-l-amb-per-garantir-el-financament-de-les-depuradores"
+    },
+    {
+      "name": "Baix Llobregat registered discharge D07",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.149444,
+        41.283354
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Baix Llobregat",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG21TES0442.pdf"
+        ],
+        "limitations": "Distinguishing D07 from D08, D09, and D10 requires direct inspection of the ACA Cens d'abocaments records for El Prat de Llobregat.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+      "source": "https://documents.dadesobertes.gencat.cat/acordsgovern/docs/SIG21TES0442.pdf"
+    },
+    {
+      "name": "Baix Llobregat registered discharge D08",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.116245,
+        41.312703
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Baix Llobregat",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [],
+        "limitations": "Exact ACA authorization code, resolution date, and distinction from adjacent D09 are not exposed in public web text.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning."
+    },
+    {
+      "name": "Baix Llobregat registered discharge D09",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.116865,
+        41.312753
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Baix Llobregat",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [],
+        "limitations": "Exact ACA authorization code, resolution date, and distinction from adjacent D08 are not exposed in public web text.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning."
+    },
+    {
+      "name": "Baix Llobregat registered discharge D10",
+      "kind": "Registered discharge",
+      "coordinates": [
+        2.00904,
+        41.411708
+      ],
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "activation_parent": "Baix Llobregat",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [],
+        "limitations": "Exact titular, ACA authorization code, and resolution date are not exposed in public web text.",
+        "archive": "Agència Catalana de l'Aigua (ACA) — Cens d'abocaments autoritzats (dataset a09002970 / Medi Receptor)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "parent_inference",
+      "activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning."
+    },
+    {
+      "name": "Montjuïc Cota 70",
+      "kind": "Distribution reservoir",
+      "coordinates": [
+        2.15582,
+        41.36695
+      ],
+      "first_operational_date": null,
+      "evidence_status": "historical_inventory",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "1990-03-09",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [
+          {
+            "start": "1990-03-09",
+            "end": "2025-12",
+            "status": "active_pre_2005_bound"
+          }
+        ],
+        "source_urls": [
+          "https://www.copate.cat/sites/default/files/2021-07/Decret%203-2003%20%28DOGC%29.pdf"
+        ],
+        "limitations": "Pre-2005 operational bound verified.",
+        "archive": null
+      },
+      "activation_threshold": "1990-03-09",
+      "activation_evidence": "historical_inventory",
+      "activation_note": "Reported historical inventory bound; not exact commissioning.",
+      "source": "https://www.copate.cat/sites/default/files/2021-07/Decret%203-2003%20%28DOGC%29.pdf",
+      "documented_by": "1990-03-09"
+    },
+    {
+      "name": "Montcada reservoir",
+      "kind": "Distribution reservoir",
+      "coordinates": [
+        2.17642,
+        41.48285
+      ],
+      "first_operational_date": null,
+      "evidence_status": "provisional",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": "2022-10-06",
+        "construction_started": null,
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://www.montcada.cat/actualitat/noticies/canvi-temporal-en-el-subministrament-daigua-a-montcada-i-reixac.html"
+        ],
+        "limitations": "Public notices do not publish the coordinates or commissioning year of ATL's Montcada i Reixac reservoir.",
+        "archive": "Ens d'Abastament d'Aigua Ter-Llobregat (ATL) and Ajuntament de Montcada i Reixac (Serveis Tècnics) — verify tank coordinates and activation date."
+      },
+      "activation_threshold": "2022-10",
+      "activation_evidence": "provisional",
+      "activation_note": "Candidate reservoir documented; coordinates not verified.",
+      "source": "https://www.montcada.cat/actualitat/noticies/canvi-temporal-en-el-subministrament-daigua-a-montcada-i-reixac.html"
+    },
+    {
+      "name": "Cerdanyola reservoir",
+      "kind": "Distribution reservoir",
+      "coordinates": [
+        2.12685,
+        41.49564
+      ],
+      "first_operational_date": null,
+      "evidence_status": "unknown",
+      "research_followup": {
+        "reported_first_operational_date": null,
+        "reported_documented_by": null,
+        "construction_started": "2009-03-12",
+        "construction_completed": null,
+        "inauguration_date": null,
+        "reported_operational_periods": [],
+        "source_urls": [
+          "https://govern.cat/salapremsa/notes-premsa/92174/comenca-construccio-del-diposit-aigua-potable-del-centre-direccional-cerdanyola",
+          "https://www.cerdanyola.cat/sites/default/files/fitxers/pla_demergencia_en_situacio_sequera_diligenciat_diligenciat_ad_censurat.pdf"
+        ],
+        "limitations": "Exact coordinate match between Serraparera, Bellaterra, and the 2009 Centre Direccional reservoir is not confirmed in public text.",
+        "archive": "Ajuntament de Cerdanyola del Vallès (Urbanisme / Serveis Municipals) and Aigües de Barcelona — confirm exact reservoir at (2.12685, 41.49564)."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "unknown",
+      "activation_note": "Identity unresolved; 2009 construction relates to candidate only.",
+      "source": "https://govern.cat/salapremsa/notes-premsa/92174/comenca-construccio-del-diposit-aigua-potable-del-centre-direccional-cerdanyola"
+    },
+    {
+      "name": "Besòs pumping station",
+      "kind": "Distribution",
+      "coordinates": [
+        2.186846,
+        41.472153
+      ],
+      "first_operational_date": null,
+      "evidence_status": "excluded_duplicate",
+      "research_followup": {
+        "reported_first_operational_date": "1891",
+        "reported_documented_by": "1891",
+        "construction_started": null,
+        "construction_completed": "1891",
+        "inauguration_date": "1891",
+        "reported_operational_periods": [
+          {
+            "start": "1891",
+            "end": "2025-12",
+            "status": "identity unresolved",
+            "evidence": "EIC dossier (2018-02-24) confirms the 1891 Central del Besòs pumping station evolved directly into the current ETAP de la Central del Besòs at the same site."
+          }
+        ],
+        "source_urls": [
+          "https://www.eic.cat/promocio/e_coneixement/docu/2018_LaFargeHolcim.pdf"
+        ],
+        "limitations": "Co-located with ETAP del Besòs; modeling both nodes simultaneously risks double-counting flows.",
+        "archive": "Project GIS master table (barcelona_facilities_2025.json) and Aigües de Barcelona — confirm whether Besòs pumping station is modeled as a separate pump node."
+      },
+      "activation_threshold": null,
+      "activation_evidence": "excluded_duplicate",
+      "activation_note": "Existing exclusion retained; 1891 historic complex not independently identified.",
+      "source": "https://www.eic.cat/promocio/e_coneixement/docu/2018_LaFargeHolcim.pdf"
     }
   ],
   "connections": [

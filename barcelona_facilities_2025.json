@@ -58,7 +58,12 @@
     },
     "adopted_technical_specs": {
       "rated_treatment_m3_s": 5.3
-    }
+    },
+    "first_operational_date": "1955",
+    "historical_activation_threshold": "1955",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier historical audit; exact date not reverified",
+    "commissioning_date": "1955"
   },
   {
     "name": "Ter — Cardedeu",
@@ -129,7 +134,12 @@
     "adopted_technical_specs": {
       "rated_treatment_m3_s": 8,
       "reported_raw_intake_hm3": 98.8181
-    }
+    },
+    "first_operational_date": "1966-07-02",
+    "historical_activation_threshold": "1966-07-02",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "Operator anniversary",
+    "commissioning_date": "1966-07-02"
   },
   {
     "name": "Llobregat — Abrera",
@@ -201,7 +211,12 @@
     "adopted_technical_specs": {
       "rated_treatment_m3_s": 3.2,
       "reported_edr_hm3": 29.384457
-    }
+    },
+    "first_operational_date": "1980",
+    "historical_activation_threshold": "1980",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": null,
+    "commissioning_date": "1980"
   },
   {
     "name": "Llobregat desalination",
@@ -288,7 +303,13 @@
     },
     "adopted_technical_specs": {
       "rated_hm3_year": 60
-    }
+    },
+    "first_operational_date": "2009-07-20",
+    "historical_activation_threshold": "2009-07-20",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "Confirmed operational date.",
+    "construction_date": "2009-07",
+    "commissioning_date": "2009-07-20"
   },
   {
     "name": "Besòs drinking water plant",
@@ -409,7 +430,11 @@
         19,
         25
       ]
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2004",
+    "historical_activation_evidence": "provisional",
+    "historical_activation_note": "Prior reported bound; 2007 drought report establishes operation by 2007."
   },
   {
     "name": "La Llagosta",
@@ -504,7 +529,12 @@
     },
     "adopted_technical_specs": {
       "rated_l_s": 140
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2023-03",
+    "historical_activation_evidence": "provisional",
+    "historical_activation_note": "Contingency availability from reactivation; earlier operation uncertain, construction completed 2008.",
+    "construction_date": "2008"
   },
   {
     "name": "Besòs",
@@ -589,7 +619,12 @@
     },
     "adopted_technical_specs": {
       "rated_m3_day": 525000
-    }
+    },
+    "first_operational_date": "1979",
+    "historical_activation_threshold": "1979",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "1979"
   },
   {
     "name": "Baix Llobregat",
@@ -676,7 +711,12 @@
     },
     "adopted_technical_specs": {
       "rated_m3_day": 420000
-    }
+    },
+    "first_operational_date": "2002",
+    "historical_activation_threshold": "2002",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "2002"
   },
   {
     "name": "Montcada i Reixac",
@@ -756,7 +796,12 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": "1991",
+    "historical_activation_threshold": "1991",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "1991"
   },
   {
     "name": "Sant Feliu de Llobregat",
@@ -823,7 +868,12 @@
       "volume_basis": "Supplied approximate 2025 treatment volume",
       "volume_range_hm3": null,
       "previous_source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50"
-    }
+    },
+    "first_operational_date": "1989",
+    "historical_activation_threshold": "1989",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "1989"
   },
   {
     "name": "Gavà-Viladecans",
@@ -890,7 +940,12 @@
       "volume_basis": "Supplied approximate 2025 treatment volume",
       "volume_range_hm3": null,
       "previous_source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50"
-    }
+    },
+    "first_operational_date": "1986",
+    "historical_activation_threshold": "1986",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "EDAR Gavà-Viladecans; AMB commissioning year; capacity doubled 1994.",
+    "commissioning_date": "1986"
   },
   {
     "name": "Begues",
@@ -959,7 +1014,13 @@
         0.3
       ],
       "previous_source": "https://aiguesdebarcelona.cat/documents/42802/481302/AB_MemoriaExplotacio_2025_ES.pdf/f1a51ea8-4762-fe3b-c624-f261d752dfe5#page=50"
-    }
+    },
+    "first_operational_date": "2005",
+    "historical_activation_threshold": "1965",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "Municipal treatment service continuity; current plant replacement in 2005, exact month unknown.",
+    "construction_date": "2005",
+    "commissioning_date": "2005"
   },
   {
     "name": "Vallvidrera",
@@ -1002,7 +1063,12 @@
         "https://ajuntament.barcelona.cat/sants-montjuic/es/guia-del-distrito/equipamientos-por-temas/listado/planta-depuradora-de-vallvidrera-99400045032"
       ],
       "review_note": "Find precise discharge coordinate; Barcelona mountain neighborhoods are relevant."
-    }
+    },
+    "first_operational_date": "1971",
+    "historical_activation_threshold": "1971",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "1971"
   },
   {
     "name": "Fontsanta",
@@ -1044,7 +1110,11 @@
         "https://www.atl.cat/es/mas-de-80-personas-visitan-la-estacion-de-bombeo-de-fontsanta-durante-el-48h-open-house-barcelona_57261"
       ],
       "reported_storage_m3": 116000
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "1990-03-09",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Trinitat",
@@ -1088,7 +1158,12 @@
         "https://www.atl.cat/es/atl-abre-sus-puertas-de-la-estacion-distribuidora-de-trinitat-en-el-marco-del-open-barri-de-invierno_59483"
       ],
       "review_note": "Verify tank capacities and combined hydroelectric power; annual flow unknown."
-    }
+    },
+    "first_operational_date": "1989",
+    "historical_activation_threshold": "1989",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; parent complex",
+    "commissioning_date": "1989"
   },
   {
     "name": "Tordera desalination",
@@ -1174,7 +1249,13 @@
     },
     "adopted_technical_specs": {
       "rated_hm3_year": 20
-    }
+    },
+    "first_operational_date": "2003-07-01",
+    "historical_activation_threshold": "2003-07-01",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "ATL operational date; 2002 inauguration distinct.",
+    "construction_date": "2002",
+    "commissioning_date": "2003-07-01"
   },
   {
     "name": "ERA Baix Llobregat",
@@ -1221,7 +1302,12 @@
         "amb.cat",
         "gencat.cat"
       ]
-    }
+    },
+    "first_operational_date": "2006",
+    "historical_activation_threshold": "2006",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "2006"
   },
   {
     "name": "ERA Gavà-Viladecans",
@@ -1267,7 +1353,13 @@
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
     },
-    "reported_typical_reuse_hm3_year": 3
+    "reported_typical_reuse_hm3_year": 3,
+    "first_operational_date": "2010",
+    "historical_activation_threshold": "2010",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "Commissioning year, month unknown.",
+    "construction_date": "2010",
+    "commissioning_date": "2010"
   },
   {
     "name": "ERA Sant Feliu de Llobregat",
@@ -1300,7 +1392,12 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "first_operational_date": "1995",
+    "historical_activation_threshold": "1995",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; date needs direct source confirmation",
+    "commissioning_date": "1995"
   },
   {
     "name": "ERA Montcada i Reixac",
@@ -1362,7 +1459,11 @@
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
     },
-    "reported_typical_reuse_hm3_year": 1
+    "reported_typical_reuse_hm3_year": 1,
+    "first_operational_date": null,
+    "historical_activation_threshold": "2005-01",
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional reconstruction, not established commissioning; research conflict retained."
   },
   {
     "name": "Pantà de Sau",
@@ -1418,7 +1519,12 @@
         }
       ],
       "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
-    }
+    },
+    "first_operational_date": "1963",
+    "historical_activation_threshold": "1963",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Historical year from earlier audit; reservoir inventory alone does not establish exact commissioning date.",
+    "commissioning_date": "1963"
   },
   {
     "name": "Pantà de Susqueda",
@@ -1479,7 +1585,12 @@
         233
       ],
       "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
-    }
+    },
+    "first_operational_date": "1968",
+    "historical_activation_threshold": "1968",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Historical year from earlier audit; reservoir inventory alone does not establish exact commissioning date.",
+    "commissioning_date": "1968"
   },
   {
     "name": "Pantà del Pasteral",
@@ -1527,7 +1638,12 @@
       "reported_raw_transfer_hm3": 98.8181,
       "reported_transfer_limit_hm3_year": 140,
       "review_note": "Known partial transfer is not total facility throughput. TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
-    }
+    },
+    "first_operational_date": "1962",
+    "historical_activation_threshold": "1962",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Historical year from earlier audit; reservoir inventory alone does not establish exact commissioning date.",
+    "commissioning_date": "1962"
   },
   {
     "name": "Pantà de la Baells",
@@ -1579,7 +1695,12 @@
         }
       ],
       "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput."
-    }
+    },
+    "first_operational_date": "1976",
+    "historical_activation_threshold": "1976",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Historical year from earlier audit; reservoir inventory alone does not establish exact commissioning date.",
+    "commissioning_date": "1976"
   },
   {
     "name": "Pantà de la Llosa del Cavall",
@@ -1630,7 +1751,12 @@
       "review_note": "TODO: obtain daily or monthly stored-water volumes for all of 2025; create a bar chart of storage and percentage of capacity over the year, including peaks and lows. Do not substitute annual average storage for throughput.",
       "display_flow_proxy_hm3_year": 47.874721,
       "display_flow_proxy_basis": "Reported sum of direct intake and downstream release (approximate, completeness unverified)"
-    }
+    },
+    "first_operational_date": "1998",
+    "historical_activation_threshold": "1998",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Historical year from earlier audit; reservoir inventory alone does not establish exact commissioning date.",
+    "commissioning_date": "1998"
   },
   {
     "name": "Pantà de Sant Ponç",
@@ -1693,7 +1819,12 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": "1957",
+    "historical_activation_threshold": "1957",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Historical year from earlier audit; reservoir inventory alone does not establish exact commissioning date.",
+    "commissioning_date": "1957"
   },
   {
     "name": "Fontsanta Cota 55",
@@ -1743,7 +1874,11 @@
       ],
       "reported_storage_m3": 116000,
       "review_note": "Do not double-count parent complex and reservoir; annual throughput unknown."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2005-01",
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Parent hydraulic tier inference."
   },
   {
     "name": "Relleu Cota 54",
@@ -1793,7 +1928,11 @@
         "https://quimicaalavista.wordpress.com/2024/03/05/62-la-xarxa-de-la-sgab-a-barcelona/"
       ],
       "reported_storage_m3": 3125
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2013-03",
+    "historical_activation_evidence": "provisional",
+    "historical_activation_note": "Candidate identity uncertain; provisional threshold only."
   },
   {
     "name": "Esplugues Cota 100",
@@ -1842,7 +1981,11 @@
         "https://www.aiguesdebarcelona.cat/documents/42802/481302/AB-MEMORIA-EXPLOTACION-2021.pdf"
       ],
       "reported_storage_m3": 67000
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "1990-03-09",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Central Cornellà Cota 10",
@@ -1904,7 +2047,11 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2005-01",
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Historic parent complex; chamber documented 2013."
   },
   {
     "name": "Trinitat Cota 70",
@@ -1966,7 +2113,11 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2005-01",
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Parent complex inference."
   },
   {
     "name": "Trinitat Cota 100",
@@ -2017,7 +2168,11 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2005-01",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Pre-study statutory network evidence."
   },
   {
     "name": "Trinitat Cota 200",
@@ -2056,7 +2211,11 @@
     "parent_facility_complex": "Estació Distribuïdora de la Trinitat (EDT)",
     "dms_coordinates": "41°27'05.52\"N 2°10'57.66\"E",
     "official_reference_url": "https://atl.cat",
-    "user_supplied_technical_notes": "Upper chamber and pumping station within the EDT complex powered by on-site hydro alternators."
+    "user_supplied_technical_notes": "Upper chamber and pumping station within the EDT complex powered by on-site hydro alternators.",
+    "first_operational_date": null,
+    "historical_activation_threshold": "2005-01",
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Parent inference; specific branch evidenced 2018."
   },
   {
     "name": "Begues registered discharge D01",
@@ -2089,7 +2248,12 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Begues"
   },
   {
     "name": "Vallvidrera registered discharge D02",
@@ -2122,7 +2286,12 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Vallvidrera"
   },
   {
     "name": "Montcada i Reixac registered discharge D03",
@@ -2155,7 +2324,12 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Montcada i Reixac"
   },
   {
     "name": "Sant Feliu de Llobregat registered discharge D04",
@@ -2188,7 +2362,12 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Sant Feliu de Llobregat"
   },
   {
     "name": "Gavà-Viladecans registered discharge D05",
@@ -2221,7 +2400,12 @@
     "reservoir_capacity_hm3": null,
     "capacity_note": null,
     "municipality": null,
-    "downstream_connection": null
+    "downstream_connection": null,
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Gavà-Viladecans"
   },
   {
     "name": "Besòs registered discharge D06",
@@ -2273,7 +2457,12 @@
       "reconciliation_note": "Treatment plant activity is not proof of permit validity; marine classification agrees with registry.",
       "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
       "annual_quantity_hm3": null
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Besòs"
   },
   {
     "name": "Baix Llobregat registered discharge D07",
@@ -2325,7 +2514,12 @@
       "reconciliation_note": "Conflict: registry D07 is marine; supplied destination is river. Plant-level figures differ from existing dated facility volumes and are not adopted.",
       "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
       "annual_quantity_hm3": null
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Baix Llobregat"
   },
   {
     "name": "Baix Llobregat registered discharge D08",
@@ -2377,7 +2571,12 @@
       "reconciliation_note": "Conflict: registry D08 is river; supplied destination is marine. Point assignment requires reconciliation.",
       "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
       "annual_quantity_hm3": null
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Baix Llobregat"
   },
   {
     "name": "Baix Llobregat registered discharge D09",
@@ -2429,7 +2628,12 @@
       "reconciliation_note": "Registry describes river discharge; specific wetland/barrier association is not established.",
       "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
       "annual_quantity_hm3": null
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Baix Llobregat"
   },
   {
     "name": "Baix Llobregat registered discharge D10",
@@ -2482,7 +2686,12 @@
       "reconciliation_note": "Registry coordinate is upstream, not El Prat; association remains unresolved.",
       "evidence_status": "User-reported 2025 activity; permit-level evidence not independently verified; original register point retained.",
       "annual_quantity_hm3": null
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "parent_inference",
+    "historical_activation_note": "Provisional discharge availability follows parent EDAR, not individual outfall commissioning.",
+    "historical_activation_parent": "Baix Llobregat"
   },
   {
     "name": "ETAP Cardener — Navès",
@@ -2551,7 +2760,12 @@
     },
     "adopted_technical_specs": {
       "reported_raw_intake_hm3": 5.774721
-    }
+    },
+    "first_operational_date": "2019-07-05",
+    "historical_activation_threshold": "2019-07-05",
+    "historical_activation_evidence": "operator",
+    "historical_activation_note": "Operator explicitly states start",
+    "commissioning_date": "2019-07-05"
   },
   {
     "name": "Masquefa reservoir",
@@ -2613,7 +2827,11 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "1999-08-10",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Cota 250 reservoirs",
@@ -2674,7 +2892,11 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "1999-08-10",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Sant Quirze pumping station",
@@ -2713,7 +2935,11 @@
     "parent_facility_complex": "Estació Distribuïdora Cota 250 (Sant Quirze)",
     "dms_coordinates": "41°32'11.12\"N 2°03'13.62\"E",
     "official_reference_url": "https://atl.cat",
-    "user_supplied_technical_notes": "Co-located pumping junction mixing Ter and Llobregat water toward Sabadell, Terrassa, and Rubí."
+    "user_supplied_technical_notes": "Co-located pumping junction mixing Ter and Llobregat water toward Sabadell, Terrassa, and Rubí.",
+    "first_operational_date": null,
+    "historical_activation_threshold": "2003-11-04",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Montjuïc Cota 70",
@@ -2752,7 +2978,11 @@
     "parent_facility_complex": "Montjuïc Distribution Sector",
     "dms_coordinates": "41°22'01.02\"N 2°09'20.95\"E",
     "official_reference_url": "https://aiguesdebarcelona.cat",
-    "user_supplied_technical_notes": "Hillside reservoir regulating pressure and storage for Sants-Montjuïc and port-side zones."
+    "user_supplied_technical_notes": "Hillside reservoir regulating pressure and storage for Sants-Montjuïc and port-side zones.",
+    "first_operational_date": null,
+    "historical_activation_threshold": "1990-03-09",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Finestrelles Cota 130",
@@ -2799,7 +3029,11 @@
         "https://aiguesdebarcelona.cat/es/web/ab-corporativa/-/inauguracio-waterwall-diposit-finestrelles",
         "Expedient AB/2022/020 — Rehabilitació Dipòsits Finestrelles 130B i 130C"
       ]
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "1990-03-09",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Reported historical inventory bound; not exact commissioning."
   },
   {
     "name": "Finestrelles Cota 200",
@@ -2861,7 +3095,11 @@
         }
       ],
       "provenance": "User-supplied research prioritized at user request; source documents not independently rechecked."
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2018-06",
+    "historical_activation_evidence": "historical_inventory",
+    "historical_activation_note": "Earliest reported evidence, not commissioning."
   },
   {
     "name": "Sant Pere Màrtir Cota 300",
@@ -2924,7 +3162,12 @@
         "Descobrint Collserola — El dipòsit d'aigua de Sant Pere Màrtir"
       ],
       "reported_storage_m3": 7000
-    }
+    },
+    "first_operational_date": "1909",
+    "historical_activation_threshold": "1909",
+    "historical_activation_evidence": "prior_research",
+    "historical_activation_note": "Earlier audit; exact source pending",
+    "commissioning_date": "1909"
   },
   {
     "name": "Montcada reservoir",
@@ -2982,7 +3225,11 @@
         "aiguesdebarcelona.cat",
         "amb.cat"
       ]
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": "2022-10",
+    "historical_activation_evidence": "provisional",
+    "historical_activation_note": "Candidate reservoir documented; coordinates not verified."
   },
   {
     "name": "Cerdanyola reservoir",
@@ -3040,7 +3287,11 @@
         "aiguesdebarcelona.cat",
         "govern.cat"
       ]
-    }
+    },
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "unknown",
+    "historical_activation_note": "Identity unresolved; 2009 construction relates to candidate only."
   },
   {
     "name": "Besòs pumping station",
@@ -3079,6 +3330,10 @@
     "parent_facility_complex": "Casa de les Aigües (Montcada) / ETAP Besòs",
     "dms_coordinates": "41°28'19.75\"N 2°11'12.65\"E",
     "official_reference_url": "https://diba.cat",
-    "user_supplied_technical_notes": "Historic 1891 Besòs aquifer pumping station at Av. de la Ribera, Montcada, paired downstream with ETAP Besòs."
+    "user_supplied_technical_notes": "Historic 1891 Besòs aquifer pumping station at Av. de la Ribera, Montcada, paired downstream with ETAP Besòs.",
+    "first_operational_date": null,
+    "historical_activation_threshold": null,
+    "historical_activation_evidence": "excluded_duplicate",
+    "historical_activation_note": "Existing exclusion retained; 1891 historic complex not independently identified."
   }
 ]
