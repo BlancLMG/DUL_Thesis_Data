@@ -131,15 +131,23 @@ const th=DATA.map(d=>({s:d.s-1,d,ph:rnd()*6.28,ph2:rnd()*6.28,sp:.18+rnd()*.28,s
 for(let s=0;s<5;s++){th.filter(t=>t.s===s).forEach(t=>{t.n=CNT[s];t.deg=Math.floor(rnd()*(REG[s].sp+1));t.per=(s===3?9:s===4?6:s===0?10:7)+rnd()*7;t.next=rnd()*t.per;t.oct=REG[s].b})}
 // nine natural threads: closed loops through every stage
 const nat=[];for(let i=0;i<4;i++)nat.push({nat:true,s:5,i,m:2+(i%3),ph:rnd()*6.28,ph2:rnd()*6.28,sp:.12+rnd()*.2,sp2:.08+rnd()*.15,A:150+rnd()*40,off:0,pt:-99,vis:-99,next:rnd()*10,per:9+rnd()*8,oct:1,deg:Math.floor(rnd()*8),pts:[],bead:[rnd(),rnd(),rnd(),rnd(),rnd(),rnd()],dir:[rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1,rnd()<.5?1:-1],flip:[rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8,rnd()*8],rq:.4,rqS:.4,ex:1,br:1,bph:0,qd:3,qv:1});
-// Each thread gets its own signature phrase. Within a group the phrases are chosen greedily so that every new one is as unlike the ones already given as possible (melodic shape, rhythm and length), which makes any two threads of a group audibly different. Timbre differs too.
-const phraseDist=(a,b)=>{let d=Math.abs(a.length-b.length)*1.5;const n=Math.min(a.length,b.length);for(let k=0;k<n;k++)d+=Math.abs(a[k][0]-b[k][0])*.6+(a[k][1]!==b[k][1]?1:0);return d};
-const SIG_MIN={};
-for(let s=0;s<5;s++){const given=[];th.filter(t=>t.s===s).forEach((t,k)=>{const sp=REG[s].sp;let best=null,bs=-1;
- for(let c=0;c<60;c++){let sd=(k*7919+s*104729+c*15485863+13)%2147483647||13;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
-  let d=Math.floor(r()*(sp+1));const n=4+Math.floor(r()*3),ph=[];for(let q=0;q<n;q++){d=Math.max(0,Math.min(sp,d+[-3,-2,-1,-1,1,1,2,3][Math.floor(r()*8)]));ph.push([d,[1,1,2,2,3][Math.floor(r()*5)]])}
-  const m=given.length?Math.min(...given.map(g=>phraseDist(ph,g))):99;if(m>bs){bs=m;best=ph}}
- t.phrase=best;given.push(best);SIG_MIN[s]=Math.min(SIG_MIN[s]??99,bs)})}
-th.forEach((t,i)=>{t.pi=0;t.tim=[2,3,4][i%3];t.wave=["sine","triangle","sine"][Math.floor(i/3)%3]});
+// Each thread has its own voice, built to be told apart by ear: (1) a home pitch spread across its group's range, so no two threads of a group sit on the same notes;
+// (2) a phrase whose contour and rhythm are chosen to differ from every phrase already given in the group; (3) one of eight timbres; (4) its own tempo and (5) its own place in the stereo field.
+const phraseDist=(a,b)=>{let d=Math.abs(a.length-b.length)*1.5;const n=Math.min(a.length,b.length);for(let k=0;k<n;k++)d+=Math.abs(a[k][0]-b[k][0])*.6+(a[k][1]!==b[k][1]?1:0);
+ const m=p=>p.reduce((x,q)=>x+q[0],0)/p.length;return d+Math.abs(m(a)-m(b))*2.2};
+const TIMB=[ // w: oscillator, r: overtone ratio, lp: low-pass (Hz, 0 = none), at: attack s, dc: decay s, vb: vibrato depth (cents), g: loudness trim
+ {w:"sine",r:2,lp:0,at:.10,dc:4.2,vb:0,g:1},{w:"triangle",r:3,lp:0,at:.06,dc:3.2,vb:0,g:1},{w:"sawtooth",r:2,lp:1500,at:.03,dc:2.4,vb:0,g:.55},{w:"square",r:1.5,lp:900,at:.04,dc:2.0,vb:0,g:.5},
+ {w:"sine",r:4,lp:0,at:.18,dc:5.0,vb:14,g:1},{w:"triangle",r:5,lp:0,at:.01,dc:1.5,vb:0,g:.9},{w:"sawtooth",r:3,lp:700,at:.12,dc:4.0,vb:8,g:.55},{w:"sine",r:2.5,lp:0,at:.005,dc:.9,vb:0,g:1.1}];
+const SIG={};
+for(let s=0;s<5;s++){const given=[],G=th.filter(t=>t.s===s),n=G.length,sp=REG[s].sp;
+ // a seeded shuffle gives every thread its own slot along the group's pitch range
+ const slot=G.map((_,k)=>k);for(let k=n-1;k>0;k--){const j=(k*2654435761+s*40503)%(k+1);[slot[k],slot[j]]=[slot[j],slot[k]]}
+ G.forEach((t,k)=>{const c=n>1?slot[k]/(n-1)*sp:sp/2;let best=null,bs=-1;
+  for(let q=0;q<80;q++){let sd=(k*7919+s*104729+q*15485863+13)%2147483647||13;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+   let d=Math.max(0,Math.min(sp,Math.round(c+(r()-.5)*2)));const len=4+Math.floor(r()*3),ph=[];for(let z=0;z<len;z++){d=Math.max(0,Math.min(sp,d+[-2,-1,-1,1,1,2][Math.floor(r()*6)]));ph.push([d,[1,1,2,2,3][Math.floor(r()*5)]])}
+   const m=given.length?Math.min(...given.map(g=>phraseDist(ph,g))):99;if(m>bs){bs=m;best=ph}}
+  t.phrase=best;given.push(best);t.bs=.8+(slot[(k+3)%n]/Math.max(1,n-1))*.7;t.pan=n>1?-.85+1.7*slot[(k+7)%n]/(n-1):0;t.timb=TIMB[(k*3+s)%TIMB.length];SIG[t.d.id]=bs;t.tim=t.timb.r;t.wave=t.timb.w})}
+th.forEach(t=>{t.pi=0})
 const ALL=[...th,...nat];
 function partDeg(t){const p=t.phrase;return p[t.pi%p.length][0]}
 function partBeats(t){const p=t.phrase;return p[t.pi%p.length][1]}
@@ -319,14 +327,18 @@ function setupAudio(){
 const VOICE=["sine","sine","triangle","sine","sine"];
 function pluck(t,when,o){
  if(!LV[t.nat?"gold":"infra"][1])return;
- o=o||{};const deg=o.deg??t.deg,oct=o.oct??t.oct,f=hz(oct,deg),dest=o.solo?soloG:ensG;
+ o=o||{};const deg=o.deg??t.deg,oct=o.oct??t.oct,f=hz(oct,deg),dest=o.solo?soloG:ensG,TB=t.nat?null:t.timb;
  const A=ac.createOscillator(),B=ac.createOscillator(),g=ac.createGain(),pan=ac.createStereoPanner?ac.createStereoPanner():null;
- A.type=t.nat?"sine":(t.wave||VOICE[t.s]);B.type="sine";A.frequency.value=f;B.frequency.value=f*(t.nat?2:t.tim)*1.0015;
- const vol_=(o.solo?(o.v||.16):(t.nat?.035:t.s===4?.05:t.s===3?.09:.07))*(t.gm||1);
- const dec=o.dec||((o.solo?4.5:3.6)+(t.nat?1:t.s*.4));
- g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol_,when+(o.solo?.12:.35));g.gain.exponentialRampToValueAtTime(.0008,when+dec);
- const bg=ac.createGain();bg.gain.value=.25;B.connect(bg);bg.connect(g);A.connect(g);
- const pv=t.nat?(Math.random()-.5)*.8:((t.s-2)/2.6+(Math.random()-.5)*.4);
+ A.type=t.nat?"sine":TB?TB.w:(t.wave||VOICE[t.s]);B.type="sine";A.frequency.value=f;B.frequency.value=f*(t.nat?2:TB?TB.r:t.tim)*1.0015;
+ const vol_=(o.solo?(o.v||.16):(t.nat?.035:t.s===4?.05:t.s===3?.09:.07))*(t.gm||1)*(TB?TB.g:1);
+ const dec=o.dec?(TB?Math.min(o.dec,TB.dc+1.2):o.dec):(TB?TB.dc:((o.solo?4.5:3.6)+(t.nat?1:t.s*.4)));
+ const at=TB?TB.at:(o.solo?.12:.35);
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol_,when+at);g.gain.exponentialRampToValueAtTime(.0008,when+dec);
+ const bg=ac.createGain();bg.gain.value=.25;B.connect(bg);
+ let head=g;if(TB&&TB.lp){const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=TB.lp;lp.Q.value=.7;lp.connect(g);head=lp}
+ bg.connect(head);A.connect(head);
+ if(TB&&TB.vb){const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=5;lg.gain.value=TB.vb;l.connect(lg);lg.connect(A.detune);l.start(when);l.stop(when+dec+1)}
+ const pv=t.nat?(Math.random()-.5)*.8:(t.pan!==undefined?t.pan:((t.s-2)/2.6+(Math.random()-.5)*.4));
  if(pan){pan.pan.value=pv;g.connect(pan);pan.connect(dest)}else{g.connect(dest)}
  A.start(when);B.start(when);A.stop(when+dec+1);B.stop(when+dec+1);
 }
@@ -727,10 +739,10 @@ function updateJourney(time,dt){
    if(t.jn===undefined||t.jn===null)t.jn=time;
    if(time>=t.jn){
     const cur=J.phase==="main"&&t===J.cur;
-    // only the thread the light is in sounds, with its own phrase; threads it has already passed stay lit but silent, so the phrase you hear is the thread you see
-    if(on&&ac&&cur)pluck(t,ac.currentTime+.02,{solo:true,deg:partDeg(t),oct:t.oct,v:.2,dec:4.5});
+    // every lit thread plays its own phrase (the thread the light is in a little louder), so the journey builds the whole piece, thread by thread
+    if(on&&ac)pluck(t,ac.currentTime+.02,{solo:true,deg:partDeg(t),oct:t.oct,v:(cur?.2:Math.max(.07,k*.75))*(J.phase==="fade"?t.L.lv:1),dec:cur?4.5:3.6});
     const b=partBeats(t);t.pi++;t.pt=time;
-    t.jn=time+b*BEAT+(t.pi%t.phrase.length===0?(cur?1.2:5+Math.random()*10):0);
+    t.jn=time+b*BEAT*(t.bs||1)+(t.pi%t.phrase.length===0?(cur?1.2:2.2+Math.random()*3.5):0);
    }
   }
  }
