@@ -31,17 +31,15 @@ for i in vis:
     if not c:continue
     pts=[pr(*q) for q in (c.get('coordinates') or []) if q and q[0] and q[1]]
     if len(pts)>=2:geo[i]=dict(p=pts,k=c.get('layer') or '',o=c['origin'],d=c['destination'])
-# river gauges: observation slots (132) mapped onto the 252 calendar months; months without observation stay null
-slot={};k=0
-for i,m in enumerate(M['months']):
-    if m['observed_month_slot_available']:slot[i]=k;k+=1
-assert k==len(RV['months'])==132 and all(RV['months'][slot[i]]==M['months'][i]['month'] for i in slot)
+# river gauges: match calendar month keys rather than fixed observation slots
+slot={i:RV['months'].index(m['month']) for i,m in enumerate(M['months']) if m['month'] in RV['months']}
+assert len(slot)==len(RV['months'])==len(M['months'])==252
 groups={"Ter":[4277310,4277308,4265225,4184098,4167473],"Riera Major":[4262185],"Llobregat":[4168261,4261134,4261138,4369154,4369424,4290751],"Cardener":[4261135,4369406],"Besòs":[4358587]}
 ser={s['variable_id']:s for s in RV['series']};cal=RV['calendar_days'];rv=[]
 for g,ids in groups.items():
     gs=[]
     for vid in ids:
-        s=ser[vid];vals=[x for x in s['mean_m3_s'] if x is not None];mx=max(vals) or 1;v=[]
+        s=ser[vid];vals=[x for x in s['mean_m3_s'] if x is not None];mx=max([x for k,x in enumerate(s['mean_m3_s']) if x is not None and not '2010-01'<=RV['months'][k]<='2019-12']) or 1;v=[]
         for i in range(252):
             if i in slot:
                 q=slot[i];v.append(s['mean_m3_s'][q] if s['mean_m3_s'][q] is not None and s['observed_days'][q]==cal[q] else None)
