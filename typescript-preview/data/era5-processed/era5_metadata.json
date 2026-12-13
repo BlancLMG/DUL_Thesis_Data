@@ -3,8 +3,7 @@
   "documentation": "https://confluence.ecmwf.int/spaces/CKB/pages/140385202/ERA5-Land%2Bdata%2Bdocumentation",
   "scope": "Entire downloaded rectangular grid, valid model cells only; cosine latitude weighted. NOT catchment or AMB means; no boundary masks applied.",
   "periods": [
-    "2005–2009",
-    "2020–2025"
+    "2005–2025"
   ],
   "grid_degrees": 0.1,
   "conversion": "Accumulations m/day × 1000 × calendar days; evaporation sign reversed (net upward positive); temperature K minus 273.15; LAI unchanged. Negative net evaporation retained.",
@@ -24,5 +23,15 @@
     "leaf_area_high": "lai_hv",
     "leaf_area_low": "lai_lv"
   },
-  "note": "Three swapped evaporation components corrected according to ECMWF documentation. Total evapotranspiration includes component fluxes; do not sum again. Potential evaporation is not actual water loss. Model estimates, not direct observations. Soil moisture absent."
+  "note": "Three swapped evaporation components corrected according to ECMWF documentation. Total evapotranspiration includes component fluxes; do not sum again. Potential evaporation is not actual water loss. Model estimates, not direct observations. Soil moisture absent.",
+  "extension_source": "User-supplied 36c3d310c5522a753816ec61e62eac33.zip; processed golden-threads-monthly-2005-2025.json",
+  "extension_metadata": {
+    "period": "2010-01 to 2019-12",
+    "valid_cells": 236,
+    "grid_cells": 336,
+    "evaporation_swap": "evabs=transpiration, evaow=bare soil, evavt=open water; same correction as previous data",
+    "original_common_max_mm_day": 6.196474,
+    "observed_rainfall_gap": "2010–2019 not supplied in this archive",
+    "reservoir_and_river_gap": "not filled by ERA5"
+  }
 }
