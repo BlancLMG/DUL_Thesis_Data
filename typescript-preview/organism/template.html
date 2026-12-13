@@ -119,7 +119,11 @@ document.getElementById("legend").innerHTML=NAMES.map((n,i)=>`<span><i style="ba
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),W=1300,H=1000,CX=650,CY=500,R=255;
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const PENT=[0,3,5,7,10],D2=73.416;
+let PENT=[0,3,5,7,10],D2=73.416,TEMPO=1;
+// Mood of the year. Drought windows (2005-2008, 2021-2024) use a dark, tense five-note scale and a slower pulse. Other years use a bright major scale.
+// Each year also has its own key, an artificial cue so the turn of a year can be heard. The low-reservoir months drop the key by two more semitones.
+const SC_DARK=[0,1,5,7,8],SC_BRIGHT=[0,2,4,7,9],YKEY=[0,2,-2,3,-1,4,-3,1];
+const isDrought=y=>(y>=2005&&y<=2008)||(y>=2021&&y<=2024);
 const hz=(o,deg)=>D2*Math.pow(2,(o*12+PENT[((deg%5)+5)%5]+12*Math.floor(deg/5))/12);
 // Each thread owns one phrase (its own short phrase) and plays only that phrase, in order. Phrases are generated per thread as placeholders.
 // To use a real tune, set t.phrase for each thread to a list of [scale degree, beats] pairs.
@@ -550,7 +554,12 @@ function histHUD(i){const m=HD.months[i],yr=m.m.slice(0,4),rv=riverAt(i),pct=m.r
 // ---- month application (one source of truth for the infrastructure, climate, vegetation, particles and sound) ----
 const hs=document.getElementById("hs"),hl=document.getElementById("hl"),hplay=document.getElementById("hplay");
 function enterHist(){MODE="historical";document.body.classList.add("hist");stopPlay();gmSel.value="annual";mt.hidden=true;HC.cur=-1;stop()}
-function monthApply(i,playing){const time=now();
+function setMood(i,playing){const m=HD.months[i],y=+m.m.slice(0,4),dr=isDrought(y),low=m.res!=null&&m.res/HD.resCap<.3,key=YKEY[(y-2005)%YKEY.length]+(dr&&low?-2:0),prev=D2+"|"+PENT.join();
+ PENT=dr?SC_DARK:SC_BRIGHT;D2=73.416*Math.pow(2,key/12);TEMPO=dr?(low?.62:.75):1.15;
+ if(ac&&HG.ch)HG.ch.f.forEach(([a_,b_],k)=>{const f=hz(HG.ch.n[k][0],HG.ch.n[k][1]);a_.frequency.setTargetAtTime(f,ac.currentTime,.4);b_.frequency.setTargetAtTime(f*1.003,ac.currentTime,.4)});
+ if(playing&&ac&&on&&m.m.endsWith("-01")&&prev!==D2+"|"+PENT.join())yearChime()}
+function yearChime(){const T=ac.currentTime+.05;[0,2,4,5,7].forEach((d,k)=>{const f=hz(3,d),o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.76;const bg=ac.createGain();bg.gain.value=.12;o2.connect(bg);bg.connect(g);o.connect(g);g.gain.setValueAtTime(0,T+k*.13);g.gain.linearRampToValueAtTime(.16,T+k*.13+.004);g.gain.exponentialRampToValueAtTime(.0005,T+k*.13+2.6);g.connect(soloG);o.start(T+k*.13);o2.start(T+k*.13);o.stop(T+k*.13+2.8);o2.stop(T+k*.13+2.8)})}
+function monthApply(i,playing){const time=now();setMood(i,playing);
  if(MODE!=="historical")enterHist();
  HC.playing=!!playing;if(i===HC.cur)return;
  const step=!!playing&&HC.cur>=0&&i-HC.cur>=1&&i-HC.cur<=2;
@@ -577,7 +586,7 @@ function setupHist(){if(!NOISE){setTimeout(setupHist,60);return}const g=ac.creat
  const d=ac.createGain();d.gain.value=0;const a=ac.createOscillator(),b=ac.createOscillator();a.type="sine";b.type="sine";a.frequency.value=hz(0,0);b.frequency.value=hz(0,3)*1.002;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=500;a.connect(lp);b.connect(lp);lp.connect(d);d.connect(g);a.start();b.start();
  const n=ac.createBufferSource();n.buffer=NOISE;n.loop=true;const bp=ac.createBiquadFilter();bp.type="bandpass";bp.frequency.value=900;bp.Q.value=.7;const ng=ac.createGain();ng.gain.value=0;n.connect(bp);bp.connect(ng);ng.connect(g);n.start();HG.d=d;HG.n=ng;HG.bp=bp;
  // reservoir chord: five notes stacked from the bottom. A full reservoir sounds all five, an emptying one loses them from the top.
- HG.ch=[hz(0,0),hz(0,3),hz(1,0),hz(1,1),hz(1,3)].map(f=>{const og=ac.createGain();og.gain.value=0;const a=ac.createOscillator(),b=ac.createOscillator(),bg=ac.createGain();a.type="sine";b.type="triangle";a.frequency.value=f;b.frequency.value=f*1.003;bg.gain.value=.3;b.connect(bg);const l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=1100;a.connect(l);bg.connect(l);l.connect(og);og.connect(g);a.start();b.start();return og})}
+ HG.ch=[];HG.ch.f=[];HG.ch.n=[[0,0],[0,3],[1,0],[1,1],[1,3]];HG.ch.n.map(([o_,d_])=>hz(o_,d_)).map(f=>{const og=ac.createGain();og.gain.value=0;const a=ac.createOscillator(),b=ac.createOscillator(),bg=ac.createGain();a.type="sine";b.type="triangle";a.frequency.value=f;b.frequency.value=f*1.003;bg.gain.value=.3;b.connect(bg);const l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=1100;a.connect(l);bg.connect(l);l.connect(og);og.connect(g);a.start();b.start();HG.ch.f.push([a,b]);HG.ch.push(og);return og})}
 function histAudio(){if(!ac||!on||!HG.g)return;const T=ac.currentTime;HG.g.gain.setTargetAtTime(LV.hydro[1]?1:0,T,.15);
  let sto=0,riv=0,stoC=0;if(MODE==="historical"&&HC.cur>=0){const m=HD.months[HC.cur];stoC=m.res==null?.5:Math.min(1,m.res/HD.resCap); /* unknown: a neutral half-full chord, never silence */sto=m.res==null?.35:Math.pow(Math.min(1,m.res/HD.resCap),.7); /* no observation: a neutral level, never an empty reservoir */const vs=Object.values(RIV).filter(v=>v.i!=null).map(v=>v.i);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
  if(reference25()){stoC=Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap);sto=Math.pow(Math.min(1,BASE25.reservoir_mean_hm3/HD.resCap),.7);const vs=Object.values(BASE25.river_reaches).filter(v=>v.index!=null).map(v=>v.index);riv=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:0}
@@ -644,7 +653,7 @@ let t0=performance.now();const now=()=>(performance.now()-t0)/1000;
 function scheduleEnsemble(time){
  if(!on||!ac)return;
  const solo=J&&(J.phase==="main"||J.phase==="anchor"||J.phase==="nat");
- for(const t of ALL){if(t.nat)continue;if(!t.nat&&t.act===false){t.next=time+4;continue}if(solo){if(t.next<time+1)t.next=time+1+Math.random()*t.per;continue}while(t.next<=time+.05){if(t.next>time-.2){if(!t.nat){t.deg=partDeg(t);t.pi++}pluck(t,ac.currentTime+Math.max(0,t.next-time));t.pt=t.next}t.next+=t.per/t.xS*(.85+Math.random()*.3)}}
+ for(const t of ALL){if(t.nat)continue;if(!t.nat&&t.act===false){t.next=time+4;continue}if(solo){if(t.next<time+1)t.next=time+1+Math.random()*t.per;continue}while(t.next<=time+.05){if(t.next>time-.2){if(!t.nat){t.deg=partDeg(t);t.pi++}pluck(t,ac.currentTime+Math.max(0,t.next-time));t.pt=t.next}t.next+=t.per/t.xS/TEMPO*(.85+Math.random()*.3)}}
 }
 function ensTo(v,tc){if(ac&&on)ensG.gain.setTargetAtTime(v,ac.currentTime,tc||.6)}
 // a random walk on the scale for the thread the light is in

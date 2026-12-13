@@ -100,6 +100,8 @@ Gotchas learned the hard way:
 
 Each infrastructure group has its own instrument and stereo zone (`GINST`, `GPAN` in `organism/template.html`: cello, flute, marimba, reed, bell). A new thread plays a two-note arrival signature (`arrive`, interval per group in `ARR`) only when a month is reached by playback. Rain is a dedicated drop voice whose rate follows the rain index (`rainSchedule`). The reservoir is a five-note chord that loses notes from the top as storage falls (`HG.ch`, driven by `stoC` in `histAudio`); an unobserved month holds a neutral half-full chord. Keep layers in separate registers and timbres so each stays identifiable, and never invent data for the sound.
 
+Mood of the year (`setMood`): drought windows (2005-2008, 2021-2024) use the dark scale `SC_DARK` and a slower pulse (`TEMPO`); other years use the bright scale. Each year has its own key (`YKEY`, an artificial cue, not data), low-reservoir months drop two semitones and slow further, and a January that changes the mood plays a short year chime. Keep these audible but never present the key as a measurement.
+
 ## 5. Data and science: do not change unless explicitly asked
 
 Facility, layer, route and connection data, units (hm³ per year unless stated), study year (2025) and the meaning of `null`/empty (**unknown, not zero**) are authoritative. Do not alter quantities, colours' meaning, display policy, labels of evidence status, or the visual behaviour and animations as a side effect of refactoring. Facility figures are full service-area figures, not allocations to Barcelona. Do not invent connections; unmapped ones are listed, not drawn (a straight line is used only when both endpoints are located facilities).
