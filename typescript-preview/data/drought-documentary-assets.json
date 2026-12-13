@@ -1,175 +1,523 @@
 {
-  "status": "Research staging only; not approved for public display. Source links supplied by project owner; capture dates, credits, and rights not independently verified. Do not treat article publication dates as capture dates. Local image files must be added separately.",
-  "assets": [
-    {
-      "id": "documentary-01",
-      "path": "media/drought-documentary/01-sau-drought-2008.webp",
-      "source_url": "https://elblogdeltemps.blogspot.com/2008/03/pant-de-sau-imatges-de-la-sequera.html",
-      "description": "Sau reservoir, exposed bed",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-02",
-      "path": "media/drought-documentary/02-sau-dam-2008.webp",
-      "source_url": "https://elblogdeltemps.blogspot.com/2008/03/pant-de-sau-imatges-de-la-sequera.html",
-      "description": "Sau dam, low water",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-03",
-      "path": "media/drought-documentary/03-susqueda-intake.webp",
-      "source_url": "https://www.gerio.cat/noticia/7838/les-pluges-obliguen-a-obrir-el-panta-de-susqueda-gairebe-al-limit-de-capacitat",
-      "description": "Susqueda intake towers",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-04",
-      "path": "media/drought-documentary/04-susqueda-dam.webp",
-      "source_url": "https://www.gerio.cat/noticia/7838/les-pluges-obliguen-a-obrir-el-panta-de-susqueda-gairebe-al-limit-de-capacitat",
-      "description": "Susqueda dam",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-05",
-      "path": "media/drought-documentary/05-sau-exposed-village.webp",
-      "source_url": "https://www.tonivilches.photography/image?_bqG=50&_bqH=eJwz9M4oNCjOSzb3yIkMSPeuSjUPd7XwLkgN9DKxMjWxMjQwAGEg6RnvEuxsm1KUX5qeUaKdnJOZm1iSmaydnJGYl56qXZxaWKrqbKzq6JKonZyYm5SZD1YCFjIEqstXA.uPd_RzsS0BskODXYPiPV1sQ0FmR7mnhBil.OVUeLiqxTs6h9gWpyYWJWcAAN_DMOQ-",
-      "description": "Exposed Sau village",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-06",
-      "path": "media/drought-documentary/06-llobregat-desalination.webp",
-      "source_url": "https://www.atl.cat/es/desalinizadora-del-llobregat_2458",
-      "description": "Llobregat desalination plant",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-07",
-      "path": "media/drought-documentary/07-tordera-desalination.webp",
-      "source_url": "https://aca.gencat.cat/ca/laigua/infraestructures/dessalinitzadores/dessalinitzadora-de-la-tordera/",
-      "description": "Tordera desalination plant",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-08",
-      "path": "media/drought-documentary/08-sau-comparison.webp",
-      "source_url": "https://www.lavanguardia.com/participacion/las-fotos-de-los-lectores/20220930/8549102/requiem-cola-pantano-sau.html#foto-3",
-      "description": "Sau before/after comparison",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-09",
-      "path": "media/drought-documentary/09-sau-exposed-church.webp",
-      "source_url": "https://apnews.com/article/spain-drought-barcelona-reservoirs-956fc841cec86c8fca42686c3c513c54",
-      "description": "Sau exposed church",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-10",
-      "path": "media/drought-documentary/10-dam-intervention.webp",
-      "source_url": "https://apnews.com/article/spain-drought-barcelona-reservoirs-956fc841cec86c8fca42686c3c513c54",
-      "description": "Dam intervention",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-11",
-      "path": "media/drought-documentary/11-riera-major.webp",
-      "source_url": "https://www.lavanguardia.com/participacion/las-fotos-de-los-lectores/20220731/8442681/poca-agua-riera-major.html#foto-2",
-      "description": "Low flow, Riera Major",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-12",
-      "path": "media/drought-documentary/12-placa-catalunya.webp",
-      "source_url": "https://beteve.cat/medi-ambient/placa-catalunya-irreconeixible-sense-gespa-sequera-barcelona/",
-      "description": "Dry urban grass",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-13",
-      "path": "media/drought-documentary/13-llobregat-regeneration.webp",
-      "source_url": "https://elfar.cat/art/53623/laigua-regenerada-a-la-planta-del-llobregat-des-de-2022-equival-a-la-produida-en-un-any-a-la-dessalinitzadora-del-prat",
-      "description": "Llobregat regenerated water",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-14",
-      "path": "media/drought-documentary/14-osona-monitoring.webp",
-      "source_url": "https://www.uvic.cat/es/noticias/en-2025-pone-fin-al-descenso-general-de-la-calidad-ecologica-de-los-rios-y-rieras-de-osona",
-      "description": "River ecological monitoring",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-15",
-      "path": "media/drought-documentary/15-sau-recovery.webp",
-      "source_url": "https://www.catalannews.com/drought/item/sau-reservoir-drought-empty-sinking-church-11-april-2025",
-      "description": "Sau reservoir with more water",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-16",
-      "path": "media/drought-documentary/16-sau-low-water.webp",
-      "source_url": "https://www.catalannews.com/drought/item/sau-reservoir-drought-empty-sinking-church-11-april-2025",
-      "description": "Sau reservoir with less water",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    },
-    {
-      "id": "documentary-17",
-      "path": "media/drought-documentary/17-atll-access-map.webp",
-      "source_url": null,
-      "description": "ATLL road access map, not water routes",
-      "photo_date": null,
-      "credit": null,
-      "rights_status": "unverified",
-      "public_display": false
-    }
-  ]
+ "status": "Photographs editorially approved by the project owner for the prototype (2026-12-13). Copyright, credits and publication permissions remain to be verified, so public_display stays false until they are. Capture dates are not recorded and none is asserted; narrative_window only places a photograph in the film. Source links were supplied by the project owner.",
+ "assets": [
+  {
+   "id": "documentary-01",
+   "path": "media/drought-documentary/01-sau-drought-2008.webp",
+   "source_url": "https://elblogdeltemps.blogspot.com/2008/03/pant-de-sau-imatges-de-la-sequera.html",
+   "description": "Sau reservoir, exposed bed",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "81aaae5e9f3f055156585f01ac02ccc9636490cd8afc2919423eb3223a265725",
+   "bytes": 16852,
+   "width": 320,
+   "height": 240,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Sau reservoir with its bed exposed, from a blog post of March 2008 about the drought",
+   "source_label": "elblogdeltemps.blogspot.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2007-01",
+    "to": "2008-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-02",
+   "path": "media/drought-documentary/02-sau-dam-2008.webp",
+   "source_url": "https://elblogdeltemps.blogspot.com/2008/03/pant-de-sau-imatges-de-la-sequera.html",
+   "description": "Sau dam, low water",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "ea319138a8c0d34dd3b2becde89400377b311a6a6b015aefb9e6ac1503b7e964",
+   "bytes": 15716,
+   "width": 240,
+   "height": 320,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Sau dam at low water, from the same post",
+   "source_label": "elblogdeltemps.blogspot.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2007-01",
+    "to": "2008-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-03",
+   "path": "media/drought-documentary/03-susqueda-intake.webp",
+   "source_url": "https://www.gerio.cat/noticia/7838/les-pluges-obliguen-a-obrir-el-panta-de-susqueda-gairebe-al-limit-de-capacitat",
+   "description": "Susqueda intake towers",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "c8841693da42b35edcf3d22e4673bc59c5f1b31b7f824fcb90d424d485634fde",
+   "bytes": 35974,
+   "width": 750,
+   "height": 420,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Intake towers at the Susqueda reservoir",
+   "source_label": "gerio.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2021-01",
+    "to": "2021-06",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-04",
+   "path": "media/drought-documentary/04-susqueda-dam.webp",
+   "source_url": "https://www.gerio.cat/noticia/7838/les-pluges-obliguen-a-obrir-el-panta-de-susqueda-gairebe-al-limit-de-capacitat",
+   "description": "Susqueda dam",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "5239fe8681532ba9e98b5899a90e5243770f4cd7ee324b69d11069c125bff165",
+   "bytes": 20896,
+   "width": 750,
+   "height": 420,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Susqueda dam",
+   "source_label": "gerio.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2021-01",
+    "to": "2021-06",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-05",
+   "path": "media/drought-documentary/05-sau-exposed-village.webp",
+   "source_url": "https://www.tonivilches.photography/image?_bqG=50&_bqH=eJwz9M4oNCjOSzb3yIkMSPeuSjUPd7XwLkgN9DKxMjWxMjQwAGEg6RnvEuxsm1KUX5qeUaKdnJOZm1iSmaydnJGYl56qXZxaWKrqbKzq6JKonZyYm5SZD1YCFjIEqstXA.uPd_RzsS0BskODXYPiPV1sQ0FmR7mnhBil.OVUeLiqxTs6h9gWpyYWJWcAAN_DMOQ-",
+   "description": "Exposed Sau village",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "e2ab7e0dcfbff1065f5ff0985f439f0e3b2bb5ac076e7726dd40540eb801aa80",
+   "bytes": 164800,
+   "width": 1585,
+   "height": 1049,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Exposed bed and village at the Sau reservoir",
+   "source_label": "tonivilches.photography",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2021-07",
+    "to": "2022-10",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-06",
+   "path": "media/drought-documentary/06-llobregat-desalination.webp",
+   "source_url": "https://www.atl.cat/es/desalinizadora-del-llobregat_2458",
+   "description": "Llobregat desalination plant",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "0a4d1760fd59390f5e0cefa7ea8df13d05c97da99c9903ee27881effa1f0e7d5",
+   "bytes": 187178,
+   "width": 1280,
+   "height": 720,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "The Llobregat desalination plant",
+   "source_label": "atl.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2009-07",
+    "to": "2009-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-07",
+   "path": "media/drought-documentary/07-tordera-desalination.webp",
+   "source_url": "https://aca.gencat.cat/ca/laigua/infraestructures/dessalinitzadores/dessalinitzadora-de-la-tordera/",
+   "description": "Tordera desalination plant",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "11a075da7bb1616df130b5ba326472b873265006f4c3e76cc01d49181034ddd3",
+   "bytes": 35974,
+   "width": 450,
+   "height": 356,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "The Tordera desalination plant",
+   "source_label": "aca.gencat.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2011-01",
+    "to": "2011-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-08",
+   "path": "media/drought-documentary/08-sau-comparison.webp",
+   "source_url": "https://www.lavanguardia.com/participacion/las-fotos-de-los-lectores/20220930/8549102/requiem-cola-pantano-sau.html#foto-3",
+   "description": "Sau before/after comparison",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "99cb376bdab10e5f8cb243fc6cb5b94ff30a2d8165d3b5f0a834f8c92c6683fb",
+   "bytes": 101626,
+   "width": 1200,
+   "height": 798,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Sau reservoir, two states of the water level side by side",
+   "source_label": "lavanguardia.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2021-07",
+    "to": "2022-10",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-09",
+   "path": "media/drought-documentary/09-sau-exposed-church.webp",
+   "source_url": "https://apnews.com/article/spain-drought-barcelona-reservoirs-956fc841cec86c8fca42686c3c513c54",
+   "description": "Sau exposed church",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "20c5ac1d982c68ab0b6a0eb498f39e352fc8f6c9907100a5d496d06d04fba98f",
+   "bytes": 309996,
+   "width": 2048,
+   "height": 1280,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Sau reservoir with the church tower and a boat on the exposed bed",
+   "source_label": "apnews.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2021-07",
+    "to": "2022-10",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-10",
+   "path": "media/drought-documentary/10-dam-intervention.webp",
+   "source_url": "https://apnews.com/article/spain-drought-barcelona-reservoirs-956fc841cec86c8fca42686c3c513c54",
+   "description": "Dam intervention",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "fe2409c37f6690546540890f8197029bfdfd4f49f315d72db22e8349da430fe4",
+   "bytes": 161144,
+   "width": 2048,
+   "height": 1227,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Work on a reservoir dam during the drought emergency",
+   "source_label": "apnews.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2023-05",
+    "to": "2023-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-11",
+   "path": "media/drought-documentary/11-riera-major.webp",
+   "source_url": "https://www.lavanguardia.com/participacion/las-fotos-de-los-lectores/20220731/8442681/poca-agua-riera-major.html#foto-2",
+   "description": "Low flow, Riera Major",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "77c8293eeb44314f0e2ba8c0017dc4838c25955fdb4541c2b262349fae358927",
+   "bytes": 270384,
+   "width": 1280,
+   "height": 853,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "The Riera Major at very low flow",
+   "source_label": "lavanguardia.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2023-01",
+    "to": "2023-04",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-12",
+   "path": "media/drought-documentary/12-placa-catalunya.webp",
+   "source_url": "https://beteve.cat/medi-ambient/placa-catalunya-irreconeixible-sense-gespa-sequera-barcelona/",
+   "description": "Dry urban grass",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "b824181cf8dfb7ebc1780dea6033a84f6ae6898978d3e4522f29045ade7f6eed",
+   "bytes": 217358,
+   "width": 1536,
+   "height": 864,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Plaça de Catalunya, Barcelona, with dry grass",
+   "source_label": "beteve.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2023-05",
+    "to": "2023-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-13",
+   "path": "media/drought-documentary/13-llobregat-regeneration.webp",
+   "source_url": "https://elfar.cat/art/53623/laigua-regenerada-a-la-planta-del-llobregat-des-de-2022-equival-a-la-produida-en-un-any-a-la-dessalinitzadora-del-prat",
+   "description": "Llobregat regenerated water",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "db003df3ba7101c1d457f0d526188cf78e3e491464c918970dd2323d488c3a64",
+   "bytes": 58544,
+   "width": 670,
+   "height": 302,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Regenerated water in the Llobregat",
+   "source_label": "elfar.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2022-11",
+    "to": "2022-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-14",
+   "path": "media/drought-documentary/14-osona-monitoring.webp",
+   "source_url": "https://www.uvic.cat/es/noticias/en-2025-pone-fin-al-descenso-general-de-la-calidad-ecologica-de-los-rios-y-rieras-de-osona",
+   "description": "River ecological monitoring",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "5a842a8e5ef08cd56b744c06b9c9eea1736e37bd764a369f9e850df63972e860",
+   "bytes": 117194,
+   "width": 960,
+   "height": 650,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "River ecological monitoring in Osona",
+   "source_label": "uvic.cat",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2025-01",
+    "to": "2025-01",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-15",
+   "path": "media/drought-documentary/15-sau-recovery.webp",
+   "source_url": "https://www.catalannews.com/drought/item/sau-reservoir-drought-empty-sinking-church-11-april-2025",
+   "description": "Sau reservoir with more water",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "be171f1dc6a30120bd97ffc1ac25fbba172361d3fee5dcc7b8e32900bfd30942",
+   "bytes": 85010,
+   "width": 1136,
+   "height": 795,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Sau reservoir with more water",
+   "source_label": "catalannews.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2025-02",
+    "to": "2025-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-16",
+   "path": "media/drought-documentary/16-sau-low-water.webp",
+   "source_url": "https://www.catalannews.com/drought/item/sau-reservoir-drought-empty-sinking-church-11-april-2025",
+   "description": "Sau reservoir with less water",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "c00d306400d6c06f900a9f1c950b061996fdbb1e20f624655972d9e1c78d2007",
+   "bytes": 108606,
+   "width": 1162,
+   "height": 786,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Sau reservoir with less water",
+   "source_label": "catalannews.com",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2024-01",
+    "to": "2024-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   }
+  },
+  {
+   "id": "documentary-17",
+   "path": "media/drought-documentary/17-atll-access-map.webp",
+   "source_url": null,
+   "description": "ATLL road access map, not water routes",
+   "photo_date": null,
+   "credit": null,
+   "rights_status": "unverified",
+   "public_display": false,
+   "sha256": "70af761bea3ae9c3ec76ec903a25e6e15e8d7e2cae5f18b9ab26ef7c4131b2a1",
+   "bytes": 124516,
+   "width": 972,
+   "height": 710,
+   "editorial_approval": {
+    "approved": true,
+    "by": "project owner",
+    "approved_on": "2026-12-13",
+    "scope": "selection of this photograph for the prototype; not a copyright or publication clearance"
+   },
+   "prototype_display": true,
+   "permissions_status": "copyright, credit and publication permission to be verified",
+   "caption": "Road access map to the Llobregat desalination plant. Documentary material: it shows roads, not water pipelines.",
+   "source_label": "ATLL (printed on the map)",
+   "credit_display": "Credit not verified",
+   "narrative_window": {
+    "from": "2009-07",
+    "to": "2009-12",
+    "note": "Editorial association with the film chapter; not a capture date."
+   },
+   "document_type": "access_map",
+   "not_evidence_of_pipeline_geometry": true
+  }
+ ],
+ "display_rules": {
+  "proportions": "original proportions preserved (contained, never cropped or stretched)",
+  "substitution": "never replace with stock or generated images",
+  "access_map": "documentary material, not evidence of water pipeline geometry",
+  "paths": "relative to typescript-preview/"
+ }
 }

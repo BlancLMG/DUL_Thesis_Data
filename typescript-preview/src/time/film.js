@@ -1,7 +1,7 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time, timelineData } from './shared.js?v=8000158161';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=8000158161';
-import { PRINCIPLE, PRINCIPLE_NOTE } from './principle.js?v=8000158161';
+import { time, timelineData } from './shared.js?v=e8262bff70';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=e8262bff70';
+import { PRINCIPLE, PRINCIPLE_NOTE } from './principle.js?v=e8262bff70';
 const idx = (ym) => (Number(ym.slice(0, 4)) - 2005) * 12 + Number(ym.slice(5, 7)) - 1;
 export const FILM = [
     { at: idx('2005-01'), ms: 8000, title: 'Where the records begin', body: [
@@ -59,6 +59,22 @@ function el(tag, props = {}, ...kids) {
     e.append(...kids);
     return e;
 }
+const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261213g', import.meta.url);
+const PHOTO_BASE = new URL('../../', import.meta.url);
+const PHOTO_MS = 5500;
+async function loadPhotos() {
+    try {
+        const r = await fetch(PHOTOS_URL);
+        if (!r.ok)
+            throw Error('HTTP ' + r.status);
+        const j = (await r.json());
+        return j.assets.filter((a) => a.prototype_display === true);
+    }
+    catch (e) {
+        console.error('Documentary photographs unavailable; the film continues without them.', e);
+        return [];
+    }
+}
 /** Film mode: a locked screen (no interaction with the map or the organism), a card in the website's own style, and the music started with the film. */
 export function installFilm(startAudio) {
     const block = el('div', { id: 'film-block' });
@@ -77,13 +93,90 @@ export function installFilm(startAudio) {
     const next = el('button', { type: 'button', id: 'film-next', textContent: 'Continue' });
     row.append(next, stop);
     card.append(kicker, title, body, live, bar, row);
-    document.body.append(block, card);
+    // Documentary photographs: a fixed stage under the card, images contained (never cropped or stretched), cross-faded
+    const stack = el('div', { id: 'film-stack' });
+    stack.hidden = true;
+    const fig = el('figure', { id: 'film-photo' });
+    fig.classList.add('off');
+    const stage = el('div', { className: 'stage' });
+    const layers = [el('img'), el('img')];
+    for (const l of layers) {
+        l.alt = '';
+        l.decoding = 'async';
+    }
+    stage.append(...layers);
+    const cap = el('figcaption');
+    const capText = el('span', { className: 'cap' });
+    const capSrc = el('span', { className: 'src' });
+    cap.append(capText, capSrc);
+    fig.append(stage, cap);
+    stack.append(card, fig);
+    document.body.append(block, stack);
+    let photos = [];
+    let top = 0, shownId = '', listKey = '', since = 0;
+    const win = (p) => [idx(p.narrative_window.from), idx(p.narrative_window.to)];
+    const url = (p) => new URL(p.path, PHOTO_BASE).href;
+    function showPhoto(p) {
+        if (!p) {
+            shownId = '';
+            fig.classList.add('off');
+            return;
+        }
+        if (p.id === shownId)
+            return;
+        shownId = p.id;
+        const next = layers[1 - top], cur = layers[top];
+        const done = () => {
+            if (shownId !== p.id)
+                return;
+            cur.classList.remove('on');
+            next.classList.add('on');
+            top = 1 - top;
+            capText.textContent = p.caption;
+            capSrc.replaceChildren(document.createTextNode('Source: '));
+            if (p.source_url)
+                capSrc.append(Object.assign(document.createElement('a'), { href: p.source_url, target: '_blank', rel: 'noopener noreferrer', textContent: p.source_label }));
+            else
+                capSrc.append(p.source_label);
+            capSrc.append(` \u00b7 ${p.credit_display}, capture date not recorded`);
+            next.alt = p.caption;
+            fig.classList.remove('off');
+        };
+        next.onload = done;
+        next.src = url(p);
+        if (next.complete && next.naturalWidth > 0)
+            done();
+    }
+    function tick() {
+        const s = time.getState();
+        if (s.tour !== 'running' || s.monthIndex === null) {
+            if (shownId)
+                showPhoto(null);
+            listKey = '';
+            return;
+        }
+        const m = s.monthIndex;
+        const active = photos.filter((p) => { const [a, b] = win(p); return m >= a && m <= b; });
+        const key = active.map((p) => p.id).join(',');
+        const now = performance.now();
+        if (key !== listKey) {
+            listKey = key;
+            since = now;
+        }
+        if (!active.length) {
+            showPhoto(null);
+            return;
+        }
+        showPhoto(active[Math.floor((now - since) / PHOTO_MS) % active.length]);
+    }
+    window.setInterval(tick, 400);
     let shownBeat = null;
     const fill = (t, paras) => { title.textContent = t; body.replaceChildren(...paras.map((p) => el('p', { textContent: p }))); };
     const render = (s) => {
         const active = s.tour !== 'idle';
         block.hidden = !active;
         card.hidden = !active;
+        stack.hidden = !active;
         document.documentElement.classList.toggle('film-on', active);
         if (!active) {
             shownBeat = null;
@@ -130,6 +223,8 @@ export function installFilm(startAudio) {
             if (!time.hasTimeline())
                 return;
             startAudio();
+            void loadPhotos().then((ph) => { photos = ph; for (const p of ph)
+                new Image().src = url(p); });
             // the regional scale shows the plants and connections that appear and disappear; the basin view clusters them
             [...document.querySelectorAll('#scale-chips button')].find((b) => /regional/i.test(b.textContent ?? ''))?.click();
             time.startTour();
