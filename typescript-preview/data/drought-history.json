@@ -8,7 +8,8 @@
     "Annual dates have year precision, not January 1 precision.",
     "Only explicit operator dates and historical inventory are evidence; inferred routes distinguished.",
     "Non-drought treatment upgrades excluded from timeline.",
-    "Coordinates null where unavailable; existing line endpoints are schematic. Historical connection date bounds are not exact service dates."
+    "Coordinates null where unavailable; existing line endpoints are schematic. Historical connection date bounds are not exact service dates.",
+    "2026-12-13: consolidated Gemini endpoint research and prior review. Reported dates and parent assumptions are not verified commissioning; do not treat documented_by as first service. Newly registered endpoints have no invented coordinates. Connection activation defaults to both endpoints operational or explicitly assumed, subject to connection-specific evidence; historical flow remains unknown absent measurements."
   ],
   "facilities": [
     {
@@ -220,11 +221,12 @@
         2.0406711,
         41.2749051
       ],
-      "first_operational_date": null,
-      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/era-de-gava-i-viladecans/369237/11818",
-      "notes": "Earlier audit suggests 2008–2010; exact entry into service unknown",
-      "evidence_status": "provisional",
-      "not_operational_in_2007": true
+      "first_operational_date": "2010",
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-gava-i-viladecans/269712/11818",
+      "notes": "Regeneration incorporated in 2008–2010 upgrade; 2010 used at year precision, exact service day unknown.",
+      "evidence_status": "operator",
+      "activation_window_start": "2008",
+      "activation_window_end": "2010"
     },
     {
       "name": "ERA Sant Feliu de Llobregat",
@@ -409,9 +411,10 @@
         41.37352
       ],
       "first_operational_date": null,
-      "evidence_status": "unknown",
-      "source": null,
-      "notes": "No commissioning date verified"
+      "evidence_status": "provisional",
+      "source": "https://acanet.gencat.cat/traspasfiles/conselladmin/18_MS4gQWN0YSBDWEFUTCAxOA==.pdf",
+      "notes": "Gemini reports Central Relleu operational by 2013; exact Cota 54 versus Cota 50 identity and source date require verification. 1990 plan does not establish commissioning.",
+      "documented_by": "2013"
     },
     {
       "name": "Esplugues Cota 100",
@@ -434,9 +437,10 @@
         41.355685
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
-      "notes": "Parent complex history does not prove individual chamber commissioning",
-      "evidence_status": "unknown"
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/etap-de-sant-joan-despi/348966/11818",
+      "notes": "AMB confirms hydraulic route; Gemini reports 2017 evidence, original dated study still to verify.",
+      "evidence_status": "provisional",
+      "documented_by": "2017"
     },
     {
       "name": "Trinitat Cota 70",
@@ -446,9 +450,11 @@
         41.451532
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
-      "notes": "Parent complex history does not prove individual chamber commissioning",
-      "evidence_status": "unknown"
+      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
+      "evidence_status": "parent_inference",
+      "parent_facility": "Trinitat",
+      "model_assumed_operational_by": "2005"
     },
     {
       "name": "Trinitat Cota 100",
@@ -458,9 +464,11 @@
         41.451532
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
-      "notes": "Parent complex history does not prove individual chamber commissioning",
-      "evidence_status": "unknown"
+      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
+      "evidence_status": "parent_inference",
+      "parent_facility": "Trinitat",
+      "model_assumed_operational_by": "2005"
     },
     {
       "name": "Trinitat Cota 200",
@@ -470,9 +478,11 @@
         41.451532
       ],
       "first_operational_date": null,
-      "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-1999-17139",
-      "notes": "Parent complex history does not prove individual chamber commissioning",
-      "evidence_status": "unknown"
+      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
+      "evidence_status": "parent_inference",
+      "parent_facility": "Trinitat",
+      "model_assumed_operational_by": "2005"
     },
     {
       "name": "ETAP Cardener — Navès",
@@ -520,9 +530,11 @@
         41.536422
       ],
       "first_operational_date": null,
-      "evidence_status": "unknown",
-      "source": null,
-      "notes": "No commissioning date verified"
+      "evidence_status": "parent_inference",
+      "source": "https://www.boe.es/buscar/act.php?id=DOGC-f-2003-90008",
+      "notes": "Gemini identifies Abrera–Sant Quirze Cota 250 transmission in 2003 legislation; exact pumping station identity remains uncertain. Model assumption, not confirmed commissioning.",
+      "model_assumed_operational_by": "2005",
+      "research_reported_by": "2003"
     },
     {
       "name": "Finestrelles Cota 130",
@@ -545,9 +557,11 @@
         41.38615
       ],
       "first_operational_date": null,
-      "evidence_status": "unknown",
-      "source": null,
-      "notes": "No commissioning date verified"
+      "evidence_status": "historical_inventory",
+      "source": "https://www.esplugues.cat/wp-content/uploads/2023/03/Pla-sequera-aprovat-Esplugues.pdf",
+      "notes": "Municipal drought plan supports existence; Gemini proposes 2018 but date not independently established.",
+      "documented_by": "2023",
+      "research_reported_by": "2018"
     },
     {
       "name": "Sant Pere Màrtir Cota 300",
@@ -560,6 +574,56 @@
       "source": "https://www.aiguesdebarcelona.cat/",
       "notes": "Earlier audit; exact source pending",
       "evidence_status": "prior_research"
+    },
+    {
+      "name": "Gavà-Viladecans",
+      "kind": "Wastewater treatment",
+      "first_operational_date": "1986",
+      "evidence_status": "operator",
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-gava-i-viladecans/269712/11818",
+      "notes": "EDAR Gavà-Viladecans; AMB commissioning year; capacity doubled 1994.",
+      "aliases": [
+        "EDAR Gavà-Viladecans"
+      ],
+      "coordinates": null
+    },
+    {
+      "name": "Begues",
+      "kind": "Wastewater treatment",
+      "first_operational_date": "2005",
+      "evidence_status": "operator",
+      "source": "https://www.amb.cat/web/medi-ambient/aigua/instalacions-i-equipaments/detall/-/equipament/edar-de-begues/263709/11818",
+      "notes": "Current plant replaces 1965 predecessor; exact transition within 2005 unknown.",
+      "aliases": [
+        "EDAR Begues"
+      ],
+      "coordinates": null
+    },
+    {
+      "name": "Trinitat Cota 130 (provisional tier)",
+      "kind": "Distribution reservoir",
+      "first_operational_date": null,
+      "evidence_status": "parent_inference",
+      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "parent_facility": "Trinitat",
+      "model_assumed_operational_by": "2005",
+      "notes": "ATL identifies this elevation tier. Parent-complex reconstruction assumption for both droughts; not verified individual commissioning.",
+      "aliases": [
+        "Trinitat Cota 130"
+      ],
+      "coordinates": null
+    },
+    {
+      "name": "Trinitat lower chambers (unspecified)",
+      "kind": "Distribution",
+      "first_operational_date": null,
+      "evidence_status": "unknown",
+      "source": "https://www.atl.cat/ca/estacio-distribuidora-de-la-trinitat_3498",
+      "notes": "Identity unresolved; no separate commissioning date established.",
+      "aliases": [
+        "Trinitat lower chambers"
+      ],
+      "coordinates": null
     }
   ],
   "connections": [
