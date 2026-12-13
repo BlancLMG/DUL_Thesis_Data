@@ -267,8 +267,7 @@ function draw(time){
   const m=nt?(1+Math.sqrt(t.rcS))*t.pul:Math.min(1,4.2/Math.sqrt(t.n));
   const gg=act?0:g;
   stroke(t,col,Math.min(1,(.07+.5*gg)*m*dim)*ge,(nt?t.gw+3*gg:t.gw+5*gg)*(nt?1:ge));
-  if(nt&&t.em>0){stroke(t,GOLD,.15*t.em,15);stroke(t,"#fff4cf",.38*t.em,2.2)}
-  stroke(t,col,Math.min(1,(.3+.6*gg)*Math.max(m,.55)*dim)*ge,(t.cw+1.4*gg)*(nt?1:Math.max(ge,.3)));
+   stroke(t,col,Math.min(1,(.3+.6*gg)*Math.max(m,.55)*dim)*ge,(t.cw+1.4*gg)*(nt?1:Math.max(ge,.3)));
   if(!nt&&bf<1){ctx.globalAlpha=(1-bf)*.8;ctx.strokeStyle="#fff";ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(t.pts[0][0],t.pts[0][1],8+bf*60,0,6.283);ctx.stroke()}
   if(gg>.02&&!nt){const p=t.pts[Math.round(Math.min(1,age*t.xS/3.2)*48)];dot(p,gg*dim,col)}
   if(nt){for(let b=0;b<6;b++){const wb=Math.max(0,Math.min(1,t.qd-b));if(wb<=0)continue;if(!reduce){t.bead[b]=(t.bead[b]+t.dir[b]*dt*.03*t.qv*(t.i===3?1.7:1)+1)%1;t.flip[b]-=dt;if(t.flip[b]<0){t.dir[b]*=-1;t.flip[b]=5+Math.random()*10}}
@@ -833,7 +832,7 @@ function drawBeams(time){
  const used={up:0,down:0};
  for(let n=BEAMS.length-1;n>=0;n--){const b=BEAMS[n],age=time-b.t0;if(age<0)continue;if(age>BEAM_LIFE){BEAMS.splice(n,1);continue}
   const g=nat[b.i],k=Math.min(1,age/BEAM_T);
-  if(k>=1&&!b.done){b.done=true;g.emT=Math.min(.8,(g.emT||0)+.6);g.pt=time;g.L={p0:b.bj/(g.pts.length-1),w:0,lv:1,rate:.09*g.qv,max:.45,touch:b.to,t0:time,hold:0};note(g,.14)}
+  if(k>=1&&!b.done){b.done=true;g.emT=Math.min(.8,(g.emT||0)+.6);g.pt=time;g.L={p0:b.bj/(g.pts.length-1),w:0,lv:1,rate:.1*g.qv,max:.5,touch:b.to,t0:time,hold:0};note(g,.14)}
   if(k<1){ctx.save();ctx.globalAlpha=.45;ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.setLineDash([3,7]);ctx.beginPath();ctx.moveTo(b.from[0],b.from[1]);ctx.quadraticCurveTo(b.c[0],b.c[1],b.to[0],b.to[1]);ctx.stroke();ctx.restore();
    for(let q=0;q<7;q++){const kk=Math.max(0,k-q*.035),p=bez(b,kk);ctx.globalAlpha=(1-q/7)*.95;ctx.fillStyle=q?GOLD:"#ffffff";ctx.beginPath();ctx.arc(p[0],p[1],(q?4.5:7)*(1-q*.09),0,6.283);ctx.fill()}}
   const la=age<.4?0:Math.min(1,(age-.4)/.6)*(age>BEAM_LIFE-1.5?(BEAM_LIFE-age)/1.5:1);
@@ -847,7 +846,7 @@ function golden(r,time){ // interaction with the natural cycle: one golden threa
  r.ge.forEach(pr=>(GOLD_MAP[pr]||[]).forEach(i=>{if(!hit.includes(i))hit.push(i)}));
  const where=r.tn&&NODE[r.tn]?NODE[r.tn].label:r.tc&&byId[r.tc]?byId[r.tc].d.d:"";
  const why=r.ty==="natural_return"?"Water returns to the landscape at "+where:"Water use at "+where+" exchanges with the natural cycle";
- hit.forEach((i,n)=>{nat[i].pt=time;launchBeam(i,time+n*.9,why)});
+ hit.forEach(i=>{nat[i].pt=time;launchBeam(i,time,why)}); // all together; each one shows exactly where the light meets it
  J.gnote=r.ge.map(x=>x[0].toUpperCase()+x.slice(1)).join(", ")+" light up the natural water cycle.";
 }
 function enterThread(t,p,time){
@@ -871,7 +870,7 @@ function updateJourney(time,dt){
  for(const g of nat){if(g.emT>0){g.emT*=Math.exp(-dt/4);if(g.emT<.01)g.emT=0}g.em+=(g.emT-g.em)*(1-Math.exp(-dt/.9));if(g.em<.005&&!g.emT)g.em=0} // em follows its target: it swells over about a second and fades over several, never jumps
  if(!J)return;
  for(const t of ALL){const L=t.L;if(!L)continue;
-  if(t.nat){if(L.w<L.max)L.w=Math.min(L.max,L.w+L.rate*dt);else{L.hold=(L.hold||0)+dt;if(L.hold>4)L.lv=Math.max(0,L.lv-dt*.18);if(L.lv<=0)t.L=null}}
+  if(t.nat){if(L.w<L.max)L.w=Math.min(L.max,L.w+L.rate*dt);else{L.hold=(L.hold||0)+dt;if(L.hold>7)L.lv=Math.max(0,L.lv-dt*.15);if(L.lv<=0)t.L=null}}
   else{if(L.b<1)L.b=Math.min(1,L.b+L.rate*dt);if(J.phase==="fade")L.lv*=Math.exp(-dt/3.2)}
  }
  if(J.phase!=="nat"){
