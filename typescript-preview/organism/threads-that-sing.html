@@ -69,6 +69,9 @@ body.embed #lyrbtn{display:inline-block}
 body.embed .layers{display:none;position:absolute;z-index:5;left:0;right:0;top:44px;background:rgba(5,13,38,.96);border:1px solid rgba(120,170,255,.3);border-radius:12px;padding:10px;flex-direction:row;flex-wrap:wrap;gap:6px 10px;grid-column:1;grid-row:auto}
 body.embed.lyr-open .layers{display:flex}
 body.embed .main>div:nth-child(2){grid-column:1;grid-row:2}
+body.embed .main>div:nth-child(2){container-type:size}
+body.embed .main>div:nth-child(2)>div{height:auto!important;width:min(100cqw,130cqh);aspect-ratio:13/10;max-width:none}
+body.embed canvas{width:100%;height:auto;aspect-ratio:13/10}
 body.embed .main>div:last-child{grid-column:1;grid-row:3}
 body.embed #bio{display:none}
 }

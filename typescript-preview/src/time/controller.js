@@ -1,5 +1,5 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js?v=5b3e30d075';
+import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js?v=96a4cf3712';
 export const browserScheduler = {
     after: (ms, fn) => window.setTimeout(fn, ms),
     cancel: (h) => window.clearTimeout(h),

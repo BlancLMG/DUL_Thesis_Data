@@ -1,5 +1,5 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { byId } from '../dom.js?v=5b3e30d075';
+import { byId } from '../dom.js?v=96a4cf3712';
 export function setupStage() { (() => { const st = document.createElement('div'); st.id = 'stage'; document.body.prepend(st); for (const id of ['map', 'hydrocanvas', 'fallback', 'fade', 'status', 'tools']) {
     const e = document.getElementById(id);
     if (e)
