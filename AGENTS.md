@@ -102,6 +102,8 @@ Each infrastructure group has its own instrument and stereo zone (`GINST`, `GPAN
 
 Mood of the year (`setMood`): drought windows (2005-2008, 2021-2024) use the dark scale `SC_DARK` and a slower pulse (`TEMPO`); other years use the bright scale. Each year has its own key (`YKEY`, an artificial cue, not data), low-reservoir months drop two semitones and slow further, and a January that changes the mood plays a short year chime. Keep these audible but never present the key as a measurement.
 
+Golden threads: brightness (`t.bq`) follows each process's own quantity share (`rqS`), so a dry month is faint and a wet month is bright; extension (`t.ex`, .3 to 1.4) retracts strongly when dry; thickness still follows the common scale (`rcS`).
+
 ## 5. Data and science: do not change unless explicitly asked
 
 Facility, layer, route and connection data, units (hm³ per year unless stated), study year (2025) and the meaning of `null`/empty (**unknown, not zero**) are authoritative. Do not alter quantities, colours' meaning, display policy, labels of evidence status, or the visual behaviour and animations as a side effect of refactoring. Facility figures are full service-area figures, not allocations to Barcelona. Do not invent connections; unmapped ones are listed, not drawn (a straight line is used only when both endpoints are located facilities).
