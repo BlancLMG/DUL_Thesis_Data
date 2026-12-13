@@ -1,8 +1,9 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { waterConnectionData } from '../data/loader.js?v=f29b491f45';
-import { time, loadTimeline, loadHistory, timelineData } from './shared.js?v=f29b491f45';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=f29b491f45';
-const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213b', import.meta.url);
+import { waterConnectionData } from '../data/loader.js?v=cc9b1b3b8f';
+import { time, loadTimeline, loadHistory, timelineData } from './shared.js?v=cc9b1b3b8f';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=cc9b1b3b8f';
+import { PRINCIPLE, PRINCIPLE_NOTE } from './principle.js?v=cc9b1b3b8f';
+const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213c', import.meta.url);
 function el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
     const { class: cls, ...rest } = props;
@@ -11,6 +12,20 @@ function el(tag, props = {}, ...kids) {
     Object.assign(e, rest);
     e.append(...kids);
     return e;
+}
+/** What biological evidence exists for the selected year and where it applies. Scope is regional or river-reach level; no sampling coordinates are implied and nothing is spread over facilities. */
+export function biologyLine(year) {
+    if (year === 2008)
+        return 'Biology: one study of Ter river reaches compared drought and post-drought samples (April to September 2008); not a count, and not a facility record';
+    if (year === 2023)
+        return 'Biology: Riera Major fish (a Ter tributary) described as trout very scarce, barbel stable, introduced minnows dominant; Ter reports on biological quality; no local counts';
+    if (year > 2023 && year < 2025)
+        return 'Biology: Riera Major shows its last documented (2023) composition; no later comparable observation; Ter reports describe lower biological quality under low flow';
+    if (year >= 2021 && year <= 2022)
+        return 'Biology: Ter basin reports of declining biological quality under low flow; no species counts; the Riera Major fish are not yet documented';
+    if (year === 2025)
+        return 'Biology: regional monitoring at Osona points, no facility link; Riera Major keeps its last documented (2023) composition; not a species inventory';
+    return 'Biology: no comparable observations integrated for this year; life is still shown, without inventing its composition';
 }
 /** Plain-language description of the month's environmental inputs. Missing values are said to be missing, never shown as zero. */
 function environmentLine(i) {
@@ -30,6 +45,8 @@ function environmentLine(i) {
 function statusLine(s) {
     if (s.tour === 'intro')
         return 'Tour: the 2025 reference system, then back to January 2005';
+    if (s.tour === 'principle')
+        return 'Tour: a pause on what observation can and cannot tell us';
     if (s.tour === 'outro')
         return 'Tour: December 2025, returning to the 2025 reference';
     if (s.mode === 'contemporary' || s.monthIndex === null)
@@ -62,7 +79,14 @@ export function installTimeDock() {
     const frame = el('iframe', { id: 'organism-frame', title: 'Threads that Sing: an interactive musical organism of the water cycle' });
     frame.setAttribute('allow', 'autoplay');
     frame.src = ORGANISM_URL.href;
-    dock.append(bar, frame);
+    const card = el('div', { id: 'principle-card' });
+    card.hidden = true;
+    card.setAttribute('role', 'note');
+    card.append(el('h3', { textContent: 'The limits of observation' }), ...PRINCIPLE.map((t) => el('p', { textContent: t })), el('p', { class: 'note', textContent: PRINCIPLE_NOTE }));
+    const cont = el('button', { type: 'button', id: 'principle-continue', textContent: 'Continue the tour' });
+    cont.addEventListener('click', () => time.continueTour());
+    card.append(cont);
+    dock.append(bar, frame, card);
     document.body.append(dock);
     document.documentElement.classList.add('has-dock');
     // Wide screens: a card at the right. Narrow screens: a sheet at the bottom. The map is always fitted to what is left.
@@ -100,7 +124,8 @@ export function installTimeDock() {
         tour.textContent = s.tour === 'idle' ? 'Guided tour' : 'Stop tour';
         reference.setAttribute('aria-pressed', String(!hist));
         info.textContent = statusLine(s);
-        env.textContent = hist ? environmentLine(s.monthIndex) : '';
+        env.textContent = hist ? environmentLine(s.monthIndex) + ' · ' + biologyLine(2005 + Math.floor(s.monthIndex / 12)) : '';
+        card.hidden = s.tour !== 'principle';
         dock.dataset.mode = s.mode;
         post(s);
     };

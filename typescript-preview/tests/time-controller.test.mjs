@@ -92,3 +92,25 @@ test('stopping the tour restores contemporary and clears timers', () => {
   c.startTour(); s.advance(5000); c.stopTour();
   assert.equal(c.getState().mode, 'contemporary'); assert.equal(s.pending(), 0);
 });
+test('tour pauses on the observation principle at January 2025, then resumes; Continue and the timeout both work', () => {
+  for (const skip of [false, true]) {
+    const { c, s } = make();
+    c.startTour(); s.advance(1600);
+    const stages = [];
+    c.subscribe((st) => stages.push(st.tour));
+    for (let k = 0; k < 600 && c.getState().tour !== 'principle'; k++) s.advance(500);
+    if (c.getState().tour !== 'principle') assert.fail('tour never paused on the principle');
+    assert.equal(c.getState().monthIndex, 240); assert.equal(c.getState().playing, false);
+    if (skip) c.continueTour(); else s.advance(23000);
+    assert.equal(c.getState().tour, 'running'); assert.equal(c.getState().playing, true);
+    s.advance(10 * 60 * 1000);
+    assert.equal(c.getState().tour, 'idle'); assert.equal(c.getState().mode, 'contemporary');
+  }
+});
+test('selecting a month during the principle pause ends the tour', () => {
+  const { c, s } = make();
+  c.startTour(); s.advance(1600);
+  for (let k = 0; k < 600 && c.getState().tour !== 'principle'; k++) s.advance(500);
+  assert.equal(c.getState().tour, 'principle'); c.selectMonth(10);
+  assert.equal(c.getState().tour, 'idle'); assert.equal(s.pending(), 0);
+});

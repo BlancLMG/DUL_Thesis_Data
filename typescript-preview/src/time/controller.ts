@@ -1,4 +1,4 @@
-import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js';
+import { CONTEMPORARY, MONTH_COUNT, PRINCIPLE_MONTH_INDEX, TOUR_PRINCIPLE_MS, classifyState, monthDurationMs, monthName } from './model.js';
 import type { MasterTimeline, StateClass, TimeState, TourStage } from './model.js';
 
 /** Timer functions are injected so the clock can be tested without real time. */
@@ -26,6 +26,8 @@ export interface TimeController {
   play(): void;
   pause(): void;
   startTour(): void;
+  /** Ends the pause on the observation principle and resumes the tour. */
+  continueTour(): void;
   stopTour(): void;
   /** A visitor action (an interactive journey) holds the clock, then gives it back. */
   hold(): void;
@@ -61,8 +63,15 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
       if (!state.playing || state.monthIndex !== i) return;
       if (i >= MONTH_COUNT - 1) { finish(); return; }
       set(at(i + 1));
+      if (state.tour === 'running' && i + 1 === PRINCIPLE_MONTH_INDEX) { holdPrinciple(); return; }
       schedule();
     });
+  }
+
+  function holdPrinciple(): void {
+    clearTimer();
+    set({ playing: false, tour: 'principle' });
+    timer = scheduler.after(TOUR_PRINCIPLE_MS, () => { timer = null; controller.continueTour(); });
   }
 
   function finish(): void {
@@ -95,6 +104,12 @@ export function createController(scheduler: Scheduler): { controller: TimeContro
       clearTimer();
       state = { ...CONTEMPORARY, tour: 'intro' }; emit();
       timer = scheduler.after(TOUR_INTRO_MS, () => { timer = null; set({ ...at(0), playing: true, tour: 'running' }); schedule(); });
+    },
+    continueTour() {
+      if (state.tour !== 'principle') return;
+      clearTimer();
+      set({ playing: true, tour: 'running' });
+      schedule();
     },
     stopTour() { controller.setContemporary(); },
     hold() { if (state.playing) { held = true; clearTimer(); set({ playing: false }); } },

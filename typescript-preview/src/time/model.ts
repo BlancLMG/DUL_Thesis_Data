@@ -48,7 +48,10 @@ export const MONTH_COUNT = 252;
 
 export type TimeMode = 'contemporary' | 'historical';
 /** Guided tour stage: idle, holding the contemporary state, running through the months, or holding the last month. */
-export type TourStage = 'idle' | 'intro' | 'running' | 'outro';
+export type TourStage = 'idle' | 'intro' | 'running' | 'principle' | 'outro';
+/** The tour holds here (January 2025, after the second drought) to state the methodological principle on ecological observation. */
+export const PRINCIPLE_MONTH_INDEX = 240;
+export const TOUR_PRINCIPLE_MS = 22000;
 
 export interface TimeState {
   mode: TimeMode;

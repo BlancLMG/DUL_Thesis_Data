@@ -1,5 +1,5 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { CONTEMPORARY, MONTH_COUNT, classifyState, monthDurationMs, monthName } from './model.js?v=f29b491f45';
+import { CONTEMPORARY, MONTH_COUNT, PRINCIPLE_MONTH_INDEX, TOUR_PRINCIPLE_MS, classifyState, monthDurationMs, monthName } from './model.js?v=cc9b1b3b8f';
 export const browserScheduler = {
     after: (ms, fn) => window.setTimeout(fn, ms),
     cancel: (h) => window.clearTimeout(h),
@@ -37,8 +37,17 @@ export function createController(scheduler) {
                 return;
             }
             set(at(i + 1));
+            if (state.tour === 'running' && i + 1 === PRINCIPLE_MONTH_INDEX) {
+                holdPrinciple();
+                return;
+            }
             schedule();
         });
+    }
+    function holdPrinciple() {
+        clearTimer();
+        set({ playing: false, tour: 'principle' });
+        timer = scheduler.after(TOUR_PRINCIPLE_MS, () => { timer = null; controller.continueTour(); });
     }
     function finish() {
         if (state.tour === 'running') {
@@ -76,6 +85,13 @@ export function createController(scheduler) {
             state = { ...CONTEMPORARY, tour: 'intro' };
             emit();
             timer = scheduler.after(TOUR_INTRO_MS, () => { timer = null; set({ ...at(0), playing: true, tour: 'running' }); schedule(); });
+        },
+        continueTour() {
+            if (state.tour !== 'principle')
+                return;
+            clearTimer();
+            set({ playing: true, tour: 'running' });
+            schedule();
         },
         stopTour() { controller.setContemporary(); },
         hold() { if (state.playing) {
