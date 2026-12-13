@@ -66,6 +66,10 @@ export function installTimeDock(): void {
     frame.contentWindow.postMessage({ type: 'time-state', mode: s.mode, index: s.monthIndex ?? 0, playing: s.playing }, location.origin);
   };
 
+  /** The website's selected water step (0 = none) is mirrored in the organism, which only highlights that group's label. */
+  const postStep = (): void => { if (ready && frame.contentWindow) frame.contentWindow.postMessage({ type: 'step', n: Number(window.__cycleStep ?? 0) }, location.origin); };
+  window.addEventListener('cycle-step', postStep);
+
   const render = (s: TimeState): void => {
     const hist = s.mode === 'historical' && s.monthIndex !== null;
     slider.value = String(s.monthIndex ?? slider.value);
@@ -89,7 +93,12 @@ export function installTimeDock(): void {
     if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
     const d: unknown = e.data;
     const type = typeof d === 'object' && d !== null ? (d as { type?: unknown }).type : null;
-    if (type === 'organism-ready') { ready = true; post(time.getState()); }
+    if (type === 'organism-ready') { ready = true; post(time.getState()); postStep(); }
+    else if (type === 'step-select') {
+      const n = Number((d as { n?: unknown }).n);
+      const b = Number.isInteger(n) && n >= 1 && n <= 5 ? document.querySelector<HTMLElement>(`#scale-ring .rn[data-i="${n - 1}"]`) : null;
+      if (b) b.click();
+    }
     else if (type === 'request-pause') time.hold();
     else if (type === 'request-play') time.release();
   });

@@ -292,7 +292,7 @@
 .reservoir-label{top:100%!important;margin-top:1px}
 
 /* ===== shared time dock: the map above, Threads that Sing permanently beneath it ===== */
-:root{--dock-h:clamp(340px,50vh,540px)}
+:root{--dock-h:clamp(300px,42vh,460px)}
 html.has-dock #stage,html.has-dock #waterboard{bottom:var(--dock-h)!important}
 #organism-dock{position:absolute;left:0;right:0;bottom:0;height:var(--dock-h);z-index:30;display:flex;flex-direction:column;background:#0b1620;border-top:1px solid #1f3342;color:#dbe7ef;font:12px/1.35 Arial,sans-serif}
 #time-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 12px}
@@ -302,9 +302,23 @@ html.has-dock #stage,html.has-dock #waterboard{bottom:var(--dock-h)!important}
 #time-bar button:focus-visible,#time-bar input:focus-visible{outline:2px solid #8fd0ff;outline-offset:2px}
 #time-slider{flex:1 1 220px;min-width:140px;accent-color:#6fb0d6}
 #time-label{min-width:104px;font-weight:700}
-#time-info,#time-env{flex:1 1 100%;opacity:.8}
+#time-info,#time-env{flex:1 1 auto;opacity:.8;font-size:11.5px}
 #organism-frame{flex:1 1 auto;min-height:0;width:100%;border:0;background:#0b1620}
-@media(max-width:640px){:root{--dock-h:clamp(330px,54vh,520px)}#time-label{min-width:0}}
+@media(max-width:640px){:root{--dock-h:clamp(300px,46vh,460px)}#time-label{min-width:0}}
 @media(prefers-reduced-motion:reduce){#organism-dock *{scroll-behavior:auto}}
 .facility-doodle-marker.fac-hist-unsure{opacity:.42}
 .facility-edge-arrow.fac-hist-unsure{opacity:.42}
+
+/* ===== layout B: the wheel becomes a five-step list; the organism's five groups are the same steps ===== */
+html.has-dock{--bw:clamp(220px,21vw,300px)}
+html.has-dock #scale-ring{aspect-ratio:auto!important;max-width:none!important;width:calc(100% - 20px)!important;margin:8px 10px 4px!important;display:flex;flex-direction:column;gap:3px}
+html.has-dock #scale-ring svg,html.has-dock #scale-ring .rmid{display:none!important}
+html.has-dock #scale-ring::before{content:'Following the water';font-size:12px;font-weight:700;color:#1d2b36;margin:0 0 3px}
+html.has-dock #scale-ring .rn{position:static!important;transform:none!important;width:auto!important;height:auto!important;display:flex;align-items:center;gap:9px;padding:5px 8px!important;border-radius:8px;text-align:left}
+html.has-dock #scale-ring .rn:hover{background:#eef3f7}
+html.has-dock #scale-ring .rn.on{background:#e8f0fd}
+html.has-dock #scale-ring .rn i{position:static!important;flex:0 0 12px;width:12px;height:12px;box-shadow:none!important;border-width:0!important;background:var(--sc,#1056dd)!important}
+html.has-dock #scale-ring .rn span{position:static!important;transform:none!important;width:auto!important;margin:0!important;text-align:left!important;font-size:12.5px!important;line-height:1.25}
+html.has-dock #scale-ring .rn0{--sc:#4d8dff}html.has-dock #scale-ring .rn1{--sc:#27d3f5}html.has-dock #scale-ring .rn2{--sc:#4dffb0}html.has-dock #scale-ring .rn3{--sc:#ffb86b}html.has-dock #scale-ring .rn4{--sc:#c08cff}
+html.has-dock #scale-ring .rn.on i{box-shadow:0 0 0 3px #cfe0fb!important}
+@media(max-width:640px){html.has-dock{--bw:clamp(180px,55vw,300px)}}

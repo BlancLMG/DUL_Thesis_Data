@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { time, loadTimeline, timelineData } from './shared.js?v=27da4e45ff';
-import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=27da4e45ff';
+import { time, loadTimeline, timelineData } from './shared.js?v=58d81c6273';
+import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js?v=58d81c6273';
 const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261213', import.meta.url);
 function el(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
@@ -66,6 +66,10 @@ export function installTimeDock() {
             return;
         frame.contentWindow.postMessage({ type: 'time-state', mode: s.mode, index: s.monthIndex ?? 0, playing: s.playing }, location.origin);
     };
+    /** The website's selected water step (0 = none) is mirrored in the organism, which only highlights that group's label. */
+    const postStep = () => { if (ready && frame.contentWindow)
+        frame.contentWindow.postMessage({ type: 'step', n: Number(window.__cycleStep ?? 0) }, location.origin); };
+    window.addEventListener('cycle-step', postStep);
     const render = (s) => {
         const hist = s.mode === 'historical' && s.monthIndex !== null;
         slider.value = String(s.monthIndex ?? slider.value);
@@ -91,6 +95,13 @@ export function installTimeDock() {
         if (type === 'organism-ready') {
             ready = true;
             post(time.getState());
+            postStep();
+        }
+        else if (type === 'step-select') {
+            const n = Number(d.n);
+            const b = Number.isInteger(n) && n >= 1 && n <= 5 ? document.querySelector(`#scale-ring .rn[data-i="${n - 1}"]`) : null;
+            if (b)
+                b.click();
         }
         else if (type === 'request-pause')
             time.hold();

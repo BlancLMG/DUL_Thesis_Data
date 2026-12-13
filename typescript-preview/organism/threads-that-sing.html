@@ -45,14 +45,21 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:13/10;touch-action:mani
 .bar2{height:8px;border-radius:4px;background:rgba(120,170,255,.18);overflow:hidden}.bar2 i{display:block;height:100%;background:#4d8dff;border-radius:4px;transition:width .5s}.bar2.s{height:6px;flex:1}.rr{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}.rr span{width:78px;color:var(--ink)}.rr em{font-style:normal;color:var(--mute);font-size:11px;width:104px;text-align:right}
 #cq{position:absolute;left:0;right:0;top:0;aspect-ratio:13/10;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;padding:8%;background:radial-gradient(60% 40% at 50% 50%,rgba(5,13,38,.7),rgba(5,13,38,0))}#cq p{font-size:clamp(17px,2.1vw,25px);font-weight:700;margin:0;max-width:26ch;line-height:1.2;text-shadow:0 2px 18px #050d26;text-wrap:balance}
 .foot{margin-top:20px;color:var(--mute);font-size:12px;line-height:1.6;max-width:90ch}
-body.embed{padding-block:6px;background:var(--bg);overflow:auto}
-body.embed h1,body.embed .sub,body.embed .foot,body.embed .legacy,body.embed #mt,body.embed #hc,body.embed #mapcol,body.embed #hdoc,body.embed label:has(#mode){display:none!important}
-body.embed .wrap{max-width:none}body.embed .bar{margin-bottom:4px}body.embed .layers{margin:0 0 4px}
-body.embed .main{grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:12px}
-body.embed canvas{width:auto;max-width:100%;max-height:max(220px,calc(100vh - 150px));margin:0 auto}
-body.embed .main>div:last-child{max-height:max(220px,calc(100vh - 150px));overflow:auto}
-body.embed .legend{display:none}
-@media(max-width:900px){body.embed .main{grid-template-columns:minmax(0,1fr)}}
+body.embed{padding:6px 10px;background:var(--bg);overflow:hidden;height:100vh}
+body.embed h1,body.embed .sub,body.embed .foot,body.embed .legacy,body.embed #mt,body.embed #hc,body.embed #mapcol,body.embed #hdoc,body.embed label:has(#mode),body.embed .legend{display:none!important}
+/* one compact band: controls | ring | text. The ring keeps its proportions and takes the height it is given. */
+body.embed .wrap{max-width:none;height:100%;display:grid;grid-template-columns:minmax(190px,232px) minmax(0,1fr) minmax(230px,330px);grid-template-rows:auto minmax(0,1fr);gap:6px 14px}
+body.embed .bar{grid-column:1;grid-row:1;margin:0;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+body.embed .bar button{padding:6px 10px;font-size:12.5px}
+body.embed .layers{grid-column:1;grid-row:2;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;overflow:auto;font-size:11.5px}
+body.embed .layers .lr{padding:2px 8px!important;gap:5px!important}body.embed .bar{gap:4px}body.embed .bar button{padding:4px 10px}
+body.embed .main{display:contents}
+body.embed .main>div:nth-child(2){grid-column:2;grid-row:1/3;min-height:0;display:flex;align-items:center;justify-content:center}
+body.embed .main>div:nth-child(2)>div{position:relative;height:100%;aspect-ratio:13/10;max-width:100%}
+body.embed canvas{height:100%;width:100%;aspect-ratio:13/10}
+body.embed .main>div:last-child{grid-column:3;grid-row:1/3;min-height:0;overflow:auto}
+body.embed .main>div:last-child{display:block!important}body.embed .panel{min-height:0;padding:12px}body.embed #bio{margin-top:8px!important}
+@media(max-width:900px){body.embed .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto}body.embed{overflow:auto;height:auto}body.embed .bar,body.embed .layers,body.embed .main>div:nth-child(2),body.embed .main>div:last-child{grid-column:1;grid-row:auto}body.embed .main>div:nth-child(2){height:60vw}}
 </style>
 <div class="wrap">
 <h1>One thread, five lives</h1>
@@ -129,7 +136,8 @@ function compute(time){
  for(const t of nat){const N=200;t.pts.length=0;for(let j=0;j<=N;j++){const p=j/N;t.pts.push(polar(-Math.PI/2+p*6.283185,R+natD(t,p,time)))}}
 }
 function stroke(t,col,a,w){const p=new Path2D();t.pts.forEach((q,j)=>j?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));ctx.strokeStyle=col;ctx.globalAlpha=a;ctx.lineWidth=w;ctx.stroke(p)}
-let hover=null,J=null; // J = the journey of one drop of light
+let hover=null,J=null,STEP=0; // STEP = the website's selected water step (0 none), set by the parent; only highlights its group label
+const stepAt=ev=>{const r=cv.getBoundingClientRect(),k=W/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;ctx.font="600 17px Montserrat,system-ui,sans-serif";for(let s=0;s<5;s++){const p=polar(TH0+(s+.5)*SPAN,470),w=ctx.measureText(NAMES[s]).width/2+10;if(Math.abs(x-p[0])<=w&&Math.abs(y-p[1]-(-6))<=16)return s+1}return 0}; // J = the journey of one drop of light
 const nameOf=t=>t.d;
 
 // ---------- 2025 flow estimates (threads-flow-estimates.json), keyed by connection id
@@ -244,7 +252,7 @@ function draw(time){
  for(let s=0;s<5;s++)joint(TH0+s*SPAN);joint(TH0+5*SPAN);
  ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
  ctx.font="600 17px Montserrat,system-ui,sans-serif";
- for(let s=0;s<5;s++){const a=TH0+(s+.5)*SPAN,p=polar(a,470),c=Math.cos(a);ctx.textAlign="center";ctx.fillStyle=COL[s];ctx.globalAlpha=act?.45:.95;ctx.fillText(NAMES[s],p[0],p[1])}
+ for(let s=0;s<5;s++){const a=TH0+(s+.5)*SPAN,p=polar(a,470),sel=STEP===s+1;ctx.textAlign="center";ctx.fillStyle=COL[s];ctx.globalAlpha=(act?.45:.95)*(STEP&&!sel?.5:1);ctx.fillText(NAMES[s],p[0],p[1]);if(sel){const w=ctx.measureText(NAMES[s]).width;ctx.fillRect(p[0]-w/2,p[1]+6,w,2.5)}}
  nat.forEach((t,i)=>{const p=t.pts[Math.round((.08+.25*i)*200)];ctx.font="600 12px Montserrat,system-ui,sans-serif";ctx.textAlign="center";ctx.lineWidth=4;ctx.strokeStyle="#050d26";ctx.globalAlpha=(act?.35:.75);ctx.strokeText(GN[i],p[0],p[1]-13);ctx.fillStyle=t.tint;ctx.fillText(GN[i],p[0],p[1]-13)});
  ctx.font="600 17px Montserrat,system-ui,sans-serif";ctx.textAlign="center";ctx.fillStyle=GOLD;ctx.globalAlpha=.7;ctx.fillText("The natural water cycle",CX,CY-8);
  ctx.globalAlpha=.5;ctx.font="500 13px Montserrat,system-ui,sans-serif";ctx.fillText("runs through every stage",CX,CY+14);ctx.fillText("and links each to all the others",CX,CY+32);ctx.globalAlpha=1;
@@ -635,7 +643,7 @@ function monthApply(i,playing){const time=now();
 // external control: {mode:"contemporary"} or {mode:"historical",index:0..251,playing}
 function extApply(d){if(!d)return;if(d.mode==="contemporary"){if(MODE!=="contemporary")setMode("contemporary")}else if(d.mode==="historical"&&Number.isInteger(d.index)&&d.index>=0&&d.index<NM)monthApply(d.index,d.playing)}
 window.__organism={apply:extApply,physics:()=>({gold:nat.map(g=>({rq:+g.rq.toFixed(3),rqS:+g.rqS.toFixed(3),ex:+g.ex.toFixed(3),br:+g.br.toFixed(3),qd:+g.qd.toFixed(2),qv:+g.qv.toFixed(3),gw:+g.gw.toFixed(2)})),infra:th.map(t=>({id:t.d.id,xS:+t.xS.toFixed(3),xT:+t.xT.toFixed(3)})),bio:Object.fromEntries(Object.entries(BP).map(([k,v])=>[k,v.length]))}),state:()=>({mode:MODE,index:HC.cur,threads:th.map(t=>t.d.id+":"+(t.hc||"a")),active:th.filter(t=>t.act!==false).map(t=>t.d.id)})};
-addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;const d=e.data;if(d&&d.type==="time-state")extApply(d)});
+addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;const d=e.data;if(d&&d.type==="time-state")extApply(d);else if(d&&d.type==="step"&&Number.isInteger(d.n)&&d.n>=0&&d.n<=5)STEP=d.n});
 const toParent=m=>{if(window.parent!==window)window.parent.postMessage(m,location.origin)};
 function evChime(e){if(!ac||!e||!HG.g||!LV.hydro[1])return;const T=ac.currentTime+.05,eco=e.type==="ecological_event",fs=eco?[hz(1,2),hz(1,4)]:[hz(2,0),hz(2,3),hz(2,5)];fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=eco?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,T+k*.18);g.gain.linearRampToValueAtTime(.035,T+k*.18+.03);g.gain.exponentialRampToValueAtTime(.0005,T+k*.18+(eco?2.2:1.6));o.connect(g);g.connect(HG.g);o.start(T+k*.18);o.stop(T+k*.18+2.4)})}
 function readout(i){const m=HD.months[i],c=chapterOf(i);return mlabel(m.m)+(c?" · "+c.c:"")}
@@ -821,9 +829,9 @@ let natNext=0;function soloNat(time){if(time>=natNext){note(J.cur,.13);J.cur.pt=
 function hit(ev){const r=cv.getBoundingClientRect(),k=W/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;let best=null,bj=0,bd=(r.width<500?24:16)**2;
  for(const t of ALL){if(!t.nat&&t.act===false)continue;const P=t.pts;for(let j=0;j<P.length;j++){const dx=P[j][0]-x,dy=P[j][1]-y,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=t;bj=j}}}
  return best?{t:best,u:bj/(best.pts.length-1)}:null}
-cv.addEventListener("pointermove",e=>{const h=hit(e);hover=e.pointerType==="mouse"&&h?h.t:null;cv.style.cursor=h?"pointer":"crosshair"});
+cv.addEventListener("pointermove",e=>{const h=hit(e);hover=e.pointerType==="mouse"&&h?h.t:null;cv.style.cursor=h||(EMBED&&stepAt(e))?"pointer":"crosshair"});
 cv.addEventListener("pointerleave",()=>hover=null);
-cv.addEventListener("click",e=>{const h=hit(e);if(h)startJourney(h.t,h.u)});
+cv.addEventListener("click",e=>{if(EMBED){const n=stepAt(e);if(n){toParent({type:"step-select",n});return}}const h=hit(e);if(h)startJourney(h.t,h.u)});
 function stop(){if(HC.resume){HC.resume=false;if(EMBED)toParent({type:"request-play"});else hPlay()}clearLit();J=null;backB.disabled=true;ensTo(1,.8);showPanel()}
 backB.onclick=stop;
 document.getElementById("rand").onclick=()=>{const pool=th.filter(x=>x.act!==false);if(!pool.length)return;const t=pool[Math.floor(Math.random()*pool.length)];startJourney(t,Math.random()*.9)};
