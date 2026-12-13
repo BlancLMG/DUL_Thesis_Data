@@ -348,6 +348,8 @@ function pluck(t,when,o){
 let bseed=7;const brnd=()=>{bseed=(bseed*48271)%2147483647;return bseed/2147483647};
 const LV={infra:[1,1],gold:[1,1],fish:[1,1],macro:[1,1],dia:[1,1],veg:[1,1],hydro:[1,1]}; // [see, hear]
 const SPEC={
+ "Salmo trutta":{g:"fish",nm:"brown trout",c:"#72d8ff",r:4.5,o:2,m:[2,4,2,0],dec:2.4},
+ "Phoxinus sp.":{g:"fish",nm:"minnow (Riera Major, introduced)",c:"#ffc17f",r:3.0,o:2,m:[4,6,5,3],dec:2.0},
  "Phoxinus phoxinus":{g:"fish",nm:"Eurasian minnow",c:"#ffc17f",r:3.0,o:2,m:[4,6,5,3],dec:2.0},
  "Barbus meridionalis":{g:"fish",nm:"Mediterranean barbel",c:"#ff86a6",r:3.7,o:1,m:[0,2,4,2],dec:2.6},
  "Lepomis gibbosus":{g:"fish",nm:"pumpkinseed (introduced)",c:"#ffe58a",r:3.3,o:2,m:[3,1,0,1],dec:2.2},
@@ -361,7 +363,7 @@ const DIA_COL="#c9ecff",VEG_HI="#5fd491",VEG_LO="#c8f27f";
 const HAB=[];const BP={fish:[],macro:[],dia:[],veg:[]};
 function tp(t,p,off,side){const N=t.pts.length-1;if(t.nat)p=((p%1)+1)%1;else p=Math.max(0,Math.min(.9999,p));const x=p*N;let i=Math.floor(x);if(i>=N)i=N-1;const f=x-i,a=t.pts[i],b=t.pts[i+1];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[a[0]+dx*f-dy/l*off*side,a[1]+dy*f+dx/l*off*side,dx/l,dy/l]}
 // River habitats (rv): the organisms live in the receiving river reach, drawn just beyond the end of the return pipe. Never along the pipe or at the plant.
-function hp(h,p,off,side){if(!h.rv)return tp(h.t,p,off,side);const e=tp(h.t,.9999,0,1),s=40+(p-.5)*70,a=h.fan||0,c=Math.cos(a),n=Math.sin(a),dx=e[2]*c-e[3]*n,dy=e[2]*n+e[3]*c,o=off*.55*side;return[e[0]+dx*s-dy*o,e[1]+dy*s+dx*o,dx,dy]}
+function hp(h,p,off,side){if(h.id===BIO.rieraMajor.display.anchor){const q=tp(h.t,p,off+24,side);return q}if(!h.rv)return tp(h.t,p,off,side);const e=tp(h.t,.9999,0,1),s=40+(p-.5)*70,a=h.fan||0,c=Math.cos(a),n=Math.sin(a),dx=e[2]*c-e[3]*n,dy=e[2]*n+e[3]*c,o=off*.55*side;return[e[0]+dx*s-dy*o,e[1]+dy*s+dx*o,dx,dy]}
 function buildBio(){
  const H=BIO.habitats;
  for(const h of H){const t=h.gold!==undefined?nat[h.gold]:byId[h.id];if(!t)continue;
@@ -377,7 +379,9 @@ buildBio();
 // community composition: relative presence of identities only. Totals never change.
 function taxaFor(group,reach){const r=BIO.taxa[group];return r[reach==="down"?"down":"up"]}
 function weightOf(group,reach,tx){if(YEAR!==2008)return 1;const d=BIO.dir2008[group+"|"+(reach==="down"?"down":"up")+"|"+tx];return d==="increase"?.55:d==="decrease"?1.5:1}
-function reassign(){for(const g of["fish","macro"]){for(const p of BP[g]){const tl=taxaFor(g,p.h.reach),w=tl.map(x=>weightOf(g,p.h.reach,x)),S=w.reduce((a,b)=>a+b,0);let q=p.u*S,k=0;while(k<tl.length-1&&q>w[k]){q-=w[k];k++}if(p.id!==tl[k]){p.id=tl[k];p.pop=p.id===null?1:0}}}}
+const RM_TAXA=["Salmo trutta","Barbus meridionalis","Phoxinus sp."];
+function rmState(){return YEAR===BIO.rieraMajor.display.endpoint_year?"documented_endpoint":"neutral_reference"}
+function reassign(){for(const g of["fish","macro"]){for(const p of BP[g]){const rm=g==="fish"&&p.h.id===BIO.rieraMajor.display.anchor;const tl=rm?RM_TAXA:taxaFor(g,p.h.reach),w=rm?(rmState()==="documented_endpoint"?BIO.rieraMajor.display.endpoint_weights:BIO.rieraMajor.display.neutral_weights):tl.map(x=>weightOf(g,p.h.reach,x)),S=w.reduce((a,b)=>a+b,0);let q=(rm?(BP.fish.filter(f=>f.h===p.h).indexOf(p)+.5)/p.h.gr.fish:p.u)*S,k=0;while(k<tl.length-1&&q>w[k]){q-=w[k];k++}if(p.id!==tl[k]){p.id=tl[k];p.pop=p.id===null?1:0}}}}
 reassign();
 function bioStep(time,dt){
  for(const h of HAB){let tg=0;if(J){tg=h.nat?(h.t.em>.05?h.t.em:0):((J.visited&&J.visited.has(h.id))||J.cur===h.t?1:0)}h.em+=(tg-h.em)*(1-Math.exp(-dt*1.4))}
@@ -395,16 +399,16 @@ function bioStep(time,dt){
 const vegState=()=>{if(GNONE)return{h:0,l:0};const r=gRec(),L=GOLDD.lai;return{h:(r.lh-L.hMin)/(L.hMax-L.hMin),l:(r.ll-L.lMin)/(L.lMax-L.lMin)}};
 function drawBio(time){
  const ve=vegState(),tr=nat[2],rwT=tr.rwS,pulF=.15+.45*rwT;
- ctx.save();ctx.globalCompositeOperation="lighter";ctx.lineCap="round";
+ ctx.save();ctx.globalCompositeOperation="source-over";ctx.lineCap="round";
  const dim=J?.8:1;
  if(LV.dia[0]){for(const d of BP.dia){const t=d.h.t,e=d.h.em;const q=hp(d.h,d.cp+d.dp+Math.sin(time*.05+d.ph)*.006,d.off+(d.h.rv?4:t.gw*.5),d.side);const fl=.55+.45*Math.sin(time*.9+d.ph*3);
-   ctx.globalAlpha=Math.min(1,(.28+.3*fl)*(1+.6*e)*dim);ctx.fillStyle=DIA_COL;ctx.beginPath();ctx.arc(q[0],q[1],.75+.3*e,0,6.283);ctx.fill()}}
- if(LV.macro[0]){for(const m of BP.macro){const t=m.h.t,e=m.h.em,S=SPEC[m.id];if(!S)continue;const q=hp(m.h,m.cp+m.dp+Math.sin(time*.1+m.ph)*.01,m.off+(m.h.rv?0:t.gw*.5),m.side),x=q[0]+m.nx,y=q[1]+m.ny,r=S.r*(1+.25*e+.8*m.fl);
+   ctx.globalAlpha=Math.min(1,(.28+.3*fl)*(1+.6*e)*dim);ctx.fillStyle=DIA_COL;ctx.beginPath();ctx.arc(q[0],q[1],1.7+.3*e,0,6.283);ctx.fill()}}
+ if(LV.macro[0]){for(const m of BP.macro){const t=m.h.t,e=m.h.em,S=SPEC[m.id];if(!S)continue;const q=hp(m.h,m.cp+m.dp+Math.sin(time*.1+m.ph)*.01,m.off+(m.h.rv?0:t.gw*.5),m.side),x=q[0]+m.nx,y=q[1]+m.ny,r=1.6*S.r*(1+.25*e+.8*m.fl);
    ctx.globalAlpha=Math.min(1,(.8*m.pop)*dim*(1+.3*e));ctx.fillStyle=S.c;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.globalAlpha=(.16+.22*m.fl)*m.pop*(1+.6*e);ctx.beginPath();ctx.arc(x,y,r*3.2,0,6.283);ctx.fill()}}
- if(LV.fish[0]){for(const f of BP.fish){const S=SPEC[f.id];if(!S)continue;const e=f.h.em,sp=Math.hypot(f.vx,f.vy)||1,ux=f.vx/sp,uy=f.vy/sp,L=6+sp*.18,r=S.r*(1+.2*e),a=Math.min(1,f.pop*dim*(1+.3*e));
+ if(LV.fish[0]){for(const f of BP.fish){const S=SPEC[f.id];if(!S)continue;const e=f.h.em,sp=Math.hypot(f.vx,f.vy)||1,ux=f.vx/sp,uy=f.vy/sp,L=6+sp*.18,r=(f.h.id===BIO.rieraMajor.display.anchor?2.1:1.55)*S.r*(1+.2*e),a=Math.min(1,f.pop*dim*(1+.3*e));
    ctx.strokeStyle=S.c;ctx.globalAlpha=.4*a;ctx.lineWidth=r*.8;ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x-ux*L,f.y-uy*L);ctx.stroke();
    ctx.globalAlpha=.9*a;ctx.fillStyle=S.c;ctx.beginPath();ctx.arc(f.x,f.y,r,0,6.283);ctx.fill();
-   ctx.globalAlpha=(.12+.5*f.fl)*a*(1+.6*e);ctx.beginPath();ctx.arc(f.x,f.y,r*3.6+f.fl*6,0,6.283);ctx.fill()}}
+   ctx.globalAlpha=(.08+.22*f.fl)*a*(1+.6*e);ctx.beginPath();ctx.arc(f.x,f.y,r*2.1+f.fl*4,0,6.283);ctx.fill();if(f.h.id===BIO.rieraMajor.display.anchor){ctx.globalAlpha=.95*a;ctx.strokeStyle=S.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(f.x,f.y,r+2,0,6.283);ctx.stroke()}}}
  if(LV.veg[0]){for(const v of BP.veg){const t=v.h.t,e=v.h.em,q=tp(t,v.p,v.off+t.gw*.5,v.side),nx=-q[3]*v.side,ny=q[2]*v.side; // outward normal
    const pul=1+.16*Math.sin(time*6.283*pulF+v.ph*.35)*(.3+.7*rwT),sw=Math.sin(time*(.35+.5*rwT)+v.ph)*(.12+.2*rwT),len=v.len*pul*(1+.2*e);
    const col=v.tall?VEG_HI:VEG_LO;ctx.strokeStyle=col;ctx.lineWidth=v.tall?1.1:.8;ctx.globalAlpha=Math.min(1,(.5+.35*e)*dim);
@@ -453,7 +457,7 @@ function bioPanel(){const el=document.getElementById("bio");if(!el)return;
  else if(y>=2021&&y<=2024)st=`<b style="color:var(--ink)">${y}.</b> Reports from the Ter basin describe a decline in biological quality and fewer sensitive groups under prolonged low flow, with no species-level composition and no local counts. The melody stays neutral and the particles do not thin out.`;
  else if(y===2025)st=`<b style="color:var(--ink)">2025.</b> Biological quality was stable or improving at most sampled Osona points. Programme-wide, ${BIO.richness2025} macroinvertebrate families were recorded (${BIO.richness2024} in 2024, sampling effort may differ). That is a regional observation and belongs to no facility. Fish and invertebrate note identities are artistic reference palettes drawn from historical Ter studies, not a 2025 species inventory. The opening composition uses 2025 recorded rainfall, reservoir storage and available complete-month river observations for rhythm, drone and movement; river observations have uneven coverage.`;
  else st=`<b style="color:var(--ink)">${y}.</b> No community observations are documented for this year, so every identity has equal presence. Nothing from another drought is applied here.`;
- el.innerHTML=`<span class="chip" style="color:#c8f27f">Living particles</span><h2>Life around the threads</h2><p>${st}</p><p style="font-size:12px"><b style="color:var(--ink)">Fish</b><br>${leg("fish")}<br><b style="color:var(--ink)">Macroinvertebrates</b><br>${leg("macro")}<br><b style="color:var(--ink)">Diatoms</b> fine dust on submerged surfaces, abstract<br><b style="color:var(--ink)">Vegetation</b> rooted, regional: tall and low leaf area set the texture, transpiration sets the pulse</p><p style="font-size:12px">Particle numbers and loudness are artistic and stable: there are no comparable abundance data for fish, macroinvertebrates or diatoms. Fish, macroinvertebrates and diatoms are anchored to the Ter resource region, which is a regional anchor and not a sampling site, and, as a stand-in, to the receiving Llobregat and Besòs river reaches, drawn just beyond the end of the treated-water returns C028, C145 and C042. They are never placed along the pipe or at the plant. The observations cover Ter reaches only, so these river palettes are borrowed. Bacteria are not shown or sounded.</p>`}
+ el.innerHTML=`<span class="chip" style="color:#c8f27f">Living particles</span><h2>Life around the threads</h2><p>${st}</p><p><b>Riera Major — local fish case study.</b> ${rmState()==="documented_endpoint"?"The 2021–2023 monitoring summary reports very scarce trout, stabilising barbel and dominant introduced minnows. The eight ringed particles express this ordinal change in colour and note emphasis, not measured population shares.":"Ringed fish are a neutral artistic reference, not a census for this date. Annual monitoring began in 2018; comparable numerical observations are not integrated. No observation does not mean no life or no change."} <a href="${BIO.rieraMajor.source}" target="_blank" rel="noopener">CERM monitoring summary</a>.</p><p style="font-size:12px"><b style="color:var(--ink)">Fish</b><br>${leg("fish")}<br><b style="color:var(--ink)">Macroinvertebrates</b><br>${leg("macro")}<br><b style="color:var(--ink)">Diatoms</b> fine dust on submerged surfaces, abstract<br><b style="color:var(--ink)">Vegetation</b> rooted, regional: tall and low leaf area set the texture, transpiration sets the pulse</p><p style="font-size:12px">Particle numbers and loudness are artistic and stable: there are no comparable abundance data for fish, macroinvertebrates or diatoms. Fish, macroinvertebrates and diatoms are anchored to the Ter resource region, which is a regional anchor and not a sampling site, and, as a stand-in, to the receiving Llobregat and Besòs river reaches, drawn just beyond the end of the treated-water returns C028, C145 and C042. They are never placed along the pipe or at the plant. The observations cover Ter reaches only, so these river palettes are borrowed. Bacteria are not shown or sounded.</p>`}
 // layer controls
 (function(){const rows=[["infra","Coloured threads"],["gold","Golden threads"],["hydro","Reservoirs and rivers (sound)"],["fish","Fish"],["macro","Macroinvertebrates"],["dia","Diatoms"],["veg","Vegetation"]],box=document.getElementById("layers");
  box.innerHTML="<span class='lh'>Layers</span>"+rows.map(([k,n])=>`<span class="lr"><b>${n}</b><label><input type="checkbox" data-k="${k}" data-i="0" checked> see</label><label><input type="checkbox" data-k="${k}" data-i="1" checked> hear</label></span>`).join("");
@@ -495,10 +499,10 @@ const rainAct=i=>{const m=HD.months[i];return rainObs(i)?Math.min(1,((m.rain[0]+
 const RIV={};
 function riverAt(i){let tot=[];for(const r of HD.rv){let v=[],n=0;for(const g of r.s){const x=g.v[i];if(x!=null){v.push(x/g.mx);n++}}RIV[r.g]={i:v.length?v.reduce((a,b)=>a+b,0)/v.length:null,n,N:r.s.length}}return RIV}
 const REACHOF={C001:"Ter",C002:"Ter",C003:"Ter",C028:"Llobregat",C145:"Llobregat",C042:"Besòs"};
-function setFlows(on){for(const h of HAB){const r=RIV[REACHOF[h.id]];h.flow=on&&r&&r.i!=null?Math.min(1,r.i):undefined}}
+function setFlows(on){for(const h of HAB){const r=RIV[h.id===BIO.rieraMajor.display.anchor?"Riera Major":REACHOF[h.id]];h.flow=on&&r&&r.i!=null?Math.min(1,r.i):undefined}}
 // Use existing historical mappings for the reference composition, not new instruments or particles.
 function reference25(){return YEAR===2025&&GMODE==="annual"&&(MODE==="contemporary"||HC.ph==="c")}
-function applyReference25(){if(!reference25()){setFlows(false);return}nat[0].rw=BASE25.rain_rhythm_index;for(const h of HAB){const r=BASE25.river_reaches[REACHOF[h.id]];h.flow=r&&r.index!=null?Math.min(1,r.index):undefined}}
+function applyReference25(){if(!reference25()){setFlows(false);return}nat[0].rw=BASE25.rain_rhythm_index;for(const h of HAB){const r=BASE25.river_reaches[h.id===BIO.rieraMajor.display.anchor?"Riera Major":REACHOF[h.id]];h.flow=r&&r.index!=null?Math.min(1,r.index):undefined}}
 // ---- map pane ----
 const mo=document.getElementById("mo");
 function pt2(p){return p.map(q=>q[0]+","+q[1]).join(" ")}
@@ -547,7 +551,7 @@ function monthApply(i,playing){const time=now();
  hs.value=i;hl.textContent=readout(i);chipEl.textContent=mlabel(HD.months[i].m)}
 // external control: {mode:"contemporary"} or {mode:"historical",index:0..251,playing}
 function extApply(d){if(!d)return;if(d.mode==="contemporary"){if(MODE!=="contemporary")setMode("contemporary")}else if(d.mode==="historical"&&Number.isInteger(d.index)&&d.index>=0&&d.index<NM)monthApply(d.index,d.playing)}
-window.__organism={apply:extApply,physics:()=>({gold:nat.map(g=>({rq:+g.rq.toFixed(3),rqS:+g.rqS.toFixed(3),ex:+g.ex.toFixed(3),br:+g.br.toFixed(3),qd:+g.qd.toFixed(2),qv:+g.qv.toFixed(3),gw:+g.gw.toFixed(2)})),infra:th.map(t=>({id:t.d.id,xS:+t.xS.toFixed(3),xT:+t.xT.toFixed(3)})),bio:Object.fromEntries(Object.entries(BP).map(([k,v])=>[k,v.length]))}),state:()=>({mode:MODE,index:HC.cur,threads:th.map(t=>t.d.id+":"+(t.hc||"a")),active:th.filter(t=>t.act!==false).map(t=>t.d.id)})};
+window.__organism={bioState:()=>({year:YEAR,rieraMajor:rmState(),slots:BP.fish.filter(f=>f.h.id===BIO.rieraMajor.display.anchor).map(f=>f.id),budgets:Object.fromEntries(Object.entries(BP).map(([k,v])=>[k,v.length]))}),apply:extApply,physics:()=>({gold:nat.map(g=>({rq:+g.rq.toFixed(3),rqS:+g.rqS.toFixed(3),ex:+g.ex.toFixed(3),br:+g.br.toFixed(3),qd:+g.qd.toFixed(2),qv:+g.qv.toFixed(3),gw:+g.gw.toFixed(2)})),infra:th.map(t=>({id:t.d.id,xS:+t.xS.toFixed(3),xT:+t.xT.toFixed(3)})),bio:Object.fromEntries(Object.entries(BP).map(([k,v])=>[k,v.length]))}),state:()=>({mode:MODE,index:HC.cur,threads:th.map(t=>t.d.id+":"+(t.hc||"a")),active:th.filter(t=>t.act!==false).map(t=>t.d.id)})};
 addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||window.parent===window)return;const d=e.data;if(d&&d.type==="time-state")extApply(d);else if(d&&d.type==="step"&&Number.isInteger(d.n)&&d.n>=0&&d.n<=5)STEP=d.n;else if(d&&d.type==="focus-connections"&&Array.isArray(d.ids)){const ids=new Set(d.ids.filter(x=>typeof x==="string"));const at=(performance.now()-t0)/1000;th.forEach(t=>{t.fx=ids.has(t.d.id)?at:undefined})}});
 const toParent=m=>{if(window.parent!==window)window.parent.postMessage(m,location.origin)};
 function evChime(e){if(!ac||!e||!HG.g||!LV.hydro[1])return;const T=ac.currentTime+.05,eco=e.type==="ecological_event",fs=eco?[hz(1,2),hz(1,4)]:[hz(2,0),hz(2,3),hz(2,5)];fs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=eco?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,T+k*.18);g.gain.linearRampToValueAtTime(.035,T+k*.18+.03);g.gain.exponentialRampToValueAtTime(.0005,T+k*.18+(eco?2.2:1.6));o.connect(g);g.connect(HG.g);o.start(T+k*.18);o.stop(T+k*.18+2.4)})}

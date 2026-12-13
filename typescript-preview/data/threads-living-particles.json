@@ -152,6 +152,26 @@
         "midi_note": 71,
         "status": "artistic stable identity, not species acoustic measurement"
       }
+    },
+    {
+      "id": "salmo_trutta",
+      "name": "Salmo trutta",
+      "group": "fish",
+      "rank": "species",
+      "musical_identity": {
+        "midi_note": 64,
+        "status": "artistic stable identity"
+      }
+    },
+    {
+      "id": "phoxinus_sp_riera_major",
+      "name": "Phoxinus sp.",
+      "group": "fish",
+      "rank": "genus",
+      "musical_identity": {
+        "midi_note": 72,
+        "status": "artistic identity; genus-level observation not asserted as P. phoxinus"
+      }
     }
   ],
   "visual_profiles": [
@@ -836,7 +856,51 @@
         "source": "https://mon.uvic.cat/cerm/files/2022/02/EE-Osona-2025_CERM.pdf#page=83",
         "verification": "PDF text; screenshot failed; CRS pending"
       }
-    ]
+    ],
+    "riera_major_fish": {
+      "id": "riera_major_fish",
+      "scope": "Two monitored reaches of Riera Major, tributary of Ter, Osona; schematic local case-study anchor, not reservoir or basin census.",
+      "monitoring_since": 2018,
+      "observation_window": {
+        "from": "2021",
+        "to": "2023",
+        "precision": "multi-year retrospective report"
+      },
+      "source": "https://www.uvic.cat/noticies/la-sequera-i-lescalfament-de-laigua-posen-en-risc-el-poblament-de-truita-a-la-riera-major",
+      "programme": "https://mon.uvic.cat/cerm/portfolio-items/seguiment-del-poblament-de-peixos-de-la-riera-major-a-lespai-natural-guilleries-savassona/",
+      "earlier_report": "https://mon.uvic.cat/cerm/el-seguiment-del-poblament-de-peixos-i-macroinvertebrats-aquatics-de-la-riera-major-a-len-de-les-guilleries-savassona-registra-els-cabals-mes-baixos-des-de-2018/",
+      "findings": [
+        {
+          "taxon": "Salmo trutta",
+          "direction": "very scarce by reported endpoint"
+        },
+        {
+          "taxon": "Barbus meridionalis",
+          "direction": "stabilising"
+        },
+        {
+          "taxon": "Phoxinus sp.",
+          "direction": "introduced, dominant by reported endpoint"
+        }
+      ],
+      "display": {
+        "anchor": "C001",
+        "slots": 8,
+        "neutral_weights": [
+          1,
+          1,
+          1
+        ],
+        "endpoint_weights": [
+          1,
+          2,
+          5
+        ],
+        "endpoint_year": 2023,
+        "weights_status": "Artistic ordinal emphasis only; not sampled population, density, abundance, percentage or interpolation. Use endpoint year only, no assumption of recovery in 2024–2025. Neutral baseline is not a census."
+      },
+      "missing": "Annual monitoring exists since 2018; comparable annual numerical series not extracted; earlier lack of integrated observations does not prove no monitoring or no life."
+    }
   },
   "vegetation": {
     "scope": "Entire downloaded rectangular grid, valid model cells only; cosine latitude weighted. NOT catchment or AMB means; no boundary masks applied.",

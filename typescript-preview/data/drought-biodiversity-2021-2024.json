@@ -24,6 +24,14 @@
       "value": null,
       "finding": "Prolonged drought reduces riparian cover and diversity and food inputs for aquatic fauna.",
       "source": "https://www.creaf.cat/en/articles/creaf-report-assessment-effects-of-extreme-droughts-biodiversity-catalonia-observatory-natural-heritage-biodiversity"
+    },
+    {
+      "period": "2021-2023",
+      "location": "Riera Major, two monitored reaches",
+      "metric": "fish community composition qualitative endpoint",
+      "value": null,
+      "finding": "Brown trout very scarce; Mediterranean barbel stabilising; introduced Phoxinus sp. dominant.",
+      "source": "https://www.uvic.cat/noticies/la-sequera-i-lescalfament-de-laigua-posen-en-risc-el-poblament-de-truita-a-la-riera-major"
     }
   ],
   "notes": [
