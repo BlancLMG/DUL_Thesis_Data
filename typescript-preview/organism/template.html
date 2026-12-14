@@ -639,10 +639,10 @@ const RN={t:0,d:9};
 function rainDrop(when,v){const deg=RN.d=Math.max(7,Math.min(13,RN.d+[-2,-1,0,1,2][Math.floor(Math.random()*5)])),f=hz(2,deg),o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),b=ac.createGain(),pn=ac.createStereoPanner?ac.createStereoPanner():null;o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*3.01;b.gain.value=.18;o2.connect(b);b.connect(g);o.connect(g);g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(v,when+.004);g.gain.exponentialRampToValueAtTime(.0005,when+.42);if(pn){pn.pan.value=(Math.random()-.5)*1.4;g.connect(pn);pn.connect(GA.bus)}else g.connect(GA.bus);o.start(when);o2.start(when);o.stop(when+.5);o2.stop(when+.5)}
 function rainSchedule(time){const P=nat[0];if(!on||!ac||!GA.bus||!LV.gold[1])return;
  // dry month: a slow drop every second or so. Wet month: a patter of several drops a second.
- const rate=.8+9*Math.pow(Math.max(0,Math.min(1,P.rwS)),.9);
- while(RN.t<time){RN.t+=(1/rate)*(.6+.8*Math.random());if(RN.t>time-.3)rainDrop(ac.currentTime+Math.max(0,RN.t-time),.075)}}
+ const w=Math.max(0,Math.min(1,P.rwS)),rate=2.6+7*Math.pow(w,.9); // owner request, Dec 14: the patter never falls silent. A dry month keeps a soft, sparse bed (a sound texture, not data); wetter months are still denser and louder
+ while(RN.t<time){RN.t+=(1/rate)*(.6+.8*Math.random());if(RN.t>time-.3)rainDrop(ac.currentTime+Math.max(0,RN.t-time),.04+.04*w)}}
 function goldSchedule(time){const P=nat[0],E=nat[1];rainSchedule(time);
- if(time>=GS.pn){GS.pn=time+.2;if(Math.random()<.05+.55*P.rwS){P.pt=time;if(on&&ac&&GA.bus)hitPrecip(ac.currentTime+.02,.04*GG(P.rcS)*GMIX[0])}}
+ if(time>=GS.pn){GS.pn=time+.2;if(Math.random()<.05+.55*P.rwS)P.pt=time; /* light pulse stays data-true */ if(Math.random()<.22+.4*P.rwS&&on&&ac&&GA.bus)hitPrecip(ac.currentTime+.02,.04*GG(P.rcS)*GMIX[0])}
  if(time>=GS.en){GS.en=time+(9-6*E.rwS)*(.8+.4*Math.random());E.pt=time;if(on&&ac&&GA.bus)evapEvent(ac.currentTime+.03,.05*GG(E.rcS)*GMIX[1])}}
 // interaction emphasis voices (solo bus): separate from the climate baseline above
 function emph(i,v){if(!LV.gold[1])return;const T=ac.currentTime+.03;v=v||.08;

@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { facilityData } from '../data/loader.js?v=3677d8cb3f';
-import { qs } from '../dom.js?v=3677d8cb3f';
+import { facilityData } from '../data/loader.js?v=e9268272ad';
+import { qs } from '../dom.js?v=e9268272ad';
 // Barcelona landscape section: distribution tanks by position (distance from the sea) and height (cota, m above sea level).
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tanks = facilityData.filter(f => f.kind === 'Distribution reservoir' && f.coordinates).map((f) => { const m = /cota\s*(\d+)/i.exec(f.name); return { f, name: f.name, h: m ? +m[1] : null, cap: f.storage_capacity_m3 || null, alta: /ATL/.test(f.network || '') || /Xarxa en Alta|ATL/.test(f.location_source_note || '') || false, d: 0 }; });
