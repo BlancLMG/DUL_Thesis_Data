@@ -1,9 +1,9 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
 const maplibregl = window.maplibregl;
-import { initial, style, status, fitCurrentView } from './camera.js?v=221c584a00';
-import { installFacilities } from '../facilities/markers.js?v=221c584a00';
-import { byId } from '../dom.js?v=221c584a00';
-import { installWater } from '../water/engine.js?v=221c584a00';
+import { initial, style, status, fitCurrentView } from './camera.js?v=3677d8cb3f';
+import { installFacilities } from '../facilities/markers.js?v=3677d8cb3f';
+import { byId } from '../dom.js?v=3677d8cb3f';
+import { installWater } from '../water/engine.js?v=3677d8cb3f';
 export function startMap() {
     try {
         const map = new maplibregl.Map({ container: 'map', style, center: initial.center, zoom: initial.zoom, pitch: 0, bearing: 0, interactive: false, renderWorldCopies: false, canvasContextAttributes: { antialias: true }, attributionControl: {} });

@@ -330,7 +330,8 @@ function setupAudio(){
  delay=ac.createDelay(2);delay.delayTime.value=.42;const fb=ac.createGain();fb.gain.value=.42;const wet=ac.createGain();wet.gain.value=.38;
  const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2400;delay.connect(lp);lp.connect(fb);fb.connect(delay);lp.connect(wet);
  ensG.connect(master);soloG.connect(master);ensG.connect(delay);soloG.connect(delay);master.connect(comp);wet.connect(comp);comp.connect(ac.destination);
- [[1,0],[1,2],[2,4],[1,0],[2,3]].forEach(([o,d],i)=>{const os=ac.createOscillator(),g=ac.createGain();os.type="sine";os.frequency.value=hz(o,d);g.gain.value=.018;const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.05+i*.013;lg.gain.value=.012;l.connect(lg);lg.connect(g.gain);os.connect(g);g.connect(ensG);os.start();l.start()});
+ const dlp=ac.createBiquadFilter();dlp.type="lowpass";dlp.frequency.value=650;dlp.Q.value=.4;dlp.connect(ensG); // the always-on drone stays below ~650 Hz: no steady pure tone in the ear's most sensitive range
+ [[1,0],[1,2],[1,4],[1,0],[1,3]].forEach(([o,d],i)=>{const os=ac.createOscillator(),g=ac.createGain();os.type="sine";os.frequency.value=hz(o,d);g.gain.value=.016;const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.05+i*.013;lg.gain.value=.012;l.connect(lg);lg.connect(g.gain);os.connect(g);g.connect(dlp);os.start();l.start()});
 }
 const VOICE=["sine","sine","triangle","sine","sine"];
 function pluck(t,when,o){
