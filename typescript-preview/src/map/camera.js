@@ -1,6 +1,6 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
-import { city, facilityData } from '../data/loader.js?v=e9268272ad';
-import { byId } from '../dom.js?v=e9268272ad';
+import { city, facilityData } from '../data/loader.js?v=fbd99fe741';
+import { byId } from '../dom.js?v=fbd99fe741';
 export const status = byId('status');
 export const initial = { center: [2.1755, 41.7007], zoom: 8, pitch: 0, bearing: 0 };
 export function insideRing(p, r) { let yes = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) {

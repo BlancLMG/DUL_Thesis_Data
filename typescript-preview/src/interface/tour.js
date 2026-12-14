@@ -1,10 +1,14 @@
 // Generated from TypeScript by scripts/build.mjs; edit the adjacent .ts file instead.
 // First-visit guided tour: a dimmed screen, one highlighted element and one pop-up at a time.
 const KEY = 'dtTourSeen';
-import { qs } from '../dom.js?v=e9268272ad';
+import { qs } from '../dom.js?v=fbd99fe741';
 const STEPS = [
     { sel: null, title: 'Welcome to this digital twin', body: 'It shows the flows of water that sustain everyday life in Barcelona: from the rivers and reservoirs that feed the city, through treatment, distribution and use, to the sea and rivers it returns to.', next: 'Start the tour' },
-    { sel: '#scale-ring', side: 'right', title: 'Follow the water', body: 'Choose a step of the cycle that brings water to the city and returns it to nature. Each step shows its facilities, routes and figures.' },
+    { sel: '#organism-dock', side: 'left', title: 'Meet the organism', body: 'On the right, the water system is drawn as a living organism: 128 threads, one for each water connection. A glowing thread is documented; a faint dotted one is unknown. Four golden threads carry rain, evaporation, transpiration and runoff. Press Listen to hear it.', before: async () => { const d = document.getElementById('organism-dock'); if (d?.classList.contains('collapsed')) {
+            const b = [...d.querySelectorAll('button')].find(x => /Show organism/.test(x.textContent ?? ''));
+            b?.click();
+            await new Promise(r => setTimeout(r, 300));
+        } } },
     { sel: '.flowlegend', side: 'right', title: 'Reading the colours', body: 'Colours show how much water moves each year, in hm³: from light blue (little) to dark blue (175 or more). Purple marks quantities that are unknown; grey is context only.' },
     { sel: '#scale-chips', side: 'top', title: 'Change the scale', body: 'Switch between basin, regional, coast and city views. Each step of the cycle also moves the map to the scale that suits it.' },
     { sel: '#landscape-toggle', side: 'left', title: 'Tank elevations', body: 'Appears in the distribution step. It shows the reservoirs that hold pressure across the city, placed by distance from the sea and by height.', next: 'Finish', before: async () => { const n = [...document.querySelectorAll('#scale-ring .rn')].find(x => /Distribution/.test(x.textContent ?? '')); if (n && window.__cycleStep !== 3)

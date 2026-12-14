@@ -9,7 +9,7 @@ const made = createController(browserScheduler);
 /** The one temporal state of the page. The map, the organism and the controls all read and drive this object. */
 export const time: TimeController = made.controller;
 
-const TIMELINE_URL = new URL('../../data/drought-master-timeline.json?v=20261214b', import.meta.url);
+const TIMELINE_URL = new URL('../../data/drought-master-timeline.json?v=20261214c', import.meta.url);
 
 /** Loads the authoritative 252-month master timeline once. Resolves to false if it cannot be loaded. */
 export async function loadTimeline(): Promise<boolean> {
@@ -28,7 +28,7 @@ export async function loadTimeline(): Promise<boolean> {
 
 export function timelineData(): MasterTimeline | null { return loaded; }
 
-const HISTORY_URL = new URL('../../data/drought-history.json?v=20261214b', import.meta.url);
+const HISTORY_URL = new URL('../../data/drought-history.json?v=20261214c', import.meta.url);
 let history: Map<string, HistoryFacility> = new Map();
 
 /** Loads the facility evidence file (construction, commissioning, upgrades, operating periods, sources). The panels fall back to the facility inventory if it is unavailable. */

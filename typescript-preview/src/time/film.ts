@@ -59,7 +59,7 @@ interface Photo {
   id: string; path: string; caption: string; source_url: string | null; source_label: string; credit_display: string;
   width: number; height: number; prototype_display?: boolean; narrative_window: { from: string; to: string };
 }
-const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261214b', import.meta.url);
+const PHOTOS_URL = new URL('../../data/drought-documentary-assets.json?v=20261214c', import.meta.url);
 const PHOTO_BASE = new URL('../../', import.meta.url);
 const PHOTO_MS = 5500;
 
