@@ -4,7 +4,7 @@ import { countStates, monthLabel, monthName, MONTH_COUNT } from './model.js';
 import type { TimeState } from './model.js';
 import { installFilm } from './film.js';
 
-const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261214d', import.meta.url);
+const ORGANISM_URL = new URL('../../organism/threads-that-sing.html?embed=1&v=20261214e', import.meta.url);
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string)[]): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -162,8 +162,64 @@ export function installTimeDock(): void {
   });
 }
 
+/** The legend card can be dragged (mouse, touch or arrow keys on the grip) and keeps its place for the next visit. Double-click the grip to put it back. */
+function makeLegendMovable(dock: HTMLElement): void {
+  const KEY = 'legend-dock-position';
+  const grip = el('div', { class: 'legend-grip', textContent: '⠿ Legend · drag to move' });
+  grip.setAttribute('role', 'button');
+  grip.tabIndex = 0;
+  grip.title = 'Drag to move the legend. Arrow keys also move it. Double-click to reset.';
+  dock.prepend(grip);
+  const clamp = (x: number, y: number): [number, number] => {
+    const r = dock.getBoundingClientRect();
+    return [Math.max(0, Math.min(window.innerWidth - r.width, x)), Math.max(0, Math.min(window.innerHeight - r.height, y))];
+  };
+  const place = (x: number, y: number, save: boolean): void => {
+    const [cx, cy] = clamp(x, y);
+    dock.style.left = cx + 'px'; dock.style.top = cy + 'px'; dock.style.bottom = 'auto';
+    if (save) { try { localStorage.setItem(KEY, JSON.stringify([cx, cy])); } catch { /* storage unavailable: the position lasts for this visit only */ } }
+  };
+  const reset = (): void => {
+    dock.style.left = ''; dock.style.top = ''; dock.style.bottom = '';
+    try { localStorage.removeItem(KEY); } catch { /* ignore */ }
+  };
+  let drag: { dx: number; dy: number } | null = null;
+  grip.addEventListener('pointerdown', (e) => {
+    const r = dock.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    grip.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove', (e) => { if (drag) place(e.clientX - drag.dx, e.clientY - drag.dy, false); });
+  const end = (): void => {
+    if (!drag) return;
+    drag = null;
+    const r = dock.getBoundingClientRect();
+    place(r.left, r.top, true);
+  };
+  grip.addEventListener('pointerup', end);
+  grip.addEventListener('pointercancel', end);
+  grip.addEventListener('dblclick', reset);
+  grip.addEventListener('keydown', (e) => {
+    const step = e.shiftKey ? 40 : 10;
+    const d: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const m = d[e.key];
+    if (!m) return;
+    e.preventDefault();
+    const r = dock.getBoundingClientRect();
+    place(r.left + m[0], r.top + m[1], true);
+  });
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null') as unknown;
+    if (Array.isArray(saved) && saved.length === 2 && typeof saved[0] === 'number' && typeof saved[1] === 'number') place(saved[0], saved[1], false);
+  } catch { /* ignore a missing or unreadable saved position */ }
+  window.addEventListener('resize', () => {
+    if (dock.style.top) { const r = dock.getBoundingClientRect(); place(r.left, r.top, false); }
+  });
+}
+
 /**
- * Top-left row (Information, Full territory, connections, Anatomy of a Drought) and a bottom-left legend dock.
+ * Top-right row (Information, Full territory, connections, Anatomy of a Drought) and a legend dock, bottom left by default and movable.
  * The existing elements are moved, not recreated, so their handlers keep working.
  */
 function installChrome(startFilm: () => void): void {
@@ -199,6 +255,7 @@ function installChrome(startFilm: () => void): void {
   // The legends belong to the map, not to the panel: they sit bottom left above the scale selector.
   const dock = el('div', { id: 'legend-dock' });
   document.body.append(dock);
+  makeLegendMovable(dock);
   let tries = 0;
   const timer = window.setInterval(() => {
     const flow = document.querySelector<HTMLElement>('#waterboard .flowlegend');
